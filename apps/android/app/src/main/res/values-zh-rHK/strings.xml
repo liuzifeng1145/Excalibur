@@ -229,4 +229,6 @@
     <string name="privacy_body">只收集硬件讀數（溫度／負載／風扇／功耗）、記憶體與磁碟用量、網絡速率、處理程序名稱。不收集檔案內容、剪貼簿、相機、位置或任何帳號資料。
 
 資料預設只留在本機；只有你主動設定中繼時，才會經由你自己部署的中繼轉送到手機。本專案不營運任何公共伺服器，也沒有接入廣告或統計 SDK。</string>
+    <string name="about_alpha_label">名字裡的 α</string>
+    <string name="about_alpha_value">希臘字母 Alpha（U+03B1），不是字母 a</string>
 </resources>

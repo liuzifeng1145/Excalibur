@@ -228,4 +228,6 @@
     <string name="privacy_body">Only hardware readings (temperature/load/fan/power), memory and disk usage, network rates and process names are collected. No file contents, clipboard, camera, location or account data.
 
 Data stays on this machine by default; it only travels through a relay you deploy yourself. This project runs no public servers and bundles no ads or analytics SDK.</string>
+    <string name="about_alpha_label">The α in the name</string>
+    <string name="about_alpha_value">Greek letter Alpha (U+03B1), not the letter a</string>
 </resources>

@@ -228,4 +228,6 @@
     <string name="privacy_body">只采集硬件读数（温度/负载/风扇/功耗）、内存与磁盘用量、网络速率、进程名。不采集文件内容、剪贴板、摄像头、位置或任何账号信息。
 
 数据默认只留在本机；只有你主动配置中继时，才会经你自己部署的中继转发到你的手机。本项目不运营任何公共服务器，也没有接入广告或统计 SDK。</string>
+    <string name="about_alpha_label">名字里的 α</string>
+    <string name="about_alpha_value">希腊字母 Alpha（U+03B1），不是字母 a</string>
 </resources>

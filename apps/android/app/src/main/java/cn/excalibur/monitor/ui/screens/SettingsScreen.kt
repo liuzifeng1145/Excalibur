@@ -333,6 +333,7 @@ private fun AboutSection() {
     InsetGroup(header = stringResource(R.string.settings_about)) {
         KeyValueRowContent(stringResource(R.string.about_version), "1.0.0")
         KeyValueRowContent(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_value))
+        KeyValueRowContent(stringResource(R.string.about_alpha_label), stringResource(R.string.about_alpha_value))
     }
     Spacer(Modifier.height(16.dp))
     InsetGroup(header = stringResource(R.string.privacy_title)) {
