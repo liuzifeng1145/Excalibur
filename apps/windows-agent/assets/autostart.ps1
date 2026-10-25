@@ -1,4 +1,4 @@
-# Excαlibur autostart: relay (node) + cloudflared named tunnel (local config).
+﻿# Excαlibur autostart: relay (node) + cloudflared named tunnel (local config).
 # Registered as a logon scheduled task by the installer / setup step.
 $ErrorActionPreference = 'Continue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -11,6 +11,11 @@ $cfgFile = Join-Path $here 'cloudflared-config.yml'
 $cf = Join-Path $here 'cloudflared.exe'
 $secretFile = Join-Path $dataDir 'secret.txt'
 $log = Join-Path $dataDir 'autostart.log'
+
+# 固定域名隧道的常量：配置文件丢失时用它们自愈重建
+$TunnelId = '12b45e8a-8632-44f7-a7e3-f7947090e5f0'
+$TunnelHost = 'relay.liuzifeng.top'
+$RelayPort = 8787
 
 function Write-Log($msg) {
   try { Add-Content -Path $log -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  ' + $msg) -Encoding UTF8 } catch { }
@@ -63,6 +68,39 @@ if (-not $running) {
 }
 
 if (-not $running) { Write-Log 'relay failed'; exit 1 }
+
+# --- 自愈：配置文件丢失 / 隧道 ID 与本机凭证不匹配时重建 ---
+# 之前踩过的坑：重装或覆盖升级把 runtime 下的 cloudflared-config.yml 弄丢，
+# 隧道没有 ingress 规则 → Cloudflare 返回 1033，公网地址整站挂掉。
+$credsFile = Join-Path (Join-Path $env:USERPROFILE '.cloudflared') ($TunnelId + '.json')
+$needConfig = $false
+if (-not (Test-Path $cfgFile)) {
+  $needConfig = $true
+  Write-Log 'cloudflared-config.yml missing -> regenerating'
+} else {
+  $cfgText = Get-Content $cfgFile -Raw
+  if ($cfgText -notmatch [regex]::Escape($TunnelId)) {
+    $needConfig = $true
+    Write-Log 'cloudflared-config.yml has wrong tunnel id -> regenerating'
+  }
+}
+
+if ($needConfig -and (Test-Path $credsFile)) {
+  $lines = @(
+    "tunnel: $TunnelId",
+    "credentials-file: $credsFile",
+    '',
+    'ingress:',
+    "  - hostname: $TunnelHost",
+    "    service: http://127.0.0.1:$running",
+    '  - service: http_status:404',
+    ''
+  )
+  Set-Content -Path $cfgFile -Value ($lines -join "`r`n") -Encoding UTF8
+  Write-Log ("config regenerated -> port $running")
+} elseif ($needConfig) {
+  Write-Log ('config missing and credentials not found: ' + $credsFile)
+}
 
 # Named tunnel from local config (fixed domain, survives reboots)
 if ((Test-Path $cfgFile) -and (Test-Path $cf)) {

@@ -41,6 +41,13 @@ if (Test-Path $runtimeStage) {
   $rt = Join-Path $stage 'runtime'
   if (Test-Path $rt) { Remove-Item $rt -Recurse -Force }
   Copy-Item $runtimeStage $rt -Recurse -Force
+  # 打包产物不得包含用户数据：relay-data 里有账户、设备绑定与 JWT 密钥
+  $userData = Join-Path $rt 'relay-data'
+  if (Test-Path $userData) { Remove-Item $userData -Recurse -Force }
+  foreach ($f in @('relay-port.txt','relay-public.txt','cloudflared-local.log')) {
+    $x = Join-Path $rt $f
+    if (Test-Path $x) { Remove-Item $x -Force }
+  }
 }
 # 引导音乐（用户自备，版权归原权利人；不随仓库分发）
 foreach ($audio in Get-ChildItem $agentDist -Filter 'onboarding.*' -File -ErrorAction SilentlyContinue) {

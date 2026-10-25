@@ -416,7 +416,11 @@ namespace Excalibur.Setup
                         else
                         {
                             Directory.CreateDirectory(Path.GetDirectoryName(destPath));
-                            entry.ExtractToFile(destPath, true);
+                            // 覆盖安装时保留用户数据（账户 / 设备绑定 / JWT 密钥）
+            if (destPath.IndexOf(Path.Combine("runtime", "relay-data"), StringComparison.OrdinalIgnoreCase) >= 0
+                && File.Exists(destPath))
+                continue;
+            entry.ExtractToFile(destPath, true);
                         }
                         if (done % 4 == 0) Report(10 + (int)(70.0 * done / total), "释放 " + entry.Name);
                     }

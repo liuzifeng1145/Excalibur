@@ -72,6 +72,8 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 $args = @('/nologo', '/target:winexe', '/platform:anycpu', '/langversion:latest', '/optimize+',
           '/codepage:65001', ('/out:' + $exe)) + $refs
 if (Test-Path $icon) { $args += '/win32icon:' + $icon }
+$manifest = Join-Path $root 'installer\Setup.manifest'
+if (Test-Path $manifest) { $args += '/win32manifest:' + $manifest }
 $args += ('/resource:' + $payload + ',payload.zip')
 $args += $src
 $args += $assemblyInfo
