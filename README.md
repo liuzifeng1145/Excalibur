@@ -69,6 +69,12 @@
     <td align="center"><sub>传感器 · 678 项实时读数</sub></td>
     <td align="center"><sub>历史 · 1 小时 / 24 小时曲线</sub></td>
   </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/images/view-settings.png" width="880" alt="设置"></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><sub>设置 · 主题 / 采样间隔 / 语言 / 数据源优先级 / 开机自启</sub></td>
+  </tr>
 </table>
 
 ### 手机端
