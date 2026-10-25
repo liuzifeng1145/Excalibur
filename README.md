@@ -70,6 +70,14 @@
     <td align="center"><sub>历史 · 1 小时 / 24 小时曲线</sub></td>
   </tr>
   <tr>
+    <td align="center"><img src="docs/images/view-processes.png" width="420" alt="进程"></td>
+    <td align="center"><img src="docs/images/view-sources.png" width="420" alt="数据源"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>进程 · CPU / 内存占用排序</sub></td>
+    <td align="center"><sub>数据源 · AIDA64 / HWiNFO / 内置 + 配对码</sub></td>
+  </tr>
+  <tr>
     <td align="center" colspan="2"><img src="docs/images/view-settings.png" width="880" alt="设置"></td>
   </tr>
   <tr>
