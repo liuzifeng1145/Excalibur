@@ -54,23 +54,30 @@
 
 ## 🖼 界面
 
-<div align="center">
-
 ### 桌面控制台
 
-<img src="docs/images/desktop-overview.png" width="860" alt="桌面控制台">
-
-<br><br>
+<p align="center">
+  <img src="docs/images/desktop-overview.png" width="860" alt="桌面控制台">
+</p>
 
 ### 手机端
 
-<img src="docs/images/mobile-overview.png" width="240" alt="概览">
-<img src="docs/images/view-sensors.png" width="240" alt="传感器">
-<img src="docs/images/view-history.png" width="240" alt="历史">
+<p align="center">
+  <img src="docs/images/mobile-overview.png" width="300" alt="手机端概览">
+</p>
 
-</div>
+### 传感器 / 历史
 
----
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/view-sensors.png" width="380" alt="传感器"></td>
+    <td align="center"><img src="docs/images/view-history.png" width="380" alt="历史"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>传感器 · 678 项实时读数</sub></td>
+    <td align="center"><sub>历史 · 1 小时 / 24 小时曲线</sub></td>
+  </tr>
+</table>
 
 ## 🔍 功能
 
