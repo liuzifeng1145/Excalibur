@@ -79,9 +79,20 @@
 
 ### 手机端
 
-<p align="center">
-  <img src="docs/images/mobile-overview.png" width="300" alt="手机端概览">
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/mobile-overview.png" width="210" alt="概览"></td>
+    <td align="center"><img src="docs/images/mobile-sensors.png" width="210" alt="传感器"></td>
+    <td align="center"><img src="docs/images/mobile-history.png" width="210" alt="历史"></td>
+    <td align="center"><img src="docs/images/mobile-settings.png" width="210" alt="设置"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>概览</sub></td>
+    <td align="center"><sub>传感器</sub></td>
+    <td align="center"><sub>历史</sub></td>
+    <td align="center"><sub>设置</sub></td>
+  </tr>
+</table>
 
 ## 🔍 功能
 
