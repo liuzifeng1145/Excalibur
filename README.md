@@ -193,8 +193,6 @@ Excαlibur **永久免费、无付费墙、无功能限制**，采用 MIT 许可
 
 如果你觉得它好用，愿意请我喝杯咖啡，可以扫下面的码——**这只是对作者的支持，与软件本身互不冲突**：不会解锁任何功能，不赞助也完全不影响使用。
 
-用途也很朴素：主要是给 `liuzifeng.top` 域名续费（内网穿透的中继地址靠它活着），以及偶尔更新一下数据源组件的授权。
-
 <table align="center">
   <tr>
     <td align="center"><img src="docs/images/sponsor/wechat.png" width="220" alt="微信支付"></td>
