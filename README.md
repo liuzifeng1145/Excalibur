@@ -11,6 +11,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#-下载)
 [![Language](https://img.shields.io/badge/语言-5-22D3EE?style=flat-square)](#多语言)
 [![AI](https://img.shields.io/badge/AI%20代码-100%25-F59E0B?style=flat-square)](#关于这个软件)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
 
 **把机器的每一次心跳，看清楚。**
 
@@ -185,6 +186,13 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 | 🔲 | **折叠屏适配** | 孩子们，等我能买到折叠屏再说 😂 |
 
 > 有想加的功能欢迎开 [Issue](https://github.com/dasabi114514/Excalibur/issues)，说不定下个版本就有。
+
+## 📄 许可证
+
+本项目采用 **MIT License** —— 你可以自由使用、修改、分发，甚至商用，只需保留版权声明与许可证原文。
+
+欢迎基于它做你的 mod 版；如果愿意把改进提回来，非常欢迎开 Pull Request。
+详见 [LICENSE](LICENSE)。
 
 ## 👤 作者
 
