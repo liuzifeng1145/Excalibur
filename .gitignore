@@ -35,3 +35,5 @@ tools/dist/
 # 用户自备的引导音乐（版权归原权利人，不入库）
 apps/windows-agent/assets/onboarding.*
 apps/windows-agent/dist/onboarding.*
+
+dist/
