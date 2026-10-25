@@ -1,3 +1,16 @@
+/* 鸿蒙黑体（HarmonyOS Sans SC）——随包分发，保证跨机器观感一致 */
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: url("fonts/HarmonySansSC-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HarmonyOS Sans SC";
+  src: url("fonts/HarmonySansSC-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-display: swap;
+}
 /* =====================================================================
    Excαlibur · "Aether Glass"
    Dark-first, iOS-flavoured telemetry surface. Tokens mirror
@@ -38,8 +51,7 @@
   --shadow-pop: 0 24px 70px rgba(0, 0, 0, .55);
   --blur-bar: saturate(180%) blur(22px);
   --ease: cubic-bezier(.32, .72, 0, 1);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI",
-          Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font: "HarmonyOS Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "SF Mono", ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
   color-scheme: dark;
 }
