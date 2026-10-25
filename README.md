@@ -1,7 +1,9 @@
 # Excαlibur
 
-> Windows 主端 + Android 接收端的跨平台硬件监控。
-> 名字来自 Mili 的《Excαlibur》——「拔剑之前，先把机器的每一次心跳看清楚」。
+**跨平台硬件监控 · 使用 DeepSeek Harness 制作**
+
+> Windows 主端 + Android 接收端的硬件遥测。
+> 名字来自 Mili 的《Excαlibur》——拔剑之前，先把机器的每一次心跳看清楚。
 
 <p align="center">
   <img src="docs/images/desktop-overview.png" width="880" alt="Excαlibur 桌面控制台">
@@ -13,13 +15,15 @@
   <img src="docs/images/view-history.png" width="250" alt="历史">
 </p>
 
-## 起因
+## 关于这个软件
 
-这软件是灵机一动做出来的，然后就认真了。
+我做出这个软件起因也是灵机一动，然后就认真了。
 
-做的时候对标的是苹果 iOS 的「用量 / Usage」那种观感——数据要准，界面要静，不该像个仪表盘大杂烩。于是有了 Excαlibur：一个常驻托盘的 Windows 程序，加一个 iOS 风格的 Android 接收端。
+之后我就搞了对标 Usage 的监控软件，那就是 Excαlibur。我取这个名字也是因为喜欢 Mili 的曲子《Excαlibur》才取的名字。
 
-名字取自 Mili 的曲子《Excαlibur》。喜欢那首歌，也想把「把机器看透」这件事做得像拔剑一样干脆。
+界面参考的是 iOS「用量 / Usage」那种观感——数据要准，界面要静，不要像个仪表盘大杂烩。所以它有一个常驻托盘的 Windows 程序，和一个 iOS 风格的 Android 接收端。
+
+**AI 代码含量 100%**，由 DeepSeek Harness 从零实现并通过真机验证。
 
 ## 功能
 
@@ -30,7 +34,7 @@
 - 全站 IEC 单位（GiB / TiB），与 Windows 属性一致
 - 采样间隔可调（200–10000 ms，实时生效）；历史固定 1 Hz
 - 内置中继 + Cloudflare 隧道：装完自动启动，开机自启，重启自恢复
-- 深色 / 浅色主题，中 / 英 / 繁中（台·港）/ 日 五语言
+- 深色 / 浅色主题；中 / 英 / 繁中（台·港）/ 日 五语言
 
 **Android 接收端**
 - 局域网直连（4 位 PIN）/ 配对码 / 设备 ID + 访问密码（4G·5G 可用）
@@ -64,7 +68,7 @@
    - HWiNFO：`设置 → 共享内存支持`
    并**保持传感器窗口/页面开着**，否则读数会变成 `stale`。
 
-   不装也能用：内置引擎（NVML/PDH）会给出 CPU 占用、内存、磁盘、网络、GPU 负载/温度/功耗/风扇。
+   不装也能用：内置引擎会给出 CPU 占用、内存、磁盘、网络、GPU 负载/温度/功耗/风扇。
 
 ## 快速开始
 
@@ -94,6 +98,28 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 （敬请期待）
 
+## 作者
+
+**我宣布个事叫我mc玩家** —— B 站 / 小黑盒 同名账号。
+
+| 平台 | 主页 |
+| --- | --- |
+| 哔哩哔哩 | <https://space.bilibili.com/1039201913> |
+| 小黑盒 | <https://www.xiaoheihe.cn/app/user/profile/61224411> |
+| 问题反馈 | [Issues](https://github.com/dasabi114514/Excalibur/issues) |
+
+### 哔哩哔哩
+
+<p align="center">
+  <img src="docs/images/authors/bilibili-app.png" width="860" alt="哔哩哔哩个人主页：网页版与 APP 手机版">
+</p>
+
+### 小黑盒
+
+<p align="center">
+  <img src="docs/images/authors/heihe-app.png" width="860" alt="小黑盒个人主页：网页版与 APP 手机版">
+</p>
+
 ## 致谢
 
 - 命名与灵感：[Mili](https://www.mili.rocks/)《Excαlibur》
@@ -102,6 +128,4 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 ---
 
-<p align="center">
-  作者主页：<a href="https://github.com/">（待填写）</a> · 更多作品敬请期待
-</p>
+<p align="center">Excαlibur · 致敬 Mili《Excαlibur》</p>
