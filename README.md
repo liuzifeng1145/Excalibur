@@ -192,7 +192,7 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 本项目采用 **MIT License** —— 你可以自由使用、修改、分发，甚至商用，只需保留版权声明与许可证原文。
 
 欢迎基于它做你的 mod 版；如果愿意把改进提回来，非常欢迎开 Pull Request。
-详见 [LICENSE](LICENSE)。
+详见 [LICENSE](LICENSE)。随包第三方组件（Node.js / cloudflared 等）的许可见 [THIRD-PARTY.md](THIRD-PARTY.md)；贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 👤 作者
 
