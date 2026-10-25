@@ -187,6 +187,21 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 > 有想加的功能欢迎开 [Issue](https://github.com/dasabi114514/Excalibur/issues)，说不定下个版本就有。
 
+## ❤️ 支持作者（完全可选）
+
+Excαlibur **永久免费、无付费墙、无功能限制**，采用 MIT 许可，代码全部开源。
+
+如果你觉得它好用，愿意请我喝杯咖啡，可以通过下面的渠道——**这只是对作者的支持，与软件本身互不冲突**：不会解锁任何功能，不赞助也完全不影响使用。
+
+<div align="center">
+
+| 渠道 | 地址 |
+| :---: | :--- |
+| 📺 哔哩哔哩充电 | <https://space.bilibili.com/1039201913> |
+| 🎮 小黑盒 | <https://www.xiaoheihe.cn/app/user/profile/61224411> |
+
+</div>
+
 ## 📄 许可证
 
 本项目采用 **MIT License** —— 你可以自由使用、修改、分发，甚至商用，只需保留版权声明与许可证原文。
