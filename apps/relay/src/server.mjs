@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import http from 'node:http';
 import https from 'node:https';
 import { pathToFileURL } from 'node:url';
@@ -127,7 +129,32 @@ export function createRelay(options = {}) {
         };
         server.once('error', onError);
         server.once('listening', onListening);
-        server.listen(port, host);
+        // --- 单实例锁：同一 DATA_DIR 只允许一个中继进程 ---
+// 之前踩过的坑：两个中继用不同的 JWT 密钥各起一个，导致 agent 的 token 验签失败（401 bad_signature）。
+{
+  const lockFile = path.join(config.dataDir, 'relay.lock');
+  try {
+    if (fs.existsSync(lockFile)) {
+      const prev = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
+      let alive = false;
+      try { process.kill(prev.pid, 0); alive = true; } catch { alive = false; }
+      if (alive) {
+        log.info('another relay is running, exiting', { pid: prev.pid, port: prev.port });
+        process.exit(0);
+      }
+    }
+  } catch { }
+  try {
+    fs.mkdirSync(config.dataDir, { recursive: true });
+    fs.writeFileSync(lockFile, JSON.stringify({ pid: process.pid, port, startedAt: Date.now() }));
+    const cleanup = () => { try { fs.unlinkSync(lockFile); } catch { } };
+    process.on('exit', cleanup);
+    process.on('SIGINT', () => { cleanup(); process.exit(0); });
+    process.on('SIGTERM', () => { cleanup(); process.exit(0); });
+  } catch (e) { log.warn?.('lock write failed', { error: String(e) }); }
+}
+
+server.listen(port, host);
       });
       const address = server.address();
       const actualPort = address && typeof address === 'object' ? address.port : port;
