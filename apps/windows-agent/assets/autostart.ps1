@@ -103,11 +103,43 @@ if ($needConfig -and (Test-Path $credsFile)) {
 }
 
 # Named tunnel from local config (fixed domain, survives reboots)
+function Get-ReadyConnections {
+  foreach ($p in 20241..20244) {
+    try {
+      $r = Invoke-RestMethod "http://127.0.0.1:$p/ready" -TimeoutSec 2
+      if ($null -ne $r.readyConnections) { return [int]$r.readyConnections }
+    } catch { }
+  }
+  return -1
+}
+
 if ((Test-Path $cfgFile) -and (Test-Path $cf)) {
+  $tunnelLog = Join-Path $here 'cloudflared-local.log'
+  # 已有进程但没有健康连接（半死状态）→ 杀掉重来，否则会一直 1033
+  $existing = Get-Process cloudflared -ErrorAction SilentlyContinue
+  if ($existing) {
+    $ready = Get-ReadyConnections
+    if ($ready -le 0) {
+      Write-Log ("cloudflared unhealthy (ready=" + $ready + ") -> restart")
+      $existing | ForEach-Object { try { $_.Kill() } catch { } }
+      Start-Sleep -Seconds 2
+    } else {
+      Write-Log ("cloudflared healthy (ready=" + $ready + ")")
+    }
+  }
   if (-not (Get-Process cloudflared -ErrorAction SilentlyContinue)) {
-    $tunnelLog = Join-Path $here 'cloudflared-local.log'
     Start-Process -FilePath $cf -ArgumentList @('tunnel', '--config', $cfgFile, '--logfile', $tunnelLog, 'run') -WindowStyle Hidden
-    Write-Log 'cloudflared started (local config)'
+    Start-Sleep -Seconds 8
+    $ready = Get-ReadyConnections
+    Write-Log ("cloudflared started (local config), ready=" + $ready)
+    if ($ready -le 0) {
+      Write-Log 'cloudflared still not ready -> one more restart'
+      Get-Process cloudflared -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch { } }
+      Start-Sleep -Seconds 2
+      Start-Process -FilePath $cf -ArgumentList @('tunnel', '--config', $cfgFile, '--logfile', $tunnelLog, 'run') -WindowStyle Hidden
+      Start-Sleep -Seconds 8
+      Write-Log ("cloudflared retry ready=" + (Get-ReadyConnections))
+    }
   }
   $m = Select-String -Path $cfgFile -Pattern 'hostname:\s*([^\s]+)' | Select-Object -First 1
   if ($m) {
