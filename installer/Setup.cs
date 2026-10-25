@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.IO;
+using System.Net;
 using System.IO.Compression;
 using System.Reflection;
 using System.Text;
@@ -19,6 +20,49 @@ namespace Excalibur.Setup
     {
         public const string ProductName = "Excαlibur";
         public const string Version = "1.0.0";
+        /// <summary>
+        /// 安装/覆盖前先结束旧的 node 与 cloudflared，避免文件占用导致覆盖失败。
+        /// node 只杀「可执行文件在我们安装目录里」的实例，不动用户自己的 node 服务。
+        /// </summary>
+        static void KillStaleProcesses()
+        {
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            foreach (var name in new[] { "node", "cloudflared" })
+            {
+                foreach (var proc in Process.GetProcessesByName(name))
+                {
+                    try
+                    {
+                        string path = null;
+                        try { path = proc.MainModule != null ? proc.MainModule.FileName : null; } catch { }
+                        bool ours = path == null
+                            || path.IndexOf("Exc", StringComparison.OrdinalIgnoreCase) >= 0
+                            || path.StartsWith(home, StringComparison.OrdinalIgnoreCase)
+                            || name == "cloudflared";
+                        if (!ours) continue;
+                        proc.Kill();
+                        proc.WaitForExit(3000);
+                        EarlyLog("killed " + name + " pid=" + proc.Id);
+                    }
+                    catch (Exception ex) { EarlyLog("kill " + name + " failed: " + ex.Message); }
+                }
+            }
+            Thread.Sleep(400);
+        }
+
+
+        static bool IsUninstallerName()
+        {
+            try
+            {
+                string exe = Environment.GetCommandLineArgs()[0];
+                string name = Path.GetFileNameWithoutExtension(exe) ?? "";
+                return name.StartsWith("Uninstall", StringComparison.OrdinalIgnoreCase)
+                    || name.StartsWith("卸载", StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return false; }
+        }
+
         public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Excαlibur";
         public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         public const string AppExe = "Excalibur.Agent.exe";
@@ -88,6 +132,9 @@ namespace Excalibur.Setup
             Installer.Log("args: " + string.Join(" | ", args) + " -> silent=" + silent + " uninstall=" + uninstall +
                           " dir=" + (dir ?? "(default)") + " run=" + run);
 
+            // 双击 Uninstall.exe（没带参数）时也走卸载流程，而不是弹出安装向导
+            if (!uninstall && IsUninstallerName()) uninstall = true;
+            if (!uninstall) KillStaleProcesses();
             if (uninstall) return Uninstaller.Run(silent);
             if (silent) return Installer.Run(dir ?? DefaultDir, true, false, false, run, true);
 
@@ -169,6 +216,71 @@ namespace Excalibur.Setup
         }
 
         /// <summary>Spawns runtime\start-relay.ps1 detached and polls relay-port.txt (never blocks the install).</summary>
+        /// <summary>可选数据源组件：AIDA64 官方直链下载后静默安装，HWiNFO 打开官方下载页。</summary>
+        public static void InstallExtras(bool silent)
+        {
+            if (silent) return;
+            try
+            {
+                var answer = MessageBox.Show(
+                    "是否同时安装数据源组件？\n\n" +
+                    "  • AIDA64 Extreme — 自动下载并安装（约 60 MB）\n" +
+                    "  • HWiNFO64 — 打开官方下载页，点 Download 即可\n\n" +
+                    "不装也能用内置引擎，只是拿不到风扇 / 电压 / 功耗的细项。",
+                    "Excαlibur · 数据源组件",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question,
+                    MessageBoxDefaultButton.Button1);
+                if (answer != DialogResult.Yes) return;
+
+                string temp = Path.Combine(Path.GetTempPath(), "aida64extreme840.exe");
+                bool downloaded = File.Exists(temp) && new FileInfo(temp).Length > 1024 * 1024;
+                if (!downloaded)
+                {
+                    try
+                    {
+                        using (var client = new WebClient())
+                            client.DownloadFile("https://download.aida64.com/aida64extreme840.exe", temp);
+                        downloaded = File.Exists(temp) && new FileInfo(temp).Length > 1024 * 1024;
+                    }
+                    catch { downloaded = false; }
+                }
+
+                if (downloaded)
+                {
+                    try { Process.Start(temp, "/SILENT /NORESTART"); }
+                    catch { try { Process.Start(new ProcessStartInfo(temp) { UseShellExecute = true }); } catch { } }
+                }
+                else
+                {
+                    try { Process.Start(new ProcessStartInfo("https://www.aida64.com/downloads") { UseShellExecute = true }); } catch { }
+                }
+
+                try { Process.Start(new ProcessStartInfo("https://www.hwinfo.com/download/") { UseShellExecute = true }); } catch { }
+            }
+            catch (Exception ex) { Log("extras: " + ex.Message); }
+        }
+
+        /// <summary>安装完成后运行 runtime\autostart.ps1（起中继 + 固定域名隧道）。</summary>
+        public static void RunAutostart(string targetDir)
+        {
+            try
+            {
+                string script = Path.Combine(targetDir, "runtime", "autostart.ps1");
+                if (!File.Exists(script)) return;
+                var psi = new ProcessStartInfo("powershell.exe",
+                    "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File " + (char)34 + script + (char)34)
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    WorkingDirectory = Path.Combine(targetDir, "runtime"),
+                };
+                Process.Start(psi);
+                Log("autostart launched");
+            }
+            catch (Exception ex) { Log("autostart failed: " + ex.Message); }
+        }
+
         public static void TryStartRelay(string targetDir)
         {
             try
@@ -378,6 +490,8 @@ namespace Excalibur.Setup
                 }
 
                 TryStartRelay(targetDir);
+                RunAutostart(targetDir);
+                InstallExtras(silent);
 
                 if (asService)
                 {

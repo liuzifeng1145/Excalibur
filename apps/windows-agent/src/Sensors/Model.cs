@@ -91,6 +91,10 @@ namespace Excalibur.Sensors
     {
         public static string Aida(string id, string tag)
         {
+            // 帧率兜底：AIDA64 各版本对 FPS 的内部 id 不一致（SRTSSFPS / SFRAPS / AIDA FPS…），
+            // 只要 id 里带 FPS 就归到 game.fps。
+            if (!string.IsNullOrEmpty(id) && id.IndexOf("FPS", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                return "game.fps";
             switch (tag)
             {
                 case "temp":

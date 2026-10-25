@@ -453,22 +453,23 @@ namespace Excalibur.Sensors
             try
             {
                 var searcher = new ManagementObjectSearcher(
-                    "SELECT Name,DiskReadBytesPerSec,DiskWriteBytesPerSec FROM Win32_PerfFormattedData_PerfDisk_LogicalDisk");
-                var byName = new Dictionary<string, Tuple<double, double>>(StringComparer.OrdinalIgnoreCase);
+                    "SELECT Name,DiskReadBytesPerSec,DiskWriteBytesPerSec,PercentDiskTime FROM Win32_PerfFormattedData_PerfDisk_LogicalDisk");
+                var byName = new Dictionary<string, Tuple<double, double, double>>(StringComparer.OrdinalIgnoreCase);
                 foreach (ManagementObject mo in searcher.Get())
                 {
                     string name = Convert.ToString(mo["Name"], CultureInfo.InvariantCulture);
-                    byName[name] = Tuple.Create(SafeDouble(mo["DiskReadBytesPerSec"]), SafeDouble(mo["DiskWriteBytesPerSec"]));
+                    byName[name] = Tuple.Create(SafeDouble(mo["DiskReadBytesPerSec"]), SafeDouble(mo["DiskWriteBytesPerSec"]), SafeDouble(mo["PercentDiskTime"]));
                     mo.Dispose();
                 }
                 foreach (var d in list)
                 {
                     string id = Convert.ToString(d["id"], CultureInfo.InvariantCulture);
-                    Tuple<double, double> vals;
+                    Tuple<double, double, double> vals;
                     if (byName.TryGetValue(id, out vals) || byName.TryGetValue(id + ":", out vals))
                     {
                         d["readBps"] = double.IsNaN(vals.Item1) ? 0 : vals.Item1;
                         d["writeBps"] = double.IsNaN(vals.Item2) ? 0 : vals.Item2;
+                                d["busy"] = double.IsNaN(vals.Item3) ? 0 : Math.Round(Math.Min(100, vals.Item3), 0);
                     }
                 }
             }

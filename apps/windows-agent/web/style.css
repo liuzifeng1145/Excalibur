@@ -658,3 +658,5 @@ a.btn { display: inline-block; text-decoration: none; text-align: center; }
 
 .remote-row { display:flex; align-items:center; justify-content:space-between; padding:6px 0; font-size:12.5px; color:var(--text-3); }
 .remote-row b { font-family:var(--mono); font-size:13px; color:var(--text); letter-spacing:1px; }
+
+.storage-row em.is-hot { color: var(--crit); font-weight: 600; }

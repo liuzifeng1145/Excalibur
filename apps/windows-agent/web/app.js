@@ -430,9 +430,9 @@ function renderOverview() {
     ['网卡', (net.ifaces || []).length + ' 个'],
   ].map(([k, v]) => `<div><b>${v}</b><small>${k}</small></div>`).join('');
 
-  renderGameCard(m.game || null);
   renderPowerCard(m.powerTotals || null);
-  renderStorage(m.storage || []);
+  renderDiskActivity(m.storage || []);
+  renderStorageSpace(m.storage || []);
   renderFans(m.fans || [], m.power || {});
 }
 
@@ -462,12 +462,11 @@ function renderPowerCard(totals) {
   }
   const estimate = Number(totals.estimate) || 0;
   $('#powerBig').innerHTML = `${Math.round(estimate)}<small>W 估算</small>`;
-  $('#powerPsu').textContent = Number.isFinite(totals.psu) ? '电源输入功率' : 'CPU + GPU + 平台估算';
-  $('#powerEstimate').textContent = Number.isFinite(totals.psu) ? Math.round(totals.psu) + ' W' : '';
+  $('#powerPsu').textContent = 'CPU + GPU + 平台估算';
+  $('#powerEstimate').textContent = '';
   $('#powerStats').innerHTML = [
     ['CPU', Number.isFinite(totals.cpu) ? Math.round(totals.cpu) + ' W' : '—'],
     ['GPU', Number.isFinite(totals.gpu) ? Math.round(totals.gpu) + ' W' : '—'],
-    ['电源', Number.isFinite(totals.psu) ? Math.round(totals.psu) + ' W' : '—'],
   ].map(([k, v]) => `<div><b>${v}</b><small>${k}</small></div>`).join('');
   const series = state.powerHistory || (state.powerHistory = []);
   series.push(estimate);
@@ -511,7 +510,15 @@ function renderStorage(disks) {
         <small>${fmt.bytes(d.used)} / ${fmt.bytes(d.total)} · ${pct.toFixed(0)}%</small>
         <div class="meter"><i style="width:${pct.toFixed(1)}%"></i></div>
       </div>
-      <em>${d.readBps ? fmt.bps(d.readBps) : ''}</em>
+      <em class="${typeof d.busy === 'number' && d.busy >= 90 ? 'is-hot' : ''}">${(() => {
+        const busy = typeof d.busy === 'number' ? d.busy : (typeof d.busyPct === 'number' ? d.busyPct : null);
+        if (busy !== null) return '占用 ' + Math.round(busy) + '%';
+        const rw = [
+          d.readBps ? '读 ' + fmt.bps(d.readBps) : '',
+          d.writeBps ? '写 ' + fmt.bps(d.writeBps) : ''
+        ].filter(Boolean).join(' · ');
+        return rw;
+      })()}</em>
     </div>`;
   }).join('');
   $('#storageTotal').textContent = totalAll ? `${fmt.bytes(totalUsed)} / ${fmt.bytes(totalAll)}` : '';
@@ -1187,6 +1194,18 @@ function bindEvents() {
       return;
     }
 
+    const langBtn = e.target.closest('#langSeg button');
+    if (langBtn) {
+      localStorage.setItem('exa-lang', langBtn.dataset.lang);
+      fetch('/api/settings', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ lang: langBtn.dataset.lang }) }).catch(() => {});
+      location.reload();
+      return;
+    }
+
+    const srcBtn = e.target.closest('#sourceSeg button');
+    if (srcBtn) { await saveSettings({ sourcePreference: srcBtn.dataset.src }); return; }
+
     const seg = e.target.closest('#sampleSeg button');
     if (seg) { await saveSettings({ sampleMs: Number(seg.dataset.ms) }); return; }
 
@@ -1250,7 +1269,6 @@ async function boot() {
   connect();
   loadPairing();
   initOnboarding();
-  loadGames();
   setInterval(() => {
     if (state.tick) renderHeader();
   }, 30000);
@@ -1263,6 +1281,9 @@ async function loadSettings() {
     const input = $('#sampleInput');
     if (input) input.value = String(st.sampleMs || 1000);
     $$('#sampleSeg button').forEach(btn => btn.classList.toggle('is-active', Number(btn.dataset.ms) === Number(st.sampleMs)));
+    $$('#sourceSeg button').forEach(btn => btn.classList.toggle('is-active', (st.sourcePreference || 'auto') === btn.dataset.src));
+    const curLang = localStorage.getItem('exa-lang') || 'zh-CN';
+    $$('#langSeg button').forEach(btn => btn.classList.toggle('is-active', curLang === btn.dataset.lang));
     const sw = $('#autoStartSwitch');
     if (sw) sw.setAttribute('aria-pressed', st.autoStart ? 'true' : 'false');
     const hint = $('#autoStartHint');
@@ -1425,3 +1446,74 @@ async function initOnboarding() {
 }
 
 document.addEventListener('DOMContentLoaded', boot);
+
+/* ------------------------------------------------------------------ IEC units
+ * 全站统一用二进制单位（1 KiB = 1024 B），避免 Windows「标称 GB」与
+ * 实际 GiB 之间的换算误导（237 GB 的盘其实只有 220 GiB）。
+ */
+// IEC units
+const IEC_UNITS = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB'];
+fmt.bytes = function (n) {
+  let v = Number(n) || 0;
+  let i = 0;
+  while (Math.abs(v) >= 1024 && i < IEC_UNITS.length - 1) { v /= 1024; i++; }
+  return (i === 0 ? Math.round(v) : v.toFixed(v < 10 ? 2 : v < 100 ? 1 : 0)) + ' ' + IEC_UNITS[i];
+};
+fmt.bps = function (n) {
+  return fmt.bytes(n) + '/s';
+};
+
+/* ---------------------------------------------------- 磁盘活动时间（独立于容量）
+ * busy = PercentDiskTime（磁盘活动时间百分比），用来判断是否在疯狂读写。
+ */
+function renderDiskActivity(disks) {
+  const wrap = $('#diskActivityList');
+  if (!wrap) return;
+  if (!disks.length) {
+    wrap.innerHTML = `<div class="row"><div class="row-main"><b>未发现磁盘</b></div></div>`;
+    return;
+  }
+  let peak = 0;
+  wrap.innerHTML = disks.map(d => {
+    const busy = typeof d.busy === 'number' ? Math.round(d.busy) : 0;
+    if (busy > peak) peak = busy;
+    const hot = busy >= 90;
+    return `<div class="row disk-activity-row">
+      <span class="chip chip-disk"><svg><use href="#i-disk"/></svg></span>
+      <div class="row-main">
+        <b>${d.label || d.id}</b>
+        <small>${d.readBps ? '读 ' + fmt.bps(d.readBps) : '读 0 B/s'} · ${d.writeBps ? '写 ' + fmt.bps(d.writeBps) : '写 0 B/s'}</small>
+        <div class="meter"><i style="width:${busy}%;${hot ? 'background:var(--crit)' : ''}"></i></div>
+      </div>
+      <em class="${hot ? 'is-hot' : ''}">${busy}%</em>
+    </div>`;
+  }).join('');
+  const badge = $('#diskActivityPeak');
+  if (badge) badge.textContent = peak >= 90 ? '满载 ' + peak + '%' : '峰值 ' + peak + '%';
+}
+
+/* ---------------------------------------------------- 存储空间（只讲容量） */
+function renderStorageSpace(disks) {
+  const wrap = $('#storageSpaceList');
+  if (!wrap) return;
+  if (!disks.length) {
+    wrap.innerHTML = `<div class="row"><div class="row-main"><b>未发现磁盘</b></div></div>`;
+    return;
+  }
+  let used = 0, all = 0;
+  wrap.innerHTML = disks.map(d => {
+    const pct = d.total ? (d.used / d.total) * 100 : 0;
+    used += d.used || 0; all += d.total || 0;
+    return `<div class="row storage-row">
+      <span class="chip chip-disk"><svg><use href="#i-disk"/></svg></span>
+      <div class="row-main">
+        <b>${d.label || d.id} <small style="display:inline;color:var(--text-3)">${d.temp ? Math.round(d.temp) + ' °C' : ''}</small></b>
+        <small>${fmt.bytes(d.used)} / ${fmt.bytes(d.total)} · 已用 ${pct.toFixed(0)}%</small>
+        <div class="meter"><i style="width:${pct.toFixed(1)}%"></i></div>
+      </div>
+      <em>${fmt.bytes(d.total - d.used)} 可用</em>
+    </div>`;
+  }).join('');
+  const total = $('#storageTotal');
+  if (total) total.textContent = all ? `${fmt.bytes(used)} / ${fmt.bytes(all)}` : '';
+}

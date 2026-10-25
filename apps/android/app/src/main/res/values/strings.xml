@@ -22,7 +22,7 @@
     <string name="action_reconnect">重新连接</string>
     <string name="action_back">返回</string>
     <string name="action_open_browser">打开浏览器</string>
-    <string name="action_sign_in">使用微软账户登录</string>
+    <string name="action_sign_in">使用配对码 / 本地账户登录</string>
     <string name="action_sign_out">退出登录</string>
     <string name="action_demo">使用演示账户</string>
     <string name="action_dismiss">关闭提示</string>
@@ -66,7 +66,7 @@
     <string name="add_title">添加设备</string>
     <string name="add_lan_title">局域网直连</string>
     <string name="add_lan_body">与电脑连接到同一 Wi-Fi，输入 Agent 托盘里显示的 4 位 PIN。</string>
-    <string name="add_cloud_title">Excαlibur Cloud（微软账户）</string>
+    <string name="add_cloud_title">远程访问（无需同一 Wi-Fi）</string>
     <string name="add_cloud_body">通过中继服务器远程访问，无需处于同一局域网。</string>
     <string name="field_host">主机或 IP</string>
     <string name="field_port">端口</string>
@@ -224,4 +224,8 @@
     <string name="field_passphrase">口令</string>
     <string name="action_local_login">本地账户登录</string>
     <string name="cloud_or_third_party">或使用第三方账号</string>
+    <string name="privacy_title">隐私说明</string>
+    <string name="privacy_body">只采集硬件读数（温度/负载/风扇/功耗）、内存与磁盘用量、网络速率、进程名。不采集文件内容、剪贴板、摄像头、位置或任何账号信息。
+
+数据默认只留在本机；只有你主动配置中继时，才会经你自己部署的中继转发到你的手机。本项目不运营任何公共服务器，也没有接入广告或统计 SDK。</string>
 </resources>

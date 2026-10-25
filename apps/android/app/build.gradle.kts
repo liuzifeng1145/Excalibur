@@ -1,3 +1,10 @@
+import java.util.Properties
+
+val keystoreProps = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -5,6 +12,17 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        create("release") {
+            if (keystoreProps.isNotEmpty()) {
+                storeFile = rootProject.file(keystoreProps["storeFile"] as String)
+                storePassword = keystoreProps["storePassword"] as String
+                keyAlias = keystoreProps["keyAlias"] as String
+                keyPassword = keystoreProps["keyPassword"] as String
+            }
+        }
+    }
+
     namespace = "cn.excalibur.monitor"
     compileSdk = 34
 
@@ -12,12 +30,17 @@ android {
         applicationId = "cn.excalibur.monitor"
         minSdk = 26
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.1.1"
+        versionCode = 17
+        versionName = "1.0.0"
         vectorDrawables.useSupportLibrary = false
     }
 
     buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = false
+        }
+
         debug {
             isMinifyEnabled = false
             isDebuggable = true

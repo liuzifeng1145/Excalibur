@@ -5,6 +5,11 @@
 )
 
 $ErrorActionPreference = 'Stop'
+
+# 打包前先停掉正在运行的 agent：否则 csc 无法覆盖 Excalibur.Agent.exe（报 csc failed 1）。
+Get-Process -Name 'Excalibur.Agent' -ErrorAction SilentlyContinue | ForEach-Object { try { $_.Kill() } catch { } }
+Start-Sleep -Milliseconds 400
+
 $root = Resolve-Path (Join-Path $PSScriptRoot '..')
 $out = $OutDir
 $portable = Join-Path $out 'Excalibur-Portable-Windows-x64.zip'

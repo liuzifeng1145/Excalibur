@@ -9,13 +9,19 @@ namespace Excalibur.Core
         public float Cpu, Gpu, MemUsed, Temp, Down, Up;
     }
 
-    /// <summary>24 h of 1 Hz samples in a fixed ring; downsampled on demand.</summary>
+    /// <summary>
+    /// 24 h of history in a fixed ring, sampled at a fixed 1 Hz regardless of the
+    /// telemetry interval. Downsampled on demand for charts.
+    /// </summary>
     public sealed class History
     {
-        public const int Capacity = 86400;
+        public const int Capacity = 86400;       // 24 h @ 1 Hz
+        public const double SampleSeconds = 1.0; // 历史采样标准：每 1 秒一个点
+
         readonly HistorySample[] _buf = new HistorySample[Capacity];
         readonly object _gate = new object();
         int _head, _count;
+        double _lastT = double.MinValue;
 
         public int Count { get { lock (_gate) return _count; } }
 
@@ -33,6 +39,10 @@ namespace Excalibur.Core
             };
             lock (_gate)
             {
+                // 固定 1 Hz：采样间隔设成 500 ms 时也不会写出双倍的点
+                if (_lastT != double.MinValue && t - _lastT < SampleSeconds) return;
+                _lastT = t;
+
                 _buf[_head] = s;
                 _head = (_head + 1) % Capacity;
                 if (_count < Capacity) _count++;
@@ -47,7 +57,6 @@ namespace Excalibur.Core
             var list = new List<HistorySample>(600);
             if (_count == 0) return list;
             double cutoff = double.MinValue;
-            // newest sample
             for (int i = 0; i < _count; i++)
             {
                 int idx = (_head - 1 - i + Capacity * 2) % Capacity;

@@ -72,7 +72,7 @@ object Units {
     private fun scaled(value: Long?, decimals: Int, suffix: Pair<String, Boolean>): String {
         if (value == null) return EMPTY
         val v = abs(value.toDouble())
-        val units = arrayOf("B", "KB", "MB", "GB", "TB", "PB")
+        val units = arrayOf("B", "KiB", "MiB", "GiB", "TiB", "PiB")
         var scaled = v
         var i = 0
         while (scaled >= 1024.0 && i < units.lastIndex) {

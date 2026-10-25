@@ -1,6 +1,9 @@
 package cn.excalibur.monitor
 
 import android.app.Activity
+import android.content.Context
+import android.content.res.Configuration
+import java.util.Locale
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,6 +22,17 @@ import cn.excalibur.monitor.ui.theme.ExcTheme
 class MainActivity : ComponentActivity() {
 
     private val vm: AppViewModel by viewModels()
+
+    /** 语言由 SharedPreferences 决定，在 attachBaseContext 里应用，切完 recreate 即生效。 */
+    override fun attachBaseContext(newBase: Context) {
+        val tag = newBase.getSharedPreferences("excalibur", Context.MODE_PRIVATE)
+            .getString("lang", "zh-CN") ?: "zh-CN"
+        val locale = Locale.forLanguageTag(tag)
+        Locale.setDefault(locale)
+        val config = Configuration(newBase.resources.configuration)
+        config.setLocale(locale)
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Launch theme paints the dark window background / API 31 splash, then we

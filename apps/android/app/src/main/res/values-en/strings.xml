@@ -22,7 +22,7 @@
     <string name="action_reconnect">Reconnect</string>
     <string name="action_back">Back</string>
     <string name="action_open_browser">Open browser</string>
-    <string name="action_sign_in">Sign in with Microsoft</string>
+    <string name="action_sign_in">Connect with a code</string>
     <string name="action_sign_out">Sign out</string>
     <string name="action_demo">Use demo account</string>
     <string name="action_dismiss">Dismiss</string>
@@ -66,7 +66,7 @@
     <string name="add_title">Add device</string>
     <string name="add_lan_title">Local network</string>
     <string name="add_lan_body">Join the same Wi-Fi as the PC, then enter the 4-digit PIN shown by the agent.</string>
-    <string name="add_cloud_title">Excαlibur Cloud (Microsoft account)</string>
+    <string name="add_cloud_title">Remote access</string>
     <string name="add_cloud_body">Reach the machine remotely through the relay — no shared network needed.</string>
     <string name="field_host">Host or IP</string>
     <string name="field_port">Port</string>
@@ -224,4 +224,8 @@
     <string name="field_passphrase">Passphrase</string>
     <string name="action_local_login">Sign in with local account</string>
     <string name="cloud_or_third_party">Or use a third-party account</string>
+    <string name="privacy_title">Privacy</string>
+    <string name="privacy_body">Only hardware readings (temperature/load/fan/power), memory and disk usage, network rates and process names are collected. No file contents, clipboard, camera, location or account data.
+
+Data stays on this machine by default; it only travels through a relay you deploy yourself. This project runs no public servers and bundles no ads or analytics SDK.</string>
 </resources>

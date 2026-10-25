@@ -1,6 +1,9 @@
 package cn.excalibur.monitor.ui.screens
 
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -115,6 +118,7 @@ fun SettingsPane(vm: AppViewModel) {
             item(key = "alerts") {
                 AlertsSection(thresholds = snapshot?.thresholds.orEmpty(), unit = unit)
             }
+            item(key = "language") { LanguageSection() }
             item(key = "about") { AboutSection() }
         }
     }
@@ -281,11 +285,64 @@ private fun thresholdLabel(key: String): String = when (key) {
 }
 
 @Composable
+private fun LanguageSection() {
+    val colors = ExcTheme.colors
+    val currentContext = androidx.compose.ui.platform.LocalContext.current
+    val current = currentContext.getSharedPreferences("excalibur", android.content.Context.MODE_PRIVATE)
+        .getString("lang", "zh-CN") ?: "zh-CN"
+    val options = listOf(
+        "zh-CN" to "简体中文",
+        "zh-TW" to "繁體中文（台灣）",
+        "zh-HK" to "繁體中文（香港）",
+        "en" to "English",
+        "ja" to "日本語",
+    )
+    ExcCard {
+        Text("语言 / Language", style = ExcTheme.type.caption, color = colors.text3)
+        Spacer(Modifier.height(10.dp))
+        options.forEachIndexed { index, (tag, label) ->
+            val selected = current.replace("_", "-").contains(tag, ignoreCase = true)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        val ctx = currentContext
+                        ctx.getSharedPreferences("excalibur", android.content.Context.MODE_PRIVATE)
+                            .edit().putString("lang", tag).apply()
+                        (ctx as? android.app.Activity)?.recreate()
+                    }
+                    .padding(vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(label, style = ExcTheme.type.body, color = if (selected) colors.accentA else colors.text)
+                Spacer(Modifier.weight(1f))
+                if (selected) {
+                    Text("✓", style = ExcTheme.type.body, color = colors.accentA)
+                }
+            }
+            if (index < options.lastIndex) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(colors.stroke))
+            }
+        }
+    }
+}
+
+@Composable
 private fun AboutSection() {
     val colors = ExcTheme.colors
     InsetGroup(header = stringResource(R.string.settings_about)) {
-        KeyValueRowContent(stringResource(R.string.about_version), "1.1.1 · 预置中继地址")
+        KeyValueRowContent(stringResource(R.string.about_version), "1.0.0")
         KeyValueRowContent(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_value))
+    }
+    Spacer(Modifier.height(16.dp))
+    InsetGroup(header = stringResource(R.string.privacy_title)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Text(
+                text = stringResource(R.string.privacy_body),
+                style = ExcTheme.type.footnote,
+                color = ExcTheme.colors.text2,
+            )
+        }
     }
     Spacer(Modifier.height(16.dp))
     Column(

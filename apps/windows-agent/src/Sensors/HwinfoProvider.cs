@@ -147,14 +147,54 @@ namespace Excalibur.Sensors
             return new List<Sensor>();
         }
 
+        /// <summary>
+        /// HWiNFO 的标签编码随语言版本变化（英文版 ANSI/UTF-8、中文版 UTF-16LE）。
+        /// 两种都解一遍，按「中日文字符数 - 乱码数」打分，取高分的那种。
+        /// </summary>
         static string ReadCString(byte[] buf, int offset, int length)
         {
             if (offset >= buf.Length) return "";
-            int end = offset;
             int limit = Math.Min(buf.Length, offset + length);
-            while (end < limit && buf[end] != 0) end++;
-            try { return Util.CleanName(Encoding.GetEncoding(1252).GetString(buf, offset, end - offset)); }
-            catch { return ""; }
+            if (limit - offset < 2) return "";
+
+            // UTF-8 / ANSI：到第一个 0 结束
+            int a = offset;
+            while (a < limit && buf[a] != 0) a++;
+            int blen = a - offset;
+            string utf8;
+            try { utf8 = new UTF8Encoding(false, true).GetString(buf, offset, blen); }
+            catch { utf8 = null; }
+
+            // 中文版 HWiNFO 的标签是系统 ANSI 代码页（简中 = GBK/936）编码
+            string ansi;
+            try { ansi = Encoding.GetEncoding(936).GetString(buf, offset, blen); }
+            catch { ansi = Encoding.GetEncoding(1252).GetString(buf, offset, blen); }
+            if (utf8 != null && Score(utf8) > Score(ansi)) ansi = utf8;
+
+            // UTF-16LE：到双 0 结束
+            int w = offset;
+            while (w + 1 < limit && !(buf[w] == 0 && buf[w + 1] == 0)) w += 2;
+            string wide;
+            try { wide = Encoding.Unicode.GetString(buf, offset, Math.Max(0, w - offset)); }
+            catch { wide = ansi; }
+
+            string best = Score(wide) > Score(ansi) ? wide : ansi;
+            return Util.CleanName(best.Replace("\0", "").Trim());
+        }
+
+        static int Score(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return -1000;
+            int score = 0;
+            foreach (char c in s)
+            {
+                if (c >= 0x4E00 && c <= 0x9FFF) score += 3;          // CJK
+                else if (c >= 0x3040 && c <= 0x30FF) score += 3;      // kana
+                else if (c >= 0x20 && c <= 0x7E) score += 1;          // ASCII printable
+                else if (c == 0xFFFD) score -= 8;                     // replacement char
+                else if (c < 0x20) score -= 4;                        // control
+            }
+            return score;
         }
 
         static SensorType MapType(uint t)

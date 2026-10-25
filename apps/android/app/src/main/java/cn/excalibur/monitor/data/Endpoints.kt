@@ -53,14 +53,20 @@ object Endpoints {
 
     /** `relay.example.com` → `https://relay.example.com`; strips a pasted `/api/v1`. */
     fun relayRoot(base: String, default: String = Store.DEFAULT_RELAY): String {
-        var s = base.trim().ifEmpty { default }
-        if (!s.startsWith("http://", true) && !s.startsWith("https://", true)) s = "https://$s"
-        s = s.trimEnd('/')
-        s = s.removeSuffix("/api/v1").removeSuffix("/api").trimEnd('/')
-        return s
+    var s = base.trim().ifEmpty { default }
+    if (!s.startsWith("http://", true) && !s.startsWith("https://", true)) s = "http://$s"
+    return try {
+        val uri = java.net.URI(s)
+        val host = uri.host ?: return s.trimEnd('/')
+        val isLocal = host == "localhost" || host == "127.0.0.1" || host.matches(Regex("""^\d{1,3}(\.\d{1,3}){3}$"""))
+        val scheme = if (isLocal) "http" else (uri.scheme ?: "https")
+        if (uri.port > 0) "$scheme://$host:${uri.port}" else "$scheme://$host"
+    } catch (e: Exception) {
+        s.trimEnd('/')
     }
+}
 
-    fun relayWsUrl(base: String): String = "${relayRoot(base)}/ws?role=viewer"
+fun relayWsUrl(base: String): String = "${relayRoot(base)}/ws?role=viewer"
 
     fun restBase(base: String): String = "${relayRoot(base)}/api/v1"
 

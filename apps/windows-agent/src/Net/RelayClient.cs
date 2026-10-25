@@ -237,8 +237,7 @@ namespace Excalibur.Net
         public void SetRelayUrl(string url)
         {
             if (string.IsNullOrWhiteSpace(url)) return;
-            url = url.Trim().TrimEnd('/');
-            if (!url.StartsWith("http", StringComparison.OrdinalIgnoreCase)) url = "https://" + url;
+            url = Config.NormalizeRelayUrl(url);
             _cfg.RelayUrl = url;
             _cfg.Save();
         }

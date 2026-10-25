@@ -136,7 +136,7 @@
           <footer class="mini-grid" id="gpuStats"></footer>
         </article>
 
-        <article class="card metric-card" data-series="game" id="gameCard">
+        <article class="card metric-card" data-series="game" id="gameCard" hidden>
           <header><span class="chip chip-game"><svg><use href="#i-game"/></svg></span><div><h3>游戏帧率</h3><p id="gameName">等待游戏运行</p></div><em id="gameSource">RTSS</em></header>
           <div class="big" id="gameBig">—<small>FPS</small></div>
           <div class="spark" id="sparkFps"></div>
@@ -167,12 +167,13 @@
 
       <div class="grid-2">
         <article class="card list-card">
-          <header class="card-head"><h3>最近游戏</h3><em id="gameCount">—</em></header>
-          <div class="list" id="gameList"></div>
+          <header class="card-head"><h3>磁盘活动时间</h3><em id="diskActivityPeak">—</em></header>
+          <div class="list" id="diskActivityList"></div>
+          <div class="list" id="storageList"></div>
         </article>
         <article class="card list-card">
-          <header class="card-head"><h3>存储</h3><em id="storageTotal">—</em></header>
-          <div class="list" id="storageList"></div>
+          <header class="card-head"><h3>存储空间</h3><em id="storageTotal">—</em></header>
+          <div class="list" id="storageSpaceList"></div>
         </article>
         <article class="card list-card">
           <header class="card-head"><h3>风扇与供电</h3><em id="fanCount">—</em></header>
@@ -275,6 +276,18 @@
             <div class="row-main"><b>精确值</b><small>200 – 10000 ms</small></div>
             <input id="sampleInput" class="text-input" style="max-width:120px;flex:none" inputmode="numeric" placeholder="1000">
             <button class="btn" data-settings="save">应用</button>
+          </div>
+          <div class="row">
+            <div class="row-main"><b>语言 / Language</b><small>切换后立即重新加载界面</small></div>
+            <div class="seg" id="langSeg">
+              <button data-lang="zh-CN">简体</button><button data-lang="zh-TW">繁體</button><button data-lang="zh-HK">繁體HK</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-main"><b>传感器数据源优先级</b><small>自动 = AIDA64 → HWiNFO → 内置引擎</small></div>
+            <div class="seg" id="sourceSeg">
+              <button data-src="auto">自动</button><button data-src="aida64">AIDA64</button><button data-src="hwinfo">HWiNFO</button><button data-src="native">内置</button>
+            </div>
           </div>
           <div class="row">
             <div class="row-main"><b>开机自动启动</b><small id="autoStartHint">登录 Windows 后最小化到托盘</small></div>
@@ -390,5 +403,6 @@
 <div class="toast-wrap" id="toasts"></div>
 
 <script src="/app.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

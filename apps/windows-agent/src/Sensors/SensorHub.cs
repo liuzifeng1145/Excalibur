@@ -73,9 +73,29 @@ namespace Excalibur.Sensors
             _cfg = cfg;
             _deviceId = ComputeDeviceId();
             _deviceName = string.IsNullOrWhiteSpace(cfg.DeviceName) ? DefaultName() : cfg.DeviceName;
-            _providers.Add(new Aida64Provider());
-            _providers.Add(new HwinfoProvider());
+            var aida = new Aida64Provider();
+            var hwinfo = new HwinfoProvider();
+            _providers.Add(aida);
+            _providers.Add(hwinfo);
             _providers.Add(_native);
+
+            // 数据源优先级：把被选中的 provider 提到最前（其余保持原顺序作兜底）
+            string pref = (cfg.SourcePreference ?? "auto").Trim().ToLowerInvariant();
+            if (pref == "native")
+            {
+                _providers.Remove(_native);
+                _providers.Insert(0, _native);
+            }
+            else if (pref == "hwinfo")
+            {
+                _providers.Remove(hwinfo);
+                _providers.Insert(0, hwinfo);
+            }
+            else if (pref == "aida64")
+            {
+                _providers.Remove(aida);
+                _providers.Insert(0, aida);
+            }
         }
 
         public string DeviceId { get { return _deviceId; } }
@@ -476,7 +496,7 @@ namespace Excalibur.Sensors
                 using (var proc = Process.GetProcessById((int)pid))
                 {
                     string name = proc.ProcessName;
-                    if (string.Equals(name, "Excαlibur", StringComparison.OrdinalIgnoreCase)) return "";
+                    if (name.StartsWith("Excalibur", StringComparison.OrdinalIgnoreCase)) return "";
                     return name + ".exe";
                 }
             }

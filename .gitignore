@@ -37,3 +37,18 @@ apps/windows-agent/assets/onboarding.*
 apps/windows-agent/dist/onboarding.*
 
 dist/
+
+# 签名密钥与口令（绝对不能入库）
+*.jks
+*.keystore
+keystore.properties
+
+# 用户自备的引导音乐（版权归原权利人）
+apps/windows-agent/assets/onboarding.*
+apps/windows-agent/dist/onboarding.*
+
+# 构建产物与本地工具链
+apps/windows-agent/dist/
+apps/android/build-output/
+.tools/
+artifacts/

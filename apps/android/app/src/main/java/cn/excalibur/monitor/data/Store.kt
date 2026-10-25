@@ -39,7 +39,7 @@ data class Account(
 class Store(context: Context) {
 
     companion object {
-        const val DEFAULT_RELAY = "https://let-yield-ids-jewelry.trycloudflare.com"
+        const val DEFAULT_RELAY = "https://relay.liuzifeng.top"
 
         private const val PREFS = "excalibur.v1"
         private const val KEY_SERVERS = "servers"

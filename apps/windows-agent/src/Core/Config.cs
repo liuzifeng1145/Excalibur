@@ -35,6 +35,8 @@ namespace Excalibur.Core
         public bool AutoStart = true;
         public bool Notifications = true;
         public int SampleMs = 1000;
+        /// <summary>auto | aida64 | hwinfo | native — 传感器数据源优先级</summary>
+        public string SourcePreference = "auto";
         public string Language = "zh";
         public int WindowWidth = 1320;
         public int WindowHeight = 860;
@@ -79,6 +81,20 @@ namespace Excalibur.Core
 
         public static string ConfigPath => Path.Combine(DataDir, "config.json");
 
+        /// <summary>只保留 scheme://host:port：去掉路径、查询、结尾斜杠，缺 scheme 自动补。</summary>
+        public static string NormalizeRelayUrl(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return "";
+            string s = url.Trim();
+            if (!s.StartsWith("http", StringComparison.OrdinalIgnoreCase)) s = "http://" + s;
+            Uri uri;
+            if (!Uri.TryCreate(s, UriKind.Absolute, out uri)) return s.TrimEnd('/');
+            string host = uri.Host;
+            bool local = host == "localhost" || host == "127.0.0.1" || System.Net.IPAddress.TryParse(host, out _);
+            string scheme = local ? "http" : uri.Scheme;
+            return uri.IsDefaultPort ? scheme + "://" + host : scheme + "://" + host + ":" + uri.Port;
+        }
+
         public static Config Load()
         {
             var cfg = new Config();
@@ -91,8 +107,9 @@ namespace Excalibur.Core
                     if (root != null)
                     {
                         cfg.DeviceName = Json.Str(root, "deviceName", cfg.DeviceName);
+                        cfg.SourcePreference = Json.Str(root, "sourcePreference", cfg.SourcePreference);
                         cfg.HttpPort = (int)Json.Num(root, "httpPort", cfg.HttpPort);
-                        cfg.RelayUrl = Json.Str(root, "relayUrl", cfg.RelayUrl);
+                        cfg.RelayUrl = NormalizeRelayUrl(Json.Str(root, "relayUrl", cfg.RelayUrl));
                         cfg.RelayDeviceId = Json.Str(root, "relayDeviceId", cfg.RelayDeviceId);
                         cfg.RelayDeviceToken = Json.Str(root, "relayDeviceToken", cfg.RelayDeviceToken);
                         cfg.RelayAccountName = Json.Str(root, "relayAccountName", cfg.RelayAccountName);
@@ -139,6 +156,7 @@ namespace Excalibur.Core
         {
             var o = Json.O(
                 "deviceName", DeviceName,
+                "sourcePreference", SourcePreference,
                 "httpPort", HttpPort,
                 "relayUrl", RelayUrl,
                 "relayDeviceId", RelayDeviceId,

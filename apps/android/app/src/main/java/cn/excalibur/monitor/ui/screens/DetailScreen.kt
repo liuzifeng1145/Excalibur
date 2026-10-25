@@ -305,18 +305,10 @@ private fun LazyListScope.overviewItems(
             GpuCard(live, snapshot, tempUnit) { onRing(RingKind.GPU) }
         }
     }
-    item(key = "fps-card") {
-        val fps = sensors.values["exc:game.fps"]
+    item(key = "power-card") {
         val total = sensors.values["exc:power.total"]
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 12.dp)) {
-            GamePowerCard(fps, total, live, emptyList())
-        }
-    }
-    item(key = "games") {
-        if (snapshot?.games?.isNotEmpty() == true) {
-            Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
-                GamesCard(snapshot.games)
-            }
+            PowerCard(total, live)
         }
     }
     item(key = "net-card") {
@@ -1066,6 +1058,29 @@ private fun NetworkHistoryCard(down: List<Long>, up: List<Long>) {
                     upColor = colors.netUp,
                     modifier = Modifier.fillMaxWidth().height(112.dp),
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PowerCard(totalPower: Float?, live: Live) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("功耗", style = ExcTheme.type.caption, color = colors.text3)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = totalPower?.let { "${it.toInt()} W" } ?: "—",
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.text,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text("CPU ${live.cpuPower?.toInt() ?: 0}W", style = ExcTheme.type.footnote, color = colors.text3)
+                Text("GPU ${live.gpuPower?.toInt() ?: 0}W", style = ExcTheme.type.footnote, color = colors.text3)
             }
         }
     }
