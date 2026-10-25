@@ -3,7 +3,7 @@
 **跨平台硬件监控 · 使用 DeepSeek Harness 制作**
 
 > Windows 主端 + Android 接收端的硬件遥测。
-> 名字来自 Mili 的《Excαlibur》——拔剑之前，先把机器的每一次心跳看清楚。
+> 名字来自 [Mili](https://space.bilibili.com/23340150) 的《Excαlibur》——拔剑之前，先把机器的每一次心跳看清楚。
 
 <p align="center">
   <img src="docs/images/desktop-overview.png" width="880" alt="Excαlibur 桌面控制台">
@@ -19,7 +19,7 @@
 
 我做出这个软件起因也是灵机一动，然后就认真了。
 
-之后我就搞了对标 Usage 的监控软件，那就是 Excαlibur。我取这个名字也是因为喜欢 Mili 的曲子《Excαlibur》才取的名字。
+之后我就搞了对标 Usage 的监控软件，那就是 Excαlibur。我取这个名字也是因为喜欢 [Mili](https://space.bilibili.com/23340150) 的曲子《Excαlibur》才取的名字。
 
 界面参考的是 iOS「用量 / Usage」那种观感——数据要准，界面要静，不要像个仪表盘大杂烩。所以它有一个常驻托盘的 Windows 程序，和一个 iOS 风格的 Android 接收端。
 
@@ -122,10 +122,10 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 ## 致谢
 
-- 命名与灵感：[Mili](https://www.mili.rocks/)《Excαlibur》
+- 命名与灵感：[Mili](https://space.bilibili.com/23340150)《Excαlibur》（B 站官方账号）
 - 传感器生态：AIDA64（FinalWire）、HWiNFO64（Martin Malík）
 - 隧道：[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-apps)
 
 ---
 
-<p align="center">Excαlibur · 致敬 Mili《Excαlibur》</p>
+<p align="center">Excαlibur · 致敬 [Mili](https://space.bilibili.com/23340150)《Excαlibur》</p>
