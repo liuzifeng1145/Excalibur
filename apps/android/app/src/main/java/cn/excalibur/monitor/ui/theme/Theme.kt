@@ -70,7 +70,30 @@ private fun ExcColors.toScheme() = if (dark) {
     )
 }
 
-private fun materialType(t: ExcType) = Typography(
+
+private fun materialType(t: ExcType): Typography {
+    val b = materialTypeBase(t)
+    val f = HarmonySansFamily
+    return b.copy(
+        displayLarge = b.displayLarge.copy(fontFamily = f),
+        displayMedium = b.displayMedium.copy(fontFamily = f),
+        displaySmall = b.displaySmall.copy(fontFamily = f),
+        headlineLarge = b.headlineLarge.copy(fontFamily = f),
+        headlineMedium = b.headlineMedium.copy(fontFamily = f),
+        headlineSmall = b.headlineSmall.copy(fontFamily = f),
+        titleLarge = b.titleLarge.copy(fontFamily = f),
+        titleMedium = b.titleMedium.copy(fontFamily = f),
+        titleSmall = b.titleSmall.copy(fontFamily = f),
+        bodyLarge = b.bodyLarge.copy(fontFamily = f),
+        bodyMedium = b.bodyMedium.copy(fontFamily = f),
+        bodySmall = b.bodySmall.copy(fontFamily = f),
+        labelLarge = b.labelLarge.copy(fontFamily = f),
+        labelMedium = b.labelMedium.copy(fontFamily = f),
+        labelSmall = b.labelSmall.copy(fontFamily = f),
+    )
+}
+
+private fun materialTypeBase(t: ExcType) = Typography(
     displayLarge = t.largeTitle,
     displayMedium = t.title1,
     displaySmall = t.title2,

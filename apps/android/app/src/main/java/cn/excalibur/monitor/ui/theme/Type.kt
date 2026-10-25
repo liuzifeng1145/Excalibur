@@ -3,8 +3,10 @@ package cn.excalibur.monitor.ui.theme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Immutable
+import cn.excalibur.monitor.R
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -15,6 +17,8 @@ import androidx.compose.ui.unit.sp
  * column-stable while a value animates.
  */
 @Immutable
+
+
 data class ExcType(
     val largeTitle: TextStyle,
     val title1: TextStyle,
@@ -123,4 +127,12 @@ val ExcShapes = Shapes(
     medium = RoundedCornerShape(ExcRadius.lg),
     large = RoundedCornerShape(ExcRadius.xl),
     extraLarge = RoundedCornerShape(ExcRadius.xl),
+)
+
+/** 内置鸿蒙黑体（HarmonyOS Sans SC），保证各机型字形一致。 */
+val HarmonySansFamily: FontFamily = FontFamily(
+    Font(R.font.harmony_sans_regular, FontWeight.Normal),
+    Font(R.font.harmony_sans_bold, FontWeight.Bold),
+    Font(R.font.harmony_sans_bold, FontWeight.SemiBold),
+    Font(R.font.harmony_sans_bold, FontWeight.Medium),
 )
