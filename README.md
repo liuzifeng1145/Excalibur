@@ -191,13 +191,28 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 Excαlibur **永久免费、无付费墙、无功能限制**，采用 MIT 许可，代码全部开源。
 
-如果你觉得它好用，愿意请我喝杯咖啡，可以通过下面的渠道——**这只是对作者的支持，与软件本身互不冲突**：不会解锁任何功能，不赞助也完全不影响使用。
+如果你觉得它好用，愿意请我喝杯咖啡，可以扫下面的码——**这只是对作者的支持，与软件本身互不冲突**：不会解锁任何功能，不赞助也完全不影响使用。
+
+用途也很朴素：主要是给 `liuzifeng.top` 域名续费（内网穿透的中继地址靠它活着），以及偶尔更新一下数据源组件的授权。
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/images/sponsor/wechat.png" width="220" alt="微信支付"></td>
+    <td align="center"><img src="docs/images/sponsor/alipay.png" width="220" alt="支付宝"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>微信支付</b></td>
+    <td align="center"><b>支付宝</b></td>
+  </tr>
+</table>
+
+<p align="center"><sub>长按或扫码；金额随意，一分也是心意 ☕</sub></p>
 
 <div align="center">
 
-| 渠道 | 地址 |
+| 其他渠道 | 地址 |
 | :---: | :--- |
-| 📺 哔哩哔哩充电 | <https://space.bilibili.com/1039201913> |
+| 📺 哔哩哔哩 | <https://space.bilibili.com/1039201913> |
 | 🎮 小黑盒 | <https://www.xiaoheihe.cn/app/user/profile/61224411> |
 
 </div>
