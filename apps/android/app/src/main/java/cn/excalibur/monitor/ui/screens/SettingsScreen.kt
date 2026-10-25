@@ -1,0 +1,316 @@
+package cn.excalibur.monitor.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import cn.excalibur.monitor.AppViewModel
+import cn.excalibur.monitor.R
+import cn.excalibur.monitor.data.Account
+import cn.excalibur.monitor.data.TempUnit
+import cn.excalibur.monitor.data.ThemeMode
+import cn.excalibur.monitor.data.Threshold
+import cn.excalibur.monitor.data.Units
+import cn.excalibur.monitor.ui.components.BarAction
+import cn.excalibur.monitor.ui.components.ChevronTrailing
+import cn.excalibur.monitor.ui.components.ExcCard
+import cn.excalibur.monitor.ui.components.ExcIcons
+import cn.excalibur.monitor.ui.components.ExcSheet
+import cn.excalibur.monitor.ui.components.ExcTextField
+import cn.excalibur.monitor.ui.components.ExcTopBar
+import cn.excalibur.monitor.ui.components.IconTile
+import cn.excalibur.monitor.ui.components.InsetGroup
+import cn.excalibur.monitor.ui.components.InsetIconRow
+import cn.excalibur.monitor.ui.components.InsetTextRow
+import cn.excalibur.monitor.ui.components.KeyValueRow
+import cn.excalibur.monitor.ui.components.LargeTitle
+import cn.excalibur.monitor.ui.components.PrimaryButton
+import cn.excalibur.monitor.ui.components.SecondaryButton
+import cn.excalibur.monitor.ui.components.Segmented
+import cn.excalibur.monitor.ui.components.rememberCollapse
+import cn.excalibur.monitor.ui.theme.ExcSpace
+import cn.excalibur.monitor.ui.theme.ExcTheme
+
+@Composable
+fun SettingsPane(vm: AppViewModel) {
+    val theme by vm.theme.collectAsStateWithLifecycle()
+    val unit by vm.tempUnit.collectAsStateWithLifecycle()
+    val relay by vm.relayUrl.collectAsStateWithLifecycle()
+    val account by vm.account.collectAsStateWithLifecycle()
+    val signedIn by vm.signedIn.collectAsStateWithLifecycle()
+    val cards by vm.deviceCards.collectAsStateWithLifecycle()
+    val snapshot by vm.snapshot.collectAsStateWithLifecycle()
+    val listState = rememberLazyListState()
+    val collapse by rememberCollapse(listState, header = 56.dp)
+    var editingRelay by remember { mutableStateOf(false) }
+
+    Column(Modifier.fillMaxSize()) {
+        ExcTopBar(
+            title = stringResource(R.string.settings_title),
+            collapsed = collapse,
+            actions = {
+                BarAction(ExcIcons.Add, stringResource(R.string.cd_add_device)) { vm.openAddDevice() }
+            },
+        )
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = ExcSpace.gutter, end = ExcSpace.gutter, bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp),
+        ) {
+            item(key = "title") { LargeTitle(stringResource(R.string.settings_title)) }
+            item(key = "account") {
+                AccountSection(
+                    account = account,
+                    signedIn = signedIn,
+                    onSignOut = vm::signOut,
+                    onSignIn = vm::openAddDevice,
+                )
+            }
+            item(key = "connection") {
+                InsetGroup(header = stringResource(R.string.settings_connection)) {
+                    InsetTextRow(
+                        title = stringResource(R.string.settings_relay),
+                        subtitle = relay,
+                        value = stringResource(R.string.action_edit),
+                        leading = { IconTile(ExcIcons.Cloud, ExcTheme.colors.accentB) },
+                        onClick = { editingRelay = true },
+                    )
+                    InsetTextRow(
+                        title = stringResource(R.string.settings_devices),
+                        subtitle = stringResource(R.string.settings_devices_count, cards.size),
+                        leading = { IconTile(ExcIcons.Devices, ExcTheme.colors.accentA) },
+                        trailing = { ChevronTrailing() },
+                        showSeparator = false,
+                        onClick = vm::openAddDevice,
+                    )
+                }
+            }
+            item(key = "appearance") {
+                AppearanceSection(theme = theme, onTheme = vm::setTheme)
+            }
+            item(key = "unit") {
+                UnitSection(unit = unit, onUnit = vm::setTempUnit)
+            }
+            item(key = "alerts") {
+                AlertsSection(thresholds = snapshot?.thresholds.orEmpty(), unit = unit)
+            }
+            item(key = "about") { AboutSection() }
+        }
+    }
+
+    if (editingRelay) {
+        var draft by remember(relay) { mutableStateOf(relay) }
+        ExcSheet(
+            title = stringResource(R.string.settings_relay),
+            subtitle = stringResource(R.string.settings_relay_hint),
+            onDismiss = { editingRelay = false },
+        ) {
+            ExcTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                placeholder = "https://relay.example.com",
+                keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri,
+            )
+            Spacer(Modifier.height(16.dp))
+            PrimaryButton(
+                text = stringResource(R.string.action_save),
+                onClick = {
+                    vm.setRelayUrl(draft)
+                    editingRelay = false
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AccountSection(
+    account: Account?,
+    signedIn: Boolean,
+    onSignOut: () -> Unit,
+    onSignIn: () -> Unit,
+) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconTile(ExcIcons.Person, colors.accentA, size = 36.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = account?.name?.takeIf { it.isNotBlank() }
+                        ?: stringResource(R.string.settings_signed_out),
+                    style = ExcTheme.type.headline,
+                    color = colors.text,
+                )
+                Text(
+                    text = account?.email?.takeIf { it.isNotBlank() }
+                        ?: stringResource(R.string.settings_account),
+                    style = ExcTheme.type.footnote,
+                    color = colors.text3,
+                )
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        if (signedIn) {
+            SecondaryButton(
+                text = stringResource(R.string.action_sign_out),
+                onClick = onSignOut,
+                icon = ExcIcons.Logout,
+            )
+        } else {
+            SecondaryButton(
+                text = stringResource(R.string.action_sign_in),
+                onClick = onSignIn,
+                icon = ExcIcons.Cloud,
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppearanceSection(theme: ThemeMode, onTheme: (ThemeMode) -> Unit) {
+    val colors = ExcTheme.colors
+    val options = listOf(
+        stringResource(R.string.theme_system),
+        stringResource(R.string.theme_dark),
+        stringResource(R.string.theme_light),
+    )
+    val selected = when (theme) {
+        ThemeMode.SYSTEM -> 0
+        ThemeMode.DARK -> 1
+        ThemeMode.LIGHT -> 2
+    }
+    ExcCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconTile(ExcIcons.Apps, colors.accentA)
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.settings_appearance), style = ExcTheme.type.headline, color = colors.text)
+        }
+        Spacer(Modifier.height(14.dp))
+        Segmented(
+            options = options,
+            selected = selected,
+            onSelect = { index ->
+                onTheme(
+                    when (index) {
+                        0 -> ThemeMode.SYSTEM
+                        1 -> ThemeMode.DARK
+                        else -> ThemeMode.LIGHT
+                    },
+                )
+            },
+        )
+    }
+}
+
+@Composable
+private fun UnitSection(unit: TempUnit, onUnit: (TempUnit) -> Unit) {
+    val colors = ExcTheme.colors
+    val options = listOf(stringResource(R.string.unit_celsius), stringResource(R.string.unit_fahrenheit))
+    ExcCard {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconTile(ExcIcons.Thermostat, colors.temp)
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.settings_temperature), style = ExcTheme.type.headline, color = colors.text)
+        }
+        Spacer(Modifier.height(14.dp))
+        Segmented(
+            options = options,
+            selected = if (unit == TempUnit.C) 0 else 1,
+            onSelect = { index -> onUnit(if (index == 0) TempUnit.C else TempUnit.F) },
+        )
+    }
+}
+
+@Composable
+private fun AlertsSection(thresholds: List<Threshold>, unit: TempUnit) {
+    val colors = ExcTheme.colors
+    InsetGroup(
+        header = stringResource(R.string.settings_alerts),
+        footer = if (thresholds.isEmpty()) stringResource(R.string.settings_alerts_empty) else null,
+    ) {
+        if (thresholds.isEmpty()) {
+            InsetTextRow(
+                title = stringResource(R.string.settings_alerts_empty),
+                leading = { IconTile(ExcIcons.Warn, colors.warn) },
+                showSeparator = false,
+            )
+        } else {
+            thresholds.forEachIndexed { index, threshold ->
+                InsetTextRow(
+                    title = thresholdLabel(threshold.key),
+                    subtitle = stringResource(
+                        R.string.settings_alert_row,
+                        "${Units.formatTemp(threshold.warn.toFloat(), unit)}",
+                        "${Units.formatTemp(threshold.crit.toFloat(), unit)}",
+                    ),
+                    leading = { IconTile(ExcIcons.Warn, colors.warn) },
+                    showSeparator = index < thresholds.lastIndex,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun thresholdLabel(key: String): String = when (key) {
+    "cpu.temp" -> stringResource(R.string.threshold_cpu_temp)
+    "gpu.temp" -> stringResource(R.string.threshold_gpu_temp)
+    else -> key
+}
+
+@Composable
+private fun AboutSection() {
+    val colors = ExcTheme.colors
+    InsetGroup(header = stringResource(R.string.settings_about)) {
+        KeyValueRowContent(stringResource(R.string.about_version), "1.1.1 · 预置中继地址")
+        KeyValueRowContent(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_value))
+    }
+    Spacer(Modifier.height(16.dp))
+    Column(
+        Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = stringResource(R.string.about_credit),
+            style = ExcTheme.type.footnote,
+            color = colors.text2,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(3.dp))
+        Text(
+            text = stringResource(R.string.about_tagline),
+            style = ExcTheme.type.caption,
+            color = colors.text3,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun KeyValueRowContent(label: String, value: String) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+        KeyValueRow(label = label, value = value)
+    }
+}
