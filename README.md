@@ -181,7 +181,7 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 我做出这个软件起因也是灵机一动，然后就认真了。
 
-之后我就搞了对标 Usage 的监控软件，那就是 Excαlibur。我取这个名字也是因为喜欢 [Mili](https://space.bilibili.com/23340150) 的曲子《Excαlibur》才取的名字。
+之后我就搞了对标 Usage 的监控软件，那就是 Excαlibur。我取这个名字也是因为喜欢 Mili（<https://space.bilibili.com/23340150>）的曲子《Excαlibur》才取的名字。
 
 界面参考的是 iOS「用量 / Usage」那种观感——数据要准，界面要静，不要像个仪表盘大杂烩。
 
@@ -189,7 +189,7 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 <br>
 
-致敬 [Mili](https://space.bilibili.com/23340150)《Excαlibur》
+致敬 Mili（<https://space.bilibili.com/23340150>）《Excαlibur》
 
 <sub>传感器生态：AIDA64（FinalWire）· HWiNFO64（Martin Malík）· 隧道：Cloudflare Tunnel</sub>
 
