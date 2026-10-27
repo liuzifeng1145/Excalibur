@@ -694,6 +694,24 @@ async function loadPairing() {
     const res = await fetch('/api/pair');
     const data = await res.json();
     $('#pairPin').textContent = data.pin || '••••';
+    // 配对链接：手机端「粘贴配对信息」直接用（后续二维码也编码这段）
+    try {
+      const link = `excalibur://pair?u=${encodeURIComponent(location.origin)}&p=${encodeURIComponent(data.pin || '')}`;
+      const el = $('#pairLink');
+      if (el) {
+        el.textContent = link;
+        el.dataset.link = link;
+      }
+      const btn = $('#pairCopy');
+      if (btn && !btn.dataset.wired) {
+        btn.dataset.wired = '1';
+        btn.addEventListener('click', async () => {
+          const txt = ($('#pairLink')?.dataset.link) || '';
+          try { await navigator.clipboard.writeText(txt); toast('配对链接已复制'); }
+          catch { toast('复制失败，请手动选中', 'warn'); }
+        });
+      }
+    } catch { }
     const eps = (data.endpoints || []).map(e => `<code>${e}?pin=${data.pin}</code>`);
     $('#pairEndpoints').innerHTML = eps.join('') || `<code>${data.ws}</code>`;
   } catch { }
