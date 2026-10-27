@@ -823,6 +823,19 @@ namespace Excalibur.Sensors
             string action = Json.Str(msg, "action");
             switch (action)
             {
+                case "media":
+                    {
+                        string op = Json.Str(msg, "op", "").Trim().ToLowerInvariant();
+                        if (op != "playpause" && op != "next" && op != "prev") return false;
+                        try
+                        {
+                            string mdir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime");
+                            if (!System.IO.Directory.Exists(mdir)) mdir = AppDomain.CurrentDomain.BaseDirectory;
+                            System.IO.File.WriteAllText(System.IO.Path.Combine(mdir, "smtc-cmd.txt"), op);
+                            return true;
+                        }
+                        catch { return false; }
+                    }
                 case "rename":
                     DeviceName = Util.CleanName(Json.Str(msg, "value", _deviceName));
                     return true;
