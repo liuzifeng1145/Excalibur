@@ -70,6 +70,17 @@
 - 验收：手机点「全速」→ AB 切换预设 → 风扇转速上升
 
 
+### [ ] 安卓桌面小组件
+在手机主屏直接看到实时数据，不用打开 App。
+
+- [ ] `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2 两种尺寸）
+- [ ] 数据来源：App 后台服务缓存的最近一帧 `Live`（读 SharedPreferences / DataStore）
+- [ ] 刷新策略：`updatePeriodMillis` 最小 30 分钟 + App 前台时用 `AppWidgetManager.updateAppWidget` 主动推送
+- [ ] 点击组件 → 打开 App 详情页
+- [ ] 断开连接时显示灰态 + 「点击重连」
+- 注意：Android 对后台进程有约束，组件刷新不能太频繁，否则掉电
+- 验收：主屏组件能显示 CPU/GPU/内存，断连时状态正确
+
 ## 三、等硬件（不排期）
 
 ### [ ] 5. 折叠屏适配
