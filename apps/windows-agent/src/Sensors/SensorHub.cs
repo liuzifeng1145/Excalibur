@@ -74,7 +74,9 @@ namespace Excalibur.Sensors
         {
             try
             {
-                string file = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "smtc.json");
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                string file = System.IO.Path.Combine(baseDir, "runtime", "smtc.json");
+                if (!System.IO.File.Exists(file)) file = System.IO.Path.Combine(baseDir, "smtc.json");
                 if (!System.IO.File.Exists(file)) return null;
                 string json = System.IO.File.ReadAllText(file, System.Text.Encoding.UTF8);
                 if (string.IsNullOrWhiteSpace(json)) return null;
