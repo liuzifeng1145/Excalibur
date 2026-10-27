@@ -217,7 +217,9 @@
     if (lang) return lang;
     try {
       const st = await (await fetch('/api/settings')).json();
-      if (supported.includes(st.lang)) serverLang = st.lang;
+        const map = { zh: 'zh-CN', en: 'en', ja: 'ja', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', 'zh-HK': 'zh-HK' };
+        const resolved = map[st.lang] || st.lang;
+        if (supported.includes(resolved)) serverLang = resolved;
     } catch { }
     lang = serverLang || 'zh-CN';
     return lang;

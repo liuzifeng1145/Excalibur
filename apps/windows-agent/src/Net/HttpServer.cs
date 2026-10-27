@@ -446,6 +446,7 @@ namespace Excalibur.Net
                 WriteJson(stream, 200, Json.O(
                     "sampleMs", _cfg.SampleMs,
                     "sourcePreference", _cfg.SourcePreference,
+                    "lang", _cfg.Language,
                     "autoStart", Autostart.IsEnabled(),
                     "serviceInstalled", ServiceInstaller.IsInstalled(),
                     "serviceRunning", ServiceInstaller.IsRunning(),
@@ -466,6 +467,11 @@ namespace Excalibur.Net
                     bool wanted = Json.Bool(msg, "autoStart", Autostart.IsEnabled());
                     if (wanted != Autostart.IsEnabled()) Autostart.Set(wanted);
                     _cfg.AutoStart = wanted;
+                }
+                if (msg != null && msg.ContainsKey("lang"))
+                {
+                    string lang = Json.Str(msg, "lang", _cfg.Language);
+                    if (lang == "zh-CN" || lang == "zh-TW" || lang == "zh-HK" || lang == "en" || lang == "ja") _cfg.Language = lang;
                 }
                 if (msg != null && msg.ContainsKey("sourcePreference"))
                 {
