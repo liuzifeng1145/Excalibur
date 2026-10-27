@@ -148,5 +148,19 @@ if ((Test-Path $cfgFile) -and (Test-Path $cf)) {
   }
 }
 
+
+# SMTC 桥接：读取 Windows 媒体会话（曲目/艺人/状态），供 agent 组装 metrics.media
+$smtcScript = Join-Path $here 'smtc-bridge.ps1'
+if (Test-Path $smtcScript) {
+  $running = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*smtc-bridge.ps1*' }
+  if (-not $running) {
+    Start-Process powershell -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-File', $smtcScript) -WindowStyle Hidden
+    Write-Log 'smtc bridge started'
+  } else {
+    Write-Log 'smtc bridge already running'
+  }
+}
+
 Write-Log 'autostart done'
 exit 0
