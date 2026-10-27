@@ -24,6 +24,8 @@ namespace Excalibur.Setup
         /// 安装/覆盖前先结束旧的 node 与 cloudflared，避免文件占用导致覆盖失败。
         /// node 只杀「可执行文件在我们安装目录里」的实例，不动用户自己的 node 服务。
         /// </summary>
+
+
         static void KillStaleProcesses()
         {
             string home = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
@@ -381,6 +383,32 @@ namespace Excalibur.Setup
             }
         }
 
+        /// <summary>把安装时选择的界面语言写进 agent 的 config.json。</summary>
+        public static void WriteLanguage(string targetDir, string lang)
+        {
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Excαlibur");
+                Directory.CreateDirectory(dir);
+                string file = Path.Combine(dir, "config.json");
+                string json = File.Exists(file) ? File.ReadAllText(file) : "{}";
+                var dict = new System.Collections.Generic.Dictionary<string, object>();
+                if (json.Trim().Length > 2)
+                {
+                    try
+                    {
+                        var parsed = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<System.Collections.Generic.Dictionary<string, object>>(json);
+                        if (parsed != null) dict = parsed;
+                    }
+                    catch { }
+                }
+                dict["lang"] = lang;
+                File.WriteAllText(file, new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(dict));
+                Installer.Log("lang written: " + lang);
+            }
+            catch (Exception ex) { Installer.Log("lang write failed: " + ex.Message); }
+        }
+
         public static int Run(string targetDir, bool desktopShortcut, bool autoStart, bool startMenu,
                               bool launch, bool silent, Action<int, string> progress = null, bool asService = false)
         {
@@ -642,6 +670,7 @@ namespace Excalibur.Setup
         readonly CheckBox _autoStart;
         readonly CheckBox _run;
         readonly CheckBox _service;
+        readonly ComboBox _langBox;
         readonly ProgressBar _bar;
         readonly ProgressBarPaint _barPaint;
         readonly Label _status;
@@ -670,6 +699,7 @@ namespace Excalibur.Setup
             _header.MouseUp += (s, e) => _dragging = false;
             _header.Cursor = Cursors.Default;
             Controls.Add(_header);
+            Controls.Add(_langBox);
 
             _title = new Label
             {
@@ -710,7 +740,7 @@ namespace Excalibur.Setup
             _service = new CheckBox
             {
                 Text = "作为 Windows 服务运行（随系统启动，需管理员）",
-                Location = new Point(28, 306),
+                Location = new Point(28, 346),
                 AutoSize = true,
                 ForeColor = Color.FromArgb(220, 222, 228),
                 Checked = Installer.IsElevated(),
@@ -720,14 +750,14 @@ namespace Excalibur.Setup
             var dataHint = new Label
             {
                 Text = "数据源（温度/风扇/电压需要）：",
-                Location = new Point(28, 338),
+                Location = new Point(28, 378),
                 AutoSize = true,
                 ForeColor = Color.FromArgb(154, 161, 175),
             };
             var aida = new LinkLabel
             {
                 Text = "下载 AIDA64",
-                Location = new Point(246, 336),
+                Location = new Point(246, 376),
                 AutoSize = true,
                 LinkColor = Color.FromArgb(167, 139, 250),
                 ActiveLinkColor = Color.FromArgb(196, 181, 253),
@@ -737,7 +767,7 @@ namespace Excalibur.Setup
             var hwinfo = new LinkLabel
             {
                 Text = "下载 HWiNFO64",
-                Location = new Point(350, 336),
+                Location = new Point(350, 376),
                 AutoSize = true,
                 LinkColor = Color.FromArgb(56, 189, 248),
                 ActiveLinkColor = Color.FromArgb(125, 211, 252),
@@ -746,8 +776,8 @@ namespace Excalibur.Setup
             hwinfo.LinkClicked += (s2, e2) => OpenUrl("https://www.hwinfo.com/download/");
 
             _bar = new ProgressBar { Location = new Point(-10, -10), Width = 1, Height = 1, Visible = false };
-            _barPaint = new ProgressBarPaint { Location = new Point(28, 356), Width = 564, Height = 8 };
-            _status = new Label { Text = "准备安装", Location = new Point(28, 372), AutoSize = true, ForeColor = Color.FromArgb(154, 161, 175) };
+            _barPaint = new ProgressBarPaint { Location = new Point(28, 396), Width = 564, Height = 8 };
+            _status = new Label { Text = "准备安装", Location = new Point(28, 412), AutoSize = true, ForeColor = Color.FromArgb(154, 161, 175) };
 
             _install = new Button
             {
@@ -944,7 +974,11 @@ namespace Excalibur.Setup
             bool asService = _service.Checked && Installer.IsElevated();
             var thread = new Thread(() =>
             {
-                int code = Installer.Run(dir, desktop, autoStart, true, run, false, (pct, message) =>
+                // 语言选择（安装前）写入 config.json
+            string[] langCodes = { "zh-CN", "zh-TW", "zh-HK", "en", "ja" };
+            Installer.WriteLanguage(dir, langCodes[Math.Max(0, Math.Min(4, _langBox.SelectedIndex))]);
+
+            int code = Installer.Run(dir, desktop, autoStart, true, run, false, (pct, message) =>
                 {
                     try
                     {

@@ -14,13 +14,13 @@
 - [x] 五语言文案（`disk_activity_*` / `disk_space_*`）
 - 验收：手机概览能分别看到活动时间与容量，两块盘数据正确
 
-### [ ] 2. 安装前选语言
+### [x] 2. 安装前选语言
 安装向导第一页加语言下拉，写入 `config.json` 的 `lang`。
 
-- [ ] `Config.Lang` 字段（注意：上次插入位置出错，先读字段区再改）
-- [ ] `/api/settings` 读写 `lang`
-- [ ] `i18n.js` 在 localStorage 为空时取服务端 `lang`
-- [ ] 向导加 `ComboBox`（先确认与现有控件不重叠）
+- [x] `Config.Lang` 字段（注意：上次插入位置出错，先读字段区再改）
+- [x] `/api/settings` 读写 `lang`
+- [x] `i18n.js` 在 localStorage 为空时取服务端 `lang`
+- [x] 向导加 `ComboBox`（先确认与现有控件不重叠）
 - 验收：选「日本語」安装 → 首次打开控制台即为日文
 
 ### [ ] 2b. SMTC 媒体控制（PC 端）
