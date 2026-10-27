@@ -68,6 +68,30 @@ namespace Excalibur.Sensors
         Thread _loop;
         volatile bool _stop;
 
+
+        /// <summary>读取 smtc-bridge.ps1 写出的媒体会话快照（可能不存在，失败即空）。</summary>
+        static Dictionary<string, object> ReadMedia()
+        {
+            try
+            {
+                string file = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "smtc.json");
+                if (!System.IO.File.Exists(file)) return null;
+                string json = System.IO.File.ReadAllText(file, System.Text.Encoding.UTF8);
+                if (string.IsNullOrWhiteSpace(json)) return null;
+                var parsed = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json);
+                if (parsed == null) return null;
+                object title = parsed.ContainsKey("title") ? parsed["title"] : null;
+                if (title == null || title.ToString().Trim().Length == 0) return null;
+                return Json.O(
+                    "title", title.ToString(),
+                    "artist", parsed.ContainsKey("artist") ? parsed["artist"] : "",
+                    "album", parsed.ContainsKey("album") ? parsed["album"] : "",
+                    "app", parsed.ContainsKey("app") ? parsed["app"] : "",
+                    "status", parsed.ContainsKey("status") ? parsed["status"] : "");
+            }
+            catch { return null; }
+        }
+
         public SensorHub(Config cfg)
         {
             _cfg = cfg;
@@ -432,6 +456,9 @@ namespace Excalibur.Sensors
             if (!double.IsNaN(totalDown)) net["totalDown"] = (long)totalDown;
             if (!double.IsNaN(totalUp)) net["totalUp"] = (long)totalUp;
             metrics["network"] = net;
+
+            var media = ReadMedia();
+            if (media != null) metrics["media"] = media;
 
             double fps = Val(values, "game.fps");
             _lastFps = fps;
