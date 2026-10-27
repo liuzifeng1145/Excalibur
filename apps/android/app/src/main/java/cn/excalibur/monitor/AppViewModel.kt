@@ -877,4 +877,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun sensorStats(id: String): cn.excalibur.monitor.data.SeriesStats? = sensorSeries[id]?.stats()
 
     fun sensorDefinitions(): List<cn.excalibur.monitor.data.SensorDef> = sensorCatalog
+
+    /** 发送媒体控制命令给 PC 端（playpause / next / prev）。 */
+    fun mediaCommand(op: String) {
+        client.command("media") { put("op", op) }
+    }
 }

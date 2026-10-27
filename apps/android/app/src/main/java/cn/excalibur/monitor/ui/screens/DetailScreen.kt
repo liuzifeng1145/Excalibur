@@ -5,6 +5,7 @@ import androidx.compose.ui.draw.clip
 import cn.excalibur.monitor.data.StorageMetrics
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -193,7 +194,7 @@ fun DeviceDetailScreen(vm: AppViewModel, serverId: String) {
                 }
             }
             when (DetailTab.values()[tabIndex]) {
-                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit) { ringSheet = it }
+                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) })
                 DetailTab.SENSORS -> sensorsItems(
                     groups = groupedSensors,
                     values = sensors.values,
@@ -292,6 +293,7 @@ private fun LazyListScope.overviewItems(
     snapshot: SnapshotInfo?,
     tempUnit: TempUnit,
     onRing: (RingKind) -> Unit,
+    onMedia: (String) -> Unit,
 ) {
     item(key = "rings") {
         Box(Modifier.padding(horizontal = 16.dp)) {
@@ -333,7 +335,7 @@ private fun LazyListScope.overviewItems(
         val media = live.media
         if (media != null && media.title.isNotBlank()) {
             Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
-                MediaCard(media)
+                MediaCard(media, onMedia)
             }
         }
     }
@@ -1295,7 +1297,7 @@ private fun fmtSpeed(v: Long?): String =
     if (v == null || v <= 0L) "0 B/s" else Units.formatBytes(v) + "/s"
 
 @Composable
-private fun MediaCard(media: cn.excalibur.monitor.data.MediaMetrics) {
+private fun MediaCard(media: cn.excalibur.monitor.data.MediaMetrics, onCommand: (String) -> Unit) {
     val colors = ExcTheme.colors
     ExcCard {
         Column {
@@ -1320,6 +1322,27 @@ private fun MediaCard(media: cn.excalibur.monitor.data.MediaMetrics) {
                     .filter { it.isNotBlank() }.joinToString(" · "),
                 style = ExcTheme.type.footnote, color = colors.text3, maxLines = 1,
             )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                MediaButton("⏮") { onCommand("prev") }
+                MediaButton(if (media.status == "Playing") "⏸" else "▶") { onCommand("playpause") }
+                MediaButton("⏭") { onCommand("next") }
+            }
         }
+    }
+}
+
+@Composable
+private fun MediaButton(label: String, onClick: () -> Unit) {
+    val colors = ExcTheme.colors
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(colors.fill)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, fontSize = 16.sp, color = colors.text)
     }
 }
