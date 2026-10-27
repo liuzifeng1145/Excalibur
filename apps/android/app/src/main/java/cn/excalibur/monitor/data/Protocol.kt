@@ -218,6 +218,7 @@ object Protocol {
             temp = o.flt("temp"),
             readBps = o.lng("readBps"),
             writeBps = o.lng("writeBps"),
+            busy = o.flt("busy"),
         )
     }
 

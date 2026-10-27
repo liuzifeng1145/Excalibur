@@ -185,7 +185,7 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 | 📱 | **鸿蒙版** | 孩子们，等我能买到华为再说 😂 |
 | 🔲 | **折叠屏适配** | 孩子们，等我能买到折叠屏再说 😂 |
 
-> 有想加的功能欢迎开 [Issue](https://github.com/dasabi114514/Excalibur/issues)，说不定下个版本就有。
+> 完整清单见 [ROADMAP.md](ROADMAP.md)。有想加的功能欢迎开 [Issue](https://github.com/dasabi114514/Excalibur/issues)，说不定下个版本就有。
 
 ## ❤️ 支持作者（完全可选）
 

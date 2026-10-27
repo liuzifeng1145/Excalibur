@@ -134,6 +134,7 @@ data class StorageMetrics(
     val temp: Float? = null,
     val readBps: Long? = null,
     val writeBps: Long? = null,
+    val busy: Float? = null,
 )
 
 data class IfaceMetrics(
