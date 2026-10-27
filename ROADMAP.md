@@ -5,13 +5,13 @@
 
 ## 一、优先做（1.1 主线）
 
-### [ ] 1. Android 磁盘卡片
+### [x] 1. Android 磁盘卡片
 把 PC 上的两张卡搬到手机，数据管线已通（`storage[].busy`）。
 
-- [ ] `StorageMetrics.busy` 解析（**已完成**）
-- [ ] 「磁盘活动时间」卡：占用率大字 + 进度条 + 读写速率，≥90% 红色
-- [ ] 「存储空间」卡：已用 / 总量 / 可用（IEC 单位）
-- [ ] 五语言文案（`disk_activity_*` / `disk_space_*`）
+- [x] `StorageMetrics.busy` 解析
+- [x] 「磁盘活动时间」卡：占用率大字 + 进度条 + 读写速率，≥90% 红色
+- [x] 「存储空间」卡：已用 / 总量 / 可用（IEC 单位）
+- [x] 五语言文案（`disk_activity_*` / `disk_space_*`）
 - 验收：手机概览能分别看到活动时间与容量，两块盘数据正确
 
 ### [ ] 2. 安装前选语言
@@ -22,6 +22,15 @@
 - [ ] `i18n.js` 在 localStorage 为空时取服务端 `lang`
 - [ ] 向导加 `ComboBox`（先确认与现有控件不重叠）
 - 验收：选「日本語」安装 → 首次打开控制台即为日文
+
+### [ ] 2b. SMTC 媒体控制（PC 端）
+读取 Windows 正在播放的媒体并支持远程控制。
+
+- [ ] WinRT `GlobalSystemMediaTransportControlsSessionManager`（需引入 `Microsoft.Windows.SDK.Contracts`）
+- [ ] 推 `metrics.media`（标题/艺人/封面/播放状态）
+- [ ] 手机端「正在播放」卡 + 播放/暂停/切歌
+- 注意：net48 加 WinRT 引用会改变 `build.ps1` 的编译方式，需先做技术验证
+- 验收：手机上能看到当前曲目并能控制播放
 
 ## 二、增强（1.1 视时间）
 

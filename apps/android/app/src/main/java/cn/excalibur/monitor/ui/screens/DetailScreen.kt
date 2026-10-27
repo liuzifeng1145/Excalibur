@@ -1,5 +1,8 @@
 package cn.excalibur.monitor.ui.screens
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import cn.excalibur.monitor.data.StorageMetrics
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -314,6 +317,16 @@ private fun LazyListScope.overviewItems(
     item(key = "net-card") {
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 12.dp)) {
             NetworkCard(live)
+        }
+    }
+    item(key = "disk-activity") {
+        Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
+            DiskActivityCard(live.disks)
+        }
+    }
+    item(key = "disk-space") {
+        Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
+            StorageSpaceCard(live.disks)
         }
     }
     item(key = "fans") {
@@ -1188,3 +1201,87 @@ private fun GamesCard(games: List<GameSession>) {
         }
     }
 }
+
+@Composable
+private fun DiskActivityCard(disks: List<StorageMetrics>) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Column {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.disk_activity_title), style = ExcTheme.type.caption, color = colors.text3)
+                Spacer(Modifier.weight(1f))
+                val peak = disks.mapNotNull { it.busy }.maxOrNull() ?: 0f
+                Text("${stringResource(R.string.disk_peak)} ${peak.toInt()}%", style = ExcTheme.type.footnote, color = colors.text3)
+            }
+            Spacer(Modifier.height(10.dp))
+            disks.forEach { d ->
+                val busy = (d.busy ?: 0f).coerceIn(0f, 100f)
+                val hot = busy >= 90f
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(d.label.ifBlank { d.id }, style = ExcTheme.type.footnote, color = colors.text)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "读 ${fmtSpeed(d.readBps)} · 写 ${fmtSpeed(d.writeBps)}",
+                            style = ExcTheme.type.caption, color = colors.text3,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(colors.fill)) {
+                            Box(Modifier.fillMaxWidth(busy / 100f).height(4.dp).background(if (hot) colors.crit else colors.accentA))
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        "${busy.toInt()}%",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (hot) colors.crit else colors.text,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StorageSpaceCard(disks: List<StorageMetrics>) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Column {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.disk_space_title), style = ExcTheme.type.caption, color = colors.text3)
+                Spacer(Modifier.weight(1f))
+                val used = disks.sumOf { it.used ?: 0L }
+                val total = disks.sumOf { it.total ?: 0L }
+                Text("${Units.formatBytes(used)} / ${Units.formatBytes(total)}", style = ExcTheme.type.footnote, color = colors.text3)
+            }
+            Spacer(Modifier.height(10.dp))
+            disks.forEach { d ->
+                val pct = Units.ratio(d.used, d.total) ?: 0f
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            buildString {
+                                append(d.label.ifBlank { d.id })
+                                d.temp?.let { append(" · ${it.toInt()} °C") }
+                            },
+                            style = ExcTheme.type.footnote, color = colors.text,
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(colors.fill)) {
+                            Box(Modifier.fillMaxWidth(pct).height(4.dp).background(colors.storage))
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        "${stringResource(R.string.disk_free)} ${Units.formatBytes((d.total ?: 0L) - (d.used ?: 0L))}",
+                        style = ExcTheme.type.caption, color = colors.text3,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun fmtSpeed(v: Long?): String =
+    if (v == null || v <= 0L) "0 B/s" else Units.formatBytes(v) + "/s"

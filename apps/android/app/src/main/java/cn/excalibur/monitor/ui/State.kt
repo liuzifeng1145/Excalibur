@@ -1,5 +1,7 @@
 package cn.excalibur.monitor.ui
 
+import cn.excalibur.monitor.data.StorageMetrics
+
 import androidx.compose.runtime.Immutable
 import cn.excalibur.monitor.data.Account
 import cn.excalibur.monitor.data.CloudDevice
@@ -104,6 +106,7 @@ data class Live(
     val storageUsed: Long? = null,
     val storageTotal: Long? = null,
     val storageTemp: Float? = null,
+    val disks: List<StorageMetrics> = emptyList(),
     val downBps: Long? = null,
     val upBps: Long? = null,
     val totalDown: Long? = null,

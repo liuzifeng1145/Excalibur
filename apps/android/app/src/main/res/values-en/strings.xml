@@ -230,4 +230,9 @@
 Data stays on this machine by default; it only travels through a relay you deploy yourself. This project runs no public servers and bundles no ads or analytics SDK.</string>
     <string name="about_alpha_label">The α in the name</string>
     <string name="about_alpha_value">Greek letter Alpha (U+03B1), not the letter a</string>
+    <string name="disk_activity_title">Disk activity</string>
+    <string name="disk_space_title">Storage</string>
+    <string name="disk_free">free</string>
+    <string name="disk_peak">peak</string>
+    <string name="disk_used">used</string>
 </resources>

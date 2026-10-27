@@ -230,4 +230,9 @@
 数据默认只留在本机；只有你主动配置中继时，才会经你自己部署的中继转发到你的手机。本项目不运营任何公共服务器，也没有接入广告或统计 SDK。</string>
     <string name="about_alpha_label">名字里的 α</string>
     <string name="about_alpha_value">希腊字母 Alpha（U+03B1），不是字母 a</string>
+    <string name="disk_activity_title">磁盘活动时间</string>
+    <string name="disk_space_title">存储空间</string>
+    <string name="disk_free">可用</string>
+    <string name="disk_peak">峰值</string>
+    <string name="disk_used">已用</string>
 </resources>

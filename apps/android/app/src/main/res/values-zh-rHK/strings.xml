@@ -231,4 +231,9 @@
 資料預設只留在本機；只有你主動設定中繼時，才會經由你自己部署的中繼轉送到手機。本專案不營運任何公共伺服器，也沒有接入廣告或統計 SDK。</string>
     <string name="about_alpha_label">名字裡的 α</string>
     <string name="about_alpha_value">希臘字母 Alpha（U+03B1），不是字母 a</string>
+    <string name="disk_activity_title">磁碟活動時間</string>
+    <string name="disk_space_title">儲存空間</string>
+    <string name="disk_free">可用</string>
+    <string name="disk_peak">峰值</string>
+    <string name="disk_used">已用</string>
 </resources>

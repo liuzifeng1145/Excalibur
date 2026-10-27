@@ -203,4 +203,9 @@
 データは既定でこの端末内に留まり、自分で設置した中継を使う場合のみ、その中継を経由してスマートフォンへ送られます。公共サーバーは運用しておらず、広告・解析 SDK も組み込んでいません。</string>
     <string name="about_alpha_label">名前の α</string>
     <string name="about_alpha_value">ギリシャ文字 Alpha（U+03B1）。英字の a ではありません</string>
+    <string name="disk_activity_title">ディスク稼働時間</string>
+    <string name="disk_space_title">ストレージ</string>
+    <string name="disk_free">空き</string>
+    <string name="disk_peak">ピーク</string>
+    <string name="disk_used">使用</string>
 </resources>
