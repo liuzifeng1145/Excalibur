@@ -126,6 +126,14 @@ data class MemoryMetrics(
     val cached: Long? = null,
 )
 
+data class MediaMetrics(
+    val title: String = "",
+    val artist: String = "",
+    val album: String = "",
+    val app: String = "",
+    val status: String = "",
+)
+
 data class StorageMetrics(
     val id: String,
     val label: String = "",
@@ -178,6 +186,7 @@ data class Metrics(
     val storage: List<StorageMetrics> = emptyList(),
     val network: NetworkMetrics? = null,
     val power: PowerMetrics? = null,
+    val media: MediaMetrics? = null,
 )
 
 data class ProcInfo(

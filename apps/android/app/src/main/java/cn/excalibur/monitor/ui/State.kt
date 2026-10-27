@@ -1,5 +1,6 @@
 package cn.excalibur.monitor.ui
 
+import cn.excalibur.monitor.data.MediaMetrics
 import cn.excalibur.monitor.data.StorageMetrics
 
 import androidx.compose.runtime.Immutable
@@ -107,6 +108,7 @@ data class Live(
     val storageTotal: Long? = null,
     val storageTemp: Float? = null,
     val disks: List<StorageMetrics> = emptyList(),
+    val media: MediaMetrics? = null,
     val downBps: Long? = null,
     val upBps: Long? = null,
     val totalDown: Long? = null,

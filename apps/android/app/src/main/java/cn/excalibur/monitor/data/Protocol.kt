@@ -152,6 +152,7 @@ object Protocol {
                 cpu = metrics?.obj("cpu")?.let(::cpu),
                 gpu = metrics?.obj("gpu")?.let(::gpu),
                 memory = metrics?.obj("memory")?.let(::memory),
+            media = metrics?.obj("media")?.let(::media),
                 storage = metrics?.array("storage")?.objects()?.mapNotNull(::storage).orEmpty(),
                 network = metrics?.obj("network")?.let(::network),
                 power = metrics?.obj("power")?.let(::power),
@@ -206,6 +207,14 @@ object Protocol {
         used = o.lng("used"),
         total = o.lng("total"),
         cached = o.lng("cached"),
+    )
+
+    private fun media(o: JSONObject): MediaMetrics = MediaMetrics(
+        title = o.str("title") ?: "",
+        artist = o.str("artist") ?: "",
+        album = o.str("album") ?: "",
+        app = o.str("app") ?: "",
+        status = o.str("status") ?: "",
     )
 
     private fun storage(o: JSONObject): StorageMetrics? {

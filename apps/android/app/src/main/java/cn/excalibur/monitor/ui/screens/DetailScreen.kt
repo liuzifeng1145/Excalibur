@@ -329,6 +329,14 @@ private fun LazyListScope.overviewItems(
             StorageSpaceCard(live.disks)
         }
     }
+    item(key = "media") {
+        val media = live.media
+        if (media != null && media.title.isNotBlank()) {
+            Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
+                MediaCard(media)
+            }
+        }
+    }
     item(key = "fans") {
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
             FansGroup(live)
@@ -1285,3 +1293,33 @@ private fun StorageSpaceCard(disks: List<StorageMetrics>) {
 
 private fun fmtSpeed(v: Long?): String =
     if (v == null || v <= 0L) "0 B/s" else Units.formatBytes(v) + "/s"
+
+@Composable
+private fun MediaCard(media: cn.excalibur.monitor.data.MediaMetrics) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Column {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("正在播放", style = ExcTheme.type.caption, color = colors.text3)
+                Spacer(Modifier.weight(1f))
+                Text(
+                    when (media.status) {
+                        "Playing" -> "播放中"
+                        "Paused" -> "已暂停"
+                        else -> media.status
+                    },
+                    style = ExcTheme.type.caption,
+                    color = if (media.status == "Playing") colors.ok else colors.text3,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(media.title, fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = colors.text, maxLines = 1)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                listOf(media.artist, media.app.substringBeforeLast(".").ifBlank { media.app })
+                    .filter { it.isNotBlank() }.joinToString(" · "),
+                style = ExcTheme.type.footnote, color = colors.text3, maxLines = 1,
+            )
+        }
+    }
+}
