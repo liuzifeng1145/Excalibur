@@ -782,6 +782,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             storageUsed = storage?.used,
             storageTotal = storage?.total,
             storageTemp = storage?.temp,
+            disks = tick.metrics.storage,
+            media = tick.metrics.media,
             downBps = network?.downBps,
             upBps = network?.upBps,
             totalDown = network?.totalDown,

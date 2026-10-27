@@ -6,7 +6,7 @@
 
 **跨平台硬件监控 · 使用 DeepSeek Harness 制作**
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-8B5CF6?style=flat-square)](https://github.com/dasabi114514/Excalibur/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-8B5CF6?style=flat-square)](https://github.com/dasabi114514/Excalibur/releases/tag/v1.1.0)
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#-下载)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#-下载)
 [![Language](https://img.shields.io/badge/语言-5-22D3EE?style=flat-square)](#多语言)
@@ -51,9 +51,9 @@
 
 |  | 文件 | 说明 |
 | :---: | :--- | :--- |
-| 🪟 | **[Excalibur-Setup-1.0.0.exe](https://github.com/dasabi114514/Excalibur/releases/download/v1.0.0/Excalibur-Setup-1.0.0.exe)** | 安装包（内置运行时，免装 Node） |
-| 🧳 | **[Excalibur-Portable-Windows-x64.zip](https://github.com/dasabi114514/Excalibur/releases/download/v1.0.0/Excalibur-Portable-Windows-x64.zip)** | 便携版，解压即用 |
-| 📱 | **[Excalibur-android-1.0.0-release.apk](https://github.com/dasabi114514/Excalibur/releases/download/v1.0.0/Excalibur-android-1.0.0-release.apk)** | Android 端（release 签名） |
+| 🪟 | **[Excalibur-Setup-1.1.0.exe](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-Setup-1.1.0.exe)** | 安装包（内置运行时，免装 Node） |
+| 🧳 | **[Excalibur-Portable-Windows-x64.zip](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-Portable-Windows-x64.zip)** | 便携版，解压即用 |
+| 📱 | **[Excalibur-android-1.1.0-release.apk](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-android-1.1.0-release.apk)** | Android 端（release 签名） |
 
 </div>
 

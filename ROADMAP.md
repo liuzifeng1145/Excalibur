@@ -23,14 +23,17 @@
 - [x] 向导加 `ComboBox`（先确认与现有控件不重叠）
 - 验收：选「日本語」安装 → 首次打开控制台即为日文
 
-### [ ] 2b. SMTC 媒体控制（PC 端）
+### [x] 2b. SMTC 媒体控制（PC 端）
 读取 Windows 正在播放的媒体并支持远程控制。
 
-- [ ] WinRT `GlobalSystemMediaTransportControlsSessionManager`（需引入 `Microsoft.Windows.SDK.Contracts`）
-- [ ] 推 `metrics.media`（标题/艺人/封面/播放状态）
-- [ ] 手机端「正在播放」卡 + 播放/暂停/切歌
+- [x] WinRT `GlobalSystemMediaTransportControlsSessionManager`（需引入 `Microsoft.Windows.SDK.Contracts`）
+- [x] 推 `metrics.media`（标题/艺人/封面/播放状态）
+- [x] 手机端「正在播放」卡 + 播放/暂停/切歌
 - 注意：net48 加 WinRT 引用会改变 `build.ps1` 的编译方式，需先做技术验证
 - 验收：手机上能看到当前曲目并能控制播放
+
+### [x] 2c. 应用内更新日志
+设置 → 关于 → 更新日志，列出 1.1.0 / 1.0.0 变更（**已完成**）。
 
 ## 二、增强（1.1 视时间）
 
@@ -41,11 +44,16 @@
 - [ ] 手机「扫码连接」入口，解析后直接连
 - 验收：手机断 Wi-Fi 扫码 → 进入概览
 
-### [ ] 4. 风扇转速页 + MSI 调节
-- [ ] 后台 `nvmlDeviceGetFanSpeed` / `nvmlDeviceSetFanSpeed_v2`，新增 `/api/fan`
-- [ ] 前端滑板 + 二次确认 + **失败自动回滚到自动模式**
-- 风险：写错可能锁转速，必须真机验证
-- 验收：设 60% → 转速跟随；异常自动恢复
+### [ ] 4. 风扇调节（MSI Afterburner 方案）
+读数走 Afterburner 共享内存，控制走预设档位切换——不直接写 NVML，永远留退路。
+
+- [ ] `AfterburnerProvider.cs`：读 `MAHMSharedMemory`（风扇 % / 温度 / RPM），版本头校验，未运行优雅返回空
+- [ ] 数据源优先级：Afterburner → AIDA64 → HWiNFO → NVML
+- [ ] `POST /api/fan {"profile":N}` → `MSIAfterburner.exe /profileN`
+- [ ] 手机风扇卡：3 个档位按钮（静音 / 均衡 / 全速）+ 当前档位高亮
+- [ ] 安装向导加 Afterburner 下载直链（**已完成**）
+- 安全：不做 NVML 直写，避免锁死转速；档位由用户在 AB 内自定义
+- 验收：手机点「全速」→ AB 切换预设 → 风扇转速上升
 
 ## 三、等硬件（不排期）
 

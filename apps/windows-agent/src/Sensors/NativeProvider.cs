@@ -887,6 +887,25 @@ namespace Excalibur.Sensors
             catch { return double.NaN; }
         }
 
+        /// <summary>设置 GPU 风扇转速（百分比）。返回 0 表示成功。</summary>
+        public static int SetFanPercent(IntPtr h, int percent)
+        {
+            try
+            {
+                if (percent < 0) percent = 0;
+                if (percent > 100) percent = 100;
+                return nvmlDeviceSetFanSpeed_v2(h, 0, (uint)percent);
+            }
+            catch { return -1; }
+        }
+
+        /// <summary>恢复由显卡固件自动控制风扇。</summary>
+        public static int RestoreFanAuto(IntPtr h)
+        {
+            try { return nvmlDeviceSetDefaultFanSpeed_v2(h, 0); }
+            catch { return -1; }
+        }
+
         public static double GetMemoryUsed(IntPtr h)
         {
             try

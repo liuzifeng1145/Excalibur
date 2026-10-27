@@ -2,6 +2,9 @@ package cn.excalibur.monitor.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -331,7 +334,7 @@ private fun LanguageSection() {
 private fun AboutSection() {
     val colors = ExcTheme.colors
     InsetGroup(header = stringResource(R.string.settings_about)) {
-        KeyValueRowContent(stringResource(R.string.about_version), "1.0.0")
+        KeyValueRowContent(stringResource(R.string.about_version), "1.1.0")
         KeyValueRowContent(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_value))
         KeyValueRowContent(stringResource(R.string.about_alpha_label), stringResource(R.string.about_alpha_value))
     }
@@ -370,5 +373,44 @@ private fun AboutSection() {
 private fun KeyValueRowContent(label: String, value: String) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
         KeyValueRow(label = label, value = value)
+    }
+}
+
+@Composable
+private fun ChangelogRow() {
+    val colors = ExcTheme.colors
+    var show by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth().clickable { show = true }.padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("更新日志", style = ExcTheme.type.body, color = colors.text)
+        Spacer(Modifier.weight(1f))
+        Text("›", style = ExcTheme.type.body, color = colors.text3)
+    }
+    if (show) {
+        AlertDialog(
+            onDismissRequest = { show = false },
+            confirmButton = {
+                TextButton(onClick = { show = false }) { Text("好") }
+            },
+            title = { Text("更新日志") },
+            text = {
+                Column {
+                    Text("1.1.0", fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(6.dp))
+                    Text("· 磁盘活动时间卡（占用率 / 读写速率）")
+                    Text("· 存储空间卡（IEC 单位）")
+                    Text("· 正在播放：曲目 / 艺人 / 播放状态")
+                    Text("· 媒体控制：上一首 / 播放暂停 / 下一首")
+                    Text("· 全局使用鸿蒙黑体")
+                    Spacer(Modifier.height(12.dp))
+                    Text("1.0.0", fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(6.dp))
+                    Text("· 首个正式版：局域网 / 配对码 / 设备 ID 三种连接")
+                    Text("· 五语言、深色与浅色主题")
+                }
+            },
+        )
     }
 }
