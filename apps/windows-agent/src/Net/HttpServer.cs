@@ -492,6 +492,30 @@ namespace Excalibur.Net
                     "serviceInstalled", ServiceInstaller.IsInstalled()));
                 return;
             }
+            // 媒体控制：写 smtc-cmd.txt，由 smtc-bridge.ps1 消费
+            if (path == "/api/media/control" && req.Method == "POST")
+            {
+                var mmsg = SafeParse(req.Body);
+                string action = mmsg != null ? Json.Str(mmsg, "action", "").Trim().ToLowerInvariant() : "";
+                if (action != "playpause" && action != "next" && action != "prev")
+                {
+                    WriteJson(stream, 400, Json.O("ok", false, "error", "bad_action"));
+                    return;
+                }
+                try
+                {
+                    string dir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime");
+                    if (!System.IO.Directory.Exists(dir)) dir = AppDomain.CurrentDomain.BaseDirectory;
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(dir, "smtc-cmd.txt"), action);
+                    WriteJson(stream, 200, Json.O("ok", true, "action", action));
+                }
+                catch (Exception ex)
+                {
+                    WriteJson(stream, 500, Json.O("ok", false, "error", ex.Message));
+                }
+                return;
+            }
+
             if (path == "/api/games")
             {
                 WriteJson(stream, 200, Json.O("games", _hub.Games.Cast<object>().ToList()));

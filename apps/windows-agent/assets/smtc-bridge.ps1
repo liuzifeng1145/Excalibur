@@ -21,6 +21,27 @@ function Write-State($obj) {
     try { ($obj | ConvertTo-Json -Compress -Depth 4) | Set-Content -Path $outFile -Encoding UTF8 } catch { }
 }
 
+
+$cmdFile = Join-Path $here 'smtc-cmd.txt'
+
+function Invoke-Command-File($session) {
+    if (-not (Test-Path $cmdFile)) { return }
+    $cmd = ''
+    try { $cmd = (Get-Content $cmdFile -Raw).Trim().ToLowerInvariant() } catch { }
+    Remove-Item $cmdFile -Force -ErrorAction SilentlyContinue
+    if (-not $cmd -or -not $session) { return }
+    try {
+        switch ($cmd) {
+            'playpause' { Await ([bool]) ($session.TryTogglePlayPauseAsync()) | Out-Null }
+            'next'      { Await ([bool]) ($session.TrySkipNextAsync()) | Out-Null }
+            'prev'      { Await ([bool]) ($session.TrySkipPreviousAsync()) | Out-Null }
+        }
+        Add-Content (Join-Path $here 'smtc.log') ((Get-Date -Format 'HH:mm:ss') + '  cmd ' + $cmd)
+    } catch {
+        Add-Content (Join-Path $here 'smtc.log') ((Get-Date -Format 'HH:mm:ss') + '  cmd failed: ' + $_.Exception.Message)
+    }
+}
+
 $managerType = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType=WindowsRuntime]
 $manager = $null
 
@@ -28,6 +49,7 @@ while ($true) {
     try {
         if ($null -eq $manager) { $manager = Await ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]) ($managerType::RequestAsync()) }
 
+        Invoke-Command-File ($manager.GetCurrentSession())
         $sessions = @($manager.GetSessions())
         $best = $null; $bestStatus = $null
         foreach ($s in $sessions) {
