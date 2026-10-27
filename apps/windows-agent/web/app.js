@@ -1535,3 +1535,42 @@ function renderStorageSpace(disks) {
   const total = $('#storageTotal');
   if (total) total.textContent = all ? `${fmt.bytes(used)} / ${fmt.bytes(all)}` : '';
 }
+
+/* 检查更新：GitHub Releases（账号恢复后即可验证） */
+async function checkForUpdates() {
+  const hint = $('#updateHint');
+  const btn = $('#checkUpdate');
+  if (btn) { btn.disabled = true; btn.textContent = '检查中…'; }
+  try {
+    const cur = (await (await fetch('/api/ping')).json()).agentVersion || '0.0.0';
+    const res = await fetch('https://api.github.com/repos/dasabi114514/Excalibur/releases/latest', {
+      headers: { accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const rel = await res.json();
+    const latest = (rel.tag_name || '').replace(/^v/, '');
+    const cmp = (a, b) => {
+      const pa = a.split(/[.-]/), pb = b.split(/[.-]/);
+      for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const na = parseInt(pa[i], 10) || 0, nb = parseInt(pb[i], 10) || 0;
+        if (na !== nb) return na - nb;
+      }
+      return 0;
+    };
+    if (cmp(latest, cur) > 0) {
+      hint.textContent = `发现新版本 ${latest}（当前 ${cur}）`;
+      if (confirm(`发现新版本 ${latest}\n当前版本 ${cur}\n\n是否打开下载页？`)) {
+        window.open(rel.html_url, '_blank');
+      }
+    } else {
+      hint.textContent = `已是最新版本 ${cur}`;
+    }
+  } catch (e) {
+    hint.textContent = '检查失败：' + (e.message || e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '检查更新'; }
+  }
+}
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'checkUpdate') checkForUpdates();
+});
