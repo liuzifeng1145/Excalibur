@@ -1546,7 +1546,10 @@ async function checkForUpdates() {
     const res = await fetch('https://api.github.com/repos/dasabi114514/Excalibur/releases/latest', {
       headers: { accept: 'application/vnd.github+json' },
     });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) {
+      if (res.status === 404 || res.status === 403) throw new Error('unavailable');
+      throw new Error('HTTP ' + res.status);
+    }
     const rel = await res.json();
     const latest = (rel.tag_name || '').replace(/^v/, '');
     const cmp = (a, b) => {
@@ -1566,7 +1569,11 @@ async function checkForUpdates() {
       hint.textContent = `已是最新版本 ${cur}`;
     }
   } catch (e) {
-    hint.textContent = '检查失败：' + (e.message || e);
+    if (e.message === 'unavailable') {
+      hint.textContent = '仓库暂不可访问（可能账号受限或尚未发布）';
+    } else {
+      hint.textContent = '检查失败：' + (e.message || e);
+    }
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = '检查更新'; }
   }
