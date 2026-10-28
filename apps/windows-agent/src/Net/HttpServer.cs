@@ -524,6 +524,29 @@ namespace Excalibur.Net
                 if (fmsg != null && fmsg.ContainsKey("curve"))
                 {
                     bool on = Json.Bool(fmsg, "curve", false);
+                    if (fmsg.ContainsKey("points"))
+                    {
+                        var list = fmsg["points"] as System.Collections.IEnumerable;
+                        if (list != null)
+                        {
+                            var sb = new System.Text.StringBuilder();
+                            foreach (var item in list)
+                            {
+                                var arr = item as System.Collections.IEnumerable;
+                                if (arr == null) continue;
+                                var vals = new System.Collections.Generic.List<double>();
+                                foreach (var v in arr) { double d; if (double.TryParse(v.ToString(), out d)) vals.Add(d); }
+                                if (vals.Count < 2) continue;
+                                if (sb.Length > 0) sb.Append(',');
+                                sb.Append(vals[0].ToString("0")).Append(':').Append(vals[1].ToString("0"));
+                            }
+                            if (sb.Length > 0 && _hub.LoadCurve(sb.ToString()))
+                            {
+                                _cfg.FanCurve = _hub.CurveSpec;
+                                _cfg.Save();
+                            }
+                        }
+                    }
                     _hub.SetFanCurve(on);
                     WriteJson(stream, 200, Json.O("ok", true, "curve", on));
                     return;

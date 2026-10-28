@@ -281,6 +281,15 @@
             <input id="sampleInput" class="text-input" style="max-width:120px;flex:none" inputmode="numeric" placeholder="1000">
             <button class="btn" data-settings="save">应用</button>
           </div>
+          <div class="row" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="row-main"><b>风扇曲线（8 点）</b><small>温度 °C : 转速 %（越靠右温度越高）</small></div>
+            <div id="curveEditor" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px"></div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" id="curveApply">保存并启用曲线</button>
+              <button class="btn btn-ghost" id="curveReset">恢复默认</button>
+              <small id="curveHint" style="align-self:center;color:var(--text-3)"></small>
+            </div>
+          </div>
           <div class="row">
             <div class="row-main"><b>风扇转速</b><small id="fanPctHint">手动 30–100%，或启用自动曲线</small></div>
             <div style="display:flex;gap:10px;align-items:center">

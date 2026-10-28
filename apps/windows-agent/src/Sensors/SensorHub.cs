@@ -155,8 +155,54 @@ namespace Excalibur.Sensors
 
 
         // ---- 风扇曲线模式 -------------------------------------------------
-        static readonly double[,] DefaultCurve = { { 35, 40 }, { 45, 50 }, { 55, 75 }, { 60, 100 } };
+        static readonly double[,] DefaultCurve = {
+            { 30, 30 }, { 35, 40 }, { 40, 45 }, { 45, 55 },
+            { 50, 65 }, { 55, 75 }, { 60, 90 }, { 65, 100 },
+        };
         double[,] _fanCurve = DefaultCurve;
+
+        /// <summary>从 "t:p,t:p..." 解析曲线，非法则保留原值。</summary>
+        public bool LoadCurve(string spec)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(spec)) return false;
+                var parts = spec.Split(',');
+                var pts = new System.Collections.Generic.List<double[]>();
+                foreach (var p in parts)
+                {
+                    var kv = p.Split(':');
+                    if (kv.Length != 2) continue;
+                    double t, v;
+                    if (!double.TryParse(kv[0], out t) || !double.TryParse(kv[1], out v)) continue;
+                    if (t < 20 || t > 100) continue;
+                    if (v < 30) v = 30;
+                    if (v > 100) v = 100;
+                    pts.Add(new[] { t, v });
+                }
+                if (pts.Count < 2) return false;
+                pts.Sort((a, b) => a[0].CompareTo(b[0]));
+                var arr = new double[pts.Count, 2];
+                for (int i = 0; i < pts.Count; i++) { arr[i, 0] = pts[i][0]; arr[i, 1] = pts[i][1]; }
+                _fanCurve = arr;
+                return true;
+            }
+            catch { return false; }
+        }
+
+        public string CurveSpec
+        {
+            get
+            {
+                var sb = new System.Text.StringBuilder();
+                for (int i = 0; i < _fanCurve.GetLength(0); i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    sb.Append(_fanCurve[i, 0].ToString("0")).Append(':').Append(_fanCurve[i, 1].ToString("0"));
+                }
+                return sb.ToString();
+            }
+        }
         bool _fanCurveOn;
         System.Threading.Thread _fanThread;
 
@@ -259,6 +305,7 @@ namespace Excalibur.Sensors
         public SensorHub(Config cfg)
         {
             _cfg = cfg;
+            LoadCurve(cfg.FanCurve);
             _deviceId = ComputeDeviceId();
             _deviceName = string.IsNullOrWhiteSpace(cfg.DeviceName) ? DefaultName() : cfg.DeviceName;
             var aida = new Aida64Provider();

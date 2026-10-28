@@ -1633,3 +1633,53 @@ document.addEventListener('click', (e) => {
     fanPost({ auto: true }).catch(() => toast('恢复失败', 'warn'));
   }
 });
+
+/* ---------------- 8 点风扇曲线编辑器 ---------------- */
+const CURVE_DEFAULT = [[30,30],[35,40],[40,45],[45,55],[50,65],[55,75],[60,90],[65,100]];
+
+function renderCurveEditor(points) {
+  const box = $('#curveEditor');
+  if (!box) return;
+  box.innerHTML = points.map((p, i) => `
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <input class="curve-t" data-i="${i}" type="number" min="20" max="100" value="${p[0]}"
+             style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text);font-size:12px">
+      <input class="curve-p" data-i="${i}" type="number" min="30" max="100" step="5" value="${p[1]}"
+             style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text-3);font-size:12px">
+    </div>`).join('');
+}
+
+function readCurveEditor() {
+  const ts = $$('.curve-t'), ps = $$('.curve-p');
+  const out = [];
+  for (let i = 0; i < ts.length; i++) {
+    const t = Number(ts[i].value), v = Number(ps[i].value);
+    if (Number.isFinite(t) && Number.isFinite(v)) out.push([t, v]);
+  }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+
+async function loadCurve() {
+  try {
+    const st = await (await fetch('/api/settings')).json();
+    const spec = st.fanCurve || '';
+    const pts = spec.split(',').map(x => x.split(':').map(Number)).filter(a => a.length === 2 && a[0] && a[1]);
+    renderCurveEditor(pts.length >= 2 ? pts : CURVE_DEFAULT);
+  } catch { renderCurveEditor(CURVE_DEFAULT); }
+}
+
+document.addEventListener('click', async (e) => {
+  if (e.target?.id === 'curveApply') {
+    const pts = readCurveEditor();
+    const r = await (await fetch('/api/fan', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ curve: true, points: pts }),
+    })).json();
+    const hint = $('#curveHint');
+    if (hint) hint.textContent = r.ok ? '已保存并启用' : '保存失败';
+  } else if (e.target?.id === 'curveReset') {
+    renderCurveEditor(CURVE_DEFAULT);
+  }
+});
+
+setTimeout(loadCurve, 1200);
