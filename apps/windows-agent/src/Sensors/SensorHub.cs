@@ -153,6 +153,76 @@ namespace Excalibur.Sensors
         public bool FanManual { get { return _fanManual; } }
         public int FanPercent { get { return _fanPercent; } }
 
+
+        // ---- 风扇曲线模式 -------------------------------------------------
+        static readonly double[,] DefaultCurve = { { 35, 40 }, { 45, 50 }, { 55, 75 }, { 60, 100 } };
+        double[,] _fanCurve = DefaultCurve;
+        bool _fanCurveOn;
+        System.Threading.Thread _fanThread;
+
+        public bool FanCurveOn { get { return _fanCurveOn; } }
+
+        /// <summary>启用/关闭按温度自动调速。</summary>
+        public bool SetFanCurve(bool on)
+        {
+            _fanCurveOn = on;
+            if (on)
+            {
+                StartFanLoop();
+                ApplyFanCurve();
+                Log.Info("fan curve -> on");
+            }
+            else
+            {
+                Log.Info("fan curve -> off");
+                RestoreFanAuto();
+            }
+            return true;
+        }
+
+        void StartFanLoop()
+        {
+            if (_fanThread != null) return;
+            _fanThread = new System.Threading.Thread(() =>
+            {
+                while (true)
+                {
+                    System.Threading.Thread.Sleep(5000);
+                    try { if (_fanCurveOn) ApplyFanCurve(); } catch { }
+                }
+            });
+            _fanThread.IsBackground = true;
+            _fanThread.Start();
+        }
+
+        /// <summary>按当前温度在曲线上插值，落到 30–100%。</summary>
+        public int ApplyFanCurve()
+        {
+            double temp;
+            if (!TryGpuTemp(out temp)) return 0;
+            int pct = CurvePercent(temp);
+            SetFanManual(pct);
+            return pct;
+        }
+
+        int CurvePercent(double t)
+        {
+            var c = _fanCurve;
+            int n = c.GetLength(0);
+            if (t <= c[0, 0]) return (int)c[0, 1];
+            if (t >= c[n - 1, 0]) return (int)c[n - 1, 1];
+            for (int i = 1; i < n; i++)
+            {
+                if (t <= c[i, 0])
+                {
+                    double t0 = c[i - 1, 0], p0 = c[i - 1, 1];
+                    double t1 = c[i, 0], p1 = c[i, 1];
+                    return (int)System.Math.Round(p0 + (p1 - p0) * (t - t0) / (t1 - t0));
+                }
+            }
+            return (int)c[n - 1, 1];
+        }
+
         public bool SetFanProfile(int profile)
         {
             if (profile < 1 || profile > 5) return false;

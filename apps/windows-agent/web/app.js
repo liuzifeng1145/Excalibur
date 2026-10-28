@@ -1601,3 +1601,35 @@ async function checkForUpdates() {
 document.addEventListener('click', (e) => {
   if (e.target && e.target.id === 'checkUpdate') checkForUpdates();
 });
+
+/* 风扇：手动滑板 / 曲线 / 自动 */
+async function fanPost(body) {
+  const r = await (await fetch('/api/fan', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  })).json();
+  const hint = $('#fanPctHint');
+  if (hint) {
+    if (body.percent !== undefined) hint.textContent = r.ok ? `已设为 ${body.percent}%` : (r.error || '设置失败');
+    else if (body.curve !== undefined) hint.textContent = r.curve ? '曲线已启用（按温度自动）' : '曲线已关闭';
+    else if (body.auto) hint.textContent = '已交回固件控制';
+  }
+  return r;
+}
+document.addEventListener('input', (e) => {
+  if (e.target && e.target.id === 'fanRange') {
+    const el = $('#fanPct');
+    if (el) el.textContent = e.target.value + '%';
+  }
+});
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t) return;
+  if (t.id === 'fanApply') {
+    const v = Number($('#fanRange')?.value || 50);
+    fanPost({ percent: v }).catch(() => toast('设置失败', 'warn'));
+  } else if (t.id === 'fanCurve') {
+    fanPost({ curve: true }).catch(() => toast('启用失败', 'warn'));
+  } else if (t.id === 'fanAuto') {
+    fanPost({ auto: true }).catch(() => toast('恢复失败', 'warn'));
+  }
+});

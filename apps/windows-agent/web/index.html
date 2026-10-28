@@ -282,6 +282,16 @@
             <button class="btn" data-settings="save">应用</button>
           </div>
           <div class="row">
+            <div class="row-main"><b>风扇转速</b><small id="fanPctHint">手动 30–100%，或启用自动曲线</small></div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <input type="range" id="fanRange" min="30" max="100" step="5" value="50" style="width:180px">
+              <span id="fanPct" style="min-width:42px;text-align:right;font-variant-numeric:tabular-nums">50%</span>
+              <button class="btn btn-ghost" id="fanApply">应用</button>
+              <button class="btn btn-ghost" id="fanCurve">曲线</button>
+              <button class="btn btn-ghost" id="fanAuto">自动</button>
+            </div>
+          </div>
+          <div class="row">
             <div class="row-main"><b>风扇预设</b><small id="fanHint">通过 MSI Afterburner 预设切换（曲线在 AB 内配置）</small></div>
             <div class="seg" id="fanSeg">
               <button data-fan="1">预设 1</button><button data-fan="2">预设 2</button><button data-fan="3">预设 3</button>

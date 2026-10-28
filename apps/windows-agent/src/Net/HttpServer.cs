@@ -521,6 +521,13 @@ namespace Excalibur.Net
             if (path == "/api/fan" && req.Method == "POST")
             {
                 var fmsg = SafeParse(req.Body);
+                if (fmsg != null && fmsg.ContainsKey("curve"))
+                {
+                    bool on = Json.Bool(fmsg, "curve", false);
+                    _hub.SetFanCurve(on);
+                    WriteJson(stream, 200, Json.O("ok", true, "curve", on));
+                    return;
+                }
                 if (Json.Bool(fmsg, "auto", false))
                 {
                     bool okAuto = _hub.RestoreFanAuto();
