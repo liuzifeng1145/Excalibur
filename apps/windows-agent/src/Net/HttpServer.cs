@@ -452,7 +452,10 @@ namespace Excalibur.Net
                     "serviceRunning", ServiceInstaller.IsRunning(),
                     "httpPort", _cfg.HttpPort,
                     "deviceName", _hub.DeviceName,
-                    "fanProfile", _hub.FanProfile));
+                    "fanProfile", _hub.FanProfile,
+                    "fanPercent", _hub.FanPercent,
+                    "fanManual", _hub.FanManual,
+                    "fanCurve", _cfg.FanCurve));
                 return;
             }
             if (path == "/api/settings" && req.Method == "POST")
