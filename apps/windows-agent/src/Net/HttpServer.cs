@@ -558,8 +558,10 @@ namespace Excalibur.Net
                             }
                         }
                     }
-                    _hub.SetFanCurve(on);
-                    WriteJson(stream, 200, Json.O("ok", true, "curve", on));
+                    bool onOk = _hub.SetFanCurve(on);
+                    WriteJson(stream, onOk ? 200 : 400,
+                        onOk ? Json.O("ok", true, "curve", on)
+                             : Json.O("ok", false, "error", _hub.CurveError ?? "曲线配置无效"));
                     return;
                 }
                 if (Json.Bool(fmsg, "auto", false))
