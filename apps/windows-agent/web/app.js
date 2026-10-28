@@ -1683,3 +1683,25 @@ document.addEventListener('click', async (e) => {
 });
 
 setTimeout(loadCurve, 1200);
+
+/* 概览页风扇卡 */
+document.addEventListener('input', (e) => {
+  if (e.target?.id === 'ovFanRange') {
+    const el = $('#ovFanPct');
+    if (el) el.textContent = e.target.value + '%';
+  }
+});
+document.addEventListener('click', (e) => {
+  const b = e.target?.closest('#ovFanSeg button');
+  if (!b) return;
+  const mode = b.dataset.ovfan;
+  const hint = $('#ovFanHint');
+  if (mode === 'apply') {
+    const v = Number($('#ovFanRange')?.value || 50);
+    fanPost({ percent: v }).then(r => { if (hint) hint.textContent = r.ok ? `已设为 ${v}%` : (r.error || '失败'); });
+  } else if (mode === 'curve') {
+    fanPost({ curve: true }).then(() => { if (hint) hint.textContent = '曲线已启用'; });
+  } else if (mode === 'auto') {
+    fanPost({ auto: true }).then(() => { if (hint) hint.textContent = '已交回固件'; });
+  }
+});

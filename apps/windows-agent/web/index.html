@@ -257,7 +257,28 @@
       </div>
     </section>
 
-    <!-- ============================= settings ============================= -->
+    <div class="card list-card">
+    <header class="card-head"><h3>风扇</h3><em id="ovFanState">—</em></header>
+    <div class="list">
+      <div class="row">
+        <div class="row-main"><b>转速</b><small id="ovFanHint">拖动后点应用；曲线按温度自动</small></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input type="range" id="ovFanRange" min="30" max="100" step="5" value="50" style="width:200px">
+          <span id="ovFanPct" style="min-width:44px;text-align:right;font-variant-numeric:tabular-nums">50%</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-main"><b>模式</b><small>手动 / 曲线 / 自动</small></div>
+        <div class="seg" id="ovFanSeg">
+          <button data-ovfan="apply">应用</button>
+          <button data-ovfan="curve">曲线</button>
+          <button data-ovfan="auto">自动</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= settings ============================= -->
     <section class="view" data-view="settings" hidden>
       <div class="card list-card">
         <header class="card-head"><h3>外观</h3></header>
