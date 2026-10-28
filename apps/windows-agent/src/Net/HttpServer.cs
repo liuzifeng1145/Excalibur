@@ -545,10 +545,16 @@ namespace Excalibur.Net
                                 if (sb.Length > 0) sb.Append(',');
                                 sb.Append(vals[0].ToString("0")).Append(':').Append(vals[1].ToString("0"));
                             }
-                            if (sb.Length > 0 && _hub.LoadCurve(sb.ToString()))
+                            bool okCurve = sb.Length > 0 && _hub.LoadCurve(sb.ToString());
+                            if (okCurve)
                             {
                                 _cfg.FanCurve = _hub.CurveSpec;
                                 _cfg.Save();
+                            }
+                            else
+                            {
+                                WriteJson(stream, 400, Json.O("ok", false, "error", _hub.CurveError ?? "曲线无效"));
+                                return;
                             }
                         }
                     }

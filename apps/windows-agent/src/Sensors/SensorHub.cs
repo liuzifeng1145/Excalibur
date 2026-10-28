@@ -37,6 +37,7 @@ namespace Excalibur.Sensors
         readonly Config _cfg;
         int _fanProfile;
         string _fanError = "";
+        string _curveError = "";
         bool _fanManual;
         int _fanPercent;
         readonly List<ISensorProvider> _providers = new List<ISensorProvider>();
@@ -176,6 +177,7 @@ namespace Excalibur.Sensors
                     double t, v;
                     if (!double.TryParse(kv[0], out t) || !double.TryParse(kv[1], out v)) continue;
                     if (t < 20 || t > 100) continue;
+                    if (v <= 0) { _curveError = "转速不能为 0（最低 30%）"; return false; }
                     if (v < 30) v = 30;
                     if (v > 100) v = 100;
                     pts.Add(new[] { t, v });
@@ -184,7 +186,18 @@ namespace Excalibur.Sensors
                 pts.Sort((a, b) => a[0].CompareTo(b[0]));
                 var arr = new double[pts.Count, 2];
                 for (int i = 0; i < pts.Count; i++) { arr[i, 0] = pts[i][0]; arr[i, 1] = pts[i][1]; }
+                // 冲突检测：温度必须严格递增，转速必须非递减；0 视为非法
+                for (int i = 0; i < arr.GetLength(0); i++)
+                {
+                    if (arr[i, 1] <= 0) { _curveError = "转速不能为 0（最低 30%）"; return false; }
+                    if (i > 0)
+                    {
+                        if (arr[i, 0] <= arr[i - 1, 0]) { _curveError = "温度必须严格递增"; return false; }
+                        if (arr[i, 1] < arr[i - 1, 1]) { _curveError = "转速不能随温度下降（" + arr[i - 1, 0] + "°C→" + arr[i - 1, 1] + "% 之后是 " + arr[i, 0] + "°C→" + arr[i, 1] + "%）"; return false; }
+                    }
+                }
                 _fanCurve = arr;
+                _curveError = "";
                 return true;
             }
             catch { return false; }
@@ -323,6 +336,7 @@ namespace Excalibur.Sensors
 
         public int FanProfile { get { return _fanProfile; } }
         public string FanError { get { return _fanError; } }
+        public string CurveError { get { return _curveError; } }
 
         public SensorHub(Config cfg)
         {
