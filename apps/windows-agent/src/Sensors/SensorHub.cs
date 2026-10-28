@@ -986,7 +986,12 @@ namespace Excalibur.Sensors
             switch (action)
             {
                 case "fan":
-                    return SetFanProfile((int)Json.Num(msg, "profile", 0));
+                    {
+                        if (msg.ContainsKey("curve")) return SetFanCurve(Json.Bool(msg, "curve", false));
+                        if (msg.ContainsKey("percent")) return SetFanManual((int)Json.Num(msg, "percent", 50));
+                        if (Json.Bool(msg, "auto", false)) return RestoreFanAuto();
+                        return SetFanProfile((int)Json.Num(msg, "profile", 0));
+                    }
                 case "media":
                     {
                         string op = Json.Str(msg, "op", "").Trim().ToLowerInvariant();

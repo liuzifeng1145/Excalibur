@@ -25,6 +25,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Slider
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.Text
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.Path
@@ -194,7 +196,7 @@ fun DeviceDetailScreen(vm: AppViewModel, serverId: String) {
                 }
             }
             when (DetailTab.values()[tabIndex]) {
-                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) }, { n -> vm.fanProfile(n) })
+                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) }, { n -> vm.fanPercent(n) }, { on -> vm.fanCurve(on) }, { vm.fanAuto() })
                 DetailTab.SENSORS -> sensorsItems(
                     groups = groupedSensors,
                     values = sensors.values,
@@ -295,6 +297,8 @@ private fun LazyListScope.overviewItems(
     onRing: (RingKind) -> Unit,
     onMedia: (String) -> Unit,
     onFan: (Int) -> Unit,
+    onFanCurve: (Boolean) -> Unit,
+    onFanAuto: () -> Unit,
 ) {
     item(key = "rings") {
         Box(Modifier.padding(horizontal = 16.dp)) {
@@ -347,7 +351,7 @@ private fun LazyListScope.overviewItems(
     }
     item(key = "fan-profile") {
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
-            FanProfileCard(live, onFan = onFan)
+            FanSliderCard(live, onFan = onFan, onCurve = onFanCurve, onAuto = onFanAuto)
         }
     }
     item(key = "sources") {
@@ -1354,12 +1358,13 @@ private fun MediaButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun FanProfileCard(live: Live, onFan: (Int) -> Unit) {
+private fun FanSliderCard(live: Live, onFan: (Int) -> Unit, onCurve: (Boolean) -> Unit, onAuto: () -> Unit) {
     val colors = ExcTheme.colors
+    var pct by remember { mutableStateOf(50f) }
     ExcCard {
         Column {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("风扇预设", style = ExcTheme.type.caption, color = colors.text3)
+                Text("风扇转速", style = ExcTheme.type.caption, color = colors.text3)
                 Spacer(Modifier.weight(1f))
                 Text(
                     buildString {
@@ -1369,27 +1374,38 @@ private fun FanProfileCard(live: Live, onFan: (Int) -> Unit) {
                     style = ExcTheme.type.caption, color = colors.text3,
                 )
             }
-            Spacer(Modifier.height(10.dp))
-            Text(
-                "通过 MSI Afterburner 的预设切换（曲线由你在 AB 里配置）",
-                style = ExcTheme.type.footnote, color = colors.text3,
-            )
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Slider(
+                    value = pct,
+                    onValueChange = { pct = it },
+                    valueRange = 30f..100f,
+                    steps = 13,
+                    modifier = Modifier.weight(1f),
+                )
+                Text("${pct.toInt()}%", style = ExcTheme.type.footnote, color = colors.text)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (n in 1..3) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(colors.fill)
-                            .clickable { onFan(n) }
-                            .padding(vertical = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text("预设 $n", style = ExcTheme.type.body, color = colors.text)
-                    }
-                }
+                FanBtn("应用 ${pct.toInt()}%") { onFan(pct.toInt()) }
+                FanBtn("曲线") { onCurve(true) }
+                FanBtn("自动") { onAuto() }
             }
         }
+    }
+}
+
+@Composable
+private fun RowScope.FanBtn(label: String, onClick: () -> Unit) {
+    val colors = ExcTheme.colors
+    Box(
+        modifier = Modifier
+            .weight(1f)
+            .clip(RoundedCornerShape(10.dp))
+            .background(colors.fill)
+            .clickable { onClick() }
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = ExcTheme.type.footnote, color = colors.text)
     }
 }

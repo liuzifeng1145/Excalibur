@@ -889,4 +889,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun fanProfile(n: Int) {
         client.command("fan") { put("profile", n) }
     }
+
+    fun fanPercent(n: Int) {
+        client.command("fan") { put("percent", n) }
+    }
+
+    fun fanCurve(on: Boolean) {
+        client.command("fan") { put("curve", on) }
+    }
+
+    fun fanAuto() {
+        client.command("fan") { put("auto", true) }
+    }
 }
