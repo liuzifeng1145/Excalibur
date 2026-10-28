@@ -37,6 +37,8 @@ namespace Excalibur.Sensors
         readonly Config _cfg;
         int _fanProfile;
         string _fanError = "";
+        bool _fanManual;
+        int _fanPercent;
         readonly List<ISensorProvider> _providers = new List<ISensorProvider>();
         readonly NativeProvider _native = new NativeProvider();
         readonly History _history = new History();
@@ -98,6 +100,59 @@ namespace Excalibur.Sensors
 
 
         /// <summary>把 MSI Afterburner 切到第 N 个预设（1–5）。不做 NVML 直写，永远留退路。</summary>
+        /// <summary>手动设置 GPU 风扇百分比（30–100），安全下限 30%，温度 ≥83°C 拒绝。</summary>
+        public bool SetFanManual(int percent)
+        {
+            try
+            {
+                if (percent < 30) percent = 30;
+                if (percent > 100) percent = 100;
+                IntPtr h;
+                if (!Nvml.GetHandle(0, out h) || h == IntPtr.Zero) { _fanError = "未找到 GPU"; return false; }
+                double temp;
+                if (TryGpuTemp(out temp) && temp >= 83) { _fanError = "GPU 温度过高，已拒绝手动设置"; RestoreFanAuto(); return false; }
+                int rc = Nvml.SetFanPercent(h, percent);
+                if (rc != 0) { _fanError = "NVML 拒绝写入 (" + rc + ")"; return false; }
+                _fanPercent = percent;
+                _fanManual = true;
+                Log.Info("fan manual -> " + percent + "%");
+                return true;
+            }
+            catch (Exception ex) { _fanError = ex.Message; return false; }
+        }
+
+        /// <summary>交回显卡固件控制。</summary>
+        public bool RestoreFanAuto()
+        {
+            try
+            {
+                IntPtr h;
+                if (!Nvml.GetHandle(0, out h) || h == IntPtr.Zero) return false;
+                Nvml.RestoreFanAuto(h);
+                _fanManual = false;
+                _fanPercent = 0;
+                Log.Info("fan -> auto");
+                return true;
+            }
+            catch { return false; }
+        }
+
+        bool TryGpuTemp(out double temp)
+        {
+            temp = 0;
+            try
+            {
+                IntPtr h;
+                if (!Nvml.GetHandle(0, out h)) return false;
+                temp = Nvml.GetTemperature(h);
+                return !double.IsNaN(temp) && temp > 0;
+            }
+            catch { return false; }
+        }
+
+        public bool FanManual { get { return _fanManual; } }
+        public int FanPercent { get { return _fanPercent; } }
+
         public bool SetFanProfile(int profile)
         {
             if (profile < 1 || profile > 5) return false;

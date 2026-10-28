@@ -521,6 +521,20 @@ namespace Excalibur.Net
             if (path == "/api/fan" && req.Method == "POST")
             {
                 var fmsg = SafeParse(req.Body);
+                if (Json.Bool(fmsg, "auto", false))
+                {
+                    bool okAuto = _hub.RestoreFanAuto();
+                    WriteJson(stream, 200, Json.O("ok", okAuto, "mode", "auto"));
+                    return;
+                }
+                int percent = (int)Json.Num(fmsg, "percent", -1);
+                if (percent >= 0)
+                {
+                    bool okp = _hub.SetFanManual(percent);
+                    WriteJson(stream, okp ? 200 : 400, Json.O("ok", okp, "percent", percent,
+                        "error", okp ? "" : _hub.FanError));
+                    return;
+                }
                 int profile = (int)Json.Num(fmsg, "profile", 0);
                 if (profile < 1 || profile > 5)
                 {
