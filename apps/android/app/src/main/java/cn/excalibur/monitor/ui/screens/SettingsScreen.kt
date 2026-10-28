@@ -21,6 +21,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -412,5 +414,75 @@ private fun ChangelogRow() {
                 }
             },
         )
+    }
+}
+
+@Composable
+private fun UpdateCheckRow() {
+    val colors = ExcTheme.colors
+    val scope = rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<String?>(null) }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("检查更新", style = ExcTheme.type.body, color = colors.text)
+            Text(
+                result ?: "数据源：GitHub Releases",
+                style = ExcTheme.type.caption,
+                color = if (result?.startsWith("发现") == true) colors.ok else colors.text3,
+            )
+        }
+        if (busy) {
+            Text("检查中…", style = ExcTheme.type.caption, color = colors.text3)
+        } else {
+            TextButton(onClick = {
+                busy = true
+                result = null
+                scope.launch {
+                    result = try {
+                        UpdateChecker.check()
+                    } catch (e: Exception) {
+                        "检查失败：${e.message ?: "网络错误"}"
+                    } finally {
+                        busy = false
+                    }
+                }
+            }) { Text("检查") }
+        }
+    }
+}
+
+/** 从 GitHub Releases 读取最新版本并与当前版本比较。 */
+object UpdateChecker {
+    private const val API = "https://api.github.com/repos/dasabi114514/Excalibur/releases/latest"
+    private val client = okhttp3.OkHttpClient()
+
+    suspend fun check(): String = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val req = okhttp3.Request.Builder()
+            .url(API)
+            .header("Accept", "application/vnd.github+json")
+            .build()
+        val body = client.newCall(req).execute().use { resp ->
+            if (resp.code == 404 || resp.code == 403) return@withContext "仓库暂不可访问（可能账号受限）"
+            if (!resp.isSuccessful) return@withContext "检查失败：HTTP ${resp.code}"
+            resp.body?.string() ?: ""
+        }
+        val latest = org.json.JSONObject(body).optString("tag_name").removePrefix("v")
+        val current = cn.excalibur.monitor.BuildConfig.VERSION_NAME
+        if (latest.isBlank()) return@withContext "无法解析版本信息"
+        if (compare(latest, current) > 0) "发现新版本 $latest（当前 $current）" else "已是最新版本 $current"
+    }
+
+    private fun compare(a: String, b: String): Int {
+        val pa = a.split('.', '-'); val pb = b.split('.', '-')
+        for (i in 0 until maxOf(pa.size, pb.size)) {
+            val na = pa.getOrNull(i)?.takeWhile { it.isDigit() }?.toIntOrNull() ?: 0
+            val nb = pb.getOrNull(i)?.takeWhile { it.isDigit() }?.toIntOrNull() ?: 0
+            if (na != nb) return na - nb
+        }
+        return 0
     }
 }
