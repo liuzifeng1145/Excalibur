@@ -1728,6 +1728,11 @@ async function refreshAbStatus() {
       el.textContent = '✅ MSI Afterburner 已安装并运行';
       el.style.color = 'var(--ok)';
     }
+    // AB 在跑且它会接管风扇 → 提示可能覆盖我们的曲线
+    const hint = $('#fanPctHint');
+    if (hint && st.afterburnerRunning) {
+      hint.textContent = '⚠️ 检测到 MSI Afterburner 正在运行：它可能覆盖风扇设置，建议在 AB 里关闭「自动风扇转速控制」或用 AB 曲线';
+    }
   } catch { el.textContent = '状态未知'; }
 }
 setInterval(refreshAbStatus, 15000);
