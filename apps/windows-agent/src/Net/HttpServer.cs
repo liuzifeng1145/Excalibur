@@ -451,7 +451,8 @@ namespace Excalibur.Net
                     "serviceInstalled", ServiceInstaller.IsInstalled(),
                     "serviceRunning", ServiceInstaller.IsRunning(),
                     "httpPort", _cfg.HttpPort,
-                    "deviceName", _hub.DeviceName));
+                    "deviceName", _hub.DeviceName,
+                    "fanProfile", _hub.FanProfile));
                 return;
             }
             if (path == "/api/settings" && req.Method == "POST")
@@ -513,6 +514,22 @@ namespace Excalibur.Net
                 {
                     WriteJson(stream, 500, Json.O("ok", false, "error", ex.Message));
                 }
+                return;
+            }
+
+            // 风扇档位：切换 MSI Afterburner 预设（1–5）
+            if (path == "/api/fan" && req.Method == "POST")
+            {
+                var fmsg = SafeParse(req.Body);
+                int profile = (int)Json.Num(fmsg, "profile", 0);
+                if (profile < 1 || profile > 5)
+                {
+                    WriteJson(stream, 400, Json.O("ok", false, "error", "bad_profile"));
+                    return;
+                }
+                bool ok = _hub.SetFanProfile(profile);
+                WriteJson(stream, ok ? 200 : 500, Json.O("ok", ok, "profile", profile,
+                    "hint", ok ? "已切换" : "未找到 MSI Afterburner 或调用失败"));
                 return;
             }
 

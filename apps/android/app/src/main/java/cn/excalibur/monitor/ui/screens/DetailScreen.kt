@@ -194,7 +194,7 @@ fun DeviceDetailScreen(vm: AppViewModel, serverId: String) {
                 }
             }
             when (DetailTab.values()[tabIndex]) {
-                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) })
+                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) }, { n -> vm.fanProfile(n) })
                 DetailTab.SENSORS -> sensorsItems(
                     groups = groupedSensors,
                     values = sensors.values,
@@ -294,6 +294,7 @@ private fun LazyListScope.overviewItems(
     tempUnit: TempUnit,
     onRing: (RingKind) -> Unit,
     onMedia: (String) -> Unit,
+    onFan: (Int) -> Unit,
 ) {
     item(key = "rings") {
         Box(Modifier.padding(horizontal = 16.dp)) {
@@ -342,6 +343,11 @@ private fun LazyListScope.overviewItems(
     item(key = "fans") {
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
             FansGroup(live)
+        }
+    }
+    item(key = "fan-profile") {
+        Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
+            FanProfileCard(live, onFan = onFan)
         }
     }
     item(key = "sources") {
@@ -1344,5 +1350,46 @@ private fun MediaButton(label: String, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(label, fontSize = 16.sp, color = colors.text)
+    }
+}
+
+@Composable
+private fun FanProfileCard(live: Live, onFan: (Int) -> Unit) {
+    val colors = ExcTheme.colors
+    ExcCard {
+        Column {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("风扇预设", style = ExcTheme.type.caption, color = colors.text3)
+                Spacer(Modifier.weight(1f))
+                Text(
+                    buildString {
+                        live.gpuFanRpm?.let { append("${it.toInt()} RPM") }
+                        live.gpuTemp?.let { if (isNotEmpty()) append(" · "); append("${it.toInt()} °C") }
+                    },
+                    style = ExcTheme.type.caption, color = colors.text3,
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                "通过 MSI Afterburner 的预设切换（曲线由你在 AB 里配置）",
+                style = ExcTheme.type.footnote, color = colors.text3,
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                for (n in 1..3) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(colors.fill)
+                            .clickable { onFan(n) }
+                            .padding(vertical = 10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("预设 $n", style = ExcTheme.type.body, color = colors.text)
+                    }
+                }
+            }
+        }
     }
 }

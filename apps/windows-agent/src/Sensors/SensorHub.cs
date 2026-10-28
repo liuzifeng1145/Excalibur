@@ -35,6 +35,8 @@ namespace Excalibur.Sensors
         public const string AgentVersion = "1.0.0";
 
         readonly Config _cfg;
+        int _fanProfile;
+        string _fanError = "";
         readonly List<ISensorProvider> _providers = new List<ISensorProvider>();
         readonly NativeProvider _native = new NativeProvider();
         readonly History _history = new History();
@@ -93,6 +95,41 @@ namespace Excalibur.Sensors
             }
             catch { return null; }
         }
+
+
+        /// <summary>把 MSI Afterburner 切到第 N 个预设（1–5）。不做 NVML 直写，永远留退路。</summary>
+        public bool SetFanProfile(int profile)
+        {
+            if (profile < 1 || profile > 5) return false;
+            string exe = null;
+            foreach (var c in new[] {
+                @"C:\Program Files (x86)\MSI Afterburner\MSIAfterburner.exe",
+                @"C:\Program Files\MSI Afterburner\MSIAfterburner.exe" })
+            {
+                if (System.IO.File.Exists(c)) { exe = c; break; }
+            }
+            if (exe == null) return false;
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo(exe, "/profile" + profile)
+                {
+                    UseShellExecute = true,
+                };
+                System.Diagnostics.Process.Start(psi);
+                _fanProfile = profile;
+                Log.Info("fan profile -> " + profile + "  (" + exe + ")");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _fanError = ex.Message;
+                Log.Info("fan profile failed: " + ex.Message);
+                return false;
+            }
+        }
+
+        public int FanProfile { get { return _fanProfile; } }
+        public string FanError { get { return _fanError; } }
 
         public SensorHub(Config cfg)
         {
@@ -823,6 +860,8 @@ namespace Excalibur.Sensors
             string action = Json.Str(msg, "action");
             switch (action)
             {
+                case "fan":
+                    return SetFanProfile((int)Json.Num(msg, "profile", 0));
                 case "media":
                     {
                         string op = Json.Str(msg, "op", "").Trim().ToLowerInvariant();

@@ -884,4 +884,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun mediaCommand(op: String) {
         client.command("media") { put("op", op) }
     }
+
+    /** 切换 MSI Afterburner 预设（1–5）。 */
+    fun fanProfile(n: Int) {
+        client.command("fan") { put("profile", n) }
+    }
 }

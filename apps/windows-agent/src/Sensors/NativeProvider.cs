@@ -780,6 +780,8 @@ namespace Excalibur.Sensors
         [DllImport(Dll)] static extern int nvmlDeviceGetClockInfo(IntPtr device, uint type, out uint clock);
         [DllImport(Dll)] static extern int nvmlDeviceGetPowerUsage(IntPtr device, out uint milliwatts);
         [DllImport(Dll)] static extern int nvmlDeviceGetFanSpeed(IntPtr device, out uint percent);
+        [DllImport(Dll)] static extern int nvmlDeviceSetFanSpeed_v2(IntPtr device, uint fan, uint speed);
+        [DllImport(Dll)] static extern int nvmlDeviceSetDefaultFanSpeed_v2(IntPtr device, uint fan);
         [DllImport(Dll)] static extern int nvmlDeviceGetMemoryInfo(IntPtr device, ref MemoryInfo memory);
 
         static readonly object Gate = new object();
