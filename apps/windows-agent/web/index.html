@@ -244,7 +244,6 @@
             <p>在 Android 端选择「局域网直连」，输入下面的地址与 PIN。</p>
             <div class="endpoints" id="pairEndpoints"></div>
             <div class="pair-link-row" style="display:flex;gap:8px;align-items:center;margin-top:10px">
-              <img id="pairQr" alt="配对二维码" style="width:132px;height:132px;border-radius:10px;background:#fff;padding:6px">
               <code id="pairLink" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text-3)">—</code>
               <button class="btn btn-ghost" id="pairCopy">复制配对链接</button>
             </div>
@@ -252,6 +251,22 @@
         </div>
       </div>
       <div class="card relay-card" id="relayCard"></div>
+        <div class="card list-card">
+          <header class="card-head"><h3>扫码配对</h3><em>局域网 / 远程通用</em></header>
+          <div class="list">
+            <div class="row" style="align-items:flex-start;gap:14px">
+              <img id="pairQr" alt="配对二维码" style="width:120px;height:120px;border-radius:10px;background:#fff;padding:6px">
+              <div class="row-main">
+                <b>手机扫这个码</b>
+                <small>一次扫入：局域网地址 + PIN、公网中继 + 设备 ID + 密码。手机端「添加设备 → 扫描配对二维码」。</small>
+                <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                  <code id="pairLink" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--text-3)">—</code>
+                  <button class="btn btn-ghost" id="pairCopy">复制</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       <div class="card note-card">
         <svg><use href="#i-link"/></svg>
         <p>在外查看：把 Excαlibur 中继部署到任意 VPS（apps/relay），在这里填写中继地址并登录 Microsoft 账户；手机端登录同一账户即可看到这台电脑。</p>
@@ -448,7 +463,7 @@
 </div>
 <div class="toast-wrap" id="toasts"></div>
 
-<script src="/app.js?v=202610282316"></script>
+<script src="/app.js?v=202610282323"></script>
 <script src="i18n.js?v=202610282149"></script>
 </body>
 </html>
