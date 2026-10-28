@@ -1421,6 +1421,10 @@ private fun CurveEditorRow(onSave: (List<Int>) -> Unit) {
     val pcts = remember { mutableStateListOf(40, 55, 75, 100) }
     Column {
         Text("曲线（温度 → 转速）", style = ExcTheme.type.caption, color = colors.text3)
+        Text(
+            "转速需随温度递增且不低于 30%；非法曲线会被 PC 端拒绝",
+            style = ExcTheme.type.caption, color = colors.text3,
+        )
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             temps.forEachIndexed { i, t ->
