@@ -1221,6 +1221,26 @@ function bindEvents() {
       return;
     }
 
+    const fanBtn = e.target.closest('#fanSeg button');
+    if (fanBtn) {
+      const n = Number(fanBtn.dataset.fan);
+      try {
+        const r = await (await fetch('/api/fan', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ profile: n }),
+        })).json();
+        if (r.ok) {
+          $$('#fanSeg button').forEach(b => b.classList.toggle('is-active', Number(b.dataset.fan) === n));
+          const hint = $('#fanHint');
+          if (hint) hint.textContent = `已切换到预设 ${n}`;
+          toast(`风扇预设 ${n}`);
+        } else {
+          toast(r.hint || '切换失败', 'warn');
+        }
+      } catch { toast('切换失败', 'warn'); }
+      return;
+    }
+
     const srcBtn = e.target.closest('#sourceSeg button');
     if (srcBtn) { await saveSettings({ sourcePreference: srcBtn.dataset.src }); return; }
 
