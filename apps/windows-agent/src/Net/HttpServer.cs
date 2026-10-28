@@ -456,6 +456,10 @@ namespace Excalibur.Net
                     "fanPercent", _hub.FanPercent,
                     "fanManual", _hub.FanManual,
                     "fanCurve", _cfg.FanCurve,
+                    "relayUrl", _cfg.RelayUrl,
+                    "relayPublic", ReadRelayPublic(),
+                    "remoteDeviceCode", _cfg.RemoteDeviceCode,
+                    "remoteAccessPin", _cfg.RemoteAccessPin,
                     "afterburnerInstalled", AfterburnerPath() != null,
                     "afterburnerRunning", System.Diagnostics.Process.GetProcessesByName("MSIAfterburner").Length > 0));
                 return;
@@ -809,6 +813,25 @@ namespace Excalibur.Net
                     if (System.IO.File.Exists(c)) return c;
                 }
                 return null;
+            }
+
+            static string ReadRelayPublic()
+            {
+                try
+                {
+                    string dir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "runtime");
+                    foreach (var d in new[] { dir, AppDomain.CurrentDomain.BaseDirectory })
+                    {
+                        var f = System.IO.Path.Combine(d, "relay-public.txt");
+                        if (System.IO.File.Exists(f))
+                        {
+                            string v = System.IO.File.ReadAllText(f).Trim();
+                            if (v.StartsWith("http")) return v;
+                        }
+                    }
+                }
+                catch { }
+                return "";
             }
 
         static Dictionary<string, object> SafeParse(string body)

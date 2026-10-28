@@ -98,6 +98,12 @@ fun AddDeviceScreen(vm: AppViewModel) {
                     port = hp.substringAfter(':', "8900")
                 }
                 if (!p.isNullOrBlank()) pin = p.filter(Char::isDigit).take(4)
+                val r = uri.getQueryParameter("r")
+                val dev = uri.getQueryParameter("d")
+                val k = uri.getQueryParameter("k")
+                if (!r.isNullOrBlank()) relayDraft = r
+                if (!dev.isNullOrBlank()) remoteIdDraft = dev
+                if (!k.isNullOrBlank()) remotePinDraft = k
             } catch (e: Exception) { }
         }
     }

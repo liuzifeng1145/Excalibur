@@ -696,7 +696,15 @@ async function loadPairing() {
     $('#pairPin').textContent = data.pin || '••••';
     // 配对链接：手机端「粘贴配对信息」直接用（后续二维码也编码这段）
     try {
-      const link = `excalibur://pair?u=${encodeURIComponent(location.origin)}&p=${encodeURIComponent(data.pin || '')}`;
+      let link = `excalibur://pair?u=${encodeURIComponent(location.origin)}&p=${encodeURIComponent(data.pin || '')}`;
+      try {
+        const cfg = await (await fetch('/api/settings')).json();
+        const relayBase = cfg.relayPublic || cfg.relayUrl;
+        if (relayBase && cfg.remoteDeviceCode) {
+          link += `&r=${encodeURIComponent(relayBase)}&d=${encodeURIComponent(cfg.remoteDeviceCode)}`;
+          if (cfg.remoteAccessPin) link += `&k=${encodeURIComponent(cfg.remoteAccessPin)}`;
+        }
+      } catch { }
       const img = $('#pairQr');
       if (img) {
         img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=0&data=' + encodeURIComponent(link);
