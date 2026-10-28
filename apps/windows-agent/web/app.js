@@ -697,6 +697,10 @@ async function loadPairing() {
     // 配对链接：手机端「粘贴配对信息」直接用（后续二维码也编码这段）
     try {
       const link = `excalibur://pair?u=${encodeURIComponent(location.origin)}&p=${encodeURIComponent(data.pin || '')}`;
+      const img = $('#pairQr');
+      if (img) {
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=0&data=' + encodeURIComponent(link);
+      }
       const el = $('#pairLink');
       if (el) {
         el.textContent = link;
