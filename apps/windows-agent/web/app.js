@@ -1640,15 +1640,14 @@ const CURVE_DEFAULT = [[30,30],[35,40],[40,45],[45,55],[50,65],[55,75],[60,90],[
 function renderCurveEditor(points) {
   const box = $('#curveEditor');
   if (!box) return;
-  box.innerHTML = points.map((p, i) => `
-    <div style="display:flex;flex-direction:column;gap:3px">
-      <input class="curve-t" data-i="${i}" type="number" min="20" max="100" value="${p[0]}"
-             title="温度 °C" placeholder="温度"
-             style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text);font-size:12px">
-      <input class="curve-p" data-i="${i}" type="number" min="30" max="100" step="5" value="${p[1]}"
-             title="转速 %" placeholder="转速%"
-             style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text-3);font-size:12px">
-    </div>`).join('');
+  const cell = 'width:100%;background:var(--fill);border:0;border-radius:6px;padding:5px 6px;color:var(--text);font-size:13px;text-align:center';
+  const dim = 'width:100%;background:var(--fill);border:0;border-radius:6px;padding:5px 6px;color:var(--text-3);font-size:13px;text-align:center';
+  const label = 'color:var(--text-3);font-size:12px;text-align:right;padding-right:4px;white-space:nowrap';
+  let html = `<span style="${label}">温度 °C</span>`;
+  points.forEach((p, i) => { html += `<input class="curve-t" data-i="${i}" type="number" min="20" max="100" value="${p[0]}" title="温度 °C" placeholder="温度" style="${cell}">`; });
+  html += `<span style="${label}">转速 %</span>`;
+  points.forEach((p, i) => { html += `<input class="curve-p" data-i="${i}" type="number" min="30" max="100" step="5" value="${p[1]}" title="转速 %" placeholder="转速" style="${dim}">`; });
+  box.innerHTML = html;
 }
 
 function readCurveEditor() {
