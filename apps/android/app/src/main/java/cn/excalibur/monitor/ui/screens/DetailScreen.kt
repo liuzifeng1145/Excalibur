@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.Path
@@ -196,7 +197,7 @@ fun DeviceDetailScreen(vm: AppViewModel, serverId: String) {
                 }
             }
             when (DetailTab.values()[tabIndex]) {
-                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) }, { n -> vm.fanPercent(n) }, { on -> vm.fanCurve(on) }, { vm.fanAuto() })
+                DetailTab.OVERVIEW -> overviewItems(live, sensors, snapshot, tempUnit, { ringSheet = it }, { op -> vm.mediaCommand(op) }, { n -> vm.fanPercent(n) }, { on -> vm.fanCurve(on) }, { vm.fanAuto() }, { pts -> vm.fanPoints(listOf(35,45,55,65), pts) })
                 DetailTab.SENSORS -> sensorsItems(
                     groups = groupedSensors,
                     values = sensors.values,
@@ -299,6 +300,7 @@ private fun LazyListScope.overviewItems(
     onFan: (Int) -> Unit,
     onFanCurve: (Boolean) -> Unit,
     onFanAuto: () -> Unit,
+    onCurvePoints: (List<Int>) -> Unit,
 ) {
     item(key = "rings") {
         Box(Modifier.padding(horizontal = 16.dp)) {
@@ -351,7 +353,7 @@ private fun LazyListScope.overviewItems(
     }
     item(key = "fan-profile") {
         Box(Modifier.padding(horizontal = 16.dp).padding(top = 20.dp)) {
-            FanSliderCard(live, onFan = onFan, onCurve = onFanCurve, onAuto = onFanAuto)
+            FanSliderCard(live, onFan = onFan, onCurve = onFanCurve, onAuto = onFanAuto, onCurvePoints = onCurvePoints)
         }
     }
     item(key = "sources") {
@@ -1358,7 +1360,7 @@ private fun MediaButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun FanSliderCard(live: Live, onFan: (Int) -> Unit, onCurve: (Boolean) -> Unit, onAuto: () -> Unit) {
+private fun FanSliderCard(live: Live, onFan: (Int) -> Unit, onCurve: (Boolean) -> Unit, onAuto: () -> Unit, onCurvePoints: (List<Int>) -> Unit) {
     val colors = ExcTheme.colors
     var pct by remember { mutableStateOf(50f) }
     ExcCard {
@@ -1390,6 +1392,8 @@ private fun FanSliderCard(live: Live, onFan: (Int) -> Unit, onCurve: (Boolean) -
                 FanBtn("曲线") { onCurve(true) }
                 FanBtn("自动") { onAuto() }
             }
+            Spacer(Modifier.height(10.dp))
+            CurveEditorRow(onSave = onCurvePoints)
         }
     }
 }
@@ -1407,5 +1411,29 @@ private fun RowScope.FanBtn(label: String, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Text(label, style = ExcTheme.type.footnote, color = colors.text)
+    }
+}
+
+@Composable
+private fun CurveEditorRow(onSave: (List<Int>) -> Unit) {
+    val colors = ExcTheme.colors
+    val temps = listOf(35, 45, 55, 65)
+    val pcts = remember { mutableStateListOf(40, 55, 75, 100) }
+    Column {
+        Text("曲线（温度 → 转速）", style = ExcTheme.type.caption, color = colors.text3)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            temps.forEachIndexed { i, t ->
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("${t}°C", style = ExcTheme.type.caption, color = colors.text3)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(onClick = { if (pcts[i] > 30) pcts[i] -= 5 }) { Text("−") }
+                        Text("${pcts[i]}%", style = ExcTheme.type.footnote, color = colors.text)
+                        TextButton(onClick = { if (pcts[i] < 100) pcts[i] += 5 }) { Text("+") }
+                    }
+                }
+            }
+        }
+        Row { FanBtn("保存曲线并启用") { onSave(pcts.toList()) } }
     }
 }

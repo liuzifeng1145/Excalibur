@@ -901,4 +901,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun fanAuto() {
         client.command("fan") { put("auto", true) }
     }
+
+    /** 上传 8 点曲线：temps 与 percents 等长。 */
+    fun fanPoints(temps: List<Int>, percents: List<Int>) {
+        client.command("fan") {
+            val arr = org.json.JSONArray()
+            for (i in temps.indices) {
+                if (i >= percents.size) break
+                arr.put(org.json.JSONArray().put(temps[i]).put(percents[i]))
+            }
+            put("points", arr)
+        }
+    }
 }

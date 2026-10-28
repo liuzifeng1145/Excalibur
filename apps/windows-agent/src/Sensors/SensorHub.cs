@@ -209,6 +209,28 @@ namespace Excalibur.Sensors
         public bool FanCurveOn { get { return _fanCurveOn; } }
 
         /// <summary>启用/关闭按温度自动调速。</summary>
+
+        /// <summary>把 [[t,v],...] 解析成 "t:v,..."。</summary>
+        public string ParsePoints(System.Collections.IEnumerable points)
+        {
+            var sb = new System.Text.StringBuilder();
+            try
+            {
+                foreach (var item in points)
+                {
+                    var arr = item as System.Collections.IEnumerable;
+                    if (arr == null) continue;
+                    var vals = new System.Collections.Generic.List<double>();
+                    foreach (var v in arr) { double d; if (double.TryParse(v.ToString(), out d)) vals.Add(d); }
+                    if (vals.Count < 2) continue;
+                    if (sb.Length > 0) sb.Append(',');
+                    sb.Append(vals[0].ToString("0")).Append(':').Append(vals[1].ToString("0"));
+                }
+            }
+            catch { }
+            return sb.ToString();
+        }
+
         public bool SetFanCurve(bool on)
         {
             _fanCurveOn = on;
@@ -1034,7 +1056,17 @@ namespace Excalibur.Sensors
             {
                 case "fan":
                     {
-                        if (msg.ContainsKey("curve")) return SetFanCurve(Json.Bool(msg, "curve", false));
+                        if (msg.ContainsKey("points"))
+        {
+            object raw;
+            if (msg.TryGetValue("points", out raw) && raw is System.Collections.IEnumerable)
+            {
+                string spec = ParsePoints((System.Collections.IEnumerable)raw);
+                if (LoadCurve(spec)) { _cfg.FanCurve = CurveSpec; _cfg.Save(); }
+            }
+            return SetFanCurve(true);
+        }
+        if (msg.ContainsKey("curve")) return SetFanCurve(Json.Bool(msg, "curve", false));
                         if (msg.ContainsKey("percent")) return SetFanManual((int)Json.Num(msg, "percent", 50));
                         if (Json.Bool(msg, "auto", false)) return RestoreFanAuto();
                         return SetFanProfile((int)Json.Num(msg, "profile", 0));
