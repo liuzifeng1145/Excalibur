@@ -83,6 +83,9 @@ fun AddDeviceScreen(vm: AppViewModel) {
     var host by rememberSaveable { mutableStateOf("") }
     var port by rememberSaveable { mutableStateOf("8899") }
     var pin by rememberSaveable { mutableStateOf("") }
+    var relayDraft by rememberSaveable { mutableStateOf(relay) }
+    var remoteIdDraft by rememberSaveable { mutableStateOf("") }
+    var remotePinDraft by rememberSaveable { mutableStateOf("") }
 
     // 扫码配对：内容形如 excalibur://pair?u=http://192.168.1.5:8900&p=0208
     val scanLauncher = rememberLauncherForActivityResult(ScanContract()) { result ->
@@ -116,11 +119,8 @@ fun AddDeviceScreen(vm: AppViewModel) {
             setOrientationLocked(false)
         })
     }
-    var relayDraft by rememberSaveable { mutableStateOf(relay) }
     var demoName by rememberSaveable { mutableStateOf("") }
     var pairDraft by rememberSaveable { mutableStateOf("") }
-    var remoteIdDraft by rememberSaveable { mutableStateOf("") }
-    var remotePinDraft by rememberSaveable { mutableStateOf("") }
     var localName by rememberSaveable { mutableStateOf("") }
     var localPass by rememberSaveable { mutableStateOf("") }
 
