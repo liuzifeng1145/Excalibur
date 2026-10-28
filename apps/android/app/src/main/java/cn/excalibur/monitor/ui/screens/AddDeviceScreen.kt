@@ -144,6 +144,12 @@ fun AddDeviceScreen(vm: AppViewModel) {
         ) {
             item(key = "title") { LargeTitle(stringResource(R.string.add_title)) }
 
+            item(key = "scan") {
+                OutlinedButton(onClick = { startScan() }, modifier = Modifier.fillMaxWidth()) {
+                    Text("扫描配对二维码（局域网 / 远程通用）")
+                }
+            }
+
             item(key = "lan") {
                 ExcCard {
                     CardIntro(
@@ -174,9 +180,6 @@ fun AddDeviceScreen(vm: AppViewModel) {
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    OutlinedButton(onClick = { startScan() }, modifier = Modifier.fillMaxWidth()) {
-        Text("扫描配对二维码")
-    }
     FieldLabel(stringResource(R.string.field_pin))
                     ExcTextField(
                         value = pin,
