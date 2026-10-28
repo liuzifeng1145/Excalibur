@@ -23,7 +23,7 @@ namespace Excalibur.Core
     public sealed class Config
     {
         public string DeviceName = "";
-        public int HttpPort = 8899;
+        public int HttpPort = 8900;
         public string RelayUrl = "";
         public string RelayDeviceId = "";
         public string RelayDeviceToken = "";
@@ -150,7 +150,7 @@ namespace Excalibur.Core
             }
             if (cfg.SampleMs < 200) cfg.SampleMs = 200;
             if (cfg.SampleMs > 10000) cfg.SampleMs = 10000;
-            if (cfg.HttpPort < 1024 || cfg.HttpPort > 65535) cfg.HttpPort = 8899;
+            if (cfg.HttpPort < 1024 || cfg.HttpPort > 65535) cfg.HttpPort = 8900;
             return cfg;
         }
 
