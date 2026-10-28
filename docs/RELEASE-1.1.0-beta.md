@@ -1,7 +1,7 @@
 # Excαlibur 1.1.0-beta
 
 发布日期：2026-10-28
-状态：**beta**（风扇调节与桌面小组件延后至 1.2）
+状态：**正式版**（桌面小组件延后至 1.2）
 
 ## 下载
 
@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | `Excalibur-Setup-1.0.0.exe` | 77.8 MB | Windows 安装包（需管理员，内置中继与隧道） |
 | `Excalibur-Portable-Windows-x64.zip` | 77.7 MB | 便携版，解压即用 |
-| `Excalibur-android-1.1.0-beta-release.apk` | 22.4 MB | Android 端（release 签名） |
+| `Excalibur-android-1.1.0-release.apk` | 22.4 MB | Android 端（release 签名） |
 
 ## 本版新增
 
@@ -43,3 +43,16 @@
 ## 许可证
 
 MIT
+
+## 1.1.0 正式版新增（相对 beta）
+
+- **扫码配对**：二维码内含 局域网地址 + PIN + 公网中继 + 设备 ID + 密码，扫一次两种连接都填好
+- **风扇控制**：NVML 直写（30–100%）、8 点曲线引擎、曲线非法自动禁用
+- **曲线冲突检测**：0 值、温度非递增、转速递减均拒绝并返回原因
+- **Afterburner 状态**：显示安装/运行状态，预设切换前二次确认
+- 手机端 4 点曲线编辑（35/45/55/65°C）
+
+## 前置条件（风扇）
+
+- MSI Afterburner 里必须**取消勾选「User use firmware control mode」**，否则显卡忽略软件调速
+- AB 与内置曲线不要同时启用，否则会互相覆盖
