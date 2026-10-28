@@ -246,6 +246,11 @@ namespace Excalibur.Sensors
 
         public bool SetFanCurve(bool on)
         {
+            if (on && !string.IsNullOrEmpty(_curveError))
+            {
+                Log.Info("refuse curve: " + _curveError);
+                return false;
+            }
             _fanCurveOn = on;
             if (on)
             {
@@ -341,7 +346,13 @@ namespace Excalibur.Sensors
         public SensorHub(Config cfg)
         {
             _cfg = cfg;
-            LoadCurve(cfg.FanCurve);
+            bool curveOk = LoadCurve(cfg.FanCurve);
+            if (!curveOk)
+            {
+                // 存盘的曲线非法 → 默认禁用曲线，交回固件控制
+                _fanCurveOn = false;
+                Log.Info("stored fan curve invalid -> disabled: " + _curveError);
+            }
             _deviceId = ComputeDeviceId();
             _deviceName = string.IsNullOrWhiteSpace(cfg.DeviceName) ? DefaultName() : cfg.DeviceName;
             var aida = new Aida64Provider();
