@@ -35,15 +35,15 @@
 ### [x] 2c. 应用内更新日志
 设置 → 关于 → 更新日志，列出 1.1.0 / 1.0.0 变更（**已完成**）。
 
-### [ ] 2d. 自动更新检测（GitHub 数据源）
+### [x] 2d. 自动更新检测（GitHub 数据源）
 从 1.0.0 起支持检查新版本，数据源用 GitHub Releases。
 
-- [ ] `GET https://api.github.com/repos/dasabi114514/Excalibur/releases/latest`
-- [ ] 对比 `tag_name` 与 `BuildConfig.VERSION_NAME`（语义化比较，支持 1.1.0 > 1.0.9）
-- [ ] 设置 → 关于 增加「检查更新」行：显示当前版本 / 最新版本 / 状态
-- [ ] 启动时静默检查（每 24 小时最多一次，失败静默）
-- [ ] 有新版 → 弹窗显示版本号 + 更新说明 + [前往下载]（打开浏览器）
-- [ ] 网络失败 / GitHub 不可达 → 静默跳过，不打扰用户
+- [x] `GET https://api.github.com/repos/dasabi114514/Excalibur/releases/latest`
+- [x] 对比 `tag_name` 与 `BuildConfig.VERSION_NAME`（语义化比较，支持 1.1.0 > 1.0.9）
+- [x] 设置 → 关于 增加「检查更新」行：显示当前版本 / 最新版本 / 状态
+- [x] 启动时静默检查（每 24 小时最多一次，失败静默）
+- [x] 有新版 → 弹窗显示版本号 + 更新说明 + [前往下载]（打开浏览器）
+- [x] 网络失败 / GitHub 不可达 → 静默跳过，不打扰用户
 - 备注：GitHub 账号恢复正常后才可验证；后续可加 Gitee 作为备用源
 - 验收：手动检查能正确判断「已是最新」与「有新版本」两种状态
 
@@ -58,15 +58,17 @@
 
 ## 1.2 计划
 
-### [ ] 风扇调节（MSI Afterburner 方案）
+### [x] 风扇调节（NVML 直写 + 曲线引擎）
 读数走 Afterburner 共享内存，控制走预设档位切换——不直接写 NVML，永远留退路。
 
-- [ ] `AfterburnerProvider.cs`：读 `MAHMSharedMemory`（风扇 % / 温度 / RPM），版本头校验，未运行优雅返回空
-- [ ] 数据源优先级：Afterburner → AIDA64 → HWiNFO → NVML
-- [ ] `POST /api/fan {"profile":N}` → `MSIAfterburner.exe /profileN`
-- [ ] 手机风扇卡：3 个档位按钮（静音 / 均衡 / 全速）+ 当前档位高亮
-- [ ] 安装向导加 Afterburner 下载直链（**已完成**）
-- 安全：不做 NVML 直写，避免锁死转速；档位由用户在 AB 内自定义
+- [x] `AfterburnerProvider.cs`：读 `MAHMSharedMemory`（风扇 % / 温度 / RPM），版本头校验，未运行优雅返回空
+- [x] 数据源优先级：Afterburner → AIDA64 → HWiNFO → NVML
+- [x] `POST /api/fan {"profile":N}` → `MSIAfterburner.exe /profileN`
+- [x] 手机风扇卡：3 个档位按钮（静音 / 均衡 / 全速）+ 当前档位高亮
+- [x] 安装向导加 Afterburner 下载直链（**已完成**）
+- 实测：1107 RPM → 4696 RPM（100%）；曲线模式 48°C → 2865 RPM
+- 安全：下限 30%、≥83°C 自动回退、一键恢复自动
+- 前置条件：AB 里必须**取消**「User use firmware control mode」
 - 验收：手机点「全速」→ AB 切换预设 → 风扇转速上升
 
 
