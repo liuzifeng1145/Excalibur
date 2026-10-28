@@ -1643,8 +1643,10 @@ function renderCurveEditor(points) {
   box.innerHTML = points.map((p, i) => `
     <div style="display:flex;flex-direction:column;gap:3px">
       <input class="curve-t" data-i="${i}" type="number" min="20" max="100" value="${p[0]}"
+             title="温度 °C" placeholder="温度"
              style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text);font-size:12px">
       <input class="curve-p" data-i="${i}" type="number" min="30" max="100" step="5" value="${p[1]}"
+             title="转速 %" placeholder="转速%"
              style="width:100%;background:var(--fill);border:0;border-radius:6px;padding:4px 6px;color:var(--text-3);font-size:12px">
     </div>`).join('');
 }
