@@ -455,7 +455,9 @@ namespace Excalibur.Net
                     "fanProfile", _hub.FanProfile,
                     "fanPercent", _hub.FanPercent,
                     "fanManual", _hub.FanManual,
-                    "fanCurve", _cfg.FanCurve));
+                    "fanCurve", _cfg.FanCurve,
+                    "afterburnerInstalled", AfterburnerPath() != null,
+                    "afterburnerRunning", System.Diagnostics.Process.GetProcessesByName("MSIAfterburner").Length > 0));
                 return;
             }
             if (path == "/api/settings" && req.Method == "POST")
@@ -789,6 +791,17 @@ namespace Excalibur.Net
             }
             ServeFile(stream, file, ContentType(file));
         }
+
+            static string AfterburnerPath()
+            {
+                foreach (var c in new[] {
+                    @"C:\Program Files (x86)\MSI Afterburner\MSIAfterburner.exe",
+                    @"C:\Program Files\MSI Afterburner\MSIAfterburner.exe" })
+                {
+                    if (System.IO.File.Exists(c)) return c;
+                }
+                return null;
+            }
 
         static Dictionary<string, object> SafeParse(string body)
         {

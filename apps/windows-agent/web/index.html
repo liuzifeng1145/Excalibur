@@ -311,9 +311,12 @@
             </div>
           </div>
           <div class="row">
-            <div class="row-main"><b>风扇预设</b><small id="fanHint">通过 MSI Afterburner 预设切换（曲线在 AB 内配置）</small></div>
-            <div class="seg" id="fanSeg">
+            <div class="row-main"><b>风扇预设</b><small id="fanHint">⚠️ 预设会同时改变超频 / 电压 / 风扇设置，切换前请确认档位用途</small></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <small id="abStatus" style="color:var(--text-3)">检测 MSI Afterburner…</small>
+              <div class="seg" id="fanSeg">
               <button data-fan="1">预设 1</button><button data-fan="2">预设 2</button><button data-fan="3">预设 3</button>
+              </div>
             </div>
           </div>
           <div class="row">
@@ -445,7 +448,7 @@
 </div>
 <div class="toast-wrap" id="toasts"></div>
 
-<script src="/app.js?v=202610282155"></script>
+<script src="/app.js?v=202610282211"></script>
 <script src="i18n.js?v=202610282149"></script>
 </body>
 </html>

@@ -1228,6 +1228,7 @@ function bindEvents() {
     const fanBtn = e.target.closest('#fanSeg button');
     if (fanBtn) {
       const n = Number(fanBtn.dataset.fan);
+      if (!confirm(`即将切换 Afterburner 预设 ${n}\n\n该预设可能同时修改核心/显存频率、电压与风扇转速，确定继续？`)) return;
       try {
         const r = await (await fetch('/api/fan', {
           method: 'POST', headers: { 'content-type': 'application/json' },
@@ -1710,3 +1711,24 @@ document.addEventListener('click', (e) => {
     fanPost({ auto: true }).then(() => { if (hint) hint.textContent = '已交回固件'; });
   }
 });
+
+/* Afterburner 安装/运行状态 */
+async function refreshAbStatus() {
+  const el = $('#abStatus');
+  if (!el) return;
+  try {
+    const st = await (await fetch('/api/settings')).json();
+    if (!st.afterburnerInstalled) {
+      el.textContent = '❌ 未安装 MSI Afterburner（预设切换不可用）';
+      el.style.color = 'var(--warn)';
+    } else if (!st.afterburnerRunning) {
+      el.textContent = '⚠️ 已安装但未运行（切换时会自动拉起）';
+      el.style.color = 'var(--warn)';
+    } else {
+      el.textContent = '✅ MSI Afterburner 已安装并运行';
+      el.style.color = 'var(--ok)';
+    }
+  } catch { el.textContent = '状态未知'; }
+}
+setInterval(refreshAbStatus, 15000);
+setTimeout(refreshAbStatus, 1500);
