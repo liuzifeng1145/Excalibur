@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +34,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.activity.compose.rememberLauncherForActivityResult
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -79,6 +83,33 @@ fun AddDeviceScreen(vm: AppViewModel) {
     var host by rememberSaveable { mutableStateOf("") }
     var port by rememberSaveable { mutableStateOf("8899") }
     var pin by rememberSaveable { mutableStateOf("") }
+
+    // 扫码配对：内容形如 excalibur://pair?u=http://192.168.1.5:8900&p=0208
+    val scanLauncher = rememberLauncherForActivityResult(ScanContract()) { result ->
+        val raw = result.contents
+        if (!raw.isNullOrBlank()) {
+            try {
+                val uri = android.net.Uri.parse(raw)
+                val u = uri.getQueryParameter("u")
+                val p = uri.getQueryParameter("p")
+                if (!u.isNullOrBlank()) {
+                    val hp = u.removePrefix("http://").removePrefix("https://").trimEnd('/')
+                    host = hp.substringBefore(':')
+                    port = hp.substringAfter(':', "8900")
+                }
+                if (!p.isNullOrBlank()) pin = p.filter(Char::isDigit).take(4)
+            } catch (e: Exception) { }
+        }
+    }
+
+    fun startScan() {
+        scanLauncher.launch(ScanOptions().apply {
+            setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+            setPrompt("扫描 PC 控制台上的配对二维码")
+            setBeepEnabled(false)
+            setOrientationLocked(false)
+        })
+    }
     var relayDraft by rememberSaveable { mutableStateOf(relay) }
     var demoName by rememberSaveable { mutableStateOf("") }
     var pairDraft by rememberSaveable { mutableStateOf("") }
@@ -137,7 +168,10 @@ fun AddDeviceScreen(vm: AppViewModel) {
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    FieldLabel(stringResource(R.string.field_pin))
+                    OutlinedButton(onClick = { startScan() }, modifier = Modifier.fillMaxWidth()) {
+        Text("扫描配对二维码")
+    }
+    FieldLabel(stringResource(R.string.field_pin))
                     ExcTextField(
                         value = pin,
                         onValueChange = { pin = it.filter(Char::isDigit).take(4) },
