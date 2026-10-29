@@ -88,6 +88,23 @@ namespace Excalibur.Setup
             }
         }
 
+
+        /// <summary>任何未处理异常（含后台线程）都写日志 + 弹窗，避免"点了安装直接消失"。</summary>
+        static void InstallCrashGuard()
+        {
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+            {
+                var ex = e.ExceptionObject as Exception;
+                EarlyLog("FATAL(unhandled): " + (ex == null ? "(null)" : ex.ToString()));
+                try
+                {
+                    MessageBox.Show("安装过程中出现错误，已记录到日志：\n%TEMP%\\excalibur-setup.log\n\n"
+                        + (ex == null ? "" : ex.Message), Program.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                catch { }
+            };
+        }
+
         static void EarlyLog(string message)
         {
             if (!DebugLogging) return;
@@ -102,6 +119,7 @@ namespace Excalibur.Setup
         [STAThread]
         static int Main(string[] args)
         {
+            InstallCrashGuard();
             EarlyLog("main start, base=" + AppDomain.CurrentDomain.BaseDirectory);
             try
             {
