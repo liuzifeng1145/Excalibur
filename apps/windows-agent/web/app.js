@@ -1576,6 +1576,24 @@ async function checkForUpdates() {
   if (btn) { btn.disabled = true; btn.textContent = '检查中…'; }
   try {
     const cur = (await (await fetch('/api/ping')).json()).agentVersion || '0.0.0';
+    // 优先读本地 version.json（发版时随包更新），失败再回退 GitHub
+    let local = null;
+    try {
+      const r0 = await fetch('/version.json', { cache: 'no-store' });
+      if (r0.ok) local = await r0.json();
+    } catch { }
+    if (local && local.version) {
+      const latest = String(local.version).replace(/^v/, '');
+      if (cmp(latest, cur) > 0) {
+        hint.textContent = `发现新版本 ${latest}（当前 ${cur}）`;
+        if (confirm(`发现新版本 ${latest}\n当前 ${cur}\n${local.notes || ''}\n\n是否打开下载页？（密码 ${local.password || '-'}）`)) {
+          window.open(local.url, '_blank');
+        }
+      } else {
+        hint.textContent = `已是最新版本 ${cur}`;
+      }
+      return;
+    }
     const res = await fetch('https://api.github.com/repos/dasabi114514/Excalibur/releases/latest', {
       headers: { accept: 'application/vnd.github+json' },
     });
