@@ -829,6 +829,21 @@ namespace Excalibur.Setup
             {
                 if (_busy) e.Cancel = true;
             };
+            // 按实际客户区摆放按钮：无论 DPI 缩放多少，都贴着右下角
+            void LayoutButtons()
+            {
+                int pad = 20;
+                _cancel.Location = new Point(
+                    Math.Max(pad, ClientSize.Width - pad - _cancel.Width),
+                    Math.Max(pad, ClientSize.Height - pad - _cancel.Height));
+                _install.Location = new Point(
+                    Math.Max(pad, _cancel.Left - 12 - _install.Width),
+                    _cancel.Top);
+            }
+            Load += (s3, e3) => LayoutButtons();
+            Resize += (s3, e3) => LayoutButtons();
+            LayoutButtons();
+
             AcceptButton = _install;
             CancelButton = _cancel;
             Load += (s, e) => { ApplyDarkTitleBar(); ApplyRoundedCorners(); };
