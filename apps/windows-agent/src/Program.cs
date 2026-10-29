@@ -51,6 +51,38 @@ namespace Excalibur
 
         const int SwHide = 0;
 
+
+        /// <summary>把未处理异常写进 %LOCALAPPDATA%\Excαlibur\crash.log，便于用户回传。</summary>
+        static void InstallCrashHandlers()
+        {
+            AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+            {
+                WriteCrash("AppDomain", e.ExceptionObject as Exception);
+            };
+            Application.ThreadException += (s, e) => WriteCrash("UI", e.Exception);
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+        }
+
+        static void WriteCrash(string source, Exception ex)
+        {
+            try
+            {
+                var dir = System.IO.Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Excαlibur");
+                System.IO.Directory.CreateDirectory(dir);
+                var file = System.IO.Path.Combine(dir, "crash.log");
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine("==== " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  [" + source + "] ====");
+                sb.AppendLine("OS: " + Environment.OSVersion);
+                sb.AppendLine("CLR: " + Environment.Version);
+                sb.AppendLine("Exe: " + System.Reflection.Assembly.GetExecutingAssembly().Location);
+                sb.AppendLine(ex == null ? "(no exception object)" : ex.ToString());
+                sb.AppendLine();
+                System.IO.File.AppendAllText(file, sb.ToString(), System.Text.Encoding.UTF8);
+            }
+            catch { }
+        }
+
         [STAThread]
         static int Main(string[] args)
         {
