@@ -29,7 +29,7 @@ namespace Excalibur.Setup
         static void KillStaleProcesses()
         {
             string home = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            foreach (var name in new[] { "node", "cloudflared" })
+            foreach (var name in new[] { "Excalibur.Agent", "node", "cloudflared" })
             {
                 foreach (var proc in Process.GetProcessesByName(name))
                 {
