@@ -683,7 +683,10 @@ namespace Excalibur.Setup
         public SetupForm()
         {
             Text = "Excαlibur 安装程序";
-            ClientSize = new Size(620, 456);
+            // 高度不足会把「安装/取消」按钮裁掉（高 DPI 下更明显）
+            ClientSize = new Size(620, 500);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            AutoScaleDimensions = new SizeF(96F, 96F);
             FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
