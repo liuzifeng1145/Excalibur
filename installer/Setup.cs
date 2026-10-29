@@ -994,6 +994,7 @@ namespace Excalibur.Setup
 
         void StartInstall()
         {
+            EarlyLog("install clicked");
             if (_busy || _done) { Close(); return; }
             string dir = _path.Text.Trim();
             if (dir.Length == 0) { MessageBox.Show("请选择安装位置。", Program.ProductName); return; }
@@ -1012,7 +1013,8 @@ namespace Excalibur.Setup
             {
                 // 语言选择（安装前）写入 config.json
             string[] langCodes = { "zh-CN", "zh-TW", "zh-HK", "en", "ja" };
-            Installer.WriteLanguage(dir, langCodes[Math.Max(0, Math.Min(4, _langBox.SelectedIndex))]);
+            try { Installer.WriteLanguage(dir, langCodes[Math.Max(0, Math.Min(4, _langBox.SelectedIndex))]); }
+            catch (Exception ex) { EarlyLog("lang failed: " + ex.Message); }
 
             int code = Installer.Run(dir, desktop, autoStart, true, run, false, (pct, message) =>
                 {
