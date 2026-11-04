@@ -49,39 +49,41 @@
 
 ## 二、增强（1.1 视时间）
 
-### [ ] 3. 二维码配对
+### [x] 3. 二维码配对
 免手填地址，PC 生成二维码，手机扫码即连。
 
-- [ ] PC 端内嵌纯 JS QR 库，内容 `{relayUrl, deviceId, pin}`
-- [ ] 手机「扫码连接」入口，解析后直接连
-- 验收：手机断 Wi-Fi 扫码 → 进入概览
+- [x] PC 端内嵌纯 JS QR 库，内容 `{relayUrl, deviceId, pin}`
+- [x] 手机「扫码连接」入口，解析后直接连
+- 实测：PC 二维码含 局域网+中继+设备ID+密码；手机 ZXing 扫码后两种连接方式均已填好
 
 ## 1.2 计划
 
-### [x] 风扇调节（NVML 直写 + 曲线引擎）
-读数走 Afterburner 共享内存，控制走预设档位切换——不直接写 NVML，永远留退路。
+### [ ] 1. 安卓桌面小组件（主线）
+主屏直接看实时数据，不用开 App。
 
-- [x] `AfterburnerProvider.cs`：读 `MAHMSharedMemory`（风扇 % / 温度 / RPM），版本头校验，未运行优雅返回空
-- [x] 数据源优先级：Afterburner → AIDA64 → HWiNFO → NVML
-- [x] `POST /api/fan {"profile":N}` → `MSIAfterburner.exe /profileN`
-- [x] 手机风扇卡：3 个档位按钮（静音 / 均衡 / 全速）+ 当前档位高亮
-- [x] 安装向导加 Afterburner 下载直链（**已完成**）
-- 实测：1107 RPM → 4696 RPM（100%）；曲线模式 48°C → 2865 RPM
-- 安全：下限 30%、≥83°C 自动回退、一键恢复自动
-- 前置条件：AB 里必须**取消**「User use firmware control mode」
-- 验收：手机点「全速」→ AB 切换预设 → 风扇转速上升
+- [ ] `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2）
+- [ ] 数据来源：App 缓存的最近一帧 `Live`（SharedPreferences / DataStore）
+- [ ] 刷新：`updatePeriodMillis` 30 分钟 + App 前台时主动 `updateAppWidget`
+- [ ] 点击组件打开 App；断连时显示灰态 + 「点击重连」
+- 验收：主屏显示 CPU/GPU/内存，断连状态正确
 
+### [ ] 2. 安装器健壮性（收尾）
+- [x] 覆盖安装先结束 `Excalibur.Agent`（闪退根因）
+- [x] 未处理异常弹窗 + `%TEMP%\excalibur-setup.log`
+- [ ] 解包改「先解到临时目录 → 校验关键文件 → 再移动」，失败不留空目录
+- [ ] 目标目录不可写时自动回退 `%LOCALAPPDATA%`
+- [ ] 安装前检查磁盘空间 ≥ 200MB
 
-### [ ] 安卓桌面小组件
-在手机主屏直接看到实时数据，不用打开 App。
+### [ ] 3. 启动体验
+- [ ] 单实例命中时提示「已在运行」并唤出窗口（现在静默退出，易被当成闪退）
+- [ ] 首次启动检测 WebView2，缺失时给一键下载入口
 
-- [ ] `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2 两种尺寸）
-- [ ] 数据来源：App 后台服务缓存的最近一帧 `Live`（读 SharedPreferences / DataStore）
-- [ ] 刷新策略：`updatePeriodMillis` 最小 30 分钟 + App 前台时用 `AppWidgetManager.updateAppWidget` 主动推送
-- [ ] 点击组件 → 打开 App 详情页
-- [ ] 断开连接时显示灰态 + 「点击重连」
-- 注意：Android 对后台进程有约束，组件刷新不能太频繁，否则掉电
-- 验收：主屏组件能显示 CPU/GPU/内存，断连时状态正确
+### [ ] 4. 更新源本地化
+- [x] agent 提供 `/version.json`（读 web/version.json，已接蓝奏云链接）
+- [ ] 手机端改为优先读该版本信息（现在仍查 GitHub）
+- [ ] 发版脚本：打包 → 传蓝奏云 → 自动改 `web/version.json`
+
+### [ ] 5. 已知债（见下节）
 
 ## 四、已知债（随手改）
 
