@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { RateLimiter } from './ratelimit.mjs';
 import { publicAccount } from './store.mjs';
 
@@ -301,6 +303,19 @@ export function createApi(options) {
           endpoints: ['/health', '/providers', '/auth/local/status', '/auth/local/setup', '/auth/local/login', '/auth/local/pair', '/pair/code', '/auth/device-code', '/auth/poll', '/auth/start', '/auth/session', '/auth/callback', '/auth/demo', '/me', '/devices'],
         },
       }),
+    },
+    {
+      method: 'GET',
+      pattern: '/version.json',
+      handler: async () => {
+        const file = path.join(config.dataDir, 'version.json');
+        try {
+          const raw = await fs.promises.readFile(file, 'utf8');
+          return { body: JSON.parse(raw) };
+        } catch {
+          return { status: 404, body: { error: 'no_version_file' } };
+        }
+      },
     },
     {
       method: 'GET',
