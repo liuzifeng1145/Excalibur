@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{background:#0f1115;color:#e6e8ee;font-family:"Segoe UI","Microsoft YaHei",sans-serif;margin:0;padding:36px 48px;line-height:1.65;font-size:15px;max-width:980px}
+h1{font-size:30px;margin:0 0 18px;border-bottom:2px solid #8b5cf6;padding-bottom:10px}
+h2{font-size:22px;margin:28px 0 10px;color:#c4b5fd}
+h3{font-size:17px;margin:20px 0 8px;color:#a5b4fc}
+li{margin:4px 0 4px 18px;list-style:none}
+blockquote{border-left:3px solid #4b5563;margin:8px 0;padding:4px 12px;color:#9aa3b2}
+pre{background:#141821;border:1px solid #232937;border-radius:8px;padding:12px 14px;overflow:auto}
+code{font-family:Consolas,monospace;font-size:13px;color:#7dd3fc}
+p{margin:6px 0}
+.tbl{font-family:Consolas,monospace;font-size:13px;color:#9aa3b2;margin:2px 0}
+</style></head><body><h1>Excαlibur 1.1 更新清单</h1>
+<p></p>
+<blockquote>基线：**v1.0.0**（2026-10-25 发布）</blockquote>
+<blockquote>状态标记：`[ ]` 未开始 · `[~]` 进行中 · `[x]` 已完成</blockquote>
+<p></p>
+<h2>一、优先做（1.1 主线）</h2>
+<p></p>
+<h3>[x] 1. Android 磁盘卡片</h3>
+<p>把 PC 上的两张卡搬到手机，数据管线已通（`storage[].busy`）。</p>
+<p></p>
+<li>✅ `StorageMetrics.busy` 解析</li>
+<li>✅ 「磁盘活动时间」卡：占用率大字 + 进度条 + 读写速率，≥90% 红色</li>
+<li>✅ 「存储空间」卡：已用 / 总量 / 可用（IEC 单位）</li>
+<li>✅ 五语言文案（`disk_activity_*` / `disk_space_*`）</li>
+<li>验收：手机概览能分别看到活动时间与容量，两块盘数据正确</li>
+<p></p>
+<h3>[x] 2. 安装前选语言</h3>
+<p>安装向导第一页加语言下拉，写入 `config.json` 的 `lang`。</p>
+<p></p>
+<li>✅ `Config.Lang` 字段（注意：上次插入位置出错，先读字段区再改）</li>
+<li>✅ `/api/settings` 读写 `lang`</li>
+<li>✅ `i18n.js` 在 localStorage 为空时取服务端 `lang`</li>
+<li>✅ 向导加 `ComboBox`（先确认与现有控件不重叠）</li>
+<li>验收：选「日本語」安装 → 首次打开控制台即为日文</li>
+<p></p>
+<h3>[x] 2b. SMTC 媒体控制（PC 端）</h3>
+<p>读取 Windows 正在播放的媒体并支持远程控制。</p>
+<p></p>
+<li>✅ 通过 PowerShell 桥接进程读 WinRT SMTC（net48 无法直接引用 WinRT，改用常驻桥接脚本）</li>
+<li>✅ 推 `metrics.media`（标题/艺人/封面/播放状态）</li>
+<li>✅ 手机端「正在播放」卡 + 播放/暂停/切歌</li>
+<li>注意：net48 加 WinRT 引用会改变 `build.ps1` 的编译方式，需先做技术验证</li>
+<li>验收：手机上能看到当前曲目并能控制播放</li>
+<p></p>
+<h3>[x] 2c. 应用内更新日志</h3>
+<p>设置 → 关于 → 更新日志，列出 1.1.0 / 1.0.0 变更（**已完成**）。</p>
+<p></p>
+<h3>[x] 2d. 自动更新检测（GitHub 数据源）</h3>
+<p>优先读取本地 `version.json`（蓝奏云链接），GitHub Releases 作为兜底。</p>
+<p></p>
+<li>✅ `GET https://api.github.com/repos/dasabi114514/Excalibur/releases/latest`</li>
+<li>✅ 对比 `tag_name` 与 `BuildConfig.VERSION_NAME`（语义化比较，支持 1.1.0 &gt; 1.0.9）</li>
+<li>✅ 设置 → 关于 增加「检查更新」行：显示当前版本 / 最新版本 / 状态</li>
+<li>✅ 启动时静默检查（每 24 小时最多一次，失败静默）</li>
+<li>✅ 有新版 → 弹窗显示版本号 + 更新说明 + [前往下载]（打开浏览器）</li>
+<li>✅ 网络失败 / GitHub 不可达 → 静默跳过，不打扰用户</li>
+<li>备注：GitHub 账号恢复正常后才可验证；后续可加 Gitee 作为备用源</li>
+<li>验收：手动检查能正确判断「已是最新」与「有新版本」两种状态</li>
+<p></p>
+<h2>二、增强（1.1 视时间）</h2>
+<p></p>
+<h3>[x] 3. 二维码配对</h3>
+<p>免手填地址，PC 生成二维码，手机扫码即连。</p>
+<p></p>
+<li>✅ PC 端内嵌纯 JS QR 库，内容 `{relayUrl, deviceId, pin}`</li>
+<li>✅ 手机「扫码连接」入口，解析后直接连</li>
+<li>实测：PC 二维码含 局域网+中继+设备ID+密码；手机 ZXing 扫码后两种连接方式均已填好</li>
+<p></p>
+<h2>1.2 计划</h2>
+<p></p>
+<h3>[ ] 1. 安卓桌面小组件（主线）</h3>
+<p>主屏直接看实时数据，不用开 App。</p>
+<p></p>
+<li>⬜ `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2）</li>
+<li>⬜ 数据来源：App 缓存的最近一帧 `Live`（SharedPreferences / DataStore）</li>
+<li>⬜ 刷新：`updatePeriodMillis` 30 分钟 + App 前台时主动 `updateAppWidget`</li>
+<li>⬜ 点击组件打开 App；断连时显示灰态 + 「点击重连」</li>
+<li>验收：主屏显示 CPU/GPU/内存，断连状态正确</li>
+<p></p>
+<h3>[ ] 2. 安装器健壮性（收尾）</h3>
+<li>✅ 覆盖安装先结束 `Excalibur.Agent`（闪退根因）</li>
+<li>✅ 未处理异常弹窗 + `%TEMP%\excalibur-setup.log`</li>
+<li>⬜ 解包改「先解到临时目录 → 校验关键文件 → 再移动」，失败不留空目录</li>
+<li>⬜ 目标目录不可写时自动回退 `%LOCALAPPDATA%`</li>
+<li>⬜ 安装前检查磁盘空间 ≥ 200MB</li>
+<p></p>
+<h3>[ ] 3. 启动体验</h3>
+<li>⬜ 单实例命中时提示「已在运行」并唤出窗口（现在静默退出，易被当成闪退）</li>
+<li>⬜ 首次启动检测 WebView2，缺失时给一键下载入口</li>
+<p></p>
+<h3>[ ] 5. OTA 升级（蓝奏云为数据源）</h3>
+<p>手机端检测新版本并引导升级，版本信息来自 `version.json`（内含蓝奏云链接 + 密码）。</p>
+<p></p>
+<li>✅ agent 提供 `/version.json`（读 `web/version.json`，已写入蓝奏云链接与密码）</li>
+<li>⬜ 手机端「检查更新」优先读 agent 的 `/version.json`（局域网模式）</li>
+<li>⬜ 远程模式（走中继）暂时提示「请到蓝奏云下载」</li>
+<li>⬜ 有新版 → 弹窗：版本 / 更新说明 / 蓝奏云链接 + 密码，一键打开浏览器</li>
+<li>⬜ 中继加 `GET /version.json`（代码已写，重启后仍 404，待排查）</li>
+<li>⬜ 发版脚本：打包 → 传蓝奏云 → 自动改 `web/version.json`</li>
+<li>验收：局域网内手机点检查更新 → 正确显示「已是最新」或「发现新版本」并跳转</li>
+<p></p>
+<h3>[ ] 6. 已知债（见下节）</h3>
+<p></p>
+<h2>四、已知债（随手改）</h2>
+<p></p>
+<li>⬜ **Afterburner 与内置曲线互相覆盖**：AB 运行时它会接管风扇，导致我们写入的转速被改回。</li>
+<p>      已加 UI 提示；根治需要二选一：用 AB 曲线，或关闭 AB 自动风扇控制后由我们用 NVML 曲线</p>
+<li>⬜ 存盘曲线非法时&quot;启动即禁用&quot;未能端到端验证（疑似被杀进程时的 Config.Save 覆盖，非代码逻辑问题）</li>
+<p></p>
+<p></p>
+<li>⬜ `dist/` 里偶发残留旧名 `Excalibur-android.apk`（打包脚本顺手清掉）</li>
+<li>⬜ `package.ps1` 覆盖安装时确认 `relay-data` 不再被写进 payload（已加，需回归一次）</li>
+<li>⬜ `ROADMAP.md` 旧内容（v1.4.1 时代）已被本文件取代</li>
+<p></p>
+<h2>已交付（v1.0.0）</h2>
+<p></p>
+<li>Windows 主端：AIDA64 / HWiNFO / 内置三源，磁盘活动时间告警，IEC 单位，采样可调，开机自启</li>
+<li>Android：三连法、五语言、IEC 单位、鸿蒙黑体</li>
+<li>中继：固定域名、单实例锁、隧道连接自检、配置自愈、覆盖安装保留数据</li>
+<li>工程：MIT、GitHub Release、README（宣传式）、THIRD-PARTY、CONTRIBUTING</li>
+<p></p>
+<h2>远期（受硬件限制，不排期）</h2>
+<p></p>
+<p>这两项都需要先买到对应设备才能开发与验证，因此不计入任何版本计划。</p>
+<p></p>
+<h3>[ ] 折叠屏适配</h3>
+<li>依赖：折叠屏设备</li>
+<li>现状：按标准手机比例开发，展开后布局会留白，但功能不受影响</li>
+<li>到手后工作量：中等（Compose 断点布局 + 双栏详情页）</li>
+<p></p>
+<h3>[ ] 鸿蒙版</h3>
+<li>依赖：华为设备（HarmonyOS NEXT）</li>
+<li>现状：无</li>
+<li>到手后工作量：大（ArkTS 重写 UI，但中继协议是 JSON，可复用）</li>
+<p></p></body></html>

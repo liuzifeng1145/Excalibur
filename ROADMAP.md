@@ -26,7 +26,7 @@
 ### [x] 2b. SMTC 媒体控制（PC 端）
 读取 Windows 正在播放的媒体并支持远程控制。
 
-- [x] WinRT `GlobalSystemMediaTransportControlsSessionManager`（需引入 `Microsoft.Windows.SDK.Contracts`）
+- [x] 通过 PowerShell 桥接进程读 WinRT SMTC（net48 无法直接引用 WinRT，改用常驻桥接脚本）
 - [x] 推 `metrics.media`（标题/艺人/封面/播放状态）
 - [x] 手机端「正在播放」卡 + 播放/暂停/切歌
 - 注意：net48 加 WinRT 引用会改变 `build.ps1` 的编译方式，需先做技术验证
@@ -36,7 +36,7 @@
 设置 → 关于 → 更新日志，列出 1.1.0 / 1.0.0 变更（**已完成**）。
 
 ### [x] 2d. 自动更新检测（GitHub 数据源）
-从 1.0.0 起支持检查新版本，数据源用 GitHub Releases。
+优先读取本地 `version.json`（蓝奏云链接），GitHub Releases 作为兜底。
 
 - [x] `GET https://api.github.com/repos/dasabi114514/Excalibur/releases/latest`
 - [x] 对比 `tag_name` 与 `BuildConfig.VERSION_NAME`（语义化比较，支持 1.1.0 > 1.0.9）
@@ -78,19 +78,15 @@
 - [ ] 单实例命中时提示「已在运行」并唤出窗口（现在静默退出，易被当成闪退）
 - [ ] 首次启动检测 WebView2，缺失时给一键下载入口
 
-### [ ] 4. 更新源本地化
-- [x] agent 提供 `/version.json`（读 web/version.json，已接蓝奏云链接）
-- [ ] 手机端改为优先读该版本信息（现在仍查 GitHub）
-- [ ] 发版脚本：打包 → 传蓝奏云 → 自动改 `web/version.json`
-
 ### [ ] 5. OTA 升级（蓝奏云为数据源）
-手机端检测新版本并引导升级，版本信息来自本地 `version.json`（内含蓝奏云链接 + 密码）。
+手机端检测新版本并引导升级，版本信息来自 `version.json`（内含蓝奏云链接 + 密码）。
 
-- [x] agent 提供 `/version.json`（读 `web/version.json`，已写入蓝奏云分享链接与密码）
-- [ ] 手机端「检查更新」改为优先读 agent 的 `/version.json`（局域网）
-- [ ] 远程模式（走中继）暂时提示「请到蓝奏云下载」；待中继 `/version.json` 路由修好后再支持
-- [ ] 有新版 → 弹窗显示 版本 / 更新说明 / 蓝奏云链接 + 密码，一键打开浏览器
-- [ ] 中继加 `GET /version.json`（代码已写，**但重启后仍 404，待排查进程占用问题**）
+- [x] agent 提供 `/version.json`（读 `web/version.json`，已写入蓝奏云链接与密码）
+- [ ] 手机端「检查更新」优先读 agent 的 `/version.json`（局域网模式）
+- [ ] 远程模式（走中继）暂时提示「请到蓝奏云下载」
+- [ ] 有新版 → 弹窗：版本 / 更新说明 / 蓝奏云链接 + 密码，一键打开浏览器
+- [ ] 中继加 `GET /version.json`（代码已写，重启后仍 404，待排查）
+- [ ] 发版脚本：打包 → 传蓝奏云 → 自动改 `web/version.json`
 - 验收：局域网内手机点检查更新 → 正确显示「已是最新」或「发现新版本」并跳转
 
 ### [ ] 6. 已知债（见下节）
