@@ -457,23 +457,51 @@ private fun UpdateCheckRow() {
 
 /** 从 GitHub Releases 读取最新版本并与当前版本比较。 */
 object UpdateChecker {
-    private const val API = "https://api.github.com/repos/dasabi114514/Excalibur/releases/latest"
+    private const val GITEE_TAGS = "https://gitee.com/api/v5/repos/liuzifeng114514/Excalibur/tags"
+    private const val LANZOU = "https://wwbuh.lanzoul.com/b00q1tkuoh"
     private val client = okhttp3.OkHttpClient()
 
     suspend fun check(): String = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        val req = okhttp3.Request.Builder()
-            .url(API)
-            .header("Accept", "application/vnd.github+json")
-            .build()
-        val body = client.newCall(req).execute().use { resp ->
-            if (resp.code == 404 || resp.code == 403) return@withContext "仓库暂不可访问（可能账号受限）"
-            if (!resp.isSuccessful) return@withContext "检查失败：HTTP ${resp.code}"
-            resp.body?.string() ?: ""
-        }
-        val latest = org.json.JSONObject(body).optString("tag_name").removePrefix("v")
         val current = cn.excalibur.monitor.BuildConfig.VERSION_NAME
-        if (latest.isBlank()) return@withContext "无法解析版本信息"
-        if (compare(latest, current) > 0) "发现新版本 $latest（当前 $current）" else "已是最新版本 $current"
+        val client = okhttp3.OkHttpClient()
+
+        // 1) Gitee tags（公开仓库，无需 token）
+        try {
+            val req = okhttp3.Request.Builder().url(GITEE_TAGS).build()
+            val body = client.newCall(req).execute().use { r -> if (r.isSuccessful) r.body?.string() else null }
+            if (body != null) {
+                val arr = org.json.JSONArray(body)
+                var latest = ""
+                for (k in 0 until arr.length()) {
+                    val name = arr.optJSONObject(k)?.optString("name").orEmpty().removePrefix("v")
+                    if (name.isNotBlank() && (latest.isBlank() || compare(name, latest) > 0)) latest = name
+                }
+                if (latest.isNotBlank()) {
+                    return@withContext if (compare(latest, current) > 0)
+                        "发现新版本 $latest（当前 $current）· 下载：$LANZOU"
+                    else "已是最新版本 $current"
+                }
+            }
+        } catch (_: Exception) { }
+
+        // 2) 回退 GitHub（若恢复）
+        try {
+            val req = okhttp3.Request.Builder()
+                .url("https://api.github.com/repos/dasabi114514/Excalibur/releases/latest")
+                .header("Accept", "application/vnd.github+json")
+                .build()
+            val body = client.newCall(req).execute().use { r -> if (r.isSuccessful) r.body?.string() else null }
+            if (body != null) {
+                val latest = org.json.JSONObject(body).optString("tag_name").removePrefix("v")
+                if (latest.isNotBlank()) {
+                    return@withContext if (compare(latest, current) > 0)
+                        "发现新版本 $latest（当前 $current）"
+                    else "已是最新版本 $current"
+                }
+            }
+        } catch (_: Exception) { }
+
+        "暂时无法检查更新，可到蓝奏云查看最新版：$LANZOU"
     }
 
     private fun compare(a: String, b: String): Int {
