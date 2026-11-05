@@ -47,21 +47,20 @@
 
 ## 📦 下载
 
+> [!IMPORTANT]
+> **GitHub 暂时不可用**（账号申诉中）——下载与更新以 **蓝奏云** 为主。
+> 源码镜像：<https://gitee.com/liuzifeng114514/Excalibur>
+
 <div align="center">
 
-|  | 文件 | 说明 |
+| 平台 | 下载 | 说明 |
 | :---: | :--- | :--- |
-| 🪟 | **[Excalibur-Setup-1.1.0.exe](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-Setup-1.1.0.exe)** | 安装包（内置运行时，免装 Node） |
-| 🧳 | **[Excalibur-Portable-Windows-x64.zip](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-Portable-Windows-x64.zip)** | 便携版，解压即用 |
-| 📱 | **[Excalibur-android-1.1.0-release.apk](https://github.com/dasabi114514/Excalibur/releases/download/v1.1.0/Excalibur-android-1.1.0-release.apk)** | Android 端（release 签名） |
+| 🪟 Windows | **[蓝奏云 · b00q1tkuoh](https://wwbuh.lanzoul.com/b00q1tkuoh)** | 安装包 + 便携版（密码 `9t88`） |
+| 📱 Android | 同上（同一个分享页） | `Excalibur-android-1.1.0-release.apk` |
+| 💾 源码 | [Gitee 镜像](https://gitee.com/liuzifeng114514/Excalibur) | 完整提交历史 |
 
 </div>
 
-> [!IMPORTANT]
-> **Windows 10 用户**：请先装 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，否则会看到空白窗口。
-> Win11 自带，无需处理。
-
----
 
 ## 🖼 界面
 
