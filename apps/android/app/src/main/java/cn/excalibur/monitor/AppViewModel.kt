@@ -738,6 +738,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 store.saveTick(id, raw)
                 store.touch(id)
             }
+            // 桌面小组件：把最新一帧写进 SharedPreferences
+            try {
+                val devName = _servers.value.firstOrNull { it.id == id }?.name ?: ""
+                val cu = tick.metrics.cpu
+                val gu = tick.metrics.gpu
+                val me = tick.metrics.memory
+                cn.excalibur.monitor.widget.LiveWidget.write(getApplication(), cn.excalibur.monitor.widget.LiveWidget.Snapshot(
+                    device = devName,
+                    cpu = cu?.load?.toInt() ?: -1,
+                    cpuTemp = cu?.temp?.toInt() ?: -1,
+                    gpu = gu?.load?.toInt() ?: -1,
+                    gpuTemp = gu?.temp?.toInt() ?: -1,
+                    memPercent = cn.excalibur.monitor.widget.LiveWidget.percent(me?.used, me?.total),
+                    ts = System.currentTimeMillis(),
+                    online = true,
+                ))
+                cn.excalibur.monitor.widget.LiveWidget.refresh(getApplication())
+            } catch (_: Throwable) { }
             _cached.value = _cached.value + (id to CachedLive(
                 cpu = tick.metrics.cpu?.load,
                 gpu = tick.metrics.gpu?.load,

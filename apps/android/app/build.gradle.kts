@@ -30,8 +30,8 @@ android {
         applicationId = "cn.excalibur.monitor"
         minSdk = 26
         targetSdk = 34
-        versionCode = 19
-        versionName = "1.1.0"
+        versionCode = 20
+        versionName = "1.2.0"
         vectorDrawables.useSupportLibrary = false
         multiDexEnabled = true
     }

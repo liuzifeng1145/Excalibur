@@ -58,13 +58,13 @@
 
 ## 1.2 计划
 
-### [ ] 1. 安卓桌面小组件（主线）
+### [x] 1. 安卓桌面小组件（主线）
 主屏直接看实时数据，不用开 App。
 
-- [ ] `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2）
-- [ ] 数据来源：App 缓存的最近一帧 `Live`（SharedPreferences / DataStore）
-- [ ] 刷新：`updatePeriodMillis` 30 分钟 + App 前台时主动 `updateAppWidget`
-- [ ] 点击组件打开 App；断连时显示灰态 + 「点击重连」
+- [x] `AppWidgetProvider` + `RemoteViews`（2×1 与 4×2，按宽度自动选布局）
+- [x] 数据来源：`widget_live` SharedPreferences（每帧写入 CPU/GPU/内存/温度）
+- [x] 刷新：`updatePeriodMillis` 30 分钟 + 前台每帧主动 `updateAppWidget`
+- [x] 点击组件打开 App；数据超过 90 秒显示「点击重连」+ 半透明
 - 验收：主屏显示 CPU/GPU/内存，断连状态正确
 
 ### [ ] 2. 安装器健壮性（收尾）

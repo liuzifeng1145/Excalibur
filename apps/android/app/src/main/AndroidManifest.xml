@@ -28,6 +28,18 @@ android:localeConfig="@xml/locales_config"         android:allowBackup="true"
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+    
+        <receiver
+            android:name=".widget.LiveWidgetProvider"
+            android:exported="true"
+            android:label="Excαlibur 小组件">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_live" />
+        </receiver>
     </application>
 
 </manifest>
