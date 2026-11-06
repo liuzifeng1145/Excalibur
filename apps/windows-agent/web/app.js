@@ -1763,3 +1763,72 @@ async function refreshAbStatus() {
 }
 setInterval(refreshAbStatus, 15000);
 setTimeout(refreshAbStatus, 1500);
+
+// ---------- 控制台背景 ----------
+function applyBackground(has) {
+  if (has) {
+    document.body.style.setProperty('--app-bg-image', `url('/api/background?v=${Date.now()}')`);
+    document.body.classList.add('has-bg');
+    const hint = document.getElementById('bgHint');
+    if (hint) hint.textContent = '已设置 · 点击「选择图片」可替换';
+  } else {
+    document.body.classList.remove('has-bg');
+    document.body.style.removeProperty('--app-bg-image');
+    const hint = document.getElementById('bgHint');
+    if (hint) hint.textContent = '未设置 · 支持 PNG / JPG，建议 < 12 MB';
+  }
+}
+
+async function loadBackground() {
+  try {
+    const r = await fetch('/api/settings', { cache: 'no-store' });
+    if (!r.ok) return;
+    const cfg = await r.json();
+    applyBackground(!!cfg.background);
+  } catch { }
+}
+
+async function uploadBackground(file) {
+  if (!file) return;
+  if (file.size > 12 * 1024 * 1024) { alert('图片超过 12 MB'); return; }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const r = await fetch('/api/background', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ data: String(reader.result) }),
+      });
+      const j = await r.json();
+      if (j.ok) applyBackground(true);
+      else alert('上传失败：' + (j.error || r.status));
+    } catch (e) { alert('上传失败：' + e); }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function clearBackground() {
+  try {
+    await fetch('/api/background', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ clear: true }),
+    });
+    applyBackground(false);
+  } catch { }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const pick = document.getElementById('bgPick');
+  const input = document.getElementById('bgFile');
+  const clear = document.getElementById('bgClear');
+  if (pick && input) {
+    pick.addEventListener('click', () => input.click());
+    input.addEventListener('change', () => {
+      uploadBackground(input.files && input.files[0]);
+      input.value = '';
+    });
+  }
+  if (clear) clear.addEventListener('click', clearBackground);
+  loadBackground();
+});

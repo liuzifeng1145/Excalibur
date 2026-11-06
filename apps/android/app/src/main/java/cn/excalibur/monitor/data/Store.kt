@@ -83,6 +83,11 @@ class Store(context: Context) {
             prefs.edit().putString(KEY_UNIT, value.name).apply()
         }
 
+    /** 自定义背景图（应用私有目录内的绝对路径，空表示未设置）。 */
+    var backgroundPath: String?
+        get() = prefs.getString("backgroundPath", null)
+        set(value) = prefs.edit().putString("backgroundPath", value).apply()
+
     var relayUrl: String
         get() = prefs.getString(KEY_RELAY, null)?.takeIf { it.isNotBlank() } ?: DEFAULT_RELAY
         set(value) {

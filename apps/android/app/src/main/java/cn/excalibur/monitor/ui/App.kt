@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,7 +37,26 @@ fun ExcaliburApp(vm: AppViewModel) {
 
     BackHandler(enabled = screen !is Screen.Root) { vm.back() }
 
+    val bgVer by vm.backgroundVersion.collectAsStateWithLifecycle()
+    val bgBitmap = androidx.compose.runtime.remember(bgVer) {
+        val p = vm.backgroundPath
+        if (p.isNullOrBlank()) null
+        else try { android.graphics.BitmapFactory.decodeFile(p) } catch (_: Throwable) { null }
+    }
     Box(Modifier.fillMaxSize().background(colors.bg)) {
+        if (bgBitmap != null) {
+            androidx.compose.foundation.Image(
+                bitmap = bgBitmap.asImageBitmap(),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+            )
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .background(colors.bg.copy(alpha = 0.82f))
+            )
+        }
         when (val current = screen) {
             is Screen.Root -> RootScreen(vm)
             is Screen.AddDevice -> AddDeviceScreen(vm)

@@ -461,7 +461,8 @@ namespace Excalibur.Net
                     "remoteDeviceCode", _cfg.RemoteDeviceCode,
                     "remoteAccessPin", _cfg.RemoteAccessPin,
                     "afterburnerInstalled", AfterburnerPath() != null,
-                    "afterburnerRunning", System.Diagnostics.Process.GetProcessesByName("MSIAfterburner").Length > 0));
+                    "afterburnerRunning", System.Diagnostics.Process.GetProcessesByName("MSIAfterburner").Length > 0,
+                    "background", !string.IsNullOrEmpty(_cfg.BackgroundImage) && System.IO.File.Exists(BackgroundFile())));
                 return;
             }
             if (path == "/api/settings" && req.Method == "POST")
@@ -503,6 +504,54 @@ namespace Excalibur.Net
                 return;
             }
             // 媒体控制：写 smtc-cmd.txt，由 smtc-bridge.ps1 消费
+            // 自定义背景图：GET 读取，POST(base64) 上传，POST(clear) 清除
+            if (path == "/api/background" && req.Method == "GET")
+            {
+                string bgPath = BackgroundFile();
+                if (string.IsNullOrEmpty(bgPath) || !System.IO.File.Exists(bgPath))
+                {
+                    WriteJson(stream, 404, Json.O("error", "none"));
+                    return;
+                }
+                var bytes = System.IO.File.ReadAllBytes(bgPath);
+                string ct = bgPath.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ? "image/png" : "image/jpeg";
+                WriteRaw(stream, 200, ct, bytes);
+                return;
+            }
+            if (path == "/api/background" && req.Method == "POST")
+            {
+                var body = SafeParse(req.Body);
+                if (body != null && Json.Bool(body, "clear", false))
+                {
+                    string old = BackgroundFile();
+                    try { if (!string.IsNullOrEmpty(old) && System.IO.File.Exists(old)) System.IO.File.Delete(old); } catch { }
+                    _cfg.BackgroundImage = "";
+                    _cfg.Save();
+                    WriteJson(stream, 200, Json.O("ok", true, "has", false));
+                    return;
+                }
+                string dataUrl = body == null ? "" : Json.Str(body, "data", "");
+                int comma = dataUrl.IndexOf(',');
+                if (comma < 0)
+                {
+                    WriteJson(stream, 400, Json.O("ok", false, "error", "bad_data"));
+                    return;
+                }
+                string header = dataUrl.Substring(0, comma);
+                bool png = header.Contains("image/png");
+                byte[] raw = Convert.FromBase64String(dataUrl.Substring(comma + 1));
+                if (raw.Length > 12 * 1024 * 1024)
+                {
+                    WriteJson(stream, 400, Json.O("ok", false, "error", "too_large"));
+                    return;
+                }
+                string target = System.IO.Path.Combine(Config.DataDir, png ? "background.png" : "background.jpg");
+                System.IO.File.WriteAllBytes(target, raw);
+                _cfg.BackgroundImage = System.IO.Path.GetFileName(target);
+                _cfg.Save();
+                WriteJson(stream, 200, Json.O("ok", true, "has", true, "file", _cfg.BackgroundImage));
+                return;
+            }
             if (path == "/api/media/control" && req.Method == "POST")
             {
                 var mmsg = SafeParse(req.Body);
@@ -908,6 +957,23 @@ namespace Excalibur.Net
             byte[] header = Encoding.ASCII.GetBytes(head.ToString());
             stream.Write(header, 0, header.Length);
             stream.Write(data, 0, data.Length);
+            stream.Flush();
+        }
+
+        /// <summary>当前背景图的完整路径（空表示未设置）。</summary>
+        string BackgroundFile()
+        {
+            if (string.IsNullOrWhiteSpace(_cfg.BackgroundImage)) return "";
+            return System.IO.Path.Combine(Config.DataDir, _cfg.BackgroundImage);
+        }
+
+        void WriteRaw(Stream stream, int code, string contentType, byte[] body)
+        {
+            var head = System.Text.Encoding.UTF8.GetBytes(
+                "HTTP/1.1 " + code + " OK\r\nContent-Type: " + contentType +
+                "\r\nContent-Length: " + body.Length + "\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n");
+            stream.Write(head, 0, head.Length);
+            stream.Write(body, 0, body.Length);
             stream.Flush();
         }
 

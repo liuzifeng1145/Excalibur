@@ -38,6 +38,7 @@ namespace Excalibur.Core
         /// <summary>auto | aida64 | hwinfo | native — 传感器数据源优先级</summary>
         public string SourcePreference = "auto";
         public string Language = "zh";
+        public string BackgroundImage = "";  // 自定义背景图（相对 runtime 目录）
         public string FanCurve = "30:30,35:40,40:45,45:55,50:65,55:75,60:90,65:100";
         public int WindowWidth = 1320;
         public int WindowHeight = 860;
@@ -123,6 +124,7 @@ namespace Excalibur.Core
                         cfg.SampleMs = (int)Json.Num(root, "sampleMs", cfg.SampleMs);
                         cfg.Language = Json.Str(root, "language", cfg.Language);
                         cfg.FanCurve = Json.Str(root, "fanCurve", cfg.FanCurve);
+            cfg.BackgroundImage = Json.Str(root, "backgroundImage", cfg.BackgroundImage);
                         cfg.WindowWidth = (int)Json.Num(root, "windowWidth", cfg.WindowWidth);
                         cfg.WindowHeight = (int)Json.Num(root, "windowHeight", cfg.WindowHeight);
                         var th = Json.Arr(root, "thresholds");

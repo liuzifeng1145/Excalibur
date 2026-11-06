@@ -339,6 +339,14 @@
             <button class="btn btn-ghost" id="checkUpdate">检查更新</button>
           </div>
           <div class="row">
+            <div class="row-main"><b>控制台背景</b><small id="bgHint">未设置 · 支持 PNG / JPG，建议 &lt; 12 MB</small></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="file" id="bgFile" accept="image/png,image/jpeg" style="display:none" />
+              <button class="btn btn-ghost" id="bgPick">选择图片</button>
+              <button class="btn btn-ghost" id="bgClear">清除</button>
+            </div>
+          </div>
+          <div class="row">
             <div class="row-main"><b>语言 / Language</b><small>切换后立即重新加载界面</small></div>
             <div class="seg" id="langSeg">
               <button data-lang="zh-CN">简体</button><button data-lang="zh-TW">繁體</button><button data-lang="zh-HK">繁體HK</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button>

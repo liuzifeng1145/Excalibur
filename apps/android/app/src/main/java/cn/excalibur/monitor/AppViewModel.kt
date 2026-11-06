@@ -63,6 +63,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private val store = Store(app)
+
+    /** 自定义背景（null = 未设置）。 */
+    val backgroundPath: String? get() = store.backgroundPath
+    private val _backgroundVersion = MutableStateFlow(0)
+    val backgroundVersion = _backgroundVersion
+
+    fun updateBackground(path: String?) {
+        store.backgroundPath = path
+        _backgroundVersion.value = _backgroundVersion.value + 1
+    }
     private val api = RelayApi()
     val client = ExcaliburClient()
     private val scope = viewModelScope

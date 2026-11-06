@@ -117,6 +117,7 @@ fun SettingsPane(vm: AppViewModel) {
             item(key = "appearance") {
                 AppearanceSection(theme = theme, onTheme = vm::setTheme)
             }
+            item(key = "background") { BackgroundSection(vm) }
             item(key = "unit") {
                 UnitSection(unit = unit, onUnit = vm::setTempUnit)
             }
@@ -512,5 +513,49 @@ object UpdateChecker {
             if (na != nb) return na - nb
         }
         return 0
+    }
+}
+
+@Composable
+private fun BackgroundSection(vm: cn.excalibur.monitor.AppViewModel) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val version by vm.backgroundVersion.collectAsStateWithLifecycle()
+    val hasBg = androidx.compose.runtime.remember(version) { vm.backgroundPath != null }
+    val colors = ExcTheme.colors
+
+    val picker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                val dir = java.io.File(ctx.filesDir, "background")
+                if (!dir.exists()) dir.mkdirs()
+                val out = java.io.File(dir, "bg.img")
+                ctx.contentResolver.openInputStream(uri)?.use { input ->
+                    out.outputStream().use { output -> input.copyTo(output) }
+                }
+                vm.updateBackground(out.absolutePath)
+            } catch (_: Throwable) { }
+        }
+    }
+
+    InsetGroup(header = "外观") {
+        InsetTextRow(
+            title = "背景图",
+            subtitle = if (hasBg) "已设置 · 主界面铺满显示" else "未设置 · 默认纯色",
+            value = if (hasBg) "更换" else "选择",
+            leading = { IconTile(ExcIcons.Layers, colors.accentA) },
+            showSeparator = hasBg,
+            onClick = { picker.launch("image/*") },
+        )
+        if (hasBg) {
+            InsetTextRow(
+                title = "清除背景",
+                subtitle = "恢复默认纯色背景",
+                leading = { IconTile(ExcIcons.Delete, colors.crit) },
+                showSeparator = false,
+                onClick = { vm.updateBackground(null) },
+            )
+        }
     }
 }
