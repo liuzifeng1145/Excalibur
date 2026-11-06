@@ -52,3 +52,5 @@ apps/windows-agent/dist/
 apps/android/build-output/
 .tools/
 artifacts/
+docs/site-deploy.zip
+netlify-token.txt
