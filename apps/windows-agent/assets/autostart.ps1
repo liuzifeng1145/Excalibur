@@ -162,5 +162,16 @@ if (Test-Path $smtcScript) {
   }
 }
 
-Write-Log 'autostart done'
+Write-
+# ---- 静态站点（site.liuzifeng.top）----
+try {
+    $siteRoot = Join-Path $PSScriptRoot 'sites'
+    $sitesMjs = Join-Path $PSScriptRoot 'sites.mjs'
+    if ((Test-Path $sitesMjs) -and -not (Get-NetTCPConnection -LocalPort 8090 -State Listen -ErrorAction SilentlyContinue)) {
+        Start-Process -FilePath (Join-Path $PSScriptRoot 'node.exe') -ArgumentList "`"$sitesMjs`"", "`"$siteRoot`"", "8090" -WindowStyle Hidden
+        Log 'sites server started on 8090'
+    }
+} catch { Log ('sites failed: ' + $_.Exception.Message) }
+
+Log 'autostart done'
 exit 0
