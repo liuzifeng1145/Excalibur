@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import cn.excalibur.monitor.AppViewModel
+import cn.excalibur.monitor.BandNotify
 import cn.excalibur.monitor.ui.components.BannersColumn
 import cn.excalibur.monitor.ui.screens.AddDeviceScreen
 import cn.excalibur.monitor.ui.screens.DeviceDetailScreen
@@ -26,6 +27,11 @@ fun ExcaliburApp(vm: AppViewModel) {
     val screen by vm.screen.collectAsStateWithLifecycle()
     val conn by vm.conn.collectAsStateWithLifecycle()
     val alerts by vm.alerts.collectAsStateWithLifecycle()
+    // 手环：把新告警推成系统通知（小米运动健康会同步到手表）
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(alerts.size) {
+        alerts.lastOrNull()?.let { a -> BandNotify.notifyAlert(ctx, a) }
+    }
     val colors = ExcTheme.colors
 
     BackHandler(enabled = screen !is Screen.Root) { vm.back() }
