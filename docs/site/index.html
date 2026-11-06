@@ -68,6 +68,38 @@
   .avatar{width:64px;height:64px;border-radius:18px;border:1px solid var(--stroke);
           background:linear-gradient(135deg,#2a1e4d,#0f3b46);display:grid;place-items:center;font-size:26px}
   footer{border-top:1px solid var(--stroke);margin-top:30px;padding:26px 0 40px;color:var(--text3);font-size:13px;text-align:center}
+
+  /* ---------- 手机适配 ---------- */
+  @media(max-width:760px){
+    .wrap{padding:0 16px}
+    header.top{flex-wrap:wrap;gap:10px;padding:14px 0}
+    nav{margin-left:0;width:100%;gap:14px;font-size:13px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+    nav a{white-space:nowrap}
+    .hero{padding:34px 0 18px}
+    .hero h1{font-size:40px}
+    .hero p{font-size:15px}
+    .cta{gap:10px}
+    .btn{padding:11px 18px;font-size:14px;flex:1 1 auto;text-align:center}
+    .note{font-size:12.5px;padding:11px 13px;margin-top:20px}
+    section{padding:34px 0}
+    h2{font-size:21px}
+    .sub{font-size:13px;margin-bottom:18px}
+    .card{padding:15px 16px;border-radius:14px}
+    .card h3{font-size:15px}
+    .card p{font-size:13px}
+    .shots{grid-template-columns:1fr;gap:10px}
+    table{font-size:13px;display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    th,td{padding:9px 10px}
+    .author{gap:12px}
+    .avatar{width:52px;height:52px;border-radius:14px;font-size:22px}
+    footer{font-size:12px;padding:20px 0 30px}
+    code{font-size:12px;word-break:break-all}
+  }
+  @media(max-width:420px){
+    .hero h1{font-size:34px}
+    .badge{font-size:11px;padding:3px 10px}
+    h2{font-size:19px}
+  }
 </style>
 </head>
 <body>
