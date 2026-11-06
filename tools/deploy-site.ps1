@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 # 把 docs/site 同步到运行时目录，并验证线上地址
 $ErrorActionPreference = 'Stop'
 
@@ -44,8 +44,8 @@ $urls = @(
 foreach ($u in $urls) {
     try {
         $r = Invoke-WebRequest -Uri $u -Method Head -TimeoutSec 12 -UseBasicParsing
-        Write-Host ("    {0}  {1}" -f $r.StatusCode, $u) -ForegroundColor DarkGray
+        Write-Host ('    ' + $r.StatusCode + '  ' + $u) -ForegroundColor DarkGray
     } catch {
-        Write-Host ("    [x] {0} : {1}" -f $u, $_.Exception.Message) -ForegroundColor Yellow
+        Write-Host ('    [x] ' + $u + ' -> ' + $_.Exception.Message) -ForegroundColor Yellow
     }
 }
