@@ -49,6 +49,7 @@
 
 > [!IMPORTANT]
 > **GitHub 暂时不可用**（账号申诉中）——下载与更新以 **蓝奏云** 为主。
+> 项目官网：<https://site.liuzifeng.top>（Netlify 托管，独立主机）
 > 源码镜像：<https://gitee.com/liuzifeng114514/Excalibur>
 
 <div align="center">
