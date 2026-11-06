@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>魔女审判 · 死局档案馆</title>
+<meta name="description" content="《魔法少女的魔女审判》资料与考据档案：区分「已证实」与「待定」的剧情整理。">
+<style>
+  :root{
+    --bg:#0f0f0f; --bg2:#151515; --card:#1a1a1a; --stroke:#2a2a2a;
+    --text:#e8e6e3; --text2:#a8a29c; --text3:#6b645e;
+    --ash:#9aa0a6; --dead:#4a4a4a; --torch:#f59e0b; --blood:#7f1d1d;
+    --ok:#22c55e; --pend:#eab308; --doubt:#ef4444;
+    --font:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(900px 500px at 50% -8%,#1c1005 0%,var(--bg) 60%);
+      color:var(--text);font-family:var(--font);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:#fbbf24;text-decoration:none;border-bottom:1px dotted #fbbf2455}
+  a:hover{border-bottom-style:solid}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  header.top{padding:20px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .flame{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+         background:linear-gradient(135deg,#7c2d12,#1c1917);border:1px solid #3f2a12;font-size:19px}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;font-size:10px;letter-spacing:2.4px;color:var(--text3)}
+  nav{margin-left:auto;display:flex;gap:16px;font-size:13.5px;color:var(--text2);flex-wrap:wrap}
+  nav a{color:var(--text2);border:0}
+
+  .hero{padding:46px 0 10px}
+  .hero h1{font-size:44px;margin:0 0 12px;letter-spacing:1px;
+           background:linear-gradient(90deg,#e8e6e3 0%,#8b8b8b 55%,#f59e0b 100%);
+           -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--text2);font-size:16px;margin:0 0 8px;max-width:720px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chip{font-size:12px;border:1px solid var(--stroke);border-radius:999px;padding:4px 12px;color:var(--text2);background:#ffffff06}
+  .chip.gray{color:var(--dead);border-color:#333}
+
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0;font-size:13px;color:var(--text2)}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.3px}
+  .t-ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+  .t-pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+  .t-doubt{background:#3b0a0a;color:#fca5a5;border:1px solid #7f1d1d}
+
+  section{padding:38px 0;border-top:1px solid #1f1f1f}
+  section:first-of-type{border-top:0}
+  h2{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--text3);font-size:13.5px;margin:0 0 20px}
+
+  .item{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .item h3{margin:0 0 6px;font-size:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .item p{margin:0;color:var(--text2);font-size:14px}
+  .item .src{display:block;margin-top:8px;font-size:12px;color:var(--text3)}
+
+  .dead{color:var(--dead)}
+  .quote{border-left:3px solid var(--blood);padding:6px 0 6px 14px;color:#c9c4bf;font-style:italic;margin:14px 0 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--stroke)}
+  th{color:var(--text3);font-weight:500;font-size:12px}
+
+  .callout{border:1px solid #3f2a12;background:#1a130a;border-radius:12px;padding:14px 16px;color:#f5d8a8;font-size:13.5px}
+
+  footer{padding:34px 0 50px;color:var(--text3);font-size:12.5px;text-align:center;border-top:1px solid #1f1f1f;margin-top:30px}
+
+  @media(max-width:760px){
+    .wrap{padding:0 16px}
+    .hero{padding:30px 0 6px}
+    .hero h1{font-size:31px}
+    .hero p{font-size:14.5px}
+    nav{width:100%;margin-left:0;gap:12px;font-size:12.5px;overflow-x:auto;white-space:nowrap}
+    section{padding:28px 0}
+    h2{font-size:19px}
+    .item{padding:14px 15px}
+    .item h3{font-size:15px}
+    .item p{font-size:13.5px}
+    table{display:block;overflow-x:auto;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="flame">🔥</div>
+    <div class="brand">死局档案馆<small>MANOSABA ARCHIVE</small></div>
+    <nav>
+      <a href="#facts">已证实</a>
+      <a href="#pending">待定</a>
+      <a href="#doubt">存疑</a>
+      <a href="#method">考据方法</a>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap hero">
+  <h1>魔女审判 · 死局档案</h1>
+  <p>关于《魔法少女的魔女审判》的一份<b>可核查</b>的整理：哪些是官方已确认的信息，哪些是社区推演，哪些还没有证据。</p>
+  <div class="meta">
+    <span class="chip">Acacia / Re,AER</span>
+    <span class="chip">2025-07-18 发售</span>
+    <span class="chip">魔法辩论 × 悬疑 ADV</span>
+    <span class="chip gray">本页不产出剧透以外的立场</span>
+  </div>
+
+  <div class="legend">
+    <span><span class="tag t-ok">已证实</span> 官方或可核来源</span>
+    <span><span class="tag t-pend">待定</span> 有说法、缺证据</span>
+    <span><span class="tag t-doubt">存疑</span> 与已知信息冲突</span>
+  </div>
+</div>
+
+<section id="facts">
+  <div class="wrap">
+    <h2>已证实</h2>
+    <p class="sub">下面这些能在商店页 / 官方站点直接查到。</p>
+
+    <div class="item">
+      <h3>作品基本信息 <span class="tag t-ok">已证实</span></h3>
+      <p>
+        名称：魔法少女的魔女审判（魔法少女ノ魔女裁判）<br>
+        开发：Acacia / Re,AER　发行：Re,AER、CIRCLE LINE GAMES<br>
+        发售：2025 年 7 月 18 日　类型：冒险 / 独立 / 模拟（魔法辩论 × 悬疑 ADV）<br>
+        语言：简体中文（界面+字幕）、日语（全语音）
+      </p>
+      <span class="src">来源：<a href="https://store.steampowered.com/app/3101040/" target="_blank" rel="noopener">Steam 商店页</a>（AppID 3101040）</span>
+    </div>
+
+    <div class="item">
+      <h3>官方渠道 <span class="tag t-ok">已证实</span></h3>
+      <p>
+        官网 manosaba.com　X：@13witch_Trials　B 站官方账号、小红书、微博均有官方入口
+      </p>
+      <span class="src">来源：Steam 商店页右侧链接区</span>
+    </div>
+
+    <div class="item">
+      <h3>口碑数据 <span class="tag t-ok">已证实</span></h3>
+      <p>
+        简体中文评测 21,042 篇，其中 96% 好评；近 30 天 557 篇，97% 好评（抓取于 2026-11）。
+      </p>
+      <span class="src">来源：Steam 商店页“评测”区块</span>
+    </div>
+
+    <div class="item">
+      <h3>同社作品谱系 <span class="tag t-ok">已证实</span></h3>
+      <p>
+        与《魔法少女的因习村》《直播少女的副账迷宫》同属 Acacia 系列创作脉络（社区与官方宣传中并称三部曲）。
+      </p>
+      <span class="src">来源：社区整理帖 + 官方宣传口径（细节以官方为准）</span>
+    </div>
+  </div>
+</section>
+
+<section id="pending">
+  <div class="wrap">
+    <h2>待定</h2>
+    <p class="sub">这些说法在社区流传较广，但本页尚未找到可核来源——先挂在这里，等证据。</p>
+
+    <div class="item">
+      <h3>四人组与编号（艾玛 658 / 希罗 659…） <span class="tag t-pend">待定</span></h3>
+      <p>角色编号、四人组合关系、以及“孤儿童话组 / 双主角组”的划分，属于剧情细节。需要确认是游戏内明示，还是玩家归纳。</p>
+    </div>
+
+    <div class="item">
+      <h3>“730 天隔离病房”与器官衰竭设定 <span class="tag t-pend">待定</span></h3>
+      <p>这是对结局残酷度的核心描述之一，但目前缺少官方文本引用。需要定位到具体章节或台词。</p>
+    </div>
+
+    <div class="item">
+      <h3>魔女因子 = 绝症病毒 <span class="tag t-pend">待定</span></h3>
+      <p>如果游戏内明确把“魔女因子”定性为病毒而非魔法，这会改写整个主题解读。需要原文台词或设定集佐证。</p>
+    </div>
+
+    <div class="item">
+      <h3>进度条死灰色 #0f0f0f <span class="tag t-pend">待定</span></h3>
+      <p>UI 上的颜色变化是否真的存在、色值是否为 #0f0f0f，需要用实际截图取样，而不是凭记忆。</p>
+    </div>
+
+    <div class="item">
+      <h3>声优跨三部曲“灵魂连坐” <span class="tag t-pend">待定</span></h3>
+      <p>若三木谷奈奈、东云春、柊优花确为三部作品的核心 CV，这属于可验证事实（官方 CV 表）。需要逐一比对 CV 表。</p>
+    </div>
+
+    <div class="item">
+      <h3>2027 年 Q1 新作 <span class="tag t-pend">待定</span></h3>
+      <p>发售窗口类信息最容易过时或误传，需官方公告为准。</p>
+    </div>
+
+    <div class="item">
+      <h3>《Children in the Ashes》 <span class="tag t-pend">待定</span></h3>
+      <p>是否为该作相关曲目、由谁演唱，需在官方音乐信息中确认。</p>
+    </div>
+  </div>
+</section>
+
+<section id="doubt">
+  <div class="wrap">
+    <h2>存疑</h2>
+    <p class="sub">与现有可核信息冲突，或表述本身过强的部分。</p>
+
+    <div class="item">
+      <h3>“这就是唯一 TE / 绝对真实结局” <span class="tag t-doubt">存疑</span></h3>
+      <p>“TE”是玩家术语，不是官方分类。把它当成官方定性会误导没通关的人。</p>
+    </div>
+
+    <div class="item">
+      <h3>“所有同好必将陷入精神内耗” <span class="tag t-doubt">存疑</span></h3>
+      <p>这是对社区反应的预测，不是事实陈述。可以表达担忧，不宜写成结论。</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <h2>考据方法</h2>
+    <p class="sub">本页如何判定「已证实」。</p>
+    <div class="callout">
+      <b>三条规则</b><br>
+      1）能给出链接或可复现步骤的，标 <span class="tag t-ok">已证实</span>；<br>
+      2）只有转述、记忆、二次整理的，标 <span class="tag t-pend">待定</span>，并写明“还缺什么证据”；<br>
+      3）与官方信息冲突的，标 <span class="tag t-doubt">存疑</span>，并说明冲突点。
+    </div>
+    <p class="sub" style="margin-top:16px">
+      本页当前只做了商店页级别的核对。角色剧情、结局细节、CV 表、新作档期，都需要进一步的原文引用（章节 / 台词 / 官方公告）才能升级为「已证实」。
+    </p>
+    <table>
+      <tr><th>待补充的证据</th><th>用途</th></tr>
+      <tr><td>角色编号出现的章节与截图</td><td>确认 658 / 659 的来源</td></tr>
+      <tr><td>魔女因子的设定文本</td><td>确认“病毒”定性</td></tr>
+      <tr><td>官方 CV 表（三部作品）</td><td>验证声优重合</td></tr>
+      <tr><td>官方公告或商店页</td><td>验证 2027 Q1 新作</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="quote">
+    “我不怕这种核泄漏。”<br>
+    —— 但档案要能站得住脚，情绪才有人接。
+  </div>
+</div>
+
+<footer>
+  死局档案馆 · 个人整理，非官方站点<br>
+  《魔法少女的魔女审判》© Acacia / Re,AER　本站仅作资料整理与考据
+</footer>
+
+</body>
+</html>
