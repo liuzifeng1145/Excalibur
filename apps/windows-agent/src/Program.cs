@@ -206,7 +206,15 @@ namespace Excalibur
                         show.Set();
                 }
                 catch { }
-                return 0;
+                                try
+                {
+                    System.Windows.Forms.MessageBox.Show(
+                        "Excαlibur 已经在运行，已为你打开控制台窗口。\n\n如果没看到窗口，请点任务栏右下角的托盘图标。",
+                        "Excαlibur", System.Windows.Forms.MessageBoxButtons.OK,
+                        System.Windows.Forms.MessageBoxIcon.Information);
+                }
+                catch { }
+return 0;
             }
 
             {
