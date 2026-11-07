@@ -200,19 +200,43 @@ function spoilerConfirm(e) {
 </script>
 <script>
 (function(){
-  var BDAY="2000-01-16", BILI="2021-09-19";   /* ← 改这里 */
+  var BDAY="2000-01-16", BTIME="00:00:00", BILI="2021-09-19";
+  function isLeap(y){return (y%4===0 && y%100!==0) || y%400===0;}
+  function doy(d){var st=new Date(d.getFullYear(),0,0);return Math.floor((d-st)/864e5);}
+
+  // 生日：精确到时分秒
   var el=document.getElementById('cd-bday'), card=document.getElementById('card-bday');
   if(el){
     var now=new Date(), y=now.getFullYear();
-    var bd=new Date(y+'-'+BDAY.slice(5)); if(bd<new Date(now.toDateString())) bd=new Date((y+1)+'-'+BDAY.slice(5));
-    var days=Math.ceil((bd-now)/864e5);
-    if(days<100){card.style.display='';el.textContent=days+' 天 · '+BDAY.slice(5);}
+    var mk=function(yy){return new Date(yy+'-'+BDAY.slice(5)+'T'+BTIME);};
+    var target=mk(y); if(target-now<0) target=mk(y+1);
+    var left=target-now;
+    var days=Math.ceil(left/864e5);
+    if(days<100){
+      card.style.display='';
+      (function tick(){
+        var d=target-Date.now();
+        if(d<=0){el.textContent='生日快乐！';return;}
+        var D=Math.floor(d/864e5), hh=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
+            mm=String(Math.floor(d%36e5/6e4)).padStart(2,'0'), ss=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+        el.textContent=D+' 天 '+hh+':'+mm+':'+ss;
+        setTimeout(tick,1000);
+      })();
+    }
   }
+
+  // B 站周年：按真实日历年计算（含闰年）
   var eb=document.getElementById('cd-bili');
   if(eb){
-    var ms=Date.now()-new Date(BILI).getTime();
-    var yrs=ms/(365.2425*864e5);
-    eb.textContent=yrs.toFixed(1)+' 年';
+    var a=new Date(BILI), b=new Date();
+    var yrs=b.getFullYear()-a.getFullYear();
+    var annivThisYear=new Date(b.getFullYear(), a.getMonth(), a.getDate());
+    if(b<annivThisYear) yrs-=1;
+    var lastAnniv=new Date(a.getFullYear()+yrs, a.getMonth(), a.getDate());
+    var nextAnniv=new Date(a.getFullYear()+yrs+1, a.getMonth(), a.getDate());
+    var span=nextAnniv-lastAnniv;
+    var frac=(b-lastAnniv)/span;
+    eb.textContent=(yrs+frac).toFixed(1)+' 年';
   }
 })();
 </script>
