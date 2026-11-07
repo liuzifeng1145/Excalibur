@@ -44,6 +44,8 @@
   .t-pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
   .t-doubt{background:#3b0a0a;color:#fca5a5;border:1px solid #7f1d1d}
 
+  body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/manosaba-bg.jpg') center/cover no-repeat fixed;opacity:.42}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.86),rgba(10,10,10,.94));pointer-events:none}
   section{padding:38px 0;border-top:1px solid #1f1f1f}
   section:first-of-type{border-top:0}
   h2{font-size:22px;margin:0 0 6px}
@@ -161,22 +163,22 @@
     <div class="item">
       <h3>十三名囚人 · 编号 / 生日 / 原罪 <span class="tag t-ok">已证实</span></h3>
       <table>
-        <tr><th>囚人番号</th><th>角色</th><th>生日</th><th>原罪</th><th>CV</th></tr>
-        <tr><td><b>658</b></td><td>桜羽 エマ</td><td>3月5日</td><td>忌み嫌われるもの</td><td>三木谷奈々</td></tr>
-        <tr><td><b>659</b></td><td>二階堂 ヒロ</td><td>1月10日</td><td>正義の執行者</td><td>東雲はる</td></tr>
-        <tr><td><b>660</b></td><td>夏目アンアン</td><td>3月28日</td><td>嘘言《ソラゴト》の眠り姫</td><td>葵あずさ</td></tr>
-        <tr><td><b>661</b></td><td>城ヶ崎ノア</td><td>2月20日</td><td>偽りの芸術家《アーティスト》</td><td>井口裕香</td></tr>
-        <tr><td><b>662</b></td><td>蓮見レイア</td><td>4月2日</td><td>舞台上の偶像《アイドル》</td><td>小清水亜美</td></tr>
-        <tr><td><b>663</b></td><td>佐伯ミリア</td><td>9月15日</td><td>高校デビューギャル</td><td>高森奈津美</td></tr>
-        <tr><td><b>664</b></td><td>宝生マーゴ</td><td>10月15日</td><td>愛を知る人</td><td>樹冬華</td></tr>
-        <tr><td><b>665</b></td><td>黒部ナノカ</td><td>6月6日</td><td>過去からの狙撃手《スナイパー》</td><td>大熊和奏</td></tr>
-        <tr><td><b>666</b></td><td>紫藤アリサ</td><td>11月25日</td><td>自罰中毒</td><td>石井未紗</td></tr>
-        <tr><td><b>667</b></td><td>橘シェリー</td><td>7月29日</td><td>破壊探偵《クラッシャー》</td><td>柊優花</td></tr>
-        <tr><td><b>668</b></td><td>遠野ハンナ</td><td>5月15日</td><td>空想令嬢</td><td>石崎紗彩</td></tr>
-        <tr><td><b>669</b></td><td>沢渡ココ</td><td>8月8日</td><td>孤独な配信者《ソロ・ストリーマー》</td><td>比良坂芽衣</td></tr>
-        <tr><td><b>670</b></td><td>氷上メルル</td><td>12月25日</td><td>怯える天使</td><td>山下七海</td></tr>
+        <tr><th>编号</th><th>角色</th><th>生日</th><th>原罪</th><th>魔法</th><th>CV</th></tr>
+        <tr><td><b>658</b></td><td>樱羽艾玛</td><td>3/5</td><td>被厌恶者（忌み嫌われるもの）</td><td>魔女杀手</td><td>三木谷奈奈</td></tr>
+        <tr><td><b>659</b></td><td>二阶堂希罗</td><td>1/10</td><td>正义的执行者（正義の執行者）</td><td>未公开</td><td>东云遥</td></tr>
+        <tr><td><b>660</b></td><td>夏目安安</td><td>3/28</td><td>谎言之眠姬（嘘言の眠り姫）</td><td>说服（可短暂操控）</td><td>葵梓</td></tr>
+        <tr><td><b>661</b></td><td>城崎诺亚</td><td>2/20</td><td>虚伪的艺术家（偽りの芸術家）</td><td>幻覚／液体操作</td><td>井口裕香</td></tr>
+        <tr><td><b>662</b></td><td>莲见蕾亚</td><td>4/2</td><td>舞台上的偶像（舞台上の偶像）</td><td>未公开</td><td>小清水亚美</td></tr>
+        <tr><td><b>663</b></td><td>佐伯米莉亚</td><td>9/15</td><td>高中出道辣妹（高校デビューギャル）</td><td>灵魂互换</td><td>高森奈津美</td></tr>
+        <tr><td><b>664</b></td><td>宝生玛戈</td><td>10/15</td><td>知晓爱之人（愛を知る人）</td><td>声带模仿／任意发声</td><td>树冬华</td></tr>
+        <tr><td><b>665</b></td><td>黑部菜乃香</td><td>6/6</td><td>来自过去的狙击手（過去からの狙撃手）</td><td>狙击</td><td>大熊和奏</td></tr>
+        <tr><td><b>666</b></td><td>紫藤亚里沙</td><td>11/25</td><td>自我惩罚中毒（自罰中毒）</td><td>发火</td><td>石井未纱</td></tr>
+        <tr><td><b>667</b></td><td>橘雪莉</td><td>7/29</td><td>破坏侦探（破壊探偵）</td><td>怪力</td><td>柊优花</td></tr>
+        <tr><td><b>668</b></td><td>远野汉娜</td><td>5/15</td><td>空想千金（空想令嬢）</td><td>浮游</td><td>石崎纱彩</td></tr>
+        <tr><td><b>669</b></td><td>泽渡可可</td><td>8/8</td><td>孤独的配信者（孤独な配信者）</td><td>配信（可越过第四面墙）</td><td>比良坂芽衣</td></tr>
+        <tr><td><b>670</b></td><td>冰上梅露露</td><td>12/25</td><td>怯懦的天使（怯える天使）</td><td>治愈</td><td>山下七海</td></tr>
       </table>
-      <p style="margin-top:12px">编号 658–670 连号，且每人对应一条「原罪」——原罪不是剧情标签，而是她们被收容的理由。</p>
+      <p style="margin-top:12px">编号 658–670 连号，一人一号；「原罪」即被收容的理由，不是称号。魔法一列为已知能力（部分仅在魔女化后公开）。</p>
       <span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank" rel="noopener">ゲームエイト 角色一览</a></span>
     </div>
 
