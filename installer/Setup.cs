@@ -1032,7 +1032,7 @@ namespace Excalibur.Setup
             catch (Exception ex) { Installer.Log("lang failed: " + ex.Message); }
 
             long freeMb;
-            if (!Program.HasEnoughSpace(dir, out freeMb))
+            if (!Installer.HasEnoughSpace(dir, out freeMb))
             {
                 MessageBox.Show(
                     "目标磁盘剩余空间不足 200 MB（当前 " + freeMb + " MB）。\n\n请清理空间或换一个安装位置。",
