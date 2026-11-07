@@ -179,6 +179,7 @@ footer .author{margin-top:8px;line-height:2}
 
 <section id="pending"><div class="wrap"><h2>待定</h2><p class="sub">主体已有官方说法、关键细节未定的事项。</p>
 <div class="item"><h3>Acacia 新春祭 2027 <span class="tag half">半证实</span></h3>
+<div id="cd-ev" style="margin:10px 0 4px;font-family:Consolas,monospace;font-size:26px;letter-spacing:1px;color:#5eead4">-- 天 --:--:--</div>
 <p>2027-01-11（月·祝），东京 ラフォーレミュージアム原宿。官方写明：<b>前半免费部分将公开 Acacia 最新情报</b>；后半为迷你演唱会 + 嘉宾脱口秀，eplus 首轮抽选中。</p>
 <span class="src">来源：<a href="https://x.com/Acacia_offical_/status/2116138925890867568" target="_blank">官方推文 2026-11-04</a> · <a href="https://www.eventernote.com/events/498447" target="_blank">Eventernote</a> · <a href="https://eplus.jp/sf/detail/4627270001-P0030001P021002" target="_blank">eplus</a></span></div>
 <div class="item"><h3>新作档期 · Acacia 新春祭 2027 <span class="tag half">半证实</span></h3>
@@ -213,4 +214,12 @@ footer .author{margin-top:8px;line-height:2}
 <span class="note">游戏名称、角色与图片版权归原作者及发行商所有；非商业粉丝资料站，如涉侵权请联系删除。</span>
 </div></footer>
 <script>if(sessionStorage.getItem('mano_spoiler_ok')==='1'){var g=document.getElementById('gate');if(g)g.remove();}</script>
+<script>
+(function(){var el=document.getElementById('cd-ev');if(!el)return;
+var t=new Date('2027-01-11T18:00:00+09:00').getTime();
+(function tick(){var d=t-Date.now();if(d<=0){el.textContent='活动已开始';return;}
+var D=Math.floor(d/864e5),h=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
+m=String(Math.floor(d%36e5/6e4)).padStart(2,'0'),s=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+el.textContent=D+' 天 '+h+':'+m+':'+s;setTimeout(tick,1000);})();})();
+</script>
 </body></html>
