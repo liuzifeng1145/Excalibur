@@ -28,6 +28,13 @@ pre{background:#0e1218;border:1px solid var(--st);border-radius:10px;padding:12p
 .quote{border-left:3px solid var(--pink);padding:8px 0 8px 14px;color:#c9c4bf;font-size:13.5px;margin:14px 0 0}
 footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
 @media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
+  .diag{margin:10px 0;border:1px solid #232a36;border-radius:10px;overflow:hidden;max-width:560px;font-size:11px;color:#8b93a5}
+  .diag .hd{background:#1a1f2a;padding:5px 8px;color:#c3c9d6;font-size:11.5px}
+  .diag .row{display:flex}
+  .diag .b{flex:1;border:1px dashed #2f3a4a;margin:3px;border-radius:5px;padding:7px 4px;text-align:center;background:#12161f}
+  .diag .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px}
+  .diag .f{background:#1f2735;border-radius:4px;height:34px;display:grid;place-items:center;font-size:10px;color:#7b8496}
+  .diag .sid{width:64px;border-right:1px solid #232a36;padding:6px 4px;color:#7b8496}
 </style></head><body>
 <div class="wrap"><header>
 <img class="logo" src="/images/bili-logo.png" alt="bilibili" style="object-fit:contain;background:none;border:1px solid #2a3040">
@@ -206,6 +213,7 @@ function bvRun(){
 <div class="item">
 <h3>2022 · 首页改成三栏瀑布流</h3>
 <p>PC 首页从"分区入口 + 排行"变成<b>推荐流为主</b>：左侧固定导航、中间无限流、右侧热榜/动态。首屏几乎不再承担"导航"职能，而是算法入口。</p>
+<div class="diag"><div class="hd">2022 · 三栏推荐流</div><div class="row"><div class="sid">左导航</div><div class="b" style="flex:3">无限推荐流</div><div class="b" style="flex:1">热榜</div></div></div>
 </div>
 
 <div class="item">
@@ -226,6 +234,7 @@ function bvRun(){
 <div class="item"><h3>2026 · 现状（最新版）</h3>
 <a href="/images/archive/era-2026-top.jpg" target="_blank"><img src="/images/archive/era-2026-top.jpg" alt="2026 首页" style="width:100%;max-width:760px;border-radius:10px;display:block;margin:8px 0"></a>
 <p>页面层已高度同质：同一套组件、同一套推荐位，<b>能看见的差异基本消失</b>；风控与签名全在前端 JS 与设备指纹里，AI 摘要进入搜索与推荐。</p>
+<div class="diag"><div class="hd">2026 · 同质化 + 浮层</div><div class="row"><div class="b" style="flex:3">推荐流（组件化）</div><div class="b" style="flex:1">热榜</div></div><div style="padding:4px 8px 6px;color:#fb7299">＋ 登录浮层 / 竖屏入口 / AI 摘要</div></div>
 <span class="src">配图：本站 2026-11 实时截取的首页（未登录态，顶部有登录浮层）；备注：2026 部分为当前观察，缺官方文档支撑。</span></div>
 
 
@@ -242,6 +251,7 @@ function bvRun(){
 </ul>
 <div class="quote">"非常抱歉"这四个字之所以值得记，是因为它是<b>唯一一个没有任何设计的 B 站页面</b>——恰恰因此，它成了最诚实的那个。</div>
 </section>
+<div style="font-size:12px;color:#6b7386;text-align:center;padding:6px 0 0">注：第九节中的方框为<b>布局示意图</b>（非真实截图），用于说明页面结构变化。</div>
 
 <footer>断壁残垣档案 · 个人整理，非官方站点<br>
 <span style="color:#4b5563">文中接口信息仅作技术考古记录，请遵守平台条款；不确定的内容已标注「待核实」。</span><br>
