@@ -120,6 +120,18 @@
       <p>2026-11-19 · 全球发售（官方档期，PS5 预售已开启）<br>罪城见！！！佛罗里达不养闲人！！！</p>
       <div id="gta6" style="margin-top:12px;font-family:Consolas,monospace;font-size:22px;letter-spacing:1px;color:#fbbf24">-- 天 --:--:--</div>
     </div>
+    <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
+      <div class="k">COUNTDOWN · BIRTHDAY</div>
+      <h3>生日</h3>
+      <p>还有 100 天以内才会出现。</p>
+      <div id="cd-bday" style="margin-top:12px;font-family:Consolas,monospace;font-size:22px;color:#fca5a5">--</div>
+    </div>
+    <div class="work" style="cursor:default;border-color:#4c1d95">
+      <div class="k">SINCE · BILIBILI</div>
+      <h3>B 站注册周年</h3>
+      <p>从注册那天算起。</p>
+      <div id="cd-bili" style="margin-top:12px;font-family:Consolas,monospace;font-size:22px;color:#c4b5fd">--</div>
+    </div>
   </div>
 
   <h2>正在做</h2>
@@ -184,6 +196,24 @@ function spoilerConfirm(e) {
     setTimeout(tick, 1000);
   }
   tick();
+})();
+</script>
+<script>
+(function(){
+  var BDAY="2000-01-01", BILI="2020-01-01";   /* ← 改这里 */
+  var el=document.getElementById('cd-bday'), card=document.getElementById('card-bday');
+  if(el){
+    var now=new Date(), y=now.getFullYear();
+    var bd=new Date(y+'-'+BDAY.slice(5)); if(bd<new Date(now.toDateString())) bd=new Date((y+1)+'-'+BDAY.slice(5));
+    var days=Math.ceil((bd-now)/864e5);
+    if(days<100){card.style.display='';el.textContent=days+' 天 · '+BDAY.slice(5);}
+  }
+  var eb=document.getElementById('cd-bili');
+  if(eb){
+    var ms=Date.now()-new Date(BILI).getTime();
+    var yrs=ms/(365.2425*864e5);
+    eb.textContent=yrs.toFixed(1)+' 年';
+  }
 })();
 </script>
 </body>
