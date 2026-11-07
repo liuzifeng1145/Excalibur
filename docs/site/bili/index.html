@@ -119,6 +119,56 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 </section>
 
 <section>
+<h2>六、工具：av ↔ BV 转换</h2>
+<p>BV 号不是随机串，它是把 av 号做偏移 + 异或后，按一张 58 字符的字母表重新编码，再按固定位置填进 <code>BV1??4?1?7??</code> 这个模板。</p>
+<div class="item" id="bv-tool">
+  <h3>转换器</h3>
+  <p style="margin-bottom:10px">
+    <input id="bv-in" placeholder="输入 av123456 或 BV1xxxxxxxxx" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #232a36;background:#0e1218;color:#e9ecf2;font-family:Consolas,monospace;font-size:13.5px">
+  </p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap">
+    <button onclick="bvRun()" style="padding:9px 16px;border-radius:9px;border:0;background:linear-gradient(135deg,#fb7299,#00a1d6);color:#fff;font-weight:600;cursor:pointer">转换</button>
+    <span id="bv-out" style="font-family:Consolas,monospace;font-size:14px;color:#7dd3fc;align-self:center"></span>
+  </p>
+  <pre style="margin-top:12px">算法要点（社区公开实现）：
+  table  = "fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF"  (58 字符)
+  位置   = [11, 10, 3, 8, 4, 6]     // 6 位有效字符在 12 位 BV 串里的下标
+  av→BV  : x = (av ^ 177451812) + 8728348608，再按 58 进制填位
+  BV→av  : 取位 → 58 进制还原 → (x - 8728348608) ^ 177451812</pre>
+</div>
+<script>
+var TB=[...'fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF'];
+var TR={};TB.forEach((c,i)=>TR[c]=i);
+var PS=[11,10,3,8,4,6], XOR=177451812, ADD=8728348608;
+function av2bv(av){var x=(av^XOR)+ADD,r=['B','V','1',' ',' ','4',' ','1',' ','7',' ',' '];
+ for(var i=0;i<6;i++){r[PS[i]]=TB[Math.floor(x/Math.pow(58,i))%58];}return r.join('');}
+function bv2av(bv){var x=0;for(var i=0;i<6;i++){x+=TR[bv[PS[i]]]*Math.pow(58,i);}return (x-ADD)^XOR;}
+function bvRun(){
+ var v=document.getElementById('bv-in').value.trim(), o=document.getElementById('bv-out');
+ if(!v){o.textContent='请输入 av 号或 BV 号';return;}
+ var m=v.match(/(\d+)/);
+ if(/^bv/i.test(v)){var n=bv2av(v.replace(/\s/g,''));o.textContent='av'+n;}
+ else if(m){o.textContent=av2bv(parseInt(m[1],10));}
+ else{o.textContent='格式不对';}
+}
+</script>
+</section>
+
+<section>
+<h2>七、页面存档（Wayback Machine）</h2>
+<p>考古最可靠的一手材料是存档快照。下面这些链接可以直接跳到 Internet Archive 的历史抓取列表：</p>
+<div class="item">
+<ul style="color:#a4adbd;font-size:13.5px;margin:0;padding-left:18px">
+<li>主站首页：<a href="https://web.archive.org/web/20130101000000*/bilibili.tv" target="_blank" rel="noopener">bilibili.tv 早期快照</a> · <a href="https://web.archive.org/web/20150101000000*/bilibili.com" target="_blank" rel="noopener">bilibili.com 2015 前后</a></li>
+<li>移动端：<a href="https://web.archive.org/web/20160101000000*/m.bilibili.com" target="_blank" rel="noopener">m.bilibili.com 手机站</a></li>
+<li>播放页：<a href="https://web.archive.org/web/20140101000000*/bilibili.tv/video/av" target="_blank" rel="noopener">av 号播放页（旧版）</a></li>
+<li>404 / 错误页：<a href="https://web.archive.org/web/20170101000000*/bilibili.com/404" target="_blank" rel="noopener">/404 历史抓取</a></li>
+</ul>
+<span class="src">用法：进入列表后按年份筛选；快照里的 CSS/JS 也一并存档，可以直接看当年的样式实现。</span>
+</div>
+</section>
+
+<section>
 <h2>五、还能怎么挖</h2>
 <ul style="color:#a4adbd;font-size:14px">
 <li>Wayback Machine 抓历史页面：找 2013–2016 年的错误页与登录页</li>
