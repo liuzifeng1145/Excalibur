@@ -385,17 +385,23 @@
     </div>
 
     <div class="item">
-      <h3>#808080：本站预留的「死灰」色（设计约定） <span class="tag t-ok">已定义</span></h3>
+      <h3>死灰色标：三色过渡（预留） <span class="tag t-ok">已定义</span></h3>
       <p>
-        <b>#808080 不是游戏内取色</b>，而是本站（死局档案馆）预留的「死灰」色号，
-        用于表达角色进度条走向死灰、档案的终局氛围——中性灰，既不是纯黑也不是纯白，
-        正好停在"还没结束、但已经没有颜色"的那一格。
+        本站预留的「死灰」不是一个单一颜色，而是一条<b>从紫到灰再到蓝的过渡</b>——
+        对应角色进度条一路走完的过程：<b>异常 → 衰减 → 终局</b>。
       </p>
-      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
-        <span style="display:inline-block;width:56px;height:32px;border-radius:8px;background:#808080;border:1px solid #3a3a3a"></span>
-        <code style="background:#0e1218;border:1px solid #2a2a2a;padding:3px 8px;border-radius:6px">#808080</code>
-        <span style="color:#6b645e;font-size:13px">终局进度条 / 死灰态 / 归档标记</span>
+      <div style="display:flex;height:12px;border-radius:8px;overflow:hidden;border:1px solid #2a2a2a;margin:14px 0 10px">
+        <span style="flex:1;background:#4A148C"></span>
+        <span style="flex:1;background:#555555"></span>
+        <span style="flex:1;background:#0D47A1"></span>
       </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#a8a29c">
+        <span><code style="background:#0e1218;border:1px solid #2a2a2a;padding:2px 7px;border-radius:6px">#4A148C</code> 起点 · 异常</span>
+        <span><code style="background:#0e1218;border:1px solid #2a2a2a;padding:2px 7px;border-radius:6px">#555555</code> 中段 · 衰减</span>
+        <span><code style="background:#0e1218;border:1px solid #2a2a2a;padding:2px 7px;border-radius:6px">#0D47A1</code> 终局 · 死灰</span>
+      </div>
+      <span class="src">备注：此为本站设计用色（预留），非游戏内取色。</span>
+    </div>
       <div style="margin-top:14px">
         <div style="font-size:12px;color:#6b645e;letter-spacing:2px;margin-bottom:6px">进度条示意（存活 → 衰减 → 死灰）</div>
         <div style="display:flex;height:10px;border-radius:6px;overflow:hidden;border:1px solid #2a2a2a">
