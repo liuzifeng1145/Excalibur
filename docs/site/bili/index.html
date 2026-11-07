@@ -30,7 +30,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 @media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
 </style></head><body>
 <div class="wrap"><header>
-<div class="logo">哔</div>
+<svg class="logo" width="34" height="34" viewBox="0 0 48 48" aria-label="bilibili"><rect x="3" y="12" width="42" height="30" rx="8" fill="#0f2b36" stroke="#fb7299" stroke-width="2"/><path d="M14 12 L9 6 M34 12 L39 6" stroke="#fb7299" stroke-width="2.6" stroke-linecap="round"/><circle cx="17" cy="27" r="3.2" fill="#00a1d6"/><circle cx="31" cy="27" r="3.2" fill="#00a1d6"/><path d="M18 35 h12" stroke="#fb7299" stroke-width="2.4" stroke-linecap="round"/></svg>
 <div><b>断壁残垣档案</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">BILIBILI TECH ARCHAEOLOGY</div></div>
 <nav><a href="/">官网</a><a href="/home/">作品集</a><a href="/hackios/">Hackios</a><a href="/manosaba/">死局档案</a></nav>
 </header>
@@ -40,15 +40,10 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <div class="chips"><span class="chip">错误页考古</span><span class="chip">接口变迁</span><span class="chip">播放器架构</span><span class="chip">弹幕协议</span><span class="chip">风控与签名</span></div>
 
 <section>
-<h2>零、判定标准</h2>
-<p>和死局档案一样，每条都标注可信度：<span class="tag ok">已证实</span> 有公开可查来源；<span class="tag pend">待核实</span> 凭记忆/社区转述，缺一手证据。</p>
-</section>
-
-<section>
 <h2>一、错误页考古</h2>
 
 <div class="item">
-<h3>「非常抱歉」全屏错误页 <span class="tag ok">已证实（有文献）</span></h3>
+<h3>「非常抱歉」全屏错误页</h3>
 <p>这是 B 站最有名的"故障界面"之一：整屏浅灰/白底，中间一行「<b>非常抱歉</b>」，下面跟一行小字（大意是"页面加载失败"或"服务器开小差了"），没有任何 B 站配色、没有 logo、没有返回按钮。</p>
 <p>它之所以值得考古，是因为它<b>不像 B 站</b>——没有粉色、没有小电视，像是直接从某个通用错误模板里贴过来的。后来改版后，错误页逐渐换成了带插画的风格化页面，"非常抱歉"这四个字反而成了老用户的共同记忆。</p>
 <p>同类还有：视频被删除时的「<b>啊叻？视频不见了？</b>」、稿件审核中的提示页、以及 412/风控拦截页。</p>
@@ -56,7 +51,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 </div>
 
 <div class="item">
-<h3>它还活着：这页其实是故障分诊器 <span class="tag ok">已证实</span></h3>
+<h3>它还活着：这页其实是故障分诊器</h3>
 <p>「非常抱歉」并没有被废弃，它今天仍在服役——而且它的出现本身就是一条诊断信息：</p>
 <pre>看到「非常抱歉」
  ├─ 强制刷新（Ctrl+F5）→ 恢复
@@ -71,7 +66,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 </div>
 
 <div class="item">
-<h3>412 与「请求被拦截」 <span class="tag ok">已证实</span></h3>
+<h3>412 与「请求被拦截」</h3>
 <p>风控触发时返回 <code>412 Precondition Failed</code>，页面表现为一个极简的拦截提示。早期对 UA、Referer、Cookie 的校验比现在宽松得多，很多第三方客户端就靠伪造这几个头工作。</p><span class="src">参考文献：<a href="https://www.bilibili.com/opus/1179472146349424645" target="_blank" rel="noopener">专栏《PC 网页端 B 站 412 错误，及其他 DNS 未配置带来的网络问题》</a></span>
 </div>
 </section>
@@ -80,7 +75,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>二、接口变迁</h2>
 
 <div class="item">
-<h3>av 号 → BV 号（2020-03） <span class="tag ok">已证实</span></h3>
+<h3>av 号 → BV 号（2020-03）</h3>
 <p>2020 年 3 月，B 站把视频 ID 从纯数字的 <code>av</code> 号改为 <code>BV</code> 号。两者存在<b>确定性换算</b>（av↔BV 互转算法公开流传），这也是为什么老链接至今仍能跳转。</p>
 <pre>// 思路：av 号做位运算混淆 → 按固定字母表映射 → 加 "BV1" 前缀
 // 社区实现多为：XOR 常量 + 换表 + 分段拼接</pre>
@@ -88,12 +83,12 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 </div>
 
 <div class="item">
-<h3>域名与入口 <span class="tag pend">待核实</span></h3>
+<h3>域名与入口</h3>
 <p>从 <code>bilibili.us</code> 时期的 AVFUN 血脉，到 <code>bilibili.com</code> 主站；早期还有邀请码注册、100 分转正答题。接口域名长期以 <code>api.bilibili.com</code> 为主，App 侧另有 <code>app.bilibili.com</code>，近年大量接口 gRPC 化。</p>
 </div>
 
 <div class="item">
-<h3>签名与风控参数 <span class="tag pend">待核实</span></h3>
+<h3>签名与风控参数</h3>
 <p>Web 接口长期带 <code>appkey</code> + <code>sign</code>（对参数排序后加 salt 做 md5）的组合；App 接口另有 <code>access_key</code>、<code>ts</code>、以及后来的 <code>w_rid</code>/<code>wts</code>（前端 JS 计算的签名）。这套东西是第三方客户端永远的痛点，也是每次"接口失效"的根源。</p>
 </div>
 </section>
@@ -102,12 +97,12 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>三、播放器与分发</h2>
 
 <div class="item">
-<h3>Flash → HTML5 → DASH <span class="tag pend">待核实</span></h3>
+<h3>Flash → HTML5 → DASH</h3>
 <p>早期播放器是 Flash 的，2016 年前后全面转向 HTML5；之后引入 DASH 分片（<code>dash/</code> 目录 + <code>baseUrl</code> 列表），1080P+ 与 HDR 走不同清晰度 ID。再往后是 PCDN（P2P + CDN 混合），也因此长期存在"上传占带宽"的争议。</p>
 </div>
 
 <div class="item">
-<h3>清晰的清晰度 ID <span class="tag pend">待核实</span></h3>
+<h3>清晰的清晰度 ID</h3>
 <p>接口里的 <code>qn</code> / <code>quality</code> 是数字编码（如 80 = 1080P、112 = 1080P+、120 = 4K），不同登录态与大会员态能拿到的上限不同。老第三方客户端里这张映射表是必备件。</p>
 </div>
 </section>
@@ -116,7 +111,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>四、弹幕协议</h2>
 
 <div class="item">
-<h3>XML → protobuf 分片 <span class="tag ok">已证实</span></h3>
+<h3>XML → protobuf 分片</h3>
 <p>早期弹幕是一次性拉一个 XML（<code>comment.bilibili.com/&lt;cid&gt;.xml</code>）；后来改成按 6 分钟一段的 protobuf 分片（<code>I0</code>…<code>In</code>），服务端按段返回，客户端拼接。这也是"超长视频弹幕加载慢"的技术原因。</p>
 <pre>分片命名：{cid}/I{段号}.bin     段长：360 秒
 字段：progress(毫秒) / mode / fontsize / color / midHash / content</pre>
