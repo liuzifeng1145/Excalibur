@@ -1,515 +1,216 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>魔法少女的魔女审判 · 死局档案</title>
-<meta name="description" content="《魔法少女的魔女审判》死局档案：十三名囚人的编号、原罪与魔法，大魔女月代雪，以及一份区分「已证实 / 待定 / 存疑」的考据整理。含全文剧透。">
-<style>
-  :root{
-    --bg:#0f0f0f; --bg2:#151515; --card:#1a1a1a; --stroke:#2a2a2a;
-    --text:#e8e6e3; --text2:#a8a29c; --text3:#6b645e;
-    --ash:#9aa0a6; --dead:#4a4a4a; --torch:#f59e0b; --blood:#7f1d1d;
-    --ok:#22c55e; --pend:#eab308; --doubt:#ef4444;
-    --font:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:
-      radial-gradient(900px 500px at 50% -8%,#1c1005 0%,var(--bg) 60%);
-      color:var(--text);font-family:var(--font);line-height:1.8;-webkit-font-smoothing:antialiased}
-  a{color:#fbbf24;text-decoration:none;border-bottom:1px dotted #fbbf2455}
-  a:hover{border-bottom-style:solid}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
-
-  header.top{padding:20px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .flame{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
-         background:linear-gradient(135deg,#7c2d12,#1c1917);border:1px solid #3f2a12;font-size:19px}
-  .brand{font-weight:700;letter-spacing:.4px}
-  .brand small{display:block;font-weight:400;font-size:10px;letter-spacing:2.4px;color:var(--text3)}
-  nav{margin-left:auto;display:flex;gap:16px;font-size:13.5px;color:var(--text2);flex-wrap:wrap}
-  nav a{color:var(--text2);border:0}
-
-  .hero{padding:46px 0 10px}
-  .hero h1{font-size:44px;margin:0 0 12px;letter-spacing:1px;
-           background:linear-gradient(90deg,#e8e6e3 0%,#8b8b8b 55%,#f59e0b 100%);
-           -webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--text2);font-size:16px;margin:0 0 8px;max-width:720px}
-  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .chip{font-size:12px;border:1px solid var(--stroke);border-radius:999px;padding:4px 12px;color:var(--text2);background:#ffffff06}
-  .chip.gray{color:var(--dead);border-color:#333}
-
-  .legend{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0;font-size:13px;color:var(--text2)}
-  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.3px}
-  .t-ok{background:#052e16;color:#4ade80;border:1px solid #166534}
-  .t-pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
-  .t-doubt{background:#3b0a0a;color:#fca5a5;border:1px solid #7f1d1d}
-  .t-sup{background:#2a2233;color:#c4b5fd;border:1px solid #4c1d95}
-  .t-half{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
-  .t-grad{background:linear-gradient(90deg,#4A148C,#555555,#0D47A1);color:#fff;border:1px solid #3a3a3a;letter-spacing:.5px}
-
-  body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/manosaba-bg.jpg') center/cover no-repeat fixed;opacity:.42}
-  body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.86),rgba(10,10,10,.94));pointer-events:none}
-  section{padding:38px 0;border-top:1px solid #1f1f1f}
-  section:first-of-type{border-top:0}
-  h2{font-size:22px;margin:0 0 6px}
-  .sub{color:var(--text3);font-size:13.5px;margin:0 0 20px}
-
-  .item{background:var(--card);border:1px solid var(--stroke);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-  .item h3{margin:0 0 6px;font-size:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .item p{margin:0;color:var(--text2);font-size:14px}
-  .item .src{display:block;margin-top:8px;font-size:12px;color:var(--text3)}
-
-  .dead{color:var(--dead)}
-  .quote{border-left:3px solid var(--blood);padding:6px 0 6px 14px;color:#c9c4bf;font-style:italic;margin:14px 0 0}
-
-  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--stroke)}
-  th{color:var(--text3);font-weight:500;font-size:12px}
-
-  .callout{border:1px solid #3f2a12;background:#1a130a;border-radius:12px;padding:14px 16px;color:#f5d8a8;font-size:13.5px}
-
-  footer{padding:34px 0 50px;color:var(--text3);font-size:12.5px;text-align:center;border-top:1px solid #1f1f1f;margin-top:30px}
-
-  @media(max-width:760px){
-    .wrap{padding:0 16px}
-    .hero{padding:30px 0 6px}
-    .hero h1{font-size:31px}
-    .hero p{font-size:14.5px}
-    nav{width:100%;margin-left:0;gap:12px;font-size:12.5px;overflow-x:auto;white-space:nowrap}
-    section{padding:28px 0}
-    h2{font-size:19px}
-    .item{padding:14px 15px}
-    .item h3{font-size:15px}
-    .item p{font-size:13.5px}
-    table{display:block;overflow-x:auto;white-space:nowrap}
-  }
-</style>
 <link rel="canonical" href="https://www.liuzifeng.top/manosaba/">
-</head>
-<body>
+<style>
+:root{--bg:#0f0f0f;--card:#1a1a1a;--st:#2a2a2a;--t1:#e8e6e3;--t2:#a8a29c;--t3:#6b645e;--o:#f59e0b}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/manosaba-bg.jpg') center/cover no-repeat;opacity:.4}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.88),rgba(10,10,10,.95))}
+a{color:var(--o);text-decoration:none;border-bottom:1px dotted #f59e0b55}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:18px 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:50% 45%;border:1px solid #3a2a14}
+.brand{font-weight:700}.brand small{display:block;font-size:10px;letter-spacing:2.4px;color:var(--t3);font-weight:400}
+nav{margin-left:auto;display:flex;gap:12px;font-size:13px;flex-wrap:wrap}nav a{color:var(--t2);border:0}
+h1{font-size:38px;margin:34px 0 10px;background:linear-gradient(90deg,#e8e6e3,#8b8b8b 60%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--t2);font-size:14.5px;margin:0 0 8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12px;border:1px solid var(--st);border-radius:999px;padding:4px 12px;color:var(--t2)}
+.warn{margin:16px 0 0;border:1px solid #7f1d1d;border-radius:12px;padding:12px 15px;background:rgba(127,29,29,.22)}
+.warn b{color:#fca5a5;font-size:13.5px}.warn p{font-size:13px;color:#d6c7c7;margin:4px 0 0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:12.5px;color:var(--t2)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+.half{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+.pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+.doubt{background:#3b0a0a;color:#fca5a5;border:1px solid #7f1d1d}
+.sup{background:#2a2233;color:#c4b5fd;border:1px solid #4c1d95}
+.grad{background:linear-gradient(90deg,#4A148C,#555555,#0D47A1);color:#fff;border:1px solid #3a3a3a}
+section{padding:30px 0;border-top:1px solid #1f1f1f}
+h2{font-size:21px;margin:0 0 6px}
+.sub{color:var(--t3);font-size:13px;margin:0 0 16px}
+.grp{margin:20px 0 10px;font-size:13px;letter-spacing:2px;color:#a8a29c;font-weight:600}
+.item{background:var(--card);border:1px solid var(--st);border-radius:14px;padding:15px 17px;margin-bottom:12px}
+.item h3{margin:0 0 8px;font-size:15.5px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.item p{font-size:13.5px}
+.src{display:block;margin-top:9px;font-size:12px;color:var(--t3)}
+small{color:#6b645e}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--st);vertical-align:top}
+th{color:var(--t3);font-weight:500;font-size:12px}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;border:1px solid #2a2a2a;margin:10px 0}
+.bar span{flex:1}
+footer{border-top:1px solid #1f1f1f;margin-top:24px;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
+footer .author{margin-top:8px;line-height:2}
+.note{display:block;margin-top:6px;font-size:11px;color:#4b5563}
+#gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(700px 400px at 50% 40%,#1a1010,#0a0a0a 70%)}
+#gate .box{max-width:520px;text-align:center;border:1px solid #7f1d1d;border-radius:16px;padding:26px;background:#140c0c}
+#gate h2{color:#fca5a5;font-size:21px}#gate p{color:#c9b8b8;font-size:14px;margin:8px 0 18px}
+#gate button{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:14.5px;font-weight:600;cursor:pointer}
+#gate .esc{display:block;margin-top:12px;font-size:12.5px;color:#6b645e;border:0}
+@media(max-width:760px){.wrap{padding:0 16px}h1{font-size:28px}section{padding:24px 0}h2{font-size:19px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}table{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head><body>
+<div id="gate"><div class="box"><h2>⚠ 前方全文剧透</h2>
+<p>这里是《魔法少女的魔女审判》的死局档案：<br>真结局、角色死亡、《因习村》与《裏垢迷宫》的跨作信息都在里面。<br><br>如果你还没通关——现在关掉还来得及。</p>
+<button onclick="document.getElementById('gate').remove();sessionStorage.setItem('mano_spoiler_ok','1')">我已通关，进入档案</button>
+<a class="esc" href="/home/">← 我还没通关，回作品集</a></div></div>
 
-<div class="wrap">
-  <header class="top">
-    <a href="/home/"><img class="flame" src="/images/manosaba-icon.png?v=2" alt="logo" width="36" height="36" style="width:38px;height:38px;object-fit:cover;object-position:50% 45%;padding:0;border:1px solid #3a2a14;border-radius:12px;background:none;filter:brightness(1.15) saturate(1.05)" /></a>
-    <div class="brand">死局档案<small>MANOSABA ARCHIVE</small></div>
-    <nav>
-      <a href="#facts">已证实</a>
-      <a href="#sinmap">原罪</a>
-      <a href="#pending">待定</a>
-      <a href="#yuki">大魔女</a>
-      <a href="#doubt">存疑</a>
-      <a href="#method">考据方法</a>
-      <a href="/home/">作品集</a>
-    </nav>
-  </header>
+<div class="wrap"><header>
+<a href="/home/"><img class="logo" src="/images/manosaba-icon.png?v=3" alt="logo"></a>
+<div class="brand">死局档案<small>MANOSABA ARCHIVE</small></div>
+<nav><a href="#facts">已证实</a><a href="#sinmap">原罪</a><a href="#yuki">大魔女</a><a href="#pending">待定</a><a href="#doubt">存疑</a><a href="#method">考据方法</a><a href="/home/">作品集</a></nav>
+</header>
+<h1>魔法少女的魔女审判 · 死局档案</h1>
+<p>十三名囚人，十三条原罪，一场没有赢家的审判。<br>这里记录她们的编号、罪名、魔法与结局，也记录<b>大魔女月代雪</b>如何把复仇写进人类的基因里。</p>
+<p style="font-size:14px">每条信息都标注了可信度——推测和事实分开摆放，这是这个档案存在的意义。</p>
+<div class="warn"><b>⚠ 全文剧透警告</b><p>包含<b>真结局、角色死亡、《因习村》《裏垢迷宫》跨作信息</b>。未通关请立即离开。</p></div>
+<div class="chips"><span class="chip">Acacia / Re,AER</span><span class="chip">Steam 2025-07-18</span><span class="chip">Switch 2026-07-09</span><span class="chip">大魔女：月代雪</span></div>
+<div class="legend">
+<span><span class="tag ok">已证实</span> 官方或可核</span>
+<span><span class="tag half">半证实</span> 主体定、细节待定</span>
+<span><span class="tag pend">待定</span> 有说法缺证据</span>
+<span><span class="tag doubt">存疑</span> 个人推断/冲突</span>
+<span><span class="tag sup">已推翻</span> 作废留痕</span>
+<span><span class="tag grad">色标</span> 三色过渡</span></div>
 </div>
 
-<div class="wrap hero">
-  <h1>魔法少女的魔女审判 · 死局档案</h1>
-  <p>十三名囚人，十三条原罪，一场没有赢家的审判。<br>这里记录她们的编号、罪名、魔法与结局，也记录<b>大魔女月代雪</b>如何把复仇写进人类的基因里。</p><p style="color:#a8a29c;font-size:14.5px;margin-top:6px">每条信息都标注了可信度：<b>已证实</b>（有官方或可核来源）、<b>待定</b>（有说法但缺证据）、<b>存疑</b>（与已知信息冲突）。推测和事实分开摆放——这是这个档案存在的意义。</p>
-<div style="margin:22px 0 0;border:1px solid #7f1d1d;background:linear-gradient(90deg,rgba(127,29,29,.35),rgba(24,12,12,.6));border-radius:12px;padding:13px 16px;text-align:left">
-    <div style="font-size:13.5px;color:#fca5a5;font-weight:700;letter-spacing:.5px">⚠ 全文剧透警告</div>
-    <div style="font-size:13px;color:#d6c7c7;margin-top:4px;line-height:1.7">
-      本页包含《魔法少女的魔女审判》<b>真结局、角色死亡、以及《因习村》《裏垢迷宫》的跨作信息</b>。
-      未通关请立即离开——这里的每一行都可能毁掉你的一次体验。
-    </div>
-  </div>
-  <div class="meta">
-    <span class="chip">Acacia / Re,AER</span>
-    <span class="chip">Steam 2025-07-18</span>
-    <span class="chip">Switch 2026-07-09</span>
-    <span class="chip">魔法辩论 × 悬疑 ADV</span>
-    <span class="chip">大魔女：月代ユキ</span>
-    <span class="chip gray">本页不产出剧透以外的立场</span>
-  </div>
+<section id="facts"><div class="wrap"><h2>已证实</h2><p class="sub">能给出链接或可复现步骤的信息。</p>
+<div class="grp">作品概况</div>
+<div class="item"><h3>作品基本信息 <span class="tag ok">已证实</span></h3><p>魔法少女的魔女审判（魔法少女ノ魔女裁判）· 开发 Acacia / Re,AER · 发行 Re,AER、CIRCLE LINE GAMES · 2025-07-18 · 冒险/独立/模拟 · 简体中文 + 日语全语音。</p><span class="src">来源：<a href="https://store.steampowered.com/app/3101040/" target="_blank">Steam 商店页</a></span></div>
+<div class="item"><h3>官方渠道与口碑 <span class="tag ok">已证实</span></h3><p>官网 manosaba.com · X @13witch_Trials · B 站官方号。简中评测 21,042 篇 96% 好评；Steam 销量 50 万本以上（官方口径）。</p><span class="src">来源：Steam 商店页 · アニメイトタイムズ</span></div>
+<div class="item"><h3>平台与制作 <span class="tag ok">已证实</span></h3><p>Steam 2025-07-18；Switch 2026-07-09。主题歌「LaVI-Bavellabion」演唱 三木谷奈奈；剧本 Acacia；角色设计 梅まろ；主题歌制作 SLAVE.V-V-R。</p><span class="src">来源：<a href="https://www.animatetimes.com/tag/details.php?id=27210" target="_blank">アニメイトタイムズ</a></span></div>
+<div class="item"><h3>同社作品谱系 <span class="tag ok">已证实</span></h3><p>与《魔法少女的因习村》《直播少女的副账迷宫》同属 Acacia 系列脉络（官方宣传并称三部曲）。</p></div>
 
-  <div class="legend">
-    <span><span class="tag t-ok">已证实</span> 官方或可核来源</span>
-    <span><span class="tag t-pend">待定</span> 有说法、缺证据（等官方）</span>
-    <span><span class="tag t-doubt">存疑</span> 个人推断 / 与已知冲突</span>
-    <span><span class="tag t-half">半证实</span> 主体确定，细节待定</span>
-    <span><span class="tag t-sup">已推翻</span> 旧说法作废，仅作记录保留</span>
-    <span><span class="tag t-grad">色标</span> 三色过渡可视化</span>
-  </div>
-</div>
+<div class="grp">囚人与配音</div>
+<div class="item"><h3>十三名囚人 · 编号 / 生日 / 原罪 <span class="tag ok">已证实</span></h3>
+<table><tr><th>编号</th><th>角色</th><th>生日</th><th>原罪</th><th>CV</th></tr>
+<tr><td>658</td><td>樱羽艾玛</td><td>3/5</td><td>被厌恶者（忌み嫌われるもの）</td><td>三木谷奈奈</td></tr>
+<tr><td>659</td><td>二阶堂希罗</td><td>1/10</td><td>正义的执行者</td><td>东云遥</td></tr>
+<tr><td>660</td><td>夏目安安</td><td>3/28</td><td>谎言之眠姬</td><td>葵梓</td></tr>
+<tr><td>661</td><td>城崎诺亚</td><td>2/20</td><td>虚伪的艺术家</td><td>井口裕香</td></tr>
+<tr><td>662</td><td>莲见蕾亚</td><td>4/2</td><td>舞台上的偶像</td><td>小清水亚美</td></tr>
+<tr><td>663</td><td>佐伯米莉亚</td><td>9/15</td><td>高中出道辣妹</td><td>高森奈津美</td></tr>
+<tr><td>664</td><td>宝生玛戈</td><td>10/15</td><td>知晓爱之人</td><td>树冬华</td></tr>
+<tr><td>665</td><td>黑部菜乃香</td><td>6/6</td><td>来自过去的狙击手</td><td>大熊和奏</td></tr>
+<tr><td>666</td><td>紫藤亚里沙</td><td>11/25</td><td>自我惩罚中毒</td><td>石井未纱</td></tr>
+<tr><td>667</td><td>橘雪莉</td><td>7/29</td><td>破坏侦探</td><td>柊优花</td></tr>
+<tr><td>668</td><td>远野汉娜</td><td>5/15</td><td>空想千金</td><td>石崎纱彩</td></tr>
+<tr><td>669</td><td>泽渡可可</td><td>8/8</td><td>孤独的配信者</td><td>比良坂芽衣</td></tr>
+<tr><td>670</td><td>冰上梅露露</td><td>12/25</td><td>怯懦的天使</td><td>山下七海</td></tr></table>
+<p style="margin-top:9px">编号 658–670 连号，一人一号；「原罪」即被收容的理由。</p><span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank">ゲームエイト</a></span></div>
 
-<section id="facts">
-  <div class="wrap">
-    <h2>已证实</h2>
-    <p class="sub">下面这些能在商店页 / 官方站点直接查到。</p>
+<div class="item"><h3>官方配音表与魔法 <span class="tag ok">已证实</span></h3>
+<table><tr><th>角色</th><th>CV</th><th>魔法</th></tr>
+<tr><td>樱羽艾玛 <small>桜羽エマ</small></td><td>三木谷奈奈</td><td>魔女杀手</td></tr>
+<tr><td>二阶堂希罗 <small>二階堂ヒロ</small></td><td>东云遥</td><td>未公开</td></tr>
+<tr><td>夏目安安</td><td>葵梓</td><td>说服（短暂操控）</td></tr>
+<tr><td>城崎诺亚</td><td>井口裕香</td><td>幻觉／液体操作</td></tr>
+<tr><td>莲见蕾亚</td><td>小清水亚美</td><td>未公开</td></tr>
+<tr><td>佐伯米莉亚</td><td>高森奈津美</td><td>灵魂互换</td></tr>
+<tr><td>宝生玛戈</td><td>树冬华</td><td>声带模仿</td></tr>
+<tr><td>黑部菜乃香</td><td>大熊和奏</td><td>狙击</td></tr>
+<tr><td>紫藤亚里沙</td><td>石井未纱</td><td>发火</td></tr>
+<tr><td>橘雪莉</td><td>柊优花</td><td>怪力</td></tr>
+<tr><td>远野汉娜</td><td>石崎纱彩</td><td>浮游</td></tr>
+<tr><td>泽渡可可</td><td>比良坂芽衣</td><td>配信（越第四面墙）</td></tr>
+<tr><td>冰上梅露露</td><td>山下七海</td><td>治愈</td></tr>
+<tr><td>狱长 <small>ゴクチョー</small></td><td>中尾隆圣</td><td>主持魔女审判</td></tr></table>
+<span class="src">来源：<a href="https://www.animatetimes.com/tag/details.php?id=27210" target="_blank">アニメイトタイムズ</a></span></div>
 
-    <div class="item">
-      <h3>作品基本信息 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        名称：魔法少女的魔女审判（魔法少女ノ魔女裁判）<br>
-        开发：Acacia / Re,AER　发行：Re,AER、CIRCLE LINE GAMES<br>
-        发售：2025 年 7 月 18 日　类型：冒险 / 独立 / 模拟（魔法辩论 × 悬疑 ADV）<br>
-        语言：简体中文（界面+字幕）、日语（全语音）
-      </p>
-      <span class="src">来源：<a href="https://store.steampowered.com/app/3101040/" target="_blank" rel="noopener">Steam 商店页</a>（AppID 3101040）</span>
-    </div>
+<div class="item"><h3>跨作品声优矩阵 <span class="tag ok">已证实（三作）</span></h3>
+<table><tr><th>声优</th><th>魔女裁判</th><th>因习村</th><th>裏垢迷宫</th></tr>
+<tr><td><b>三木谷奈奈</b></td><td>樱羽艾玛（主角）</td><td>绵贯咲夜（主角）</td><td>バクローナ（待译）</td></tr>
+<tr><td><b>柊优花</b></td><td>橘雪莉</td><td>御影莉兹</td><td>水无月梅卡</td></tr>
+<tr><td><b>东云遥</b></td><td>二阶堂希罗</td><td>二阶堂希罗</td><td>二阶堂希罗</td></tr></table>
+<p style="margin-top:9px">① 柊优花三作全勤。② 「二阶堂希罗」三作同名同 CV——系列唯一贯穿三作的角色。③ 三木谷奈奈三作全勤（艾玛→绵贯咲夜→バクローナ）。</p>
+<span class="src">来源：<a href="https://www.animatetimes.com/tag/details.php?id=27210" target="_blank">魔女裁判 CV 表</a> · <a href="https://news.denfaminicogamer.jp/news/2610303i" target="_blank">バクローナ（电fami）</a> · <a href="https://gamewith.jp/gamedb/13743/articles/55618" target="_blank">因习村</a> · <a href="https://automaton-media.com/articles/reportjp/manomura-20260922-469275/" target="_blank">御影莉兹</a> · <a href="https://hanoura-maze.com/" target="_blank">裏垢迷宫 官方</a></span></div>
 
-    <div class="item">
-      <h3>官方渠道 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        官网 manosaba.com　X：@13witch_Trials　B 站官方账号、小红书、微博均有官方入口
-      </p>
-      <span class="src">来源：Steam 商店页右侧链接区</span>
-    </div>
+<div class="grp">设定与考据</div>
+<div class="item"><h3>魔女因子 = 病毒状物质 <span class="tag ok">已证实</span></h3>
+<p>atwiki《用語集》：「大魔女が人間を絶滅させるために作り出した、魔女になるウイルスのようなもの」——大魔女为灭绝人类而造的、使人变成魔女的<b>病毒状</b>物质。</p>
+<table><tr><th>设定项</th><th>要点</th></tr>
+<tr><td>扩散</td><td>因子扩散后，孩子不论血统都会天生带异能</td></tr>
+<tr><td>发病</td><td>过 15 岁「魔女化」开始推进，被杀人冲动支配，最终化为怪物</td></tr>
+<tr><td>显性</td><td>仅女性；压力越大，因子数值越高，魔法越强</td></tr>
+<tr><td>政府</td><td>「ウィッチ・ハント」秘密筛查 15 岁少女，高值者收容「牢屋敷」</td></tr>
+<tr><td>可逆</td><td>魔女化不可逆，但因子被回收可变回人类</td></tr></table>
+<span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank">atwiki 用語集</a> · <a href="https://wiki.biligame.com/manosaba/%E8%AE%B0%E5%BD%95" target="_blank">B 站 Wiki</a></span></div>
 
-    <div class="item">
-      <h3>口碑数据 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        简体中文评测 21,042 篇，其中 96% 好评；近 30 天 557 篇，97% 好评（抓取于 2026-11）。
-      </p>
-      <span class="src">来源：Steam 商店页“评测”区块</span>
-    </div>
+<div class="item"><h3>死灰色标：三色过渡 <span class="tag sup">已推翻 #808080</span> <span class="tag grad">预留 紫→灰→蓝</span></h3>
+<p>本站预留的「死灰」不是单一颜色，而是<b>紫→灰→蓝</b>的过渡：异常 → 衰减 → 终局。</p>
+<div class="bar"><span style="background:#4A148C"></span><span style="background:#555555"></span><span style="background:#0D47A1"></span></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:#a8a29c"><span>#4A148C 起点</span><span>#555555 中段</span><span>#0D47A1 终局</span></div>
+<span class="src">备注：本站设计用色（预留），非游戏内取色；旧色号 #808080 已推翻，留痕不删。</span></div>
 
-    <div class="item">
-      <h3>同社作品谱系 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        与《魔法少女的因习村》《直播少女的副账迷宫》同属 Acacia 系列创作脉络（社区与官方宣传中并称三部曲）。
-      </p>
-      <span class="src">来源：社区整理帖 + 官方宣传口径（细节以官方为准）</span>
-    </div>
+<div class="item"><h3>《Children in the Ashes》 <span class="tag ok">已澄清：与作品无关</span></h3>
+<p>不是本作曲目，而是 <b>Alice Schach and the Magic Orchestra</b>（爱丽丝夏赫与魔法乐团）的作品，属作者个人选曲。</p>
+<span class="src">来源：<a href="https://vgmdb.dev/album/119715" target="_blank">VGMdb · SCHACH</a> · <a href="https://www.discogs.com/release/24065888-Alice-Schach-And-The-Magic-Orchestra-SCHACH" target="_blank">Discogs</a></span></div>
+</div></section>
 
-    <div class="item">
-      <h3>十三名囚人 · 编号 / 生日 / 原罪 <span class="tag t-ok">已证实</span></h3>
-      <table>
-        <tr><th>编号</th><th>角色</th><th>生日</th><th>原罪</th><th>魔法</th><th>CV</th></tr>
-        <tr><td><b>658</b></td><td>樱羽艾玛</td><td>3/5</td><td>被厌恶者（忌み嫌われるもの）</td><td>魔女杀手</td><td>三木谷奈奈</td></tr>
-        <tr><td><b>659</b></td><td>二阶堂希罗</td><td>1/10</td><td>正义的执行者（正義の執行者）</td><td>未公开</td><td>东云遥</td></tr>
-        <tr><td><b>660</b></td><td>夏目安安</td><td>3/28</td><td>谎言之眠姬（嘘言の眠り姫）</td><td>说服（可短暂操控）</td><td>葵梓</td></tr>
-        <tr><td><b>661</b></td><td>城崎诺亚</td><td>2/20</td><td>虚伪的艺术家（偽りの芸術家）</td><td>幻覚／液体操作</td><td>井口裕香</td></tr>
-        <tr><td><b>662</b></td><td>莲见蕾亚</td><td>4/2</td><td>舞台上的偶像（舞台上の偶像）</td><td>未公开</td><td>小清水亚美</td></tr>
-        <tr><td><b>663</b></td><td>佐伯米莉亚</td><td>9/15</td><td>高中出道辣妹（高校デビューギャル）</td><td>灵魂互换</td><td>高森奈津美</td></tr>
-        <tr><td><b>664</b></td><td>宝生玛戈</td><td>10/15</td><td>知晓爱之人（愛を知る人）</td><td>声带模仿／任意发声</td><td>树冬华</td></tr>
-        <tr><td><b>665</b></td><td>黑部菜乃香</td><td>6/6</td><td>来自过去的狙击手（過去からの狙撃手）</td><td>狙击</td><td>大熊和奏</td></tr>
-        <tr><td><b>666</b></td><td>紫藤亚里沙</td><td>11/25</td><td>自我惩罚中毒（自罰中毒）</td><td>发火</td><td>石井未纱</td></tr>
-        <tr><td><b>667</b></td><td>橘雪莉</td><td>7/29</td><td>破坏侦探（破壊探偵）</td><td>怪力</td><td>柊优花</td></tr>
-        <tr><td><b>668</b></td><td>远野汉娜</td><td>5/15</td><td>空想千金（空想令嬢）</td><td>浮游</td><td>石崎纱彩</td></tr>
-        <tr><td><b>669</b></td><td>泽渡可可</td><td>8/8</td><td>孤独的配信者（孤独な配信者）</td><td>配信（可越过第四面墙）</td><td>比良坂芽衣</td></tr>
-        <tr><td><b>670</b></td><td>冰上梅露露</td><td>12/25</td><td>怯懦的天使（怯える天使）</td><td>治愈</td><td>山下七海</td></tr>
-      </table>
-      <p style="margin-top:12px">编号 658–670 连号，一人一号；「原罪」即被收容的理由，不是称号。魔法一列为已知能力（部分仅在魔女化后公开）。</p>
-      <span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank" rel="noopener">ゲームエイト 角色一览</a></span>
-    </div>
+<section id="sinmap"><div class="wrap"><h2>原罪 → 魔法 → 行为</h2><p class="sub">编号与原罪来自攻略 Wiki；魔法与行为综合 atwiki 角色页。</p>
+<div class="item"><table><tr><th>编号</th><th>角色</th><th>原罪</th><th>魔法</th><th>剧情行为</th></tr>
+<tr><td>658</td><td>樱羽艾玛</td><td>忌み嫌われるもの</td><td>【魔女を殺す魔法】</td><td>无意识吸取他人生気 → 同学本能疏远她</td></tr>
+<tr><td>659</td><td>二阶堂希罗</td><td>正義の執行者</td><td>未公开</td><td>以「正确」为名把艾玛推向孤立，后期自责最深</td></tr>
+<tr><td>660</td><td>夏目安安</td><td>嘘言の眠り姫</td><td>说服</td><td>幼年操控父母致其废人</td></tr>
+<tr><td>661</td><td>城崎诺亚</td><td>偽りの芸術家</td><td>幻觉（魔女化后）</td><td>用幻觉掩盖出身与贫穷</td></tr>
+<tr><td>662</td><td>莲见蕾亚</td><td>舞台上の偶像</td><td>未公开（资料集亦无）</td><td>舞台与「被观看」是她的存在方式</td></tr>
+<tr><td>663</td><td>佐伯米莉亚</td><td>高校デビューギャル</td><td>灵魂互换</td><td>与玛戈换身；创伤源于好友背叛</td></tr>
+<tr><td>664</td><td>宝生玛戈</td><td>愛を知る人</td><td>声带模仿</td><td>「知道爱」与「假装爱」互为表里</td></tr>
+<tr><td>665</td><td>黑部菜乃香</td><td>過去からの狙撃手</td><td>狙击</td><td>姐姐替她入狱；血书「670」</td></tr>
+<tr><td>666</td><td>紫藤亚里沙</td><td>自罰中毒</td><td>发火</td><td>以火自罚，魔女化后失控</td></tr>
+<tr><td>667</td><td>橘雪莉</td><td>破壊探偵</td><td>怪力</td><td>自称名侦探，用暴力「搜查」</td></tr>
+<tr><td>668</td><td>远野汉娜</td><td>空想令嬢</td><td>浮游</td><td>躲进幻想＝远离现实</td></tr>
+<tr><td>669</td><td>泽渡可可</td><td>孤独な配信者</td><td>配信（越第四面墙）</td><td>4 章后魔法条目在存档消失</td></tr>
+<tr><td>670</td><td>冰上梅露露</td><td>怯える天使</td><td>治愈</td><td>把「治疗」当成与雪交换爱的筹码</td></tr></table>
+<p style="margin-top:9px">读法：<b>原罪＝被收容的理由</b>，魔法＝原罪的外化，行为＝对原罪的应对方式。</p>
+<span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank">ゲームエイト</a> · <a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank">atwiki</a></span></div>
+</div></section>
 
-<div class="item">
-      <h3>正式配音表（官方） <span class="tag t-ok">已证实</span></h3>
-      <table>
-        <tr><th>角色</th><th>CV</th><th>设定梗概</th></tr>
-        <tr><td>樱羽艾玛<br><small style="color:#6b645e">桜羽エマ</small></td><td>三木谷奈奈<br><small style="color:#6b645e">三木谷奈々</small></td><td>魔法：？？？　积极、怕被讨厌</td></tr>
-        <tr><td>二阶堂希罗<br><small style="color:#6b645e">二階堂ヒロ</small></td><td>东云遥<br><small style="color:#6b645e">東雲はる</small></td><td>魔法：？？？　优等生，正义感过强</td></tr>
-        <tr><td>夏目安安<br><small style="color:#6b645e">夏目アンアン</small></td><td>葵梓<br><small style="color:#6b645e">葵あずさ</small></td><td>魔法：？？？　笔谈少女</td></tr>
-        <tr><td>城崎诺亚<br><small style="color:#6b645e">城ヶ崎ノア</small></td><td>井口裕香<br><small style="color:#6b645e">井口裕香</small></td><td>魔法：幻覚／液体操作</td></tr>
-        <tr><td>莲见蕾亚<br><small style="color:#6b645e">蓮見レイア</small></td><td>小清水亚美<br><small style="color:#6b645e">小清水亜美</small></td><td>魔法：？？？　名演员</td></tr>
-        <tr><td>佐伯米莉亚<br><small style="color:#6b645e">佐伯ミリア</small></td><td>高森奈津美<br><small style="color:#6b645e">高森奈津美</small></td><td>魔法：灵魂互换</td></tr>
-        <tr><td>宝生玛戈<br><small style="color:#6b645e">宝生マーゴ</small></td><td>树冬华<br><small style="color:#6b645e">樹冬華</small></td><td>魔法：声带模仿</td></tr>
-        <tr><td>黑部菜乃香<br><small style="color:#6b645e">黒部ナノカ</small></td><td>大熊和奏<br><small style="color:#6b645e">大熊和奏</small></td><td>魔法：狙击</td></tr>
-        <tr><td>紫藤亚里沙<br><small style="color:#6b645e">紫藤アリサ</small></td><td>石井未纱<br><small style="color:#6b645e">石井未紗</small></td><td>魔法：发火</td></tr>
-        <tr><td>橘雪莉<br><small style="color:#6b645e">橘シェリー</small></td><td>柊优花<br><small style="color:#6b645e">柊優花</small></td><td>魔法：怪力　自称名侦探</td></tr>
-        <tr><td>远野汉娜<br><small style="color:#6b645e">遠野ハンナ</small></td><td>石崎纱彩<br><small style="color:#6b645e">石崎紗彩</small></td><td>魔法：浮游　大小姐口吻</td></tr>
-        <tr><td>泽渡可可<br><small style="color:#6b645e">沢渡ココ</small></td><td>比良坂芽衣<br><small style="color:#6b645e">比良坂芽衣</small></td><td>魔法：配信</td></tr>
-        <tr><td>冰上梅露露<br><small style="color:#6b645e">氷上メルル</small></td><td>山下七海<br><small style="color:#6b645e">山下七海</small></td><td>魔法：治愈</td></tr>
-        <tr><td>狱长<br><small style="color:#6b645e">ゴクチョー</small></td><td>中尾隆圣<br><small style="color:#6b645e">中尾隆聖</small></td><td>猫头鹰，主持魔女审判</td></tr>
-      </table>
-      <span class="src">来源：<a href="https://www.animatetimes.com/tag/details.php?id=27210" target="_blank" rel="noopener">アニメイトタイムズ 作品页</a>（2026-03 更新）</span>
-    </div>
+<section id="yuki"><div class="wrap"><h2>大魔女 · 月代雪</h2><p class="sub">系列一切灾难的起点。</p>
+<div class="item"><h3>身份与名字 <span class="tag ok">已证实</span></h3>
+<p><b>大魔女＝月代雪</b>（日文 月代ユキ）。名字拆解：<b>月代＝憑き＋依代＋月</b>——「憑き＋依代」对应她以万年筆为依代、长期待在艾玛与希罗身边。中文译名见 <a href="https://zh.moegirl.org.cn/%E6%9C%88%E4%BB%A3%E9%9B%AA" target="_blank">萌娘百科</a>。</p>
+<span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/15.html" target="_blank">atwiki 月代ユキ</a></span></div>
+<div class="item"><h3>她做了什么 <span class="tag ok">已证实</span></h3><p>人类曾拷问、屠杀魔女 → 魔女几乎灭绝 → 幸存的大魔女以此复仇，把「魔女因子」扩散到人类社会。</p></div>
+<div class="item"><h3>动机的两种解读 <span class="tag pend">社区考察</span></h3><p>① 屠杀后造因子复仇，梅露露是首个实验体。② 强力魔法早于屠杀存在，大魔女遗言不希望复仇——若此说成立，雪把同胞刻意不动用的力量改造成了武器。</p></div>
+<div class="item"><h3>与梅露露 / 希罗 / 艾玛 <span class="tag pend">考察 + 声优证言</span></h3><p>梅露露被当家人养大后成为因子实验体、弃置数百年；希罗的声优称「希罗曾单恋雪」；艾玛是雪最重视的人，同时被当作植入创伤的触发器。</p></div>
+<div class="item"><h3>声优：島の大魔女 <span class="tag pend">声优证言</span></h3><p>据希罗的声优透露，留信的「水精の大魔女」由 <b>有世華望</b> 配音（亦为《裏垢迷宫》灯野ネオン CV）。</p></div>
+</div></section>
 
-    <div class="item">
-      <h3>主题歌与制作阵容 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        主题歌「LaVI-Bavellabion」／演唱：三木谷奈々（即艾玛的 CV）<br>
-        剧本・企划：Acacia　角色设计：梅まろ　主题歌制作：SLAVE.V-V-R
-      </p>
-      <span class="src">来源：同上</span>
-    </div>
+<section id="pending"><div class="wrap"><h2>待定</h2><p class="sub">主体已有官方说法、关键细节未定的事项。</p>
+<div class="item"><h3>Acacia 新春祭 2027 <span class="tag half">半证实</span></h3>
+<p>2027-01-11（月·祝），东京 ラフォーレミュージアム原宿。官方写明：<b>前半免费部分将公开 Acacia 最新情报</b>；后半为迷你演唱会 + 嘉宾脱口秀，eplus 首轮抽选中。</p>
+<span class="src">来源：<a href="https://x.com/Acacia_offical_/status/2116138925890867568" target="_blank">官方推文 2026-11-04</a> · <a href="https://www.eventernote.com/events/498447" target="_blank">Eventernote</a> · <a href="https://eplus.jp/sf/detail/4627270001-P0030001P021002" target="_blank">eplus</a></span></div>
+<div class="item"><h3>新作档期 · Acacia 新春祭 2027 <span class="tag half">半证实</span></h3>
+<p><b>官方口径</b>：Steam「计划发行日期」写的是 <b>2026 年</b>，未公布月日；G-MODE 2025-10-30 公告亦称 2026 年发售。<br>
+<b>现实观察</b>（截至 2026-11）：年内只剩不到两个月仍无具体日期，因此「延期到 2027」是合理推断，但暂无官方延期公告。</p>
+<p style="margin-top:8px"><b>判定</b>：官方仍写 2026 → 标「半证实」；正式说法以 2027-01-11 新春祭公布为准，若届时宣布延期则升级为「已证实 · 延期」。</p>
+<span class="src">来源：<a href="https://store.steampowered.com/app/4078190/" target="_blank">Steam 商店页</a> · <a href="https://corp.marv.jp/pr/20251030-001747.html" target="_blank">マーベラス 公告</a></span></div>
+</div></section>
 
-    <div class="item">
-      <h3>平台与版本 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        Steam 版：2025 年 7 月 18 日<br>
-        Nintendo Switch 版：2026 年 7 月 9 日（较 Steam 晚一年）<br>
-        Steam 版累计销量 50 万本以上（官方新闻稿口径）
-      </p>
-      <span class="src">来源：アニメイトタイムズ 新闻 / 商店页</span>
-    </div>
+<section id="doubt"><div class="wrap"><h2>存疑</h2><p class="sub">个人推断，或表述本身过强的部分。</p>
+<div class="item"><h3>「730 天隔离病房」与器官衰竭 <span class="tag doubt">存疑</span></h3><p><b>作者个人提出的说法，非官方</b>：730 天是主观估算，游戏里没有明文；「长期囚禁导致衰弱」方向与官方梗概一致，但具体天数无出处。</p></div>
+<div class="item"><h3>「唯一 TE / 绝对真实结局」 <span class="tag doubt">存疑</span></h3><p>「TE」是玩家术语，不是官方分类。</p></div>
+<div class="item"><h3>「所有同好必将陷入精神内耗」 <span class="tag doubt">存疑</span></h3><p>这是对社区反应的预测，不是事实陈述。</p></div>
+</div></section>
 
-    <div class="item">
-      <h3>跨作品声优矩阵 <span class="tag t-ok">已证实（三作）</span></h3>
-      <table>
-        <tr><th>声优</th><th>魔女裁判</th><th>因习村</th><th>裏垢迷宫</th></tr>
-        <tr><td><b>三木谷奈奈</b><br><small style="color:#6b645e">三木谷奈々</small></td><td>樱羽艾玛<br><small style="color:#6b645e">桜羽エマ</small>（主角）</td><td>绵贯咲夜<br><small style="color:#6b645e">綿貫サクヤ</small>（主角）</td><td>バクローナ<br><small style="color:#6b645e">バクローナ（角色名待译）</small></td></tr>
-        <tr><td><b>柊优花</b><br><small style="color:#6b645e">柊優花</small></td><td>橘雪莉<br><small style="color:#6b645e">橘シェリー</small></td><td>御影莉兹<br><small style="color:#6b645e">御影リズ</small></td><td>水无月梅卡<br><small style="color:#6b645e">水無月メイカ</small></td></tr>
-        <tr><td><b>东云遥</b><br><small style="color:#6b645e">東雲はる</small></td><td>二阶堂希罗<br><small style="color:#6b645e">二階堂ヒロ</small></td><td>二阶堂希罗<br><small style="color:#6b645e">二階堂ヒロ（まのむら）</small></td><td>二阶堂希罗<br><small style="color:#6b645e">二階堂ヒロ（はのうら）</small></td></tr>
-      </table>
-      <p style="margin-top:10px">
-        三点发现：<br>
-        ① <b>柊優花</b> 三作全部出场（雪莉 → 御影リズ → 水無月メイカ）。<br>
-        ② <b>二階堂ヒロ</b> 这个名字在<b>三作全部出现</b>（まのさば / まのむら / はのうら），且三作都由 <b>東雲はる</b> 配音——这是整个系列里唯一贯穿三作的同名角色。<br>
-        ③ <b>三木谷奈々</b> 两作皆为主角（艾玛 / 綿貫サクヤ），第三作未出场。
-      </p>
-      <span class="src">
-        来源：<a href="https://www.animatetimes.com/tag/details.php?id=27210" target="_blank" rel="noopener">魔女裁判 CV 表</a> · <a href="https://news.denfaminicogamer.jp/news/2610303i" target="_blank" rel="noopener">バクローナ＝三木谷奈々（电fami）</a> ·
-        <a href="https://gamewith.jp/gamedb/13743/articles/55618" target="_blank" rel="noopener">因習村 主角</a> ·
-        <a href="https://automaton-media.com/articles/reportjp/manomura-20260922-469275/" target="_blank" rel="noopener">御影リズ＝柊優花</a> ·
-        <a href="https://hanoura-maze.com/" target="_blank" rel="noopener">裏垢迷宮 官方角色页</a>
-      </span>
-    </div>
-  <div class="item">
-      <h3>魔女因子 = 病毒状物质 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        atwiki《用語集》原文定义：<br>
-        <b>「大魔女が人間を絶滅させるために作り出した、魔女になるウイルスのようなもの」</b><br>
-        （大魔女为灭绝人类而制造的、使人变成魔女的<b>病毒状</b>物质。）
-      </p>
-      <table>
-        <tr><th>设定项</th><th>原文要点</th></tr>
-        <tr><td>扩散方式</td><td>因子扩散后，孩子不论血统都会天生带有异能</td></tr>
-        <tr><td>发病年龄</td><td>携带者过了 <b>15 岁</b>，「魔女化」开始推进</td></tr>
-        <tr><td>症状</td><td>被杀人冲动支配，最终化为怪物（クリーチャー）屠杀人类</td></tr>
-        <tr><td>显性条件</td><td>仅女性显性；<b>压力越大，因子数值越高，魔法越强</b></td></tr>
-        <tr><td>政府应对</td><td>开发测定装置「ウィッチ・ハント」秘密筛查 15 岁少女，数值高者强制收容「牢屋敷」</td></tr>
-        <tr><td>可逆性</td><td>魔女化不可逆，<b>但因子被回收就能变回人类</b></td></tr>
-      </table>
-      <p style="margin-top:10px">
-        所以「魔女因子 = 病毒」不是推测，是官方资料集/攻略 Wiki 的明确定义；
-        更准确的说法是「<b>病毒状因子</b>」——它是大魔女制造的人工物，不是自然疾病。
-      </p>
-      <span class="src">
-        来源：<a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a> ·
-        <a href="https://wiki.biligame.com/manosaba/%E8%AE%B0%E5%BD%95" target="_blank" rel="noopener">B 站 Wiki · 记录</a>
-      </span>
-    </div>
-    <div class="item">
-      <h3>死灰色标：三色过渡 <span class="tag t-sup">已推翻 #808080</span> <span class="tag t-grad">预留色标 紫→灰→蓝</span></h3>
-      <p>
-        本站预留的「死灰」不是一个单一颜色，而是一条<b>从紫到灰再到蓝的过渡</b>——
-        对应角色进度条一路走完的过程：<b>异常 → 衰减 → 终局</b>。
-      </p>
-      <div style="display:flex;height:12px;border-radius:8px;overflow:hidden;border:1px solid #2a2a2a;margin:14px 0 10px">
-        <span style="flex:1;background:#4A148C"></span>
-        <span style="flex:1;background:#555555"></span>
-        <span style="flex:1;background:#0D47A1"></span>
-      </div>
-    <div class="item">
-      <h3>《Children in the Ashes》<span class="tag t-ok">已澄清：与作品无关</span></h3>
-      <p>
-        这首歌<b>不是本作曲目</b>，而是
-        <b>Alice Schach and the Magic Orchestra</b>（爱丽丝夏赫与魔法乐团）的作品。
-        它出现在本档案的语境里，是<b>作者个人选曲</b>（对应"灰烬 / 废墟"的意象），
-        与游戏剧情、角色、官方音乐均无关联。
-      </p>
-      <span class="src">备注：故不再列为"待考证的游戏相关曲目"。</span>
-    </div>
-    </div>
-</section>
+<section id="method"><div class="wrap"><h2>考据方法</h2><p class="sub">本页如何判定每一条信息。</p>
+<div class="item"><p><b>五条规则</b><br>
+1）有链接或可复现步骤 → <span class="tag ok">已证实</span><br>
+2）主体确定、关键细节未定 → <span class="tag half">半证实</span><br>
+3）只有转述/记忆/二次整理 → <span class="tag pend">待定</span>，写明缺什么证据<br>
+4）个人推断或与官方冲突 → <span class="tag doubt">存疑</span>，写明是谁的推断<br>
+5）已被更正但需留痕 → <span class="tag sup">已推翻</span>，保留原文不删</p></div>
+<div class="item"><table><tr><th>待补充的证据</th><th>用途</th></tr>
+<tr><td>官方公告或商店页</td><td>新作档期（现为 2026 年，月日未公布）</td></tr></table>
+<p style="margin-top:9px">编号、CV、魔法、魔女因子均已完成核对；只剩<b>新作档期</b>等 2027-01-11 新春祭公布。</p></div>
+</div></section>
 
-<section id="sinmap">
-  <div class="wrap">
-    <h2>原罪 → 魔法 → 行为</h2>
-    <p class="sub">编号与原罪来自攻略 Wiki；魔法与行为综合 atwiki 角色页 / 资料集，含社区整理。</p>
-    <div class="item">
-      <table>
-        <tr><th>编号</th><th>角色</th><th>原罪</th><th>魔法</th><th>剧情行为</th></tr>
-        <tr><td><b>658</b></td><td>桜羽エマ</td><td>忌み嫌われるもの</td><td>【魔女を殺す魔法】</td><td>无意识吸取周围人的生気 → 同学本能疏远她，也是「被讨厌」的机制来源</td></tr>
-        <tr><td><b>659</b></td><td>二階堂ヒロ</td><td>正義の執行者</td><td>官方未明示</td><td>以「正确」为名把艾玛推向孤立；后期自责最深</td></tr>
-        <tr><td><b>660</b></td><td>夏目アンアン</td><td>嘘言の眠り姫</td><td>説得 → 可暂时操控对方</td><td>幼年操控父母致其废人，成为心理创伤</td></tr>
-        <tr><td><b>661</b></td><td>城ヶ崎ノア</td><td>偽りの芸術家</td><td>幻覚（魔女化后；在对方脑内作画）</td><td>用幻觉掩盖自己的出身与贫穷</td></tr>
-        <tr><td><b>662</b></td><td>蓮見レイア</td><td>舞台上の偶像</td><td>官方未明示（资料集亦无）</td><td>舞台与「被观看」是她的存在方式</td></tr>
-        <tr><td><b>663</b></td><td>佐伯ミリア</td><td>高校デビューギャル</td><td>【入れ替わり】精神交换</td><td>与マーゴ交换身体；创伤源于被好友背叛、照片外流</td></tr>
-        <tr><td><b>664</b></td><td>宝生マーゴ</td><td>愛を知る人</td><td>声帯模写／任意发声</td><td>靠模仿他人声音行骗；「知道爱」与「假装爱」互为表里</td></tr>
-        <tr><td><b>665</b></td><td>黒部ナノカ</td><td>過去からの狙撃手</td><td>狙撃（后手必胜）</td><td>姐姐以变身替她入狱；她血书「670」留下死亡讯息</td></tr>
-        <tr><td><b>666</b></td><td>紫藤アリサ</td><td>自罰中毒</td><td>発火</td><td>以火自我惩罚；魔女化后火焰失控</td></tr>
-        <tr><td><b>667</b></td><td>橘シェリー</td><td>破壊探偵</td><td>怪力</td><td>自称名侦探，用暴力「搜查」</td></tr>
-        <tr><td><b>668</b></td><td>遠野ハンナ</td><td>空想令嬢</td><td>浮遊</td><td>躲进幻想、远离大地＝远离现实</td></tr>
-        <tr><td><b>669</b></td><td>沢渡ココ</td><td>孤独な配信者</td><td>配信（可越过第四面墙）</td><td>4 章后魔法条目在存档中消失，疑似与ミリア魔法混线</td></tr>
-        <tr><td><b>670</b></td><td>氷上メルル</td><td>怯える天使</td><td>治癒</td><td>把「治疗」当成与ユキ交换爱的筹码</td></tr>
-      </table>
-      <p style="margin-top:12px">读法：<b>原罪＝被收容的理由</b>，魔法＝原罪的外化，行为＝角色对原罪的应对方式。经复查：<b>エマ</b> 的魔法已由资料集确证（魔女を殺す魔法）；<b>ノア</b> 只公开了「魔女化后」的幻覚能力；<b>レイア</b> 至今没有任何官方明示——她的角色页在攻略 Wiki 上几乎是空的，属于「故意留白」还是「资料未收录」，目前无法判定。</p>
-      <span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank" rel="noopener">ゲームエイト 角色一览</a> · <a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a> · atwiki 各角色页（考察含推测）</span>
-    </div>
-  </div>
-</section>
-<section id="yuki">
-  <div class="wrap">
-    <h2>大魔女 · 月代雪</h2>
-    <p class="sub">系列一切灾难的起点。此页区分「资料集/用語集明示」与「社区考察」。</p>
-
-    <div class="item">
-      <h3>身份与名字 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        <b>大魔女＝月代雪</b>（日文：月代ユキ）（Wiki 角色页标题即「月代ユキ」，归类于「大魔女」）。<br>
-        名字拆解（Wiki 考察栏）：<b>月代＝憑き＋依代＋月</b>；
-        「憑き＋依代」对应她以<b>万年筆</b>为依代、长期待在艾玛与希罗身边；
-        「月」对应魔女キルケー本为月之女神。
-      </p>
-      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/15.html" target="_blank" rel="noopener">atwiki 月代ユキ</a></span>
-    </div>
-
-    <div class="item">
-      <h3>她做了什么：制造魔女因子 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        「魔女因子」＝<b>大魔女为灭绝人类而制造的、使人变成魔女的病毒状物质</b>（用語集原文）。<br>
-        时间线：人类曾大规模拷问、屠杀魔女 → 魔女几乎灭绝 → 幸存的大魔女以此复仇，
-        把因子扩散到人类社会。
-      </p>
-      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a></span>
-    </div>
-
-    <div class="item">
-      <h3>动机：复仇，还是「背叛同胞」 <span class="tag t-pend">社区考察</span></h3>
-      <p>
-        Wiki 记录了两种互斥的解读：<br>
-        ① <b>屠杀后才开发</b>——屠杀前魔女没有强力魔法，ユキ为复仇以自身肉体为基础造出因子；对メルル的实验是开发过程的第一步。<br>
-        ② <b>屠杀前就有，只是不用</b>——图书馆里有「死に戻り」等古书，说明强力魔法早于屠杀存在；
-        大魔女遗言也不希望复仇。若此说成立，ユキ等于把同胞本想和平使用、刻意不对人类动用的力量，
-        改造成了散布性武器。<br>
-        第二种说法下，ユキ同时背叛了「不复仇」与「不滥用魔法」两条遗志。
-      </p>
-      <span class="src">来源：atwiki 考察页（非官方定论）</span>
-    </div>
-
-    <div class="item">
-      <h3>与メルル、ヒロ、エマ的关系 <span class="tag t-pend">社区考察 / 声优证言</span></h3>
-      <p>
-        · メルル：少年时被ユキ捡回、当家人养大，后来成为<b>因子实验体</b>，之后被弃置数百年。
-        Wiki 列出三种解读（真心珍视但说不出口 / 只是方便的棋子 / 复杂混合）。<br>
-        · ヒロ：<b>ヒロ的声优在访谈中说过「ヒロ曾单恋ユキ」</b>；ED 相关发言亦称
-        「ユキ对我来说是纠正我自身的存在」。这是<b>声优层面的说法</b>，非游戏内明示。<br>
-        · エマ：明确是ユキ最重视的人，但同时也被当作「植入创伤的触发器」使用。
-      </p>
-      <span class="src">来源：atwiki 考察页（含声优访谈转述）</span>
-    </div>
-
-    <div class="item">
-      <h3>声优：島の大魔女 <span class="tag t-pend">声优证言</span></h3>
-      <p>
-        Wiki 记载：据ヒロ的声优透露，岛上留下信件的那位「水精の大魔女」由 <b>有世華望</b> 配音。
-        该声优同时是《配信少女ノ裏垢迷宮》主角 灯野ネオン 的 CV。
-      </p>
-      <span class="src">来源：atwiki 月代ユキ 页末问答（非官方公告）</span>
-    </div>
-  </div>
-</section>
-<section id="pending">
-  <div class="wrap">
-    <h2>待定</h2>
-    <p class="sub">这些说法在社区流传较广，但本页尚未找到可核来源——先挂在这里，等证据。</p>
-
-    <div class="item">
-      <h3>Acacia 新春祭 2027 <span class="tag t-half">半证实</span></h3>
-      <p>
-        2027 年 1 月 11 日（月·祝），东京「ラフォーレミュージアム原宿」。<br>
-        官方写明：<b>前半免费部分将公开 Acacia 相关最新情报</b>；后半场为迷你演唱会与嘉宾脱口秀，eplus 第一轮先行抽选进行中。
-      </p>
-      <span class="src">来源：<a href="https://x.com/Acacia_offical_/status/2116138925890867568" target="_blank" rel="noopener">官方推文 2026-11-04</a> ·
-      <a href="https://www.eventernote.com/events/498447" target="_blank" rel="noopener">Eventernote</a> ·
-      <a href="https://eplus.jp/sf/detail/4627270001-P0030001P021002" target="_blank" rel="noopener">eplus</a></span>
-    </div>
-
-<div class="item">
-      <h3>新作档期 · Acacia 新春祭 2027 <span class="tag t-half">半证实</span></h3>
-      <p>
-        <b>官方口径</b>：Steam 商店页「计划发行日期」写的是 <b>2026 年</b>，未公布月日；G-MODE 2025-10-30 公告亦称 2026 年发售。<br>
-        <b>现实观察</b>（截至 2026-11）：年内只剩不到两个月，商店页仍无具体日期，因此「延期到 2027」是一个合理推断，但暂无官方延期公告。
-      </p>
-      <p style="margin-top:8px">
-        <b>关键情报节点</b>：2027 年 1 月 11 日（月·祝）于「ラフォーレミュージアム原宿」举办 <b>Acacia 新春祭 2027</b>。
-        官方明确写出：<b>前半免费部分将公开与 Acacia 相关的最新情报</b>；后半场为迷你演唱会与嘉宾脱口秀（eplus 第一轮先行抽选进行中）。
-      </p>
-      <p style="margin-top:8px;color:#a8a29c">
-        判定：官方仍写 2026 → 标「半证实」；新作档期的正式说法以 2027-01-11 活动公布为准，若活动上宣布延期，本条目升级为「已证实 · 延期」。
-      </p>
-      <span class="src">来源：<a href="https://store.steampowered.com/app/4078190/" target="_blank" rel="noopener">Steam 商店页</a> ·
-      <a href="https://corp.marv.jp/pr/20251030-001747.html" target="_blank" rel="noopener">マーベラス 公告</a> ·
-      <a href="https://x.com/Acacia_offical_/status/2116138925890867568" target="_blank" rel="noopener">@Acacia_offical_ 2026-11-04 推文</a> ·
-      <a href="https://www.eventernote.com/events/498447" target="_blank" rel="noopener">Eventernote</a></span>
-    </div>
-
-
-
-
-
-    
-  </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-<section id="doubt">
-  <div class="wrap">
-    <h2>存疑</h2>
-    <p class="sub">与现有可核信息冲突，或表述本身过强的部分。</p>
-
-    <div class="item">
-      <h3>“这就是唯一 TE / 绝对真实结局” <span class="tag t-doubt">存疑</span></h3>
-      <p>“TE”是玩家术语，不是官方分类。把它当成官方定性会误导没通关的人。</p>
-    </div>
-
-    <div class="item">
-      <h3>“所有同好必将陷入精神内耗” <span class="tag t-doubt">存疑</span></h3>
-      <p>这是对社区反应的预测，不是事实陈述。可以表达担忧，不宜写成结论。</p>
-    </div>
-  <div class="item">
-      <h3>“730 天隔离病房”与器官衰竭设定 <span class="tag t-doubt">存疑</span></h3>
-      <p>
-        <b>作者个人推测（非官方）</b>：730 这个数字来自对囚禁时长的主观估算，不是游戏里的明文。<br>
-        “长期囚禁导致身体衰弱”这一方向与官方梗概一致，但具体天数没有出处。<br>
-        需要游戏内台词或设定集截图才能升级为「已证实」。
-      </p>
-    </div>
-    </div>
-</section>
-
-<section id="method">
-  <div class="wrap">
-    <h2>考据方法</h2>
-    <p class="sub">本页如何判定「已证实」。</p>
-    <div class="callout">
-      <b>三条规则</b><br>
-      1）能给出链接或可复现步骤的，标 <span class="tag t-ok">已证实</span>；<br>
-      2）只有转述、记忆、二次整理的，标 <span class="tag t-pend">待定</span>，并写明“还缺什么证据”；<br>
-      3）<b>个人推断</b>或与官方信息冲突的，标 <span class="tag t-doubt">存疑</span>，并写明是谁的推断、冲突在哪；<br>4）<b>主体已确定、但关键细节未定</b>的，标 <span class="tag t-half">半证实</span>（例：活动日期确定，但新作档期要等该活动公布）；<br>5）已被更正但需要留痕的旧说法，标 <span class="tag t-sup">已推翻</span>，保留原文不删。
-    </div>
-    <p class="sub" style="margin-top:16px">
-      目前编号、CV、魔法、魔女因子均已完成核对；只剩<b>新作档期</b>仍在「待定」，等官方公布具体日期。
-    </p>
-    <table>
-      <tr><th>待补充的证据</th><th>用途</th></tr>
-      <tr><td>角色编号出现的章节与截图</td><td>确认 658 / 659 的来源</td></tr>
-      <tr><td>魔女因子的设定文本</td><td>确认“病毒”定性</td></tr>
-      <tr><td>官方 CV 表（三部作品）</td><td>验证声优重合</td></tr>
-      <tr><td>官方公告或商店页</td><td>验证 2027 Q1 新作</td></tr>
-    </table>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="quote">
-    “我不怕这种核泄漏。”<br>
-    —— 但档案要能站得住脚，情绪才有人接。
-  </div>
-</div>
-
-<footer>
-  死局档案馆 · 个人整理，非官方站点<br>
-  <div style="margin-top:10px;font-size:13px;line-height:2">
-    <b style="color:#a8a29c">作者 · 我宣布个事叫我mc玩家</b><br>
-    <a href="https://space.bilibili.com/1039201913" target="_blank" rel="noopener">哔哩哔哩</a> ·
-    <a href="https://www.xiaoheihe.cn/app/user/profile/61224411" target="_blank" rel="noopener">小黑盒</a> ·
-    <a href="https://gitee.com/liuzifeng114514" target="_blank" rel="noopener">Gitee</a> ·
-    <a href="/home/">其他作品</a>
-  </div>
-
-  《魔法少女的魔女审判》© Acacia / Re,AER　本站仅作资料整理与考据
-</footer>
-
-</body>
-</html>
+<footer><div class="wrap">死局档案 · 个人整理，非官方站点
+<div class="author"><b style="color:#a8a29c">作者 · 我宣布个事叫我mc玩家</b><br>
+<a href="https://space.bilibili.com/1039201913" target="_blank">哔哩哔哩</a> · <a href="https://www.xiaoheihe.cn/app/user/profile/61224411" target="_blank">小黑盒</a> · <a href="https://gitee.com/liuzifeng114514" target="_blank">Gitee</a> · <a href="/home/">其他作品</a></div>
+《魔法少女的魔女审判》© Acacia / Re,AER　本站仅作资料整理与考据
+<span class="note">游戏名称、角色与图片版权归原作者及发行商所有；非商业粉丝资料站，如涉侵权请联系删除。</span>
+</div></footer>
+<script>if(sessionStorage.getItem('mano_spoiler_ok')==='1'){var g=document.getElementById('gate');if(g)g.remove();}</script>
+</body></html>
