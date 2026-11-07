@@ -56,6 +56,21 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 </div>
 
 <div class="item">
+<h3>它还活着：这页其实是故障分诊器 <span class="tag ok">已证实</span></h3>
+<p>「非常抱歉」并没有被废弃，它今天仍在服役——而且它的出现本身就是一条诊断信息：</p>
+<pre>看到「非常抱歉」
+ ├─ 强制刷新（Ctrl+F5）→ 恢复
+ │    ⇒ CDN 节点问题：边缘缓存过期 / 回源失败 / 节点被摘
+ │       典型：某个地区、某个运营商才复现
+ │
+ └─ 刷新多次仍是它，且换网络（4G/热点）也一样
+      ⇒ 源站问题：服务器挂了 / 网关 5xx / 上游数据库不可用
+         典型：全网同时反馈（如 2021-07-14 机房故障）</pre>
+<p>换句话说，这页是<b>用户侧的免费分诊表</b>：单点复现＝CDN，全局复现＝源站。运营侧也常拿它当"降级兜底页"，用最轻的静态页挡住故障流量，避免把后端打穿。</p>
+<span class="src">备注：判断逻辑来自实际故障表现（单点 vs 全局），非官方文档；但"轻量静态兜底页"是业界通用做法。</span>
+</div>
+
+<div class="item">
 <h3>412 与「请求被拦截」 <span class="tag ok">已证实</span></h3>
 <p>风控触发时返回 <code>412 Precondition Failed</code>，页面表现为一个极简的拦截提示。早期对 UA、Referer、Cookie 的校验比现在宽松得多，很多第三方客户端就靠伪造这几个头工作。</p><span class="src">参考文献：<a href="https://www.bilibili.com/opus/1179472146349424645" target="_blank" rel="noopener">专栏《PC 网页端 B 站 412 错误，及其他 DNS 未配置带来的网络问题》</a></span>
 </div>
