@@ -108,6 +108,14 @@
     opacity:.30;filter:saturate(1.1) blur(.3px)}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(180deg,rgba(11,13,18,.72) 0%,rgba(11,13,18,.86) 55%,#0b0d12 100%)}
+
+  /* 全站背景：Mili《Hue》封面 + 整体压暗过渡 */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center center/cover no-repeat;
+    opacity:.55;filter:saturate(1.15)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
+  .hero{position:relative;border-radius:24px;overflow:hidden}
 </style>
 <link rel="canonical" href="https://www.liuzifeng.top/">
 </head>
