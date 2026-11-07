@@ -80,10 +80,43 @@
     .item p{font-size:13.5px}
     table{display:block;overflow-x:auto;white-space:nowrap}
   }
+
+  /* ---- 剧透遮罩 ---- */
+  #spoiler-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(700px 400px at 50% 40%,#1a1010,#0a0a0a 70%);
+    display:flex;align-items:center;justify-content:center;padding:24px}
+  #spoiler-gate .box{max-width:520px;text-align:center;border:1px solid #7f1d1d;border-radius:16px;padding:28px 26px;background:#140c0c}
+  #spoiler-gate h2{margin:0 0 10px;font-size:22px;color:#fca5a5}
+  #spoiler-gate p{margin:0 0 18px;color:#c9b8b8;font-size:14px;line-height:1.8}
+  #spoiler-gate button{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:0;border-radius:10px;
+    padding:12px 22px;font-size:14.5px;font-weight:600;cursor:pointer}
+  #spoiler-gate button:hover{filter:brightness(1.1)}
+  #spoiler-gate .esc{display:block;margin-top:14px;font-size:12.5px;color:#6b645e}
 </style>
 <link rel="canonical" href="https://www.liuzifeng.top/manosaba/">
 </head>
 <body>
+
+<div id="spoiler-gate">
+  <div class="box">
+    <h2>⚠ 前方全文剧透</h2>
+    <p>
+      这里是《魔法少女的魔女审判》的死局档案：<br>
+      真结局、角色死亡、《因习村》与《裏垢迷宫》的跨作信息都在里面。<br><br>
+      如果你还没通关——现在关掉还来得及。
+    </p>
+    <button onclick="document.getElementById('spoiler-gate').remove();sessionStorage.setItem('mano_spoiler_ok','1')">
+      我已通关，进入档案
+    </button>
+    <a class="esc" href="/home/">← 我还没通关，回作品集</a>
+  </div>
+</div>
+<script>
+  if (sessionStorage.getItem('mano_spoiler_ok') === '1') {
+    var g = document.getElementById('spoiler-gate');
+    if (g) g.remove();
+  }
+</script>
+
 
 <div class="wrap">
   <header class="top">

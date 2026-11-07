@@ -95,12 +95,12 @@
       <div class="tags"><span class="tag">1.1.0</span><span class="tag">MIT</span><span class="tag">五语言</span></div>
     </a>
 
-    <a class="work ash" href="../manosaba/index.html">
+    <a class="work ash" href="../manosaba/index.html" onclick="return spoilerConfirm(event)">
       <span class="bar o"></span>
       <div class="k">ARCHIVE · 考据</div>
       <h3>魔法少女的魔女审判 · 死局档案</h3>
       <p>十三名囚人、十三条原罪、一场没有赢家的审判。含全文剧透，区分「已证实 / 待定 / 存疑」。</p>
-      <div class="tags"><span class="tag">CV 表</span><span class="tag">跨作重合</span><span class="tag">火把</span></div>
+      <div class="tags"><span class="tag">CV 表</span><span class="tag">跨作重合</span><span class="tag" style="border-color:#7f1d1d;color:#fca5a5">⚠ 含全文剧透</span></div>
     </a>
 
     <a class="work" href="https://gitee.com/liuzifeng114514/moegirl-adblock" target="_blank" rel="noopener">
@@ -126,5 +126,17 @@
     <span style="color:#4b5563">made with DeepSeek Harness</span>
   </footer>
 </div>
+
+<script>
+function spoilerConfirm(e) {
+  if (sessionStorage.getItem('mano_spoiler_ok') === '1') return true;
+  if (confirm('《魔法少女的魔女审判 · 死局档案》包含真结局与角色死亡等全文剧透。\n\n确定要进去吗？')) {
+    sessionStorage.setItem('mano_spoiler_ok', '1');
+    return true;
+  }
+  e.preventDefault();
+  return false;
+}
+</script>
 </body>
 </html>
