@@ -100,6 +100,14 @@
     .badge{font-size:11px;padding:3px 10px}
     h2{font-size:19px}
   }
+
+  /* 软件介绍区：Mili《Hue》专辑封面做背景，底部渐隐过渡 */
+  .hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:url('/images/hue-bg.jpg') center top/cover no-repeat;
+    opacity:.30;filter:saturate(1.1) blur(.3px)}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(11,13,18,.72) 0%,rgba(11,13,18,.86) 55%,#0b0d12 100%)}
 </style>
 <link rel="canonical" href="https://www.liuzifeng.top/">
 </head>
