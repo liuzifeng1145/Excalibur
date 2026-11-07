@@ -44,6 +44,7 @@
   .t-pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
   .t-doubt{background:#3b0a0a;color:#fca5a5;border:1px solid #7f1d1d}
   .t-sup{background:#2a2233;color:#c4b5fd;border:1px solid #4c1d95}
+  .t-grad{background:linear-gradient(90deg,#4A148C,#555555,#0D47A1);color:#fff;border:1px solid #3a3a3a;letter-spacing:.5px}
 
   body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/manosaba-bg.jpg') center/cover no-repeat fixed;opacity:.42}
   body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,10,.86),rgba(10,10,10,.94));pointer-events:none}
@@ -126,6 +127,7 @@
     <span><span class="tag t-pend">待定</span> 有说法、缺证据（等官方）</span>
     <span><span class="tag t-doubt">存疑</span> 个人推断 / 与已知冲突</span>
     <span><span class="tag t-sup">已推翻</span> 旧说法作废，仅作记录保留</span>
+    <span><span class="tag t-grad">色标</span> 三色过渡可视化</span>
   </div>
 </div>
 
@@ -387,7 +389,7 @@
     </div>
 
     <div class="item">
-      <h3>死灰色标：三色过渡 <span class="tag t-sup">已推翻 #808080</span> <span class="tag t-ok">现行预留</span></h3>
+      <h3>死灰色标：三色过渡 <span class="tag t-sup">已推翻 #808080</span> <span class="tag t-grad">预留色标 紫→灰→蓝</span></h3>
       <p>
         本站预留的「死灰」不是一个单一颜色，而是一条<b>从紫到灰再到蓝的过渡</b>——
         对应角色进度条一路走完的过程：<b>异常 → 衰减 → 终局</b>。
