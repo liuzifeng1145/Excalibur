@@ -119,6 +119,13 @@
       <div id="countdown" style="margin-top:12px;font-family:Consolas,monospace;font-size:22px;letter-spacing:1px;color:#5eead4">-- 天 --:--:--</div>
     </div>
 
+    <div class="work" style="cursor:default;border-color:#4a3a18">
+      <div class="k">COUNTDOWN · GTA VI</div>
+      <h3>侠盗猎车手 VI</h3>
+      <p>2026-11-19 · 全球发售（官方档期）<br>坊间推测：Acacia 新作避开档期，也是“跳票”的可能原因之一。</p>
+      <div id="gta6" style="margin-top:12px;font-family:Consolas,monospace;font-size:22px;letter-spacing:1px;color:#fbbf24">-- 天 --:--:--</div>
+    </div>
+
   <h2>正在做</h2>
   <div class="work" style="cursor:default">
     <div class="k">ROADMAP</div>
@@ -159,6 +166,25 @@ function spoilerConfirm(e) {
     var m = Math.floor(d % 3600000 / 60000);
     var s = Math.floor(d % 60000 / 1000);
     el.textContent = day + ' 天 ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('gta6');
+  if (!el) return;
+  var target = new Date('2026-11-19T00:00:00-05:00').getTime();
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '已发售'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
     setTimeout(tick, 1000);
   }
   tick();
