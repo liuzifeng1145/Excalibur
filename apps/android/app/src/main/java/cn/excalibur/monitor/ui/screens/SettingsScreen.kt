@@ -337,7 +337,7 @@ private fun LanguageSection() {
 private fun AboutSection() {
     val colors = ExcTheme.colors
     InsetGroup(header = stringResource(R.string.settings_about)) {
-        KeyValueRowContent(stringResource(R.string.about_version), "1.2.0")
+        KeyValueRowContent(stringResource(R.string.about_version), "1.2")
         KeyValueRowContent(stringResource(R.string.about_protocol), stringResource(R.string.about_protocol_value))
         KeyValueRowContent(stringResource(R.string.about_alpha_label), stringResource(R.string.about_alpha_value))
     }
