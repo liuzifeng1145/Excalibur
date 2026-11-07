@@ -50,6 +50,14 @@ footer .author{margin-top:8px;line-height:2}
 #gate button{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:14.5px;font-weight:600;cursor:pointer}
 #gate .esc{display:block;margin-top:12px;font-size:12.5px;color:#6b645e;border:0}
 @media(max-width:760px){.wrap{padding:0 16px}h1{font-size:28px}section{padding:24px 0}h2{font-size:19px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}table{display:block;overflow-x:auto;white-space:nowrap}}
+
+  /* ---- BGM ---- */
+  #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
+    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
+    font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
+  #bgm:hover{border-color:#3a4152}
+  #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+  #bgm.off .dot{background:#6b645e;box-shadow:none}
 </style></head><body>
 <div id="gate"><div class="box"><h2>⚠ 前方全文剧透</h2>
 <p>这里是《魔法少女的魔女审判》的死局档案：<br>真结局、角色死亡、《因习村》与《裏垢迷宫》的跨作信息都在里面。<br><br>如果你还没通关——现在关掉还来得及。</p>
@@ -221,5 +229,29 @@ var t=new Date('2027-01-11T18:00:00+09:00').getTime();
 var D=Math.floor(d/864e5),h=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
 m=String(Math.floor(d%36e5/6e4)).padStart(2,'0'),s=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
 el.textContent=D+' 天 '+h+':'+m+':'+s;setTimeout(tick,1000);})();})();
+</script>
+
+<div id="bgm" class="bgm-player" title="点击切换背景音乐">
+  <span class="dot"></span><span id="bgm-txt">gDie Divil JIO · 播放中</span>
+</div>
+<audio id="bgm-audio" src="/audio/gDie-Divil-JIO.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  var box=document.getElementById('bgm'), a=document.getElementById('bgm-audio'), txt=document.getElementById('bgm-txt');
+  var on=localStorage.getItem('bgm_off')!=='1';
+  a.volume=0;
+  function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){
+    var k=Math.min(1,(Date.now()-t0)/ms);a.volume=from+(to-from)*k;
+    if(k<1)requestAnimationFrame(step);})();}
+  function play(){if(!on)return;a.play().then(function(){fade(0.55,1200);}).catch(function(){});}
+  function apply(){
+    box.classList.toggle('off',!on);
+    txt.textContent='gDie Divil JIO · '+(on?'播放中':'已关闭');
+    if(on)play(); else fade(0,600), setTimeout(function(){a.pause();},650);
+  }
+  box.addEventListener('click',function(){on=!on;localStorage.setItem('bgm_off',on?'0':'1');apply();});
+  document.addEventListener('click',function once(){play();document.removeEventListener('click',once);},{once:true});
+  apply();
+})();
 </script>
 </body></html>
