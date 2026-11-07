@@ -427,6 +427,21 @@ namespace Excalibur.Setup
             catch (Exception ex) { Installer.Log("lang write failed: " + ex.Message); }
         }
 
+        /// <summary>安装前磁盘空间检查：目标盘剩余不足 200 MB 直接中止。</summary>
+        static bool HasEnoughSpace(string dir, out long freeMb)
+        {
+            freeMb = 0;
+            try
+            {
+                var root = Path.GetPathRoot(Path.GetFullPath(dir));
+                if (string.IsNullOrEmpty(root)) return true;
+                var drive = new DriveInfo(root);
+                freeMb = drive.AvailableFreeSpace / (1024L * 1024L);
+                return freeMb >= 200;
+            }
+            catch { return true; }
+        }
+
         public static int Run(string targetDir, bool desktopShortcut, bool autoStart, bool startMenu,
                               bool launch, bool silent, Action<int, string> progress = null, bool asService = false)
         {
@@ -994,6 +1009,15 @@ namespace Excalibur.Setup
 
         void StartInstall()
         {
+            long freeMb;
+            if (!HasEnoughSpace(dir, out freeMb))
+            {
+                MessageBox.Show(
+                    "目标磁盘剩余空间不足 200 MB（当前 " + freeMb + " MB）。\n\n请清理空间或换一个安装位置。",
+                    Program.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Installer.Log("install clicked");
             if (_busy || _done) { Close(); return; }
             string dir = _path.Text.Trim();
