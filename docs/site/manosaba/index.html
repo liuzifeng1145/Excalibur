@@ -80,47 +80,10 @@
     .item p{font-size:13.5px}
     table{display:block;overflow-x:auto;white-space:nowrap}
   }
-
-  /* ---- 剧透遮罩 ---- */
-  #spoiler-gate{position:fixed;inset:0;z-index:9999;background:radial-gradient(700px 400px at 50% 40%,#1a1010,#0a0a0a 70%);
-    display:flex;align-items:center;justify-content:center;padding:24px}
-  #spoiler-gate .box{max-width:520px;text-align:center;border:1px solid #7f1d1d;border-radius:16px;padding:28px 26px;background:#140c0c}
-  #spoiler-gate h2{margin:0 0 10px;font-size:22px;color:#fca5a5}
-  #spoiler-gate p{margin:0 0 18px;color:#c9b8b8;font-size:14px;line-height:1.8}
-  #spoiler-gate button{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:0;border-radius:10px;
-    padding:12px 22px;font-size:14.5px;font-weight:600;cursor:pointer}
-  #spoiler-gate button:hover{filter:brightness(1.1)}
-  #spoiler-gate .esc{display:block;margin-top:14px;font-size:12.5px;color:#6b645e}
-
-  .grp{margin:26px 0 12px;display:flex;align-items:center;gap:10px}
-  .grp b{font-size:13px;letter-spacing:2px;color:#a8a29c;font-weight:600}
-  .grp:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#2a2a2a,transparent)}
 </style>
 <link rel="canonical" href="https://www.liuzifeng.top/manosaba/">
 </head>
 <body>
-
-<div id="spoiler-gate">
-  <div class="box">
-    <h2>⚠ 前方全文剧透</h2>
-    <p>
-      这里是《魔法少女的魔女审判》的死局档案：<br>
-      真结局、角色死亡、《因习村》与《裏垢迷宫》的跨作信息都在里面。<br><br>
-      如果你还没通关——现在关掉还来得及。
-    </p>
-    <button onclick="document.getElementById('spoiler-gate').remove();sessionStorage.setItem('mano_spoiler_ok','1')">
-      我已通关，进入档案
-    </button>
-    <a class="esc" href="/home/">← 我还没通关，回作品集</a>
-  </div>
-</div>
-<script>
-  if (sessionStorage.getItem('mano_spoiler_ok') === '1') {
-    var g = document.getElementById('spoiler-gate');
-    if (g) g.remove();
-  }
-</script>
-
 
 <div class="wrap">
   <header class="top">
@@ -129,8 +92,8 @@
     <nav>
       <a href="#facts">已证实</a>
       <a href="#sinmap">原罪</a>
-      <a href="#yuki">大魔女</a>
       <a href="#pending">待定</a>
+      <a href="#yuki">大魔女</a>
       <a href="#doubt">存疑</a>
       <a href="#method">考据方法</a>
       <a href="/home/">作品集</a>
@@ -153,7 +116,7 @@
     <span class="chip">Steam 2025-07-18</span>
     <span class="chip">Switch 2026-07-09</span>
     <span class="chip">魔法辩论 × 悬疑 ADV</span>
-    <span class="chip">大魔女：月代雪</span>
+    <span class="chip">大魔女：月代ユキ</span>
     <span class="chip gray">本页不产出剧透以外的立场</span>
   </div>
 
@@ -169,7 +132,6 @@
     <h2>已证实</h2>
     <p class="sub">下面这些能在商店页 / 官方站点直接查到。</p>
 
-    <div class="grp"><b>作品概况</b></div>
     <div class="item">
       <h3>作品基本信息 <span class="tag t-ok">已证实</span></h3>
       <p>
@@ -205,7 +167,6 @@
       <span class="src">来源：社区整理帖 + 官方宣传口径（细节以官方为准）</span>
     </div>
 
-    <div class="grp"><b>囚人与配音</b></div>
     <div class="item">
       <h3>十三名囚人 · 编号 / 生日 / 原罪 <span class="tag t-ok">已证实</span></h3>
       <table>
@@ -280,7 +241,7 @@
       <p style="margin-top:10px">
         三点发现：<br>
         ① <b>柊優花</b> 三作全部出场（雪莉 → 御影リズ → 水無月メイカ）。<br>
-        ② <b>二階堂希罗</b> 这个名字在<b>三作全部出现</b>（まのさば / まのむら / はのうら），且三作都由 <b>東雲はる</b> 配音——这是整个系列里唯一贯穿三作的同名角色。<br>
+        ② <b>二階堂ヒロ</b> 这个名字在<b>三作全部出现</b>（まのさば / まのむら / はのうら），且三作都由 <b>東雲はる</b> 配音——这是整个系列里唯一贯穿三作的同名角色。<br>
         ③ <b>三木谷奈々</b> 两作皆为主角（艾玛 / 綿貫サクヤ），第三作未出场。
       </p>
       <span class="src">
@@ -293,18 +254,108 @@
   </div>
 </section>
 
-
-
-<div class="grp"><b>设定与考据</b><div class="grp"><b>设定与考据</b></div>
+<section id="sinmap">
+  <div class="wrap">
+    <h2>原罪 → 魔法 → 行为</h2>
+    <p class="sub">编号与原罪来自攻略 Wiki；魔法与行为综合 atwiki 角色页 / 资料集，含社区整理。</p>
     <div class="item">
-      <h3>《Children in the Ashes》<span class="tag t-ok">已澄清：与作品无关</span></h3>
+      <table>
+        <tr><th>编号</th><th>角色</th><th>原罪</th><th>魔法</th><th>剧情行为</th></tr>
+        <tr><td><b>658</b></td><td>桜羽エマ</td><td>忌み嫌われるもの</td><td>【魔女を殺す魔法】</td><td>无意识吸取周围人的生気 → 同学本能疏远她，也是「被讨厌」的机制来源</td></tr>
+        <tr><td><b>659</b></td><td>二階堂ヒロ</td><td>正義の執行者</td><td>官方未明示</td><td>以「正确」为名把艾玛推向孤立；后期自责最深</td></tr>
+        <tr><td><b>660</b></td><td>夏目アンアン</td><td>嘘言の眠り姫</td><td>説得 → 可暂时操控对方</td><td>幼年操控父母致其废人，成为心理创伤</td></tr>
+        <tr><td><b>661</b></td><td>城ヶ崎ノア</td><td>偽りの芸術家</td><td>幻覚（魔女化后；在对方脑内作画）</td><td>用幻觉掩盖自己的出身与贫穷</td></tr>
+        <tr><td><b>662</b></td><td>蓮見レイア</td><td>舞台上の偶像</td><td>官方未明示（资料集亦无）</td><td>舞台与「被观看」是她的存在方式</td></tr>
+        <tr><td><b>663</b></td><td>佐伯ミリア</td><td>高校デビューギャル</td><td>【入れ替わり】精神交换</td><td>与マーゴ交换身体；创伤源于被好友背叛、照片外流</td></tr>
+        <tr><td><b>664</b></td><td>宝生マーゴ</td><td>愛を知る人</td><td>声帯模写／任意发声</td><td>靠模仿他人声音行骗；「知道爱」与「假装爱」互为表里</td></tr>
+        <tr><td><b>665</b></td><td>黒部ナノカ</td><td>過去からの狙撃手</td><td>狙撃（后手必胜）</td><td>姐姐以变身替她入狱；她血书「670」留下死亡讯息</td></tr>
+        <tr><td><b>666</b></td><td>紫藤アリサ</td><td>自罰中毒</td><td>発火</td><td>以火自我惩罚；魔女化后火焰失控</td></tr>
+        <tr><td><b>667</b></td><td>橘シェリー</td><td>破壊探偵</td><td>怪力</td><td>自称名侦探，用暴力「搜查」</td></tr>
+        <tr><td><b>668</b></td><td>遠野ハンナ</td><td>空想令嬢</td><td>浮遊</td><td>躲进幻想、远离大地＝远离现实</td></tr>
+        <tr><td><b>669</b></td><td>沢渡ココ</td><td>孤独な配信者</td><td>配信（可越过第四面墙）</td><td>4 章后魔法条目在存档中消失，疑似与ミリア魔法混线</td></tr>
+        <tr><td><b>670</b></td><td>氷上メルル</td><td>怯える天使</td><td>治癒</td><td>把「治疗」当成与ユキ交换爱的筹码</td></tr>
+      </table>
+      <p style="margin-top:12px">读法：<b>原罪＝被收容的理由</b>，魔法＝原罪的外化，行为＝角色对原罪的应对方式。经复查：<b>エマ</b> 的魔法已由资料集确证（魔女を殺す魔法）；<b>ノア</b> 只公开了「魔女化后」的幻覚能力；<b>レイア</b> 至今没有任何官方明示——她的角色页在攻略 Wiki 上几乎是空的，属于「故意留白」还是「资料未收录」，目前无法判定。</p>
+      <span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank" rel="noopener">ゲームエイト 角色一览</a> · <a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a> · atwiki 各角色页（考察含推测）</span>
+    </div>
+  </div>
+</section>
+<section id="yuki">
+  <div class="wrap">
+    <h2>大魔女 · 月代雪</h2>
+    <p class="sub">系列一切灾难的起点。此页区分「资料集/用語集明示」与「社区考察」。</p>
+
+    <div class="item">
+      <h3>身份与名字 <span class="tag t-ok">已证实</span></h3>
       <p>
-        这首歌<b>不是本作曲目</b>，而是
-        <b>Alice Schach and the Magic Orchestra</b>（爱丽丝夏赫与魔法乐团）的作品。
-        它出现在本档案的语境里，是<b>作者个人选曲</b>（对应"灰烬 / 废墟"的意象），
-        与游戏剧情、角色、官方音乐均无关联。
+        <b>大魔女＝月代雪</b>（日文：月代ユキ）（Wiki 角色页标题即「月代ユキ」，归类于「大魔女」）。<br>
+        名字拆解（Wiki 考察栏）：<b>月代＝憑き＋依代＋月</b>；
+        「憑き＋依代」对应她以<b>万年筆</b>为依代、长期待在艾玛与希罗身边；
+        「月」对应魔女キルケー本为月之女神。
       </p>
-      <span class="src">来源：<a href="https://vgmdb.dev/album/119715" target="_blank" rel="noopener">VGMdb · SCHACH（专辑）</a> · <a href="https://www.last.fm/music/Alice+Schach+and+the+Magic+Orchestra/+tracks" target="_blank" rel="noopener">Last.fm · 曲目列表</a> · <a href="https://www.discogs.com/release/24065888-Alice-Schach-And-The-Magic-Orchestra-SCHACH" target="_blank" rel="noopener">Discogs · SCHACH</a><br>备注：故不再列为"待考证的游戏相关曲目"。</span>
+      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/15.html" target="_blank" rel="noopener">atwiki 月代ユキ</a></span>
+    </div>
+
+    <div class="item">
+      <h3>她做了什么：制造魔女因子 <span class="tag t-ok">已证实</span></h3>
+      <p>
+        「魔女因子」＝<b>大魔女为灭绝人类而制造的、使人变成魔女的病毒状物质</b>（用語集原文）。<br>
+        时间线：人类曾大规模拷问、屠杀魔女 → 魔女几乎灭绝 → 幸存的大魔女以此复仇，
+        把因子扩散到人类社会。
+      </p>
+      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a></span>
+    </div>
+
+    <div class="item">
+      <h3>动机：复仇，还是「背叛同胞」 <span class="tag t-pend">社区考察</span></h3>
+      <p>
+        Wiki 记录了两种互斥的解读：<br>
+        ① <b>屠杀后才开发</b>——屠杀前魔女没有强力魔法，ユキ为复仇以自身肉体为基础造出因子；对メルル的实验是开发过程的第一步。<br>
+        ② <b>屠杀前就有，只是不用</b>——图书馆里有「死に戻り」等古书，说明强力魔法早于屠杀存在；
+        大魔女遗言也不希望复仇。若此说成立，ユキ等于把同胞本想和平使用、刻意不对人类动用的力量，
+        改造成了散布性武器。<br>
+        第二种说法下，ユキ同时背叛了「不复仇」与「不滥用魔法」两条遗志。
+      </p>
+      <span class="src">来源：atwiki 考察页（非官方定论）</span>
+    </div>
+
+    <div class="item">
+      <h3>与メルル、ヒロ、エマ的关系 <span class="tag t-pend">社区考察 / 声优证言</span></h3>
+      <p>
+        · メルル：少年时被ユキ捡回、当家人养大，后来成为<b>因子实验体</b>，之后被弃置数百年。
+        Wiki 列出三种解读（真心珍视但说不出口 / 只是方便的棋子 / 复杂混合）。<br>
+        · ヒロ：<b>ヒロ的声优在访谈中说过「ヒロ曾单恋ユキ」</b>；ED 相关发言亦称
+        「ユキ对我来说是纠正我自身的存在」。这是<b>声优层面的说法</b>，非游戏内明示。<br>
+        · エマ：明确是ユキ最重视的人，但同时也被当作「植入创伤的触发器」使用。
+      </p>
+      <span class="src">来源：atwiki 考察页（含声优访谈转述）</span>
+    </div>
+
+    <div class="item">
+      <h3>声优：島の大魔女 <span class="tag t-pend">声优证言</span></h3>
+      <p>
+        Wiki 记载：据ヒロ的声优透露，岛上留下信件的那位「水精の大魔女」由 <b>有世華望</b> 配音。
+        该声优同时是《配信少女ノ裏垢迷宮》主角 灯野ネオン 的 CV。
+      </p>
+      <span class="src">来源：atwiki 月代ユキ 页末问答（非官方公告）</span>
+    </div>
+  </div>
+</section>
+<section id="pending">
+  <div class="wrap">
+    <h2>待定</h2>
+    <p class="sub">这些说法在社区流传较广，但本页尚未找到可核来源——先挂在这里，等证据。</p>
+
+    <div class="item">
+      
+
+    <div class="item">
+      <h3>“730 天隔离病房”与器官衰竭设定 <span class="tag t-pend">待定</span></h3>
+      <p>
+        <b>作者个人推测（非官方）</b>：730 这个数字来自对囚禁时长的主观估算，不是游戏里的明文。<br>
+        “长期囚禁导致身体衰弱”这一方向与官方梗概一致，但具体天数没有出处。<br>
+        需要游戏内台词或设定集截图才能升级为「已证实」。
+      </p>
     </div>
 
     <div class="item">
@@ -345,114 +396,6 @@
         <code style="background:#0e1218;border:1px solid #2a2a2a;padding:3px 8px;border-radius:6px">#808080</code>
         <span style="color:#6b645e;font-size:13px">终局进度条 / 死灰态 / 归档标记</span>
       </div>
-
-  </div>
-    
-
-
-
-<section id="sinmap">
-  <div class="wrap">
-    <h2>原罪 → 魔法 → 行为</h2>
-    <p class="sub">编号与原罪来自攻略 Wiki；魔法与行为综合 atwiki 角色页 / 资料集，含社区整理。</p>
-    <div class="item">
-      <table>
-        <tr><th>编号</th><th>角色</th><th>原罪</th><th>魔法</th><th>剧情行为</th></tr>
-        <tr><td><b>658</b></td><td>桜羽艾玛</td><td>忌み嫌われるもの</td><td>【魔女を殺す魔法】</td><td>无意识吸取周围人的生気 → 同学本能疏远她，也是「被讨厌」的机制来源</td></tr>
-        <tr><td><b>659</b></td><td>二階堂希罗</td><td>正義の執行者</td><td>官方未明示</td><td>以「正确」为名把艾玛推向孤立；后期自责最深</td></tr>
-        <tr><td><b>660</b></td><td>夏目安安</td><td>嘘言の眠り姫</td><td>説得 → 可暂时操控对方</td><td>幼年操控父母致其废人，成为心理创伤</td></tr>
-        <tr><td><b>661</b></td><td>城ヶ崎诺亚</td><td>偽りの芸術家</td><td>幻覚（魔女化后；在对方脑内作画）</td><td>用幻觉掩盖自己的出身与贫穷</td></tr>
-        <tr><td><b>662</b></td><td>蓮見蕾亚</td><td>舞台上の偶像</td><td>官方未明示（资料集亦无）</td><td>舞台与「被观看」是她的存在方式</td></tr>
-        <tr><td><b>663</b></td><td>佐伯米莉亚</td><td>高校デビューギャル</td><td>【入れ替わり】精神交换</td><td>与玛戈交换身体；创伤源于被好友背叛、照片外流</td></tr>
-        <tr><td><b>664</b></td><td>宝生玛戈</td><td>愛を知る人</td><td>声帯模写／任意发声</td><td>靠模仿他人声音行骗；「知道爱」与「假装爱」互为表里</td></tr>
-        <tr><td><b>665</b></td><td>黒部菜乃香</td><td>過去からの狙撃手</td><td>狙撃（后手必胜）</td><td>姐姐以变身替她入狱；她血书「670」留下死亡讯息</td></tr>
-        <tr><td><b>666</b></td><td>紫藤亚里沙</td><td>自罰中毒</td><td>発火</td><td>以火自我惩罚；魔女化后火焰失控</td></tr>
-        <tr><td><b>667</b></td><td>橘雪莉</td><td>破壊探偵</td><td>怪力</td><td>自称名侦探，用暴力「搜查」</td></tr>
-        <tr><td><b>668</b></td><td>遠野汉娜</td><td>空想令嬢</td><td>浮遊</td><td>躲进幻想、远离大地＝远离现实</td></tr>
-        <tr><td><b>669</b></td><td>沢渡可可</td><td>孤独な配信者</td><td>配信（可越过第四面墙）</td><td>4 章后魔法条目在存档中消失，疑似与米莉亚魔法混线</td></tr>
-        <tr><td><b>670</b></td><td>氷上梅露露</td><td>怯える天使</td><td>治癒</td><td>把「治疗」当成与雪交换爱的筹码</td></tr>
-      </table>
-      <p style="margin-top:12px">读法：<b>原罪＝被收容的理由</b>，魔法＝原罪的外化，行为＝角色对原罪的应对方式。经复查：<b>艾玛</b> 的魔法已由资料集确证（魔女を殺す魔法）；<b>诺亚</b> 只公开了「魔女化后」的幻覚能力；<b>蕾亚</b> 至今没有任何官方明示——她的角色页在攻略 Wiki 上几乎是空的，属于「故意留白」还是「资料未收录」，目前无法判定。</p>
-      <span class="src">来源：<a href="https://game8.jp/manosaba/703689" target="_blank" rel="noopener">ゲームエイト 角色一览</a> · <a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a> · atwiki 各角色页（考察含推测）</span>
-    </div>
-  </div>
-</section>
-
-<section id="yuki">
-  <div class="wrap">
-    <h2>大魔女 · 月代雪</h2>
-    <p class="sub">系列一切灾难的起点。此页区分「资料集/用語集明示」与「社区考察」。</p>
-
-    <div class="item">
-      <h3>身份与名字 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        <b>大魔女＝月代雪</b>（日文：月代雪；Wiki 角色页标题即「月代雪」，归类于「大魔女」）。<br>中文译名见 <a href="https://zh.moegirl.org.cn/%E6%9C%88%E4%BB%A3%E9%9B%AA" target="_blank" rel="noopener">萌娘百科 · 月代雪</a>。<br>
-        名字拆解（Wiki 考察栏）：<b>月代＝憑き＋依代＋月</b>；
-        「憑き＋依代」对应她以<b>万年筆</b>为依代、长期待在艾玛与希罗身边；
-        「月」对应魔女キルケー本为月之女神。
-      </p>
-      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/15.html" target="_blank" rel="noopener">atwiki 月代ユキ</a> · <a href="https://zh.moegirl.org.cn/%E6%9C%88%E4%BB%A3%E9%9B%AA" target="_blank" rel="noopener">萌娘百科</a></span>
-    </div>
-
-    <div class="item">
-      <h3>她做了什么：制造魔女因子 <span class="tag t-ok">已证实</span></h3>
-      <p>
-        「魔女因子」＝<b>大魔女为灭绝人类而制造的、使人变成魔女的病毒状物质</b>（用語集原文）。<br>
-        时间线：人类曾大规模拷问、屠杀魔女 → 魔女几乎灭绝 → 幸存的大魔女以此复仇，
-        把因子扩散到人类社会。
-      </p>
-      <span class="src">来源：<a href="https://w.atwiki.jp/manosaba/pages/35.html" target="_blank" rel="noopener">atwiki 用語集</a></span>
-    </div>
-
-    <div class="item">
-      <h3>动机：复仇，还是「背叛同胞」 <span class="tag t-pend">社区考察</span></h3>
-      <p>
-        Wiki 记录了两种互斥的解读：<br>
-        ① <b>屠杀后才开发</b>——屠杀前魔女没有强力魔法，雪为复仇以自身肉体为基础造出因子；对梅露露的实验是开发过程的第一步。<br>
-        ② <b>屠杀前就有，只是不用</b>——图书馆里有「死に戻り」等古书，说明强力魔法早于屠杀存在；
-        大魔女遗言也不希望复仇。若此说成立，雪等于把同胞本想和平使用、刻意不对人类动用的力量，
-        改造成了散布性武器。<br>
-        第二种说法下，雪同时背叛了「不复仇」与「不滥用魔法」两条遗志。
-      </p>
-      <span class="src">来源：atwiki 考察页（非官方定论）</span>
-    </div>
-
-    <div class="item">
-      <h3>与梅露露、希罗、艾玛的关系 <span class="tag t-pend">社区考察 / 声优证言</span></h3>
-      <p>
-        · 梅露露：少年时被雪捡回、当家人养大，后来成为<b>因子实验体</b>，之后被弃置数百年。
-        Wiki 列出三种解读（真心珍视但说不出口 / 只是方便的棋子 / 复杂混合）。<br>
-        · 希罗：<b>希罗的声优在访谈中说过「希罗曾单恋雪」</b>；ED 相关发言亦称
-        「雪对我来说是纠正我自身的存在」。这是<b>声优层面的说法</b>，非游戏内明示。<br>
-        · 艾玛：明确是雪最重视的人，但同时也被当作「植入创伤的触发器」使用。
-      </p>
-      <span class="src">来源：atwiki 考察页（含声优访谈转述）</span>
-    </div>
-
-    <div class="item">
-      <h3>声优：島の大魔女 <span class="tag t-pend">声优证言</span></h3>
-      <p>
-        Wiki 记载：据希罗的声优透露，岛上留下信件的那位「水精の大魔女」由 <b>有世華望</b> 配音。
-        该声优同时是《配信少女ノ裏垢迷宮》主角 灯野ネオン 的 CV。
-      </p>
-      <span class="src">来源：atwiki 月代雪 页末问答（非官方公告）</span>
-    </div>
-  </div>
-</section>
-
-<section id="pending">
-  <div class="wrap">
-    <h2>待定</h2>
-    <p class="sub">这些说法在社区流传较广，但本页尚未找到可核来源——先挂在这里，等证据。</p>
-
-    <div class="item">
-      
-
-    
-
-    
-
-    
       <div style="margin-top:14px">
         <div style="font-size:12px;color:#6b645e;letter-spacing:2px;margin-bottom:6px">进度条示意（存活 → 衰减 → 死灰）</div>
         <div style="display:flex;height:10px;border-radius:6px;overflow:hidden;border:1px solid #2a2a2a">
@@ -485,7 +428,17 @@
       </span>
     </div>
 
-    
+    <div class="item">
+      <h3>《Children in the Ashes》<span class="tag t-ok">已澄清：与作品无关</span></h3>
+      <p>
+        这首歌<b>不是本作曲目</b>，而是
+        <b>Alice Schach and the Magic Orchestra</b>（爱丽丝夏赫与魔法乐团）的作品。
+        它出现在本档案的语境里，是<b>作者个人选曲</b>（对应"灰烬 / 废墟"的意象），
+        与游戏剧情、角色、官方音乐均无关联。
+      </p>
+      <span class="src">备注：故不再列为"待考证的游戏相关曲目"。</span>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -499,15 +452,6 @@
   <div class="wrap">
     <h2>存疑</h2>
     <p class="sub">与现有可核信息冲突，或表述本身过强的部分。</p>
-
-    <div class="item">
-      <h3>“730 天隔离病房”与器官衰竭设定 <span class="tag t-doubt">存疑</span></h3>
-      <p>
-        <b>作者个人提出的说法，非官方</b>：730 天这个数字来自对囚禁时长的主观估算，游戏里没有明文。<br>
-        “长期囚禁导致身体衰弱”这一方向与官方梗概一致，但具体天数没有出处。<br>
-        需要游戏内台词或设定集截图才能升级为「已证实」。
-      </p>
-    </div>
 
     <div class="item">
       <h3>“这就是唯一 TE / 绝对真实结局” <span class="tag t-doubt">存疑</span></h3>
@@ -536,10 +480,10 @@
     </p>
     <table>
       <tr><th>待补充的证据</th><th>用途</th></tr>
-      
-      
-      
-      <tr><td>官方公告或商店页</td><td>新作档期（现为 2026 年，月日未公布）</td></tr>
+      <tr><td>角色编号出现的章节与截图</td><td>确认 658 / 659 的来源</td></tr>
+      <tr><td>魔女因子的设定文本</td><td>确认“病毒”定性</td></tr>
+      <tr><td>官方 CV 表（三部作品）</td><td>验证声优重合</td></tr>
+      <tr><td>官方公告或商店页</td><td>验证 2027 Q1 新作</td></tr>
     </table>
   </div>
 </section>
@@ -561,7 +505,7 @@
     <a href="/home/">其他作品</a>
   </div>
 
-  《魔法少女的魔女审判》© Acacia / Re,AER　本站仅作资料整理与考据<br><span style="font-size:11.5px;color:#4b5563">游戏名称、角色与图片版权归原作者及发行商所有；本站为非商业性质的粉丝资料站，如涉侵权请联系删除。</span>
+  《魔法少女的魔女审判》© Acacia / Re,AER　本站仅作资料整理与考据
 </footer>
 
 </body>
