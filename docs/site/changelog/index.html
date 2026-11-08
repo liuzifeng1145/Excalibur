@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更新记录 · Excαlibur</title>
+<link rel="canonical" href="https://www.liuzifeng.top/changelog/">
+<style>
+:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--a:#8b5cf6;--b:#22d3ee}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.78}
+a{color:var(--b);text-decoration:none;border-bottom:1px dotted #22d3ee55}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b212c}
+.logo{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid #2a3040}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--t2);flex-wrap:wrap}
+h1{font-size:32px;margin:32px 0 6px;background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t2);font-size:14px;margin:0 0 4px}
+.rule{font-size:12.5px;color:var(--t3);margin:0 0 20px}
+h2{font-size:18px;margin:34px 0 4px;color:#c3c9d6}
+h2 span{font-size:12px;color:var(--t3);font-weight:400;margin-left:8px}
+.tl{position:relative;margin:14px 0 0;padding-left:22px;border-left:1px solid #232a36}
+.ev{position:relative;padding:0 0 20px}
+.ev::before{content:"";position:absolute;left:-28px;top:8px;width:9px;height:9px;border-radius:50%;background:#2a3342;border:2px solid #3a4658}
+.ev.new::before{background:var(--a);border-color:#a78bfa;box-shadow:0 0 10px #8b5cf688}
+.ev .v{font-family:Consolas,monospace;font-size:13px;color:var(--b);letter-spacing:.4px}
+.ev .d{font-size:12px;color:var(--t3);margin-left:8px}
+.ev ul{margin:6px 0 0;padding-left:18px;color:var(--t2);font-size:13.5px}
+.ev li{margin:3px 0}
+.ev li b{color:#d6dbe6;font-weight:600}
+.ev .tagx{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;margin-right:6px;font-weight:600}
+.t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+.t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+.t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
+@media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
+</style></head><body>
+<div class="wrap"><header>
+<img class="logo" src="/images/app-icon.png" alt="Excαlibur">
+<div><b>更新记录</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">CHANGELOG</div></div>
+<nav><a href="/">官网</a><a href="/home/">作品集</a><a href="/bili/">B 站考古</a><a href="/manosaba/">死局档案</a></nav>
+</header>
+
+<h1>更新记录</h1>
+<p class="sub">桌面端 / Android / 网页版，全部变更集中在这里。</p>
+<p class="rule">版本号规则：只保留「主.次」，不再使用补丁号（1.2 而非 1.2.0）。紫点＝最新。</p>
+
+<h2>桌面端 · Excαlibur <span>Windows</span></h2>
+<div class="tl">
+  <div class="ev new"><span class="v">1.2</span><span class="d">2026-11-08</span>
+    <ul>
+      <li><span class="tagx t-new">新增</span>安卓桌面小组件（2×1 / 4×2 自适应，断连显示「点击重连」）</li>
+      <li><span class="tagx t-new">新增</span>自定义背景：PC 控制台与手机端均可换图，带半透明遮罩</li>
+      <li><span class="tagx t-new">新增</span>开机 15 秒健康自检：中继未监听则自动重启，仅失败时提示</li>
+      <li><span class="tagx t-fix">修复</span>安装器按钮被裁（高 DPI 更明显）、覆盖安装闪退、单实例静默退出、autostart 脚本截断</li>
+      <li><span class="tagx t-chg">变更</span>安装前检查磁盘剩余（&lt;200 MB 中止）；版本号统一为 1.2</li>
+    </ul>
+  </div>
+  <div class="ev"><span class="v">1.1</span><span class="d">2026-11-07</span>
+    <ul><li>风扇曲线与 NVML 直写、媒体控制、五语言界面、二维码配对</li></ul>
+  </div>
+  <div class="ev"><span class="v">1.0</span><span class="d">2026-10-25</span>
+    <ul><li>首个可用版本：WMI / PDH / NVML 三源合并、局域网直连、Web 控制台</li></ul>
+  </div>
+</div>
+
+<h2>移动端 · Android</h2>
+<div class="tl">
+  <div class="ev new"><span class="v">1.2</span><span class="d">2026-11-08 · code 21</span>
+    <ul><li>桌面小组件、自定义背景、关于页版本号显示 1.2</li></ul>
+  </div>
+  <div class="ev"><span class="v">1.2.0</span><span class="d">2026-11-07 · code 20</span>
+    <ul><li>小组件与背景功能的首个构建</li></ul>
+  </div>
+  <div class="ev"><span class="v">1.1.0</span><span class="d">2026-11-07</span>
+    <ul><li>完整功能集 release 构建</li></ul>
+  </div>
+  <div class="ev"><span class="v">0.x dev</span><span class="d">2026-10-25</span>
+    <ul><li>早期开发构建（17.7 MB，无小组件 / 背景）</li></ul>
+  </div>
+</div>
+
+<h2>网页版 · liuzifeng.top</h2>
+<div class="tl">
+  <div class="ev new"><span class="v">2026-11-08</span>
+    <ul>
+      <li><span class="tagx t-new">新增</span>「哔哩哔哩技术层考古」页：错误页考古（含故障分诊）、接口变迁、播放器与分发、弹幕协议</li>
+      <li><span class="tagx t-new">新增</span>av ↔ BV 转换器（前端纯 JS，用 av170001 ↔ BV17x411w7KC 验证过）</li>
+      <li><span class="tagx t-new">新增</span>站内存档画廊：2015 / 2016 / 2020 / 2021 登录页 / 2022 / 2026 首页，逐张标注来源</li>
+      <li><span class="tagx t-chg">变更</span>2020–2026 技术线 + 布局示意图（明确标注非截图）；<code>/hackios</code> 下线为 404</li>
+    </ul>
+  </div>
+  <div class="ev"><span class="v">2026-11-07</span>
+    <ul>
+      <li><span class="tagx t-new">新增</span>死局档案馆整页重写：五状态考据（已证实 / 半证实 / 待定 / 存疑 / 已推翻）</li>
+      <li><span class="tagx t-new">新增</span>档案馆本地化内容：13 囚人表、官方配音表、跨作声优矩阵、大魔女·月代雪、魔女因子</li>
+      <li><span class="tagx t-new">新增</span>剧透遮罩、新春祭 2027 倒计时、BGM《gDie Divil JIO》</li>
+      <li><span class="tagx t-chg">变更</span>官网背景换 Mili《Hue》封面；BGM《Excαlibur》</li>
+      <li><span class="tagx t-chg">变更</span>作品集拆分「作品 / 倒计时」：GTA VI、生日（100 天内）、B 站频道创立时间</li>
+      <li><span class="tagx t-chg">变更</span>全站图标统一为应用图标；迁移至 Cloudflare Pages，启用自定义 404</li>
+    </ul>
+  </div>
+  <div class="ev"><span class="v">2026-11-06 及更早</span>
+    <ul><li>站点上线：官网、作品集、死局档案馆初版；五语言内容、订阅与更新检查</li></ul>
+  </div>
+</div>
+
+<h2>已知问题</h2>
+<div class="ev" style="padding-left:0">
+  <ul style="margin:0">
+    <li>WebView2 未安装时内嵌控制台不可用（会提示，可用浏览器打开）</li>
+    <li>Netlify 冷备待 2026-12-06 额度重置后同步</li>
+    <li>档案馆 2023–2025 年份截图仍缺</li>
+  </ul>
+</div>
+
+<footer>Excαlibur · 更新记录 · <a href="/home/">回作品集</a><br>
+<span style="color:#4b5563">完整文本见仓库 docs/CHANGELOG.md</span></footer>
+</div></body></html>
