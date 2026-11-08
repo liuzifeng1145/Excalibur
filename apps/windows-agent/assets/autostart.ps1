@@ -162,4 +162,7 @@ if (Test-Path $smtcScript) {
   }
 }
 
+$healthVbs = Join-Path $here 'health-check.vbs'
+if (Test-Path $healthVbs) { Start-Process wscript.exe -ArgumentList ('"' + $healthVbs + '"') }
+
 Write-Log 'autostart done'
