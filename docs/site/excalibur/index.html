@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excαlibur · 跨平台硬件监控</title>
+<meta name="description" content="Excαlibur — Windows 主端 + Android 接收端的跨平台硬件监控，支持 AIDA64/HWiNFO 数据源、风扇曲线、媒体控制与远程查看。">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141b; --card:#151922; --stroke:#232937;
+    --text:#eef0f6; --text2:#a8b0c0; --text3:#6f7789;
+    --a:#8b5cf6; --b:#22d3ee; --ok:#34d399; --warn:#fbbf24; --crit:#f87171;
+    --font:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1a1330 0%,var(--bg) 60%);
+       color:var(--text);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--b);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
+  .logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+        background:linear-gradient(135deg,#2a1e4d,#0f3b46);border:1px solid var(--stroke);
+        font-size:20px;color:#c4b5fd}
+  .brand{font-weight:700;letter-spacing:.5px}
+  .brand small{display:block;font-weight:400;font-size:10px;letter-spacing:2px;color:var(--text3)}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--text2)}
+  nav a{color:var(--text2)}
+
+  .hero{padding:56px 0 28px;text-align:center}
+  .hero h1{font-size:56px;margin:0 0 10px;letter-spacing:1px}
+  .hero h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--text2);font-size:17px;margin:0 auto 22px;max-width:640px}
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .badge{font-size:12px;color:var(--text2);border:1px solid var(--stroke);border-radius:999px;padding:4px 12px;background:#ffffff08}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;font-size:15px}
+  .btn-primary{background:linear-gradient(135deg,var(--a),#6366f1);color:#fff;box-shadow:0 10px 30px -12px var(--a)}
+  .btn-ghost{border:1px solid var(--stroke);color:var(--text)}
+  .btn:hover{text-decoration:none;filter:brightness(1.08)}
+
+  .note{max-width:760px;margin:26px auto 0;border:1px solid #4a3b1f;background:#2a2210;color:#fde68a;
+        border-radius:12px;padding:12px 16px;font-size:13.5px;text-align:left}
+
+  section{padding:52px 0}
+  h2{font-size:26px;margin:0 0 8px}
+  .sub{color:var(--text3);margin:0 0 26px;font-size:14px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3,.g2{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--stroke);border-radius:16px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--text2);font-size:13.5px}
+  .ico{font-size:20px;margin-bottom:8px}
+
+  .shots{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  .shots img{width:100%;border-radius:14px;border:1px solid var(--stroke);display:block}
+  @media(max-width:760px){.shots{grid-template-columns:1fr}}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--stroke)}
+  th{color:var(--text3);font-weight:500;font-size:12.5px}
+  code{font-family:Consolas,monospace;background:#0e1218;border:1px solid var(--stroke);
+       padding:2px 6px;border-radius:6px;font-size:12.5px;color:#7dd3fc}
+
+  .author{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .avatar{width:64px;height:64px;border-radius:18px;border:1px solid var(--stroke);
+          background:linear-gradient(135deg,#2a1e4d,#0f3b46);display:grid;place-items:center;font-size:26px}
+  footer{border-top:1px solid var(--stroke);margin-top:30px;padding:26px 0 40px;color:var(--text3);font-size:13px;text-align:center}
+
+  /* ---------- 手机适配 ---------- */
+  @media(max-width:760px){
+    .wrap{padding:0 16px}
+    header.top{flex-wrap:wrap;gap:10px;padding:14px 0}
+    nav{margin-left:0;width:100%;gap:14px;font-size:13px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+    nav a{white-space:nowrap}
+    .hero{padding:34px 0 18px}
+    .hero h1{font-size:40px}
+    .hero p{font-size:15px}
+    .cta{gap:10px}
+    .btn{padding:11px 18px;font-size:14px;flex:1 1 auto;text-align:center}
+    .note{font-size:12.5px;padding:11px 13px;margin-top:20px}
+    section{padding:34px 0}
+    h2{font-size:21px}
+    .sub{font-size:13px;margin-bottom:18px}
+    .card{padding:15px 16px;border-radius:14px}
+    .card h3{font-size:15px}
+    .card p{font-size:13px}
+    .shots{grid-template-columns:1fr;gap:10px}
+    table{font-size:13px;display:block;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+    th,td{padding:9px 10px}
+    .author{gap:12px}
+    .avatar{width:52px;height:52px;border-radius:14px;font-size:22px}
+    footer{font-size:12px;padding:20px 0 30px}
+    code{font-size:12px;word-break:break-all}
+  }
+  @media(max-width:420px){
+    .hero h1{font-size:34px}
+    .badge{font-size:11px;padding:3px 10px}
+    h2{font-size:19px}
+  }
+
+  /* 软件介绍区：Mili《Hue》专辑封面做背景，底部渐隐过渡 */
+  .hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+
+  /* 全站背景：Mili《Hue》封面 + 整体压暗过渡 */
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center center/cover no-repeat;
+    opacity:.55;filter:saturate(1.15)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
+  .hero{position:relative;border-radius:24px;overflow:hidden}
+
+  /* ---- BGM ---- */
+  #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
+    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
+    font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
+  #bgm:hover{border-color:#3a4152}
+  #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+  #bgm.off .dot{background:#6b645e;box-shadow:none}
+</style>
+<link rel="canonical" href="https://www.liuzifeng.top/">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a href="/" style="text-decoration:none"><img class="logo" src="/images/app-icon.png" alt="Excαlibur" style="object-fit:cover;padding:0;border:1px solid #3a3a4a"></a>
+    <div class="brand">Excαlibur<small>HARDWARE TELEMETRY</small></div>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#shots">界面</a>
+      <a href="#download">下载</a>
+      <a href="#author">作者</a>
+      <a href="/changelog/">更新记录</a>
+      <a href="/bili/">B 站考古</a>
+      <a href="/">作品集</a>
+    </nav>
+  </header>
+</div>
+
+<div class="wrap hero">
+  <h1>Exc<span>α</span>libur</h1>
+  <p>把机器的每一次心跳，看清楚。<br>Windows 主端 + Android 接收端的跨平台硬件监控。</p>
+  <div class="badges">
+    <span class="badge">Windows 10 / 11</span>
+    <span class="badge">Android 8.0+</span>
+    <span class="badge">MIT 开源</span>
+    <span class="badge">100% AI 代码</span>
+    <span class="badge">五语言</span>
+  </div>
+  <div class="cta">
+    <a class="btn btn-primary" href="#download">立即下载</a>
+    <a class="btn btn-ghost" href="https://gitee.com/liuzifeng114514/Excalibur" target="_blank" rel="noopener">查看源码</a>
+  </div>
+
+  <div class="note">
+    <b>关于名字：</b>这里的 <b>α 不是字母 a</b>，是希腊字母 <b>阿尔法 / Alpha</b>。正确写法是 <code>Excαlibur</code>。
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2>它是什么</h2>
+    <p class="sub">一个常驻托盘的桌面程序 + 一个 iOS 风格的手机端，数据在自己机器上。</p>
+    <div class="grid g3">
+      <div class="card"><div class="ico">🧩</div><h3>三源合一</h3><p>原生读 AIDA64 / HWiNFO 共享内存，都没有时自动回退内置引擎（WMI · PDH · NVML）。</p></div>
+      <div class="card"><div class="ico">🌀</div><h3>风扇可调</h3><p>滑板调速 + 8 点温度曲线，≥83°C 自动交回固件，一键恢复自动。</p></div>
+      <div class="card"><div class="ico">🎵</div><h3>媒体控制</h3><p>读取 Windows 正在播放的曲目，手机上直接播放/暂停/切歌。</p></div>
+      <div class="card"><div class="ico">💾</div><h3>磁盘健康</h3><p>活动时间与剩余空间分开看，占用 ≥90% 直接标红——专治 100% 卡顿。</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>出门也能看</h3><p>局域网直连 / 配对码 / 扫码 / 设备 ID + 密码，4G 可用。</p></div>
+      <div class="card"><div class="ico">📱</div><h3>手机 Web 控制台</h3><p>不装 App 也行：手机浏览器打开控制台地址，界面与桌面一致。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>界面</h2>
+    <p class="sub">深色为主，浅色同样精修；数字用等宽，卡片有呼吸感。</p>
+    <div class="shots">
+      <img src="images/desktop-overview.png" alt="桌面控制台">
+      <img src="images/pc-fan-curve.png" alt="风扇曲线设置">
+      <img src="images/mobile-overview.png" alt="手机端概览">
+      <img src="images/view-settings.png" alt="设置页">
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>下载</h2>
+    <p class="sub">当前以免翻墙的蓝奏云为主，源码同步在 Gitee。</p>
+    <table>
+      <tr><th>平台</th><th>文件</th><th>说明</th></tr>
+      <tr><td>Windows</td><td><a href="https://wwbuh.lanzoul.com/b00q1tkuoh" target="_blank" rel="noopener">Excalibur-Setup-1.1.0.exe</a></td><td>安装包，需管理员权限</td></tr>
+      <tr><td>Windows</td><td><a href="https://wwbuh.lanzoul.com/b00q1tkuoh" target="_blank" rel="noopener">Excalibur-Portable-Windows-x64.zip</a></td><td>便携版，解压即用</td></tr>
+      <tr><td>Android</td><td><a href="https://wwbuh.lanzoul.com/b00q1tkuoh" target="_blank" rel="noopener">Excalibur-android-1.1.0-release.apk</a></td><td>release 签名</td></tr>
+      <tr><td>源码</td><td><a href="https://gitee.com/liuzifeng114514/Excalibur" target="_blank" rel="noopener">Gitee 镜像</a></td><td>完整提交历史，MIT</td></tr>
+    </table>
+    <p class="sub" style="margin-top:16px">蓝奏云分享密码：<code>9t88</code></p>
+    <div class="note" style="border-color:#3b2a4a;background:#1d1428;color:#d8b4fe">
+      <b>Win10 用户：</b>请先安装 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">Edge WebView2 运行时</a>，否则看不到内嵌控制台（可用浏览器打开代替）。
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>更新日志</h2>
+    <p class="sub">当前 1.1.0（正式版）</p>
+    <table>
+      <tr><th>版本</th><th>内容</th></tr>
+      <tr><td>1.1.0</td><td>磁盘活动时间 / 存储空间卡 · 正在播放 + 媒体控制 · 风扇滑板与曲线 · 扫码配对 · 检查更新 · 鸿蒙黑体</td></tr>
+      <tr><td>1.0.0</td><td>首个正式版：三源合一、五语言、远程访问、开机自启、中继与隧道</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap">
+    <h2>作者</h2>
+    <p class="sub">我宣布个事叫我mc玩家 —— B 站 / 小黑盒 同名账号</p>
+    <div class="card author">
+      <img class="avatar" src="/images/app-icon.png" alt="icon" style="object-fit:cover;padding:0;border:1px solid #3a3a4a;border-radius:18px">
+      <div>
+        <p style="color:var(--text);font-size:15px;margin-bottom:6px">一个人做完 Windows 主端、Android 端与中继的作者</p>
+        <p>
+          <a href="https://space.bilibili.com/1039201913" target="_blank" rel="noopener">哔哩哔哩</a> ·
+          <a href="https://www.xiaoheihe.cn/app/user/profile/61224411" target="_blank" rel="noopener">小黑盒</a> ·
+          <a href="https://gitee.com/liuzifeng114514" target="_blank" rel="noopener">Gitee</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Excαlibur · 致敬 <a href="https://space.bilibili.com/23340150" target="_blank" rel="noopener">Mili</a>《Excαlibur》<br>
+  本站与项目均为个人作品，MIT 许可
+</footer>
+
+
+<div id="bgm" class="bgm-player" title="点击切换背景音乐">
+  <span class="dot"></span><span id="bgm-txt">Mili《Excαlibur》 · 播放中</span>
+</div>
+<audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
+<script>
+(function(){
+  var box=document.getElementById('bgm'), a=document.getElementById('bgm-audio'), txt=document.getElementById('bgm-txt');
+  var on=localStorage.getItem('bgm_off')!=='1';
+  a.volume=0;
+  function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){
+    var k=Math.min(1,(Date.now()-t0)/ms);a.volume=from+(to-from)*k;
+    if(k<1)requestAnimationFrame(step);})();}
+  function play(){if(!on)return;a.play().then(function(){fade(0.55,1200);}).catch(function(){});}
+  function apply(){
+    box.classList.toggle('off',!on);
+    txt.textContent='Mili《Excαlibur》 · '+(on?'播放中':'已关闭');
+    if(on)play(); else fade(0,600), setTimeout(function(){a.pause();},650);
+  }
+  box.addEventListener('click',function(){on=!on;localStorage.setItem('bgm_off',on?'0':'1');apply();});
+  document.addEventListener('click',function once(){play();document.removeEventListener('click',once);},{once:true});
+  apply();
+})();
+</script>
+</body>
+</html>
