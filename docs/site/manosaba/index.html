@@ -58,7 +58,13 @@ footer .author{margin-top:8px;line-height:2}
   #bgm:hover{border-color:#3a4152}
   #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
   #bgm.off .dot{background:#6b645e;box-shadow:none}
-</style></head><body>
+</style><style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+</head><body>
 <div id="gate"><div class="box"><h2>⚠ 前方全文剧透</h2>
 <p>这里是《魔法少女的魔女审判》的死局档案：<br>真结局、角色死亡、《因习村》与《裏垢迷宫》的跨作信息都在里面。<br><br>如果你还没通关——现在关掉还来得及。</p>
 <button onclick="document.getElementById('gate').remove();sessionStorage.setItem('mano_spoiler_ok','1')">我已通关，进入档案</button>
