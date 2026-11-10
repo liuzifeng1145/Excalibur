@@ -92,27 +92,32 @@
 </style>
 
 <style id="persona">
-  /* 四个作品各自的色系：同结构、不同色 */
-  .work{position:relative;overflow:hidden}
+  /* 四个作品：同一结构，各自色系（渐变底 + 渐变色条 + 同色标签） */
+  .work{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px 20px 24px}
   .work > .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;display:block}
+
+  .work.accent{border:1px solid #3a2f5c;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(34,211,238,.07))}
   .work.accent > .bar{background:linear-gradient(180deg,#8B5CF6,#22D3EE)}
-  .work.ash    > .bar{background:linear-gradient(180deg,#F59E0B,#B45309)}
-  .work.moe    > .bar{background:linear-gradient(180deg,#34D399,#10B981)}
-  .work.dig    > .bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
-  .work.moe{border:1px solid #24503f;background:linear-gradient(135deg,rgba(52,211,153,.07),rgba(16,185,129,.04))}
-  .work.moe:hover{border-color:#2f6b53}
+  .work.accent:hover{border-color:#4d3f7a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.accent .tag{border-color:#4b3a73;color:#a78bfa}
+
+  .work.ash{border:1px solid #5c3a1f;background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(180,83,9,.07))}
+  .work.ash > .bar{background:linear-gradient(180deg,#F59E0B,#B45309)}
+  .work.ash:hover{border-color:#7a4a24;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.ash .tag{border-color:#7a4a24;color:#fbbf24}
+
+  .work.moe{border:1px solid #24503f;background:linear-gradient(135deg,rgba(52,211,153,.09),rgba(16,185,129,.05))}
+  .work.moe > .bar{background:linear-gradient(180deg,#34D399,#10B981)}
+  .work.moe:hover{border-color:#2f6b53;box-shadow:0 10px 30px rgba(0,0,0,.35)}
   .work.moe .tag{border-color:#2f6b53;color:#6ee7b7}
-  /* 导航悬停色 */
-  .links a:hover,header nav a:hover{color:#e9ecf2}
-  .links a:nth-child(1):hover{color:#22d3ee}
-  .links a:nth-child(2):hover{color:#fb7299}
-  .links a:nth-child(3):hover{color:#f59e0b}
-  .links a:nth-child(4):hover{color:#a78bfa}
-  /* 底部入口：各自配色 */
-  .footer-links a[href="/excalibur/"]{color:#22d3ee}
-  .footer-links a[href="/bili/"]{color:#fb7299}
-  .footer-links a[href="/manosaba/"]{color:#f59e0b}
-  .footer-links a[href="/changelog/"]{color:#a78bfa}
+
+  .work.dig{border:1px solid #6b3a4f;background:linear-gradient(135deg,rgba(251,114,153,.10),rgba(201,162,39,.07) 45%,rgba(15,163,163,.08))}
+  .work.dig > .bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig:hover{border-color:#8d4a63;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.dig .tag{border-color:#7a3450;color:#fb7299}
+
+  /* 统一字体（.work 内部也强制继承） */
+  .work, .work *, .countdown, .k, .tag{font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
 </style>
 </head>
 <body>
