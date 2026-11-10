@@ -90,6 +90,323 @@
     background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
   .work.dig p{color:#b9b3ad}
 </style>
+
+<style id="persona">
+  /* 四个作品各自的色系：同结构、不同色 */
+  .work{position:relative;overflow:hidden}
+  .work > .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;display:block}
+  .work.accent > .bar{background:linear-gradient(180deg,#8B5CF6,#22D3EE)}
+  .work.ash    > .bar{background:linear-gradient(180deg,#F59E0B,#B45309)}
+  .work.moe    > .bar{background:linear-gradient(180deg,#34D399,#10B981)}
+  .work.dig    > .bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.moe{border:1px solid #24503f;background:linear-gradient(135deg,rgba(52,211,153,.07),rgba(16,185,129,.04))}
+  .work.moe:hover{border-color:#2f6b53}
+  .work.moe .tag{border-color:#2f6b53;color:#6ee7b7}
+  /* 导航悬停色 */
+  .links a:hover,header nav a:hover{color:#e9ecf2}
+  .links a:nth-child(1):hover{color:#22d3ee}
+  .links a:nth-child(2):hover{color:#fb7299}
+  .links a:nth-child(3):hover{color:#f59e0b}
+  .links a:nth-child(4):hover{color:#a78bfa}
+  /* 底部入口：各自配色 */
+  .footer-links a[href="/excalibur/"]{color:#22d3ee}
+  .footer-links a[href="/bili/"]{color:#fb7299}
+  .footer-links a[href="/manosaba/"]{color:#f59e0b}
+  .footer-links a[href="/changelog/"]{color:#a78bfa}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="/images/app-icon.png" alt="icon" style="object-fit:cover;padding:0">
+    <div class="who">
+      <b>我宣布个事叫我mc玩家</b>
+      <small>独立开发者 / 萌百编辑者 / B 站 UP 主</small>
+    </div>
+    <div class="links">
+      <a href="/excalibur/">Excαlibur</a>
+      <a href="/bili/">考古档案</a>
+      <a href="/manosaba/">死局档案</a>
+      <a href="/changelog/">更新记录</a>
+      <a href="https://space.bilibili.com/1039201913" target="_blank" rel="noopener">B 站</a>
+      <a href="https://www.xiaoheihe.cn/app/user/profile/61224411" target="_blank" rel="noopener">小黑盒</a>
+      <a href="https://gitee.com/liuzifeng114514" target="_blank" rel="noopener">Gitee</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>做点能用、也值得存档的东西</h1>
+    <p>硬件监控、社区工具、游戏考据。一个人从想法到发布，AI 参与实现，审美与判断自己来。</p>
+  </div>
+
+  <h2>作品</h2>
+  <div class="works">
+    <div class="work accent" style="position:relative">
+      <span class="bar v"></span>
+      <div class="k">WINDOWS · ANDROID</div>
+      <h3>Excαlibur</h3>
+      <p>跨平台硬件监控。三源合一、风扇曲线、媒体控制、扫码配对，数据留在自己机器上。</p>
+      <div class="tags"><span class="tag">1.1.0</span><span class="tag">MIT</span><span class="tag">五语言</span></div>
+      <a class="more" href="/excalibur/" style="display:inline-block;margin-top:10px;color:#22d3ee;border-bottom:1px solid #22d3ee88;font-size:13px">查看详情 →</a>
+    </div>
+    <a class="work ash" href="/manosaba/" onclick="return spoilerConfirm(event)">
+      <span class="bar o"></span>
+      <div class="k">ARCHIVE · 考据</div>
+      <h3>魔法少女的魔女审判 · 死局档案</h3>
+      <p>十三名囚人、十三条原罪、一场没有赢家的审判。含全文剧透，区分「已证实 / 待定 / 存疑」。</p>
+      <div class="tags"><span class="tag">CV 表</span><span class="tag">跨作重合</span><span class="tag" style="border-color:#7f1d1d;color:#fca5a5">⚠ 含全文剧透</span></div>
+    </a>
+
+    <a class="work" href="https://gitee.com/liuzifeng114514/moegirl-adblock" target="_blank" rel="noopener">
+      <div class="k">EDGE EXTENSION</div>
+      <h3>萌娘百科去广告插件</h3>
+      <p>给萌百编辑者用的净化器。网络层拦截 + DOM 清理 + 反拦截弹窗兜底，正文零误伤。</p>
+      <div class="tags"><span class="tag">Manifest V3</span><span class="tag">MIT</span></div>
+    </a>
+
+      <a class="work dig" href="/bili/">
+      <span class="bar dig-bar"></span>
+      <div class="k" style="color:#e8a0b4">ARCHIVE · 考古</div>
+      <h3 style="color:#f4c7d6">哔哩哔哩 · 考古档案</h3>
+      <p>从 mikufans.cn 到十周年：错误页考古、接口变迁、弹幕协议、播放器架构，15 张网页存档逐年核对。</p>
+      <div class="tags">
+        <span class="tag" style="border-color:#7a3450;color:#fb7299">技术考古</span>
+        <span class="tag" style="border-color:#6b5420;color:#d9b25a">15 张存档</span>
+        <span class="tag" style="border-color:#1f5a5a;color:#4fd1c5">av↔BV 工具</span>
+      </div>
+    </a>
+
+</div>
+
+  <h2>倒计时</h2>
+  <div class="works">
+    <div class="work" style="cursor:default;border-color:#4a3a18">
+      <div class="k">COUNTDOWN · GTA VI</div>
+      <h3>侠盗猎车手 VI</h3>
+      <p>2026-11-19 · 以 PS5 版解禁时间为准<br><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">Rockstar 官网 ↗</a> · <a href="https://www.bilibili.com/video/BV1boJ168En2" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">官方宣传片（B 站）↗</a> · 按 UTC+8 倒计时<br>罪城见！！！佛罗里达不养闲人！！！</p>
+      <div id="gta6" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#fbbf24">-- 天 --:--:--</div>
+    </div>
+    <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
+      <div class="k">COUNTDOWN · BIRTHDAY</div>
+      <h3>生日</h3>
+      <p>还有 100 天以内才会出现。</p>
+      <div id="cd-bday" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#fca5a5">--</div>
+    </div>
+    <div class="work" style="cursor:default;border-color:#4c1d95">
+      <div class="k">SINCE · BILIBILI</div>
+      <h3>本人哔哩哔哩频道创立时间</h3>
+      <p>注册时间为 2021-09-19</p>
+      <div id="cd-bili" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#c4b5fd">--</div>
+      <p style="margin-top:6px;font-size:12px;color:#6f7789">按 UTC+8（Asia/Hong_Kong）计算</p>
+    </div>
+  </div>
+
+  <h2>正在做</h2>
+  <div class="work" style="cursor:default">
+    <div class="k">ROADMAP</div>
+    <p style="margin-top:4px">
+      Excαlibur 1.2：安卓桌面小组件 · OTA 升级收尾 · 安装器健壮性<br>
+      死局档案馆：补齐「待定」项，等官方公告再动
+    </p>
+  </div>
+
+  
+  <div class="footer-links" style="margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px">
+    <a href="/excalibur/" style="color:#22d3ee">Excαlibur 产品页</a>
+    <a href="/bili/" style="color:#22d3ee">哔哩哔哩考古档案</a>
+    <a href="/manosaba/" style="color:#22d3ee">死局档案</a>
+    <a href="/changelog/" style="color:#22d3ee">更新日志</a>
+  </div>
+<footer>
+    所有作品均由本人独立完成 · 代码开源（MIT） · 文档与考据持续更新<br>
+    <span style="color:#4b5563">made with DeepSeek Harness</span>
+  </footer>
+</div>
+
+<script>
+function spoilerConfirm(e) {
+  if (sessionStorage.getItem('mano_spoiler_ok') === '1') return true;
+  if (confirm('《魔法少女的魔女审判 · 死局档案》包含真结局与角色死亡等全文剧透。\n\n确定要进去吗？')) {
+    sessionStorage.setItem('mano_spoiler_ok', '1');
+    return true;
+  }
+  e.preventDefault();
+  return false;
+}
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('countdown');
+  if (!el) return;
+  var target = new Date('2027-01-11T18:00:00+09:00').getTime();
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '活动已开始 / 已结束'; return; }
+    var day = Math.floor(d / 86400000);
+    var h = Math.floor(d % 86400000 / 3600000);
+    var m = Math.floor(d % 3600000 / 60000);
+    var s = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('gta6');
+  if (!el) return;
+  var target = new Date('2026-11-19T00:00:00-05:00').getTime();
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '已发售'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script>
+(function(){
+  var BDAY="2000-01-16", BTIME="00:00:00", BILI="2021-09-19";
+  function isLeap(y){return (y%4===0 && y%100!==0) || y%400===0;}
+  function doy(d){var st=new Date(d.getFullYear(),0,0);return Math.floor((d-st)/864e5);}
+
+  // 生日：精确到时分秒
+  var el=document.getElementById('cd-bday'), card=document.getElementById('card-bday');
+  if(el){
+    var now=new Date(), y=now.getFullYear();
+    var mk=function(yy){return new Date(yy+'-'+BDAY.slice(5)+'T'+BTIME);};
+    var target=mk(y); if(target-now<0) target=mk(y+1);
+    var left=target-now;
+    var days=Math.ceil(left/864e5);
+    if(days<100){
+      card.style.display='';
+      (function tick(){
+        var d=target-Date.now();
+        if(d<=0){el.textContent='生日快乐！';return;}
+        var D=Math.floor(d/864e5), hh=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
+            mm=String(Math.floor(d%36e5/6e4)).padStart(2,'0'), ss=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+        el.textContent=D+' 天 '+hh+':'+mm+':'+ss;
+        setTimeout(tick,1000);
+      })();
+    }
+  }
+
+  // B 站周年：按真实日历年计算（含闰年）
+  var eb=document.getElementById('cd-bili');
+  if(eb){
+    var a=new Date(BILI), b=new Date();
+    var yrs=b.getFullYear()-a.getFullYear();
+    var annivThisYear=new Date(b.getFullYear(), a.getMonth(), a.getDate());
+    if(b<annivThisYear) yrs-=1;
+    var lastAnniv=new Date(a.getFullYear()+yrs, a.getMonth(), a.getDate());
+    var nextAnniv=new Date(a.getFullYear()+yrs+1, a.getMonth(), a.getDate());
+    var span=nextAnniv-lastAnniv;
+    var frac=(b-lastAnniv)/span;
+    eb.textContent=(yrs+frac).toFixed(1)+' 年';
+  }
+})();
+</script>
+</body>
+</html><div class="work moe">
+      <span class="bar moe-bar"></span><html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我宣布个事叫我mc玩家 · 作品集</title>
+<style>
+  :root{
+    --bg:#0b0d12; --card:#14181f; --stroke:#232937;
+    --text:#eef0f6; --text2:#a8b0c0; --text3:#6f7789;
+    --a:#8b5cf6; --b:#22d3ee; --ash:#f59e0b;
+    --font:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 520px at 50% -10%,#1a1330,var(--bg) 62%);
+       color:var(--text);font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header{padding:26px 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;
+          background:linear-gradient(135deg,#2a1e4d,#0f3b46);border:1px solid var(--stroke)}
+  .who b{font-size:17px}
+  .who small{display:block;color:var(--text3);font-size:12.5px}
+  .links{margin-left:auto;display:flex;gap:14px;font-size:13.5px;color:var(--text2);flex-wrap:wrap}
+  .links a:hover{color:var(--b)}
+
+  .hero{padding:40px 0 10px}
+  .hero h1{font-size:40px;margin:0 0 10px;letter-spacing:.5px}
+  .hero p{color:var(--text2);margin:0;max-width:640px;font-size:15.5px}
+
+  h2{font-size:15px;letter-spacing:3px;color:var(--text3);font-weight:600;
+     margin:44px 0 16px;text-transform:uppercase}
+
+  .works{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:800px){.works{grid-template-columns:1fr}}
+
+  .work{display:block;background:var(--card);border:1px solid var(--stroke);border-radius:16px;
+        padding:18px 20px;transition:.18s;position:relative;overflow:hidden}
+  .work:hover{border-color:#3a4152;transform:translateY(-2px)}
+  .work .k{font-size:11.5px;letter-spacing:2px;color:var(--text3);margin-bottom:6px}
+  .work h3{margin:0 0 6px;font-size:18px}
+  .work p{margin:0;color:var(--text2);font-size:13.5px}
+  .work .tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;border:1px solid var(--stroke);border-radius:999px;padding:2px 9px;color:var(--text3)}
+  .work.accent{border-color:#3b2a6a}
+  .work.ash{border-color:#4a3a18}
+  .bar{position:absolute;left:0;top:0;bottom:0;width:3px}
+  .bar.v{background:linear-gradient(180deg,var(--a),var(--b))}
+  .bar.o{background:linear-gradient(180deg,#f59e0b,#7f1d1d)}
+
+  .soon{opacity:.72;border-style:dashed}
+  footer{padding:44px 0 60px;color:var(--text3);font-size:12.5px;text-align:center}
+
+  @media(max-width:760px){
+    .wrap{padding:0 16px}
+    .hero{padding:26px 0 6px}
+    .hero h1{font-size:30px}
+    .hero p{font-size:14.5px}
+    .links{width:100%;margin-left:0;gap:12px;font-size:12.5px}
+    .work{padding:15px 16px}
+    .work h3{font-size:16px}
+  }
+</style>
+<link rel="canonical" href="https://www.liuzifeng.top/">
+<style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="home-bg">
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center center/cover no-repeat;
+    opacity:.55;filter:saturate(1.15)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
+</style>
+
+<style id="dig-style">
+  .work.dig{
+    border:1px solid #6b3a4f;
+    background:linear-gradient(135deg, rgba(251,114,153,.10), rgba(201,162,39,.07) 45%, rgba(15,163,163,.08));
+    box-shadow:inset 0 0 0 1px rgba(251,114,153,.06);
+  }
+  .work.dig:hover{border-color:#8d4a63;box-shadow:0 0 0 1px rgba(251,114,153,.18), 0 10px 30px rgba(0,0,0,.35)}
+  .work.dig{position:relative;overflow:hidden}
+  .work.dig .bar.dig-bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;
+    background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig p{color:#b9b3ad}
+</style>
 </head>
 <body>
 <div class="wrap">
