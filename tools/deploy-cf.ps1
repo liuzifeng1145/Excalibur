@@ -30,7 +30,7 @@ try {
 }
 
 Start-Sleep -Seconds 3
-foreach ($u in @('https://site.liuzifeng.top/','https://site.liuzifeng.top/home/','https://site.liuzifeng.top/manosaba/')) {
+foreach ($u in @('https://site.liuzifeng.top/','https://site.liuzifeng.top/excalibur/','https://site.liuzifeng.top/manosaba/')) {
     try {
         $r = Invoke-WebRequest -Uri $u -Method Head -TimeoutSec 15 -UseBasicParsing
         Write-Host ('    ' + $r.StatusCode + '  ' + $u) -ForegroundColor DarkGray
