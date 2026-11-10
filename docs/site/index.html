@@ -77,6 +77,17 @@
   body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
 </style>
+
+<style id="dig-style">
+  .work.dig{
+    border:1px solid #6b3a4f;
+    background:linear-gradient(135deg, rgba(251,114,153,.10), rgba(201,162,39,.07) 45%, rgba(15,163,163,.08));
+    box-shadow:inset 0 0 0 1px rgba(251,114,153,.06);
+  }
+  .work.dig:hover{border-color:#8d4a63;box-shadow:0 0 0 1px rgba(251,114,153,.18), 0 10px 30px rgba(0,0,0,.35)}
+  .work.dig .bar.dig-bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig p{color:#b9b3ad}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -127,12 +138,16 @@
       <div class="tags"><span class="tag">Manifest V3</span><span class="tag">MIT</span></div>
     </a>
 
-      <a class="work ash" href="/bili/">
-      <span class="bar o"></span>
-      <div class="k">ARCHIVE · 考古</div>
-      <h3>哔哩哔哩 · 考古档案</h3>
+      <a class="work dig" href="/bili/">
+      <span class="bar dig-bar"></span>
+      <div class="k" style="color:#e8a0b4">ARCHIVE · 考古</div>
+      <h3 style="color:#f4c7d6">哔哩哔哩 · 考古档案</h3>
       <p>从 mikufans.cn 到十周年：错误页考古、接口变迁、弹幕协议、播放器架构，15 张网页存档逐年核对。</p>
-      <div class="tags"><span class="tag">技术考古</span><span class="tag">15 张存档</span><span class="tag">av↔BV 工具</span></div>
+      <div class="tags">
+        <span class="tag" style="border-color:#7a3450;color:#fb7299">技术考古</span>
+        <span class="tag" style="border-color:#6b5420;color:#d9b25a">15 张存档</span>
+        <span class="tag" style="border-color:#1f5a5a;color:#4fd1c5">av↔BV 工具</span>
+      </div>
     </a>
 
 </div>
