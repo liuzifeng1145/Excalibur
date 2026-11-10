@@ -85,7 +85,9 @@
     box-shadow:inset 0 0 0 1px rgba(251,114,153,.06);
   }
   .work.dig:hover{border-color:#8d4a63;box-shadow:0 0 0 1px rgba(251,114,153,.18), 0 10px 30px rgba(0,0,0,.35)}
-  .work.dig .bar.dig-bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig{position:relative;overflow:hidden}
+  .work.dig .bar.dig-bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;
+    background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
   .work.dig p{color:#b9b3ad}
 </style>
 </head>
