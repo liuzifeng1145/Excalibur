@@ -69,6 +69,14 @@
 @font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 </style>
 <link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="home-bg">
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center center/cover no-repeat;
+    opacity:.55;filter:saturate(1.15)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -153,7 +161,14 @@
     </p>
   </div>
 
-  <footer>
+  
+  <div class="footer-links" style="margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px">
+    <a href="/excalibur/" style="color:#22d3ee">Excαlibur 产品页</a>
+    <a href="/bili/" style="color:#22d3ee">哔哩哔哩考古档案</a>
+    <a href="/manosaba/" style="color:#22d3ee">死局档案</a>
+    <a href="/changelog/" style="color:#22d3ee">更新日志</a>
+  </div>
+<footer>
     所有作品均由本人独立完成 · 代码开源（MIT） · 文档与考据持续更新<br>
     <span style="color:#4b5563">made with DeepSeek Harness</span>
   </footer>
