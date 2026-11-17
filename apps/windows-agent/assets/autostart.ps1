@@ -168,11 +168,4 @@ if (Test-Path $healthVbs) { Start-Process wscript.exe -ArgumentList ('"' + $heal
 
 
 
-# 直链下载服务（8091）：静态文件服务器，供 dl.liuzifeng.top 隧道入口使用
-$dlVbs = Join-Path $here 'dl-server.vbs'
-if ((Test-Path $dlVbs) -and -not (Get-NetTCPConnection -LocalPort 8091 -State Listen -ErrorAction SilentlyContinue)) {
-    Start-Process wscript.exe -ArgumentList ('"' + $dlVbs + '"')
-    Write-Log 'dl server started on 8091'
-}
-
 Write-Log 'autostart done'
