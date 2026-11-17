@@ -392,10 +392,10 @@ function spoilerConfirm(e) {
 </script>
 
 <div id="bgm" title="点击切换背景音乐">
-  <span class="dot"></span><span id="bgm-txt">《Love Is A Long Road》 · 播放中</span>
+  <span class="dot"></span><span id="bgm-txt">Mili《Excαlibur》 · 播放中</span>
   <span id="bgm-lyric"></span>
 </div>
-<audio id="bgm-audio" src="/audio/gta6-theme.mp3" loop preload="auto"></audio>
+<audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
 <style>
   #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
     background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
@@ -412,7 +412,7 @@ function spoilerConfirm(e) {
   var END = new Date('2026-12-01T00:00:00+08:00').getTime();
   var FORCED = Date.now() >= RELEASE && Date.now() < END;   // 解禁起至 12-01 强制
   var TRACK = FORCED ? '《Love Is A Long Road》' : 'Mili《Excαlibur》';
-  if (FORCED) { a = document.getElementById('bgm-audio'); if (a) a.src = '/audio/gta6-theme.mp3'; }
+  if (FORCED) { var _a = document.getElementById('bgm-audio'); if (_a) _a.src = '/audio/gta6-theme.mp3'; }
   var on=localStorage.getItem('bgm_off')!=='1';
   a.volume=0;
   function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
