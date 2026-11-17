@@ -300,6 +300,12 @@ function spoilerConfirm(e) {
       el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
       el.style.fontSize = '17px';
       el.style.letterSpacing = '0.5px';
+      // 解禁后撤掉封面图，只保留霓虹渐变底
+      var c = document.getElementById('card-gta');
+      if (c && !c.dataset.released) {
+        c.style.background = 'linear-gradient(135deg,rgba(255,46,136,.12),rgba(0,217,255,.07) 60%,rgba(26,11,30,.55))';
+        c.dataset.released = '1';
+      }
       return;
     }
     var day = Math.floor(d / 86400000);
