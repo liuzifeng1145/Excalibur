@@ -144,6 +144,12 @@
   .work.gta a{color:#00D9FF}
   .work.gta #gta6{font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;color:#FF2E88;text-shadow:0 0 14px rgba(255,46,136,.45)}
 </style>
+
+<style id="gta-mode">
+  /* 解禁后临时把全站背景换成 GTA6 封面 */
+  html.gta-mode body::before{background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat !important;opacity:.55 !important;filter:saturate(1.05)}
+  html.gta-mode body::after{background:linear-gradient(180deg,rgba(10,4,12,.72),rgba(10,4,12,.86) 55%,rgba(10,4,12,.94)) !important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -275,7 +281,15 @@ function spoilerConfirm(e) {
   var target = new Date('2027-01-11T18:00:00+09:00').getTime();
   function tick(){
     var card = document.getElementById('card-gta');
-    if (card && Date.now() > target + 7*86400000) { card.remove(); return; }
+    var DELETE_AT = new Date('2026-11-30T00:00:00+08:00').getTime();
+    if (Date.now() > DELETE_AT) {
+      if (card) card.remove();
+      document.documentElement.classList.remove('gta-mode');
+      var bgm = document.getElementById('bgm'), au = document.getElementById('bgm-audio');
+      if (au) { try { au.pause(); } catch(e){} }
+      if (bgm) bgm.style.display = 'none';
+      return;
+    }
     var d = target - Date.now();
     if (d <= 0) { el.textContent = '活动已开始 / 已结束'; return; }
     var day = Math.floor(d / 86400000);
@@ -301,6 +315,7 @@ function spoilerConfirm(e) {
       el.style.fontSize = '17px';
       el.style.letterSpacing = '0.5px';
       // 解禁后撤掉封面图，只保留霓虹渐变底
+      document.documentElement.classList.add('gta-mode');
       if (window.__bgmSwitch) window.__bgmSwitch('/audio/gta6-theme.mp3','GTA VI 主题曲');
       var c = document.getElementById('card-gta');
       if (c && !c.dataset.released) {
