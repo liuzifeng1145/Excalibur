@@ -424,6 +424,7 @@ function spoilerConfirm(e) {
   var TRACK = FORCED ? '《Love Is A Long Road》' : 'Mili《Excαlibur》';
   if (FORCED) { var _a = document.getElementById('bgm-audio'); if (_a) _a.src = '/audio/gta6-theme.mp3'; }
   var on=localStorage.getItem('bgm_off')!=='1';
+  if (typeof FORCED !== 'undefined' && FORCED) on = true;
   a.volume=0;
   function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
     a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
@@ -431,7 +432,7 @@ function spoilerConfirm(e) {
   function apply(){
     if (FORCED) {
       box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
-      txt.textContent='《Love Is A Long Road》 · 强制播放中';
+      txt.textContent='《Love Is A Long Road》 · 享受不养闲人的里奥尼达州！！！';
       if(a && !a.paused) return;
     }
     box.classList.toggle('off',!on); txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
