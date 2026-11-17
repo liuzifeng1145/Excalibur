@@ -302,6 +302,16 @@ function spoilerConfirm(e) {
   var FORCE = /[?&]gta=1/.test(location.search);
   function enterMode(){
     document.documentElement.classList.add('gta-mode');
+    var c0 = document.getElementById('card-gta');
+    if (c0 && !document.getElementById('gta-celebrate')) {
+      var d0 = document.createElement('div');
+      d0.id = 'gta-celebrate';
+      d0.textContent = '🎉 全球首发 · 庆祝《侠盗猎车手 VI》正式上市';
+      d0.style.cssText = 'margin-top:12px;padding:8px 12px;border-radius:10px;font-size:13px;letter-spacing:.3px;' +
+        'color:#ffe3f1;background:linear-gradient(90deg,rgba(255,46,136,.22),rgba(0,217,255,.18));' +
+        'border:1px solid rgba(255,46,136,.45);text-shadow:0 0 10px rgba(255,46,136,.35)';
+      c0.appendChild(d0);
+    }
     var c = document.getElementById('card-gta');
     if (c && !c.dataset.released) {
       c.style.background = "linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat";
@@ -419,7 +429,11 @@ function spoilerConfirm(e) {
     a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
   function play(){ if(!on) return; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); }
   function apply(){
-    if (FORCED) { box.style.display='none'; if(a && !a.paused) return; }
+    if (FORCED) {
+      box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
+      txt.textContent='《Love Is A Long Road》 · 强制播放中';
+      if(a && !a.paused) return;
+    }
     box.classList.toggle('off',!on); txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
     if(on) play(); else { fade(0,600); setTimeout(function(){a.pause();},650); } }
   box.addEventListener('click',function(){ if(FORCED) return; on=!on; localStorage.setItem('bgm_off',on?'0':'1'); apply(); });
