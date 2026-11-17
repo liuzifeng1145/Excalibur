@@ -301,6 +301,7 @@ function spoilerConfirm(e) {
       el.style.fontSize = '17px';
       el.style.letterSpacing = '0.5px';
       // 解禁后撤掉封面图，只保留霓虹渐变底
+      if (window.__bgmSwitch) window.__bgmSwitch('/audio/gta6-theme.mp3','GTA VI 主题曲');
       var c = document.getElementById('card-gta');
       if (c && !c.dataset.released) {
         c.style.background = "linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat";
@@ -358,6 +359,37 @@ function spoilerConfirm(e) {
     var frac=(b-lastAnniv)/span;
     eb.textContent=(yrs+frac).toFixed(1)+' 年';
   }
+})();
+</script>
+
+<div id="bgm" title="点击切换背景音乐">
+  <span class="dot"></span><span id="bgm-txt">Mili《Excαlibur》 · 播放中</span>
+</div>
+<audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
+<style>
+  #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
+    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
+    font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
+  #bgm:hover{border-color:#3a4152}
+  #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+  #bgm.off .dot{background:#6b645e;box-shadow:none}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('bgm'), a=document.getElementById('bgm-audio'), txt=document.getElementById('bgm-txt');
+  var TRACK='Mili《Excαlibur》';
+  var on=localStorage.getItem('bgm_off')!=='1';
+  a.volume=0;
+  function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
+    a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
+  function play(){ if(!on) return; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); }
+  function apply(){ box.classList.toggle('off',!on); txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
+    if(on) play(); else { fade(0,600); setTimeout(function(){a.pause();},650); } }
+  box.addEventListener('click',function(){ on=!on; localStorage.setItem('bgm_off',on?'0':'1'); apply(); });
+  document.addEventListener('click',function once(){ play(); document.removeEventListener('click',once); },{once:true});
+  window.__bgmSwitch=function(src,name){ if(a.getAttribute('src')===src) return; var wasPlaying=on&&!a.paused;
+    a.src=src; TRACK=name; if(wasPlaying){ a.volume=0; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); } apply(); };
+  apply();
 })();
 </script>
 </body>
