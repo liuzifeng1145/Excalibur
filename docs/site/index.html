@@ -433,10 +433,14 @@ function spoilerConfirm(e) {
     if (FORCED) {
       box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
       txt.textContent='《Love Is A Long Road》 · 享受不养闲人的里奥尼达州！！！';
-      if(a && !a.paused) return;
+      if (on) play();
+      return;
     }
-    box.classList.toggle('off',!on); txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
-    if(on) play(); else { fade(0,600); setTimeout(function(){a.pause();},650); } }
+    box.classList.toggle('off',!on);
+    txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
+    if(on) play();
+    else { fade(0,600); setTimeout(function(){a.pause();},650); }
+  }
   box.addEventListener('click',function(){ if(FORCED) return; on=!on; localStorage.setItem('bgm_off',on?'0':'1'); apply(); });
   document.addEventListener('click',function once(){
     if (FORCED) { a.volume=0; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); }
