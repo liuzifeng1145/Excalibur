@@ -128,6 +128,14 @@
     font-weight:700; letter-spacing:1px;
   }
 </style>
+
+<style id="gta-theme">
+  /* GTA VI 罪城霓虹：粉 #FF2E88 / 青 #00D9FF / 夜幕紫 #1A0B1E */
+  .work.gta{border:1px solid #5c1f3f;background:linear-gradient(135deg,rgba(255,46,136,.12),rgba(0,217,255,.07) 60%,rgba(26,11,30,.4));position:relative;overflow:hidden}
+  .work.gta > .gta-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FF2E88,#B026FF 50%,#00D9FF)}
+  .work.gta:hover{border-color:#7d2a56;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .work.gta a{color:#00D9FF}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -196,11 +204,12 @@
 
   <h2>倒计时</h2>
   <div class="works">
-    <div class="work" style="cursor:default;border-color:#4a3a18">
-      <div class="k">COUNTDOWN · GTA VI</div>
-      <h3>侠盗猎车手 VI</h3>
+    <div class="work gta" id="card-gta" style="cursor:default">
+      <span class="bar gta-bar"></span>
+      <div class="k" style="color:#ff8ac4">COUNTDOWN · GTA VI</div>
+      <h3 style="color:#ffd1e8">侠盗猎车手 VI</h3>
       <p>2026-11-19 00:00（UTC+8）· PS5 解禁<br><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">Rockstar 官网 ↗</a> · <a href="https://www.bilibili.com/video/BV1boJ168En2" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">官方宣传片（B 站）↗</a> · 按 UTC+8 倒计时<br>罪城见！！！佛罗里达不养闲人！！！</p>
-      <div id="gta6" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#fbbf24">-- 天 --:--:--</div>
+      <div id="gta6" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#ff2e88">-- 天 --:--:--</div>
     </div>
     <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
       <div class="k">COUNTDOWN · BIRTHDAY</div>
@@ -257,6 +266,8 @@ function spoilerConfirm(e) {
   if (!el) return;
   var target = new Date('2027-01-11T18:00:00+09:00').getTime();
   function tick(){
+    var card = document.getElementById('card-gta');
+    if (card && Date.now() > target + 7*86400000) { card.remove(); return; }
     var d = target - Date.now();
     if (d <= 0) { el.textContent = '活动已开始 / 已结束'; return; }
     var day = Math.floor(d / 86400000);
