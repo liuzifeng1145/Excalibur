@@ -150,8 +150,27 @@
   html.gta-mode body::before{background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat !important;opacity:.55 !important;filter:saturate(1.05)}
   html.gta-mode body::after{background:linear-gradient(180deg,rgba(10,4,12,.72),rgba(10,4,12,.86) 55%,rgba(10,4,12,.94)) !important}
 </style>
+
+<style id="gta-fade">
+  /* 解禁过渡：全屏封面淡入（Hue → GTA6 交叉淡化） */
+  #gta-veil{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat;
+    opacity:0;transition:opacity 1.4s ease;filter:saturate(1.05)}
+  html.gta-mode #gta-veil{opacity:.55}
+  html.gta-mode body::before{opacity:.25;transition:opacity 1.4s ease}   /* Hue 同时变淡 */
+
+  /* 卡片图片层：淡入而不是直接换 background */
+  .card-gta-art{position:absolute;inset:0;border-radius:16px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat;
+    opacity:0;transition:opacity 1.2s ease}
+  .card-gta-art.on{opacity:1}
+
+  /* 文字切换时的淡出淡入 */
+  #gta6{transition:opacity .45s ease}
+</style>
 </head>
 <body>
+<div id="gta-veil"></div>
 <div class="wrap">
   <header>
     <img class="avatar" src="/images/app-icon.png" alt="icon" style="object-fit:cover;padding:0">
@@ -301,8 +320,15 @@ function spoilerConfirm(e) {
   var DELETE_AT = new Date('2026-12-01T00:00:00+08:00').getTime();
   var FORCE = /[?&]gta=1/.test(location.search);
   function enterMode(){
-    document.documentElement.classList.add('gta-mode');
+    document.documentElement.classList.add('gta-mode');   // 全屏封面 1.4s 淡入
     var c0 = document.getElementById('card-gta');
+    if (c0 && !c0.querySelector('.card-gta-art')) {
+      var art = document.createElement('div');
+      art.className = 'card-gta-art';
+      c0.insertBefore(art, c0.firstChild);
+      setTimeout(function(){ art.classList.add('on'); }, 60);
+    }
+    if (c0) c0.style.background = 'transparent';
     if (c0 && !document.getElementById('gta-celebrate')) {
       var d0 = document.createElement('div');
       d0.id = 'gta-celebrate';
@@ -344,8 +370,14 @@ function spoilerConfirm(e) {
     else document.documentElement.classList.remove('gta-mode');
     if (d <= 0) {
       enterMode();
-      el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
-      el.style.fontSize = '17px'; el.style.letterSpacing = '0.5px';
+      if (el.textContent.indexOf('欢迎来到') < 0) {
+        el.style.opacity = '0';
+        setTimeout(function(){
+          el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
+          el.style.fontSize = '17px'; el.style.letterSpacing = '0.5px';
+          el.style.opacity = '1';
+        }, 450);
+      }
       return;
     }
     var day = Math.floor(d / 86400000);
