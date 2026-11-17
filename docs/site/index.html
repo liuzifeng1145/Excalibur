@@ -164,6 +164,8 @@
     background:linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat;
     opacity:0;transition:opacity 1.2s ease}
   .card-gta-art.on{opacity:1}
+  .card-gta-art{z-index:0}
+  .work.gta > *:not(.card-gta-art){position:relative;z-index:1}
 
   /* 文字切换时的淡出淡入 */
   #gta6{transition:opacity .45s ease}
