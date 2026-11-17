@@ -428,7 +428,15 @@ function spoilerConfirm(e) {
   a.volume=0;
   function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
     a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
-  function play(){ if(!on) return; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); }
+  function play(){
+    if(!on) return;
+    a.volume = 0.45;                 // 直接给音量，避免淡入失败导致无声
+    var pr = a.play();
+    if (pr && pr.then) pr.then(function(){ }).catch(function(){
+      // 自动播放被拦：等下一次用户手势
+      document.addEventListener('click', function once2(){ a.volume=0.45; a.play().catch(function(){}); document.removeEventListener('click', once2); }, {once:true});
+    });
+  }
   function apply(){
     if (FORCED) {
       box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
