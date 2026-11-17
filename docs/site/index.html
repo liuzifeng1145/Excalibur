@@ -307,7 +307,11 @@ function spoilerConfirm(e) {
       c.style.background = "linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat";
       c.dataset.released = '1';
     }
-    if (window.__bgmSwitch) window.__bgmSwitch('/audio/gta6-theme.mp3','GTA VI 主题曲');
+    var tries = 0;
+    (function sw(){
+      if (window.__bgmSwitch) { window.__bgmSwitch('/audio/gta6-theme.mp3','GTA VI 主题曲'); return; }
+      if (++tries < 30) setTimeout(sw, 100);
+    })();
   }
   function tick(){
     var card = document.getElementById('card-gta');
