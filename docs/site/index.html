@@ -364,6 +364,7 @@ function spoilerConfirm(e) {
 
 <div id="bgm" title="点击切换背景音乐">
   <span class="dot"></span><span id="bgm-txt">Mili《Excαlibur》 · 播放中</span>
+  <span id="bgm-lyric"></span>
 </div>
 <audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
 <style>
@@ -371,6 +372,7 @@ function spoilerConfirm(e) {
     background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
     font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
   #bgm:hover{border-color:#3a4152}
+  #bgm #bgm-lyric{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ff8ac4;font-size:12px;display:none}
   #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
   #bgm.off .dot{background:#6b645e;box-shadow:none}
 </style>
@@ -390,6 +392,36 @@ function spoilerConfirm(e) {
   window.__bgmSwitch=function(src,name){ if(a.getAttribute('src')===src) return; var wasPlaying=on&&!a.paused;
     a.src=src; TRACK=name; if(wasPlaying){ a.volume=0; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); } apply(); };
   apply();
+})();
+</script>
+
+<script>
+(function(){
+  var a=document.getElementById('bgm-audio'), el=document.getElementById('bgm-lyric');
+  if(!a||!el) return;
+  var lines=null, i=0;
+  function parse(txt){
+    var out=[];
+    txt.split('\n').forEach(function(l){
+      var m=l.match(/\[(\d+):(\d+)(?:[.:](\d+))?\](.*)/);
+      if(m) out.push({t:(+m[1])*60+(+m[2])+((+m[3]||0)/100), s:m[4].trim()});
+    });
+    return out.filter(function(x){return x.s;});
+  }
+  function tick(){
+    if(!lines || !a.duration || a.paused){ requestAnimationFrame(tick); return; }
+    var t=a.currentTime, cur=null;
+    for(var k=0;k<lines.length;k++){ if(lines[k].t<=t) cur=lines[k]; else break; }
+    if(cur){ el.style.display='inline-block'; el.textContent=cur.s; } else { el.style.display='none'; }
+    requestAnimationFrame(tick);
+  }
+  var origSwitch=window.__bgmSwitch;
+  window.__bgmSwitch=function(src,name){
+    if(origSwitch) origSwitch(src,name);
+    if(src.indexOf('gta6-theme')>=0){
+      fetch('/audio/gta6-theme.lrc').then(function(r){return r.text();}).then(function(t){ lines=parse(t); tick(); }).catch(function(){});
+    } else { lines=null; el.style.display='none'; }
+  };
 })();
 </script>
 </body>
