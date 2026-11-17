@@ -279,8 +279,20 @@ function spoilerConfirm(e) {
   var el = document.getElementById('countdown');
   if (!el) return;
   var target = new Date('2027-01-11T18:00:00+09:00').getTime();
+  var FORCE = /[?&]gta=1/.test(location.search);
   function tick(){
     var card = document.getElementById('card-gta');
+    if (FORCE) {
+      document.documentElement.classList.add('gta-mode');
+      if (window.__bgmSwitch) window.__bgmSwitch('/audio/gta6-theme.mp3','GTA VI 主题曲');
+      if (card && !card.dataset.released) {
+        card.style.background = "linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat";
+        card.dataset.released = '1';
+      }
+      el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
+      el.style.fontSize = '17px'; el.style.letterSpacing = '0.5px';
+      return;
+    }
     var DELETE_AT = new Date('2026-11-30T00:00:00+08:00').getTime();
     if (Date.now() > DELETE_AT) {
       if (card) card.remove();
