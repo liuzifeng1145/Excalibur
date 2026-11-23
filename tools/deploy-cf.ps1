@@ -1,12 +1,12 @@
 ﻿# 一键部署站点到 Cloudflare Pages（site.liuzifeng.top）
-# 依赖：本机 runtime\node.exe + 已安装的 wrangler（%TEMP%\wr10）
+# 依赖：本机 runtime\node.exe + 已安装的 wrangler（%TEMP%\wr11）
 $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $siteDir = Join-Path $root 'docs\site'
 $runtime = Join-Path $env:LOCALAPPDATA 'Programs\Excαlibur\runtime'
 $node = Join-Path $runtime 'node.exe'
-$wrangler = Join-Path $env:TEMP 'wr10\node_modules\wrangler\bin\wrangler.js'
+$wrangler = Join-Path $env:TEMP 'wr11\node_modules\wrangler\bin\wrangler.js'
 
 if (-not (Test-Path $node)) { Write-Host "[x] 找不到 node.exe: $node" -ForegroundColor Red; exit 1 }
 if (-not (Test-Path $wrangler)) { Write-Host "[x] 找不到 wrangler: $wrangler" -ForegroundColor Red; exit 1 }
