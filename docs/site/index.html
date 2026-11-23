@@ -354,7 +354,19 @@ function spoilerConfirm(e) {
   function tick(){
     var card = document.getElementById('card-gta');
     if (Date.now() > DELETE_AT && !FORCE) {
-      if (card) card.remove();
+      if (card && !document.documentElement.classList.contains('gta-out')) {
+        document.documentElement.classList.add('gta-out');
+        var art = card.querySelector('.card-gta-art');
+        if (art) art.classList.remove('on');
+        setTimeout(function(){ if (card) card.remove(); }, 1200);
+        setTimeout(function(){ document.documentElement.classList.remove('gta-mode','gta-out'); }, 1600);
+        var bgm0 = document.getElementById('bgm'), au0 = document.getElementById('bgm-audio');
+        if (au0) { au0.volume = 0; setTimeout(function(){ try{au0.pause();}catch(e){} }, 1200); }
+        setTimeout(function(){ if (bgm0) bgm0.style.display = 'none'; }, 1600);
+      }
+      return;
+    }
+    if (false) {
       document.documentElement.classList.remove('gta-mode');
       var bgm = document.getElementById('bgm'), au = document.getElementById('bgm-audio');
       if (au) { try { au.pause(); } catch(e){} }
