@@ -147,6 +147,7 @@
   var imgAspect = 1;
   var loaded = false;
   var img = new Image();
+  var curSrc = '';
   img.crossOrigin = 'anonymous';
   img.onload = function () {
     gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -162,7 +163,28 @@
     loop();
   };
   img.onerror = function () { canvas.remove(); document.body.classList.remove('lg-webgl'); };
-  img.src = bgUrl();
+  curSrc = bgUrl();
+  img.src = curSrc;
+
+  function syncBg() {
+    var want = bgUrl();
+    if (want === curSrc) return;
+    curSrc = want; loaded = false;
+    var i2 = new Image();
+    i2.crossOrigin = 'anonymous';
+    i2.onload = function(){
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i2);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      img = i2; imgAspect = i2.width / i2.height; loaded = true;
+      document.body.classList.add('lg-webgl');
+    };
+    i2.src = want;
+  }
+  setInterval(syncBg, 800);
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
