@@ -11,6 +11,7 @@
   var MAX_RECTS = 64;
 
   function bgUrl() {
+    if (document.documentElement.classList.contains('gta-mode')) return '/images/gta6-cover.jpg';
     var v = getComputedStyle(document.documentElement).getPropertyValue('--g-bg-img').trim();
     var m = v.match(/url\(['"]?([^'")]+)['"]?\)/);
     return m ? m[1] : '/images/hue-bg.jpg';
@@ -76,28 +77,28 @@
     // —— 折射：用卡片内相对坐标构造“厚玻璃”法线 ——
     '    vec2 rel = (spx - c) / max(half_.x, half_.y);',
     '    float r2 = dot(rel, rel);',
-    '    float edge = smoothstep(1.0, 0.35, r2);',        // 越靠边折射越强
-    '    vec2 bend = normalize(rel + vec2(0.0001)) * (1.0 - edge) * 0.055;',
+    '    float edge = smoothstep(1.0, 0.25, r2);',        // 越靠边折射越强
+    '    vec2 bend = normalize(rel + vec2(0.0001)) * (1.0 - edge) * 0.022;',
     // 轻微流动，模拟液态（很慢）
-    '    float w = sin(uTime*0.35 + rel.y*2.2) * 0.006 + cos(uTime*0.27 + rel.x*2.8) * 0.005;',
+    '    float w = sin(uTime*0.30 + rel.y*2.2) * 0.0025 + cos(uTime*0.22 + rel.x*2.8) * 0.002;',
     '    vec2 uv = coverUv(vUv + bend + vec2(w));',
 
     '    vec3 sample_ = texture2D(uTex, uv).rgb;',
     // 玻璃增亮 + 饱和度提升
     '    float lum = dot(sample_, vec3(0.299,0.587,0.114));',
-    '    sample_ = mix(vec3(lum), sample_, 1.35);',
-    '    sample_ = sample_ * 1.06 + 0.02;',
+    '    sample_ = mix(vec3(lum), sample_, 1.08);',
+    '    sample_ = sample_ * 1.02 + 0.01;',
 
     // 顶部斜向镜面高光
     '    float sheen = smoothstep(0.9, -0.2, rel.x + rel.y*0.8);',
-    '    sample_ += vec3(sheen) * 0.10;',
+    '    sample_ += vec3(sheen) * 0.055;',
 
     // 边缘亮线
     '    float rim = smoothstep(0.0, -3.0, d) - smoothstep(-3.0, -9.0, d);',
-    '    sample_ += vec3(rim) * 0.22;',
+    '    sample_ += vec3(rim) * 0.16;',
 
-    '    col = mix(col, sample_, inside * 0.72);',       // 玻璃整体半透
-    '    alpha = max(alpha, inside * 0.72);',
+    '    col = mix(col, sample_, inside * 0.52);',       // 玻璃整体半透
+    '    alpha = max(alpha, inside * 0.52);',
     '  }',
 
     '  if (alpha <= 0.001) discard;',
