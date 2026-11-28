@@ -61,8 +61,8 @@ html.lg table{
   border:1px solid var(--g-border) !important;
   background:
     linear-gradient(180deg,var(--g-fill-top) 0%,var(--g-fill-mid) 38%,var(--g-fill-bot) 100%) !important;
-  -webkit-backdrop-filter:url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.06);
-  backdrop-filter:url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.06);
+  -webkit-backdrop-filter:saturate(var(--g-sat)) brightness(var(--g-bright));
+  backdrop-filter:saturate(var(--g-sat)) brightness(var(--g-bright));
   box-shadow:var(--g-shadow),var(--g-inner) !important;
   overflow:hidden;
 }
