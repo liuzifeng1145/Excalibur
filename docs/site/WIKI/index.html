@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>泛 WIKI 主首页 · liuzifeng.top</title>
+<meta name="description" content="个人泛 WIKI 主站：死局档案（魔法少女的魔女审判考据）、哔哩哔哩考古档案、爱丽丝夏赫与魔法乐团 Wiki。开放公共编辑，署名制。">
+<link rel="canonical" href="https://www.liuzifeng.top/WIKI/">
+<link rel="stylesheet" href="/alice/wiki.css?v=7">
+<style>
+.hero{padding:26px 0 10px}
+.hero h1{font-size:36px}
+.hero .lead{font-size:15px;max-width:760px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 4px}
+.stats div{font-size:12.5px;color:#8f99ab}
+.stats b{display:block;font-size:20px;color:#eef1f7;font-weight:700;letter-spacing:.5px}
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
+.sec{display:block;padding:16px 18px;border:1px solid #232a36;border-radius:14px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(192,132,252,.07),rgba(192,132,252,.02));
+  transition:border-color .2s ease,transform .2s ease}
+.sec:hover{border-color:rgba(192,132,252,.5);transform:translateY(-2px)}
+.sec .k{font-size:11px;letter-spacing:2px;color:#7f8899}
+.sec .t{font-size:17px;color:#f2f5fa;font-weight:700;margin:6px 0 4px}
+.sec .d{font-size:13px;color:#a4adbd;line-height:1.7}
+.sec .bar{display:block;width:34px;height:3px;border-radius:2px;margin:10px 0 0}
+.sec.m .bar{background:linear-gradient(90deg,#f59e0b,#ec4899)}
+.sec.b .bar{background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.sec.a .bar{background:linear-gradient(90deg,#c084fc,#22d3ee)}
+.rev{display:flex;gap:10px;padding:9px 12px;border:1px solid #232a36;border-radius:10px;margin:6px 0;font-size:12.8px}
+.rev .r{color:#c084fc;font-family:ui-monospace,Consolas,monospace}
+.rev .a{color:#eef1f7}
+.rev .d{color:#7f8899;margin-left:auto;white-space:nowrap}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cta a{padding:9px 16px;border-radius:11px;border:1px solid rgba(192,132,252,.5);
+  background:linear-gradient(180deg,rgba(192,132,252,.22),rgba(192,132,252,.06));color:#f2f5fa;font-size:13.5px;text-decoration:none}
+.cta a.ghost{border-color:#2a3140;background:rgba(255,255,255,.04);color:#c3cad9}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img class="wikilogo" src="/images/app-icon.png" alt="">
+  <div><b>泛 WIKI</b> <span class="sb-tag">LIUZIFENG.TOP</span></div>
+  <nav><a href="/">主官网</a><a href="/alice/">乐团 Wiki</a><a href="/revisions/">修订历史</a><a href="/edit/">可视化编辑</a></nav>
+</div>
+
+<div class="wiki-layout" style="grid-template-columns:minmax(0,1fr)">
+  <main id="content">
+    <section class="hero">
+      <div class="crumb"><a href="/">主官网</a> › <span>泛 WIKI</span></div>
+      <h1>泛 WIKI 主首页</h1>
+      <div class="jp">Pan-Wiki Hub · 资料存档 / 考据 / 考古</div>
+      <p class="lead">这里收拢本站所有「资料型」内容：游戏考据、平台考古、音乐社团条目。
+      全部条目开放公共编辑——但<b>必须署名、必须给来源</b>，否则不予受理。</p>
+      <div class="stats">
+        <div><b>3</b>个栏目</div>
+        <div><b>8</b>个条目页</div>
+        <div><b id="rev-count">—</b>条修订记录</div>
+        <div><b>0</b>匿名提交</div>
+      </div>
+    </section>
+
+    <h2 id="sections">栏目</h2>
+    <div class="sections">
+      <a class="sec m" href="/manosaba/">
+        <div class="k">ARCHIVE · 考据</div>
+        <div class="t">魔法少女的魔女审判 · 死局档案</div>
+        <div class="d">十三名囚人、十三条原罪、一场没有赢家的审判。五档证据分级（已证实 / 半证实 / 存疑 / 已推翻），含全文剧透遮罩。</div>
+        <span class="bar"></span>
+      </a>
+      <a class="sec b" href="/bili/">
+        <div class="k">ARCHIVE · 考古</div>
+        <div class="t">哔哩哔哩 · 考古档案</div>
+        <div class="d">从 mikufans.cn 到十周年：错误页考古、接口变迁、弹幕协议、播放器架构，15 张网页存档逐年核对。</div>
+        <span class="bar"></span>
+      </a>
+      <a class="sec a" href="/alice/">
+        <div class="k">WIKI · 音乐社团</div>
+        <div class="t">爱丽丝夏赫与魔法乐团</div>
+        <div class="d">アリスシャッハと魔法の楽団：乐团历史、成员、专辑年表，以及 Maze No.9 / Apocalypse 等 5 个曲目条目。</div>
+        <span class="bar"></span>
+      </a>
+    </div>
+
+    <h2 id="revs">最近修订</h2>
+    <div id="revs-list"><div class="rev"><span class="a" style="color:#6b7386">加载中…</span></div></div>
+
+    <h2 id="edit">公共编辑</h2>
+    <p>任何条目都可以提案补充或修正。<b>署名与来源是硬门槛</b>：不填署名、不给来源、不勾授权，提案无法提交。</p>
+    <div class="cta">
+      <a href="/edit/">✎ 打开可视化编辑</a>
+      <a class="ghost" href="/revisions/">查看修订历史</a>
+      <a class="ghost" href="/alice/edit/">乐团 Wiki 专用编辑</a>
+    </div>
+    <p class="note">提交会进入 <a href="https://edit-api.liuzifeng.top">edit-api.liuzifeng.top</a>（Cloudflare Worker + KV），由维护者审核后写入修订历史，并在页面保留贡献者署名。</p>
+
+    <footer>个人存档站，非官方。条目正文依 CC BY-NC-SA 4.0 提供；各作品的名称、曲绘与音频版权归原权利人。</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  fetch('/alice/revisions/index.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var revs = (d.revisions || []).slice().sort(function(a, b){ return (b.date + b.rev).localeCompare(a.date + a.rev); });
+      document.getElementById('rev-count').textContent = revs.length;
+      var titles = {};
+      (d.pages || []).forEach(function(p){ titles[p.path] = p.title; });
+      document.getElementById('revs-list').innerHTML = revs.slice(0, 8).map(function(r){
+        return '<div class="rev"><span class="r">' + r.rev + '</span>'
+             + '<span class="a">' + (titles[r.page] || r.page) + '</span>'
+             + '<span style="color:#8f99ab">' + (r.note || '') + '</span>'
+             + '<span class="d">' + r.date + ' · ' + r.author + '</span></div>';
+      }).join('') || '<div class="rev"><span class="a" style="color:#6b7386">暂无修订记录</span></div>';
+    })
+    .catch(function(){
+      document.getElementById('revs-list').innerHTML = '<div class="rev"><span class="a" style="color:#f87171">修订数据加载失败</span></div>';
+    });
+})();
+</script>
+</body></html>
