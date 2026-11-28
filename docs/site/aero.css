@@ -32,7 +32,7 @@
 html.lg{background:#07080c}
 html.lg body{background:transparent !important;color:var(--g-text)}
 html.lg body::before{
-  content:"";position:absolute;inset:-12% -12% 0 -12%;height:112%;z-index:-3;pointer-events:none;
+  content:"";position:fixed;inset:-2px;z-index:-3;pointer-events:none;background-attachment:fixed;
   background:var(--g-bg-img) center 24%/cover no-repeat;
   filter:brightness(.86) saturate(112%);
   transform:translateZ(0);
@@ -158,10 +158,10 @@ html.lg code{
 }
 
 /* ── 文本 ── */
-html.lg h1,html.lg h2,html.lg h3{color:#f8fafd;text-shadow:0 2px 28px rgba(0,0,0,.55)}
-html.lg p,html.lg li,html.lg td,html.lg .sub{color:var(--g-muted)}
-html.lg a{color:#c9ecff;text-decoration:none;border-bottom:1px solid rgba(201,236,255,.34)}
-html.lg a:hover{border-bottom-color:rgba(201,236,255,.85)}
+html.lg h1,html.lg h2,html.lg h3{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+
+html.lg a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
+html.lg a:hover{border-bottom-color:rgba(255,255,255,.5)}
 html.lg footer{border-top:1px solid rgba(255,255,255,.12) !important;color:#9aa3b6}
 
 /* ── 表单 / 按钮 ── */
