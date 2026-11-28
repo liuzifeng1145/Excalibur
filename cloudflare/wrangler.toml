@@ -1,0 +1,18 @@
+﻿name = "excalibur-contrib"
+main = "contrib-worker.js"
+compatibility_date = "2026-11-01"
+
+kv_namespaces = [
+  { binding = "CONTRIB", id = "455c3432f99d441183a50b8002a9e5a2" }
+]
+
+# 自定义域名（国内可访问；workers.dev 在部分网络被污染）
+routes = [
+  { pattern = "edit-api.liuzifeng.top", custom_domain = true }
+]
+
+[vars]
+ENV = "production"
+
+[observability]
+enabled = true
