@@ -184,7 +184,7 @@
     };
     i2.src = want;
   }
-  setInterval(syncBg, 800);
+  /* 每帧校验，避免 GTA 模式切换后采样错图 */
 
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   function resize() {
@@ -249,6 +249,7 @@
     if (document.hidden) return;
     if (t - last < 33) return;          // 约 30fps，够用且省电
     last = t;
+    syncBg();
     collect();
     draw(t);
   }
