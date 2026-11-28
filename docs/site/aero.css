@@ -432,20 +432,41 @@ html.lg body{animation: lg-body-in .3s ease both}
 @keyframes lg-page-out{ from{opacity:1} to{ opacity:0; transform:scale(.988); filter:blur(3px) } }
 @keyframes lg-page-in{ from{ opacity:0; transform:scale(1.012); filter:blur(3px) } to{ opacity:1 } }
 
-/* ── WebGL 折射层生效时：卡片改为「薄玻璃」，折射由 canvas 提供 ── */
-body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel,
-body.lg-webgl .ev li, body.lg-webgl header{
-  -webkit-backdrop-filter:none !important;
-  backdrop-filter:none !important;
-  background:none !important;
-  border-color:transparent !important;
-  box-shadow:none !important;
-}
-/* 没有玻璃底板后，靠文字阴影保证可读性 */
-body.lg-webgl .work h3, body.lg-webgl .work p, body.lg-webgl .work .k,
-body.lg-webgl .card h3, body.lg-webgl .card p,
-body.lg-webgl .ev li, body.lg-webgl header .brand{
-  text-shadow:0 1px 3px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.55);
-}
 
-body.lg-webgl #lg-gl{display:block !important}
+
+/* ══════════════════════════════════════════════════════════
+   无缝玻璃：卡片背景 = 页面背景（同图 / 同 fixed / 同 cover）
+   因为对齐同一坐标系，玻璃内外像素天然无缝
+   ══════════════════════════════════════════════════════════ */
+html.lg .work, html.lg .card, html.lg .panel, html.lg .item,
+html.lg .ev li, html.lg header{
+  --sheen: linear-gradient(122deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.08) 18%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 70%, rgba(255,255,255,.10) 100%);
+  background-image:
+    var(--sheen),
+    linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .30)), rgba(var(--tint), calc(var(--tint-b) * .40)) 60%, rgba(255,255,255,.006)),
+    var(--g-bg-img) !important;
+  background-attachment: scroll, scroll, fixed !important;
+  background-size: auto, auto, cover !important;
+  background-position: 0 0, 0 0, center 24% !important;
+  background-repeat: no-repeat !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  box-shadow:
+      0 24px 60px -30px rgba(0,0,0,.7),
+      inset 0 1.5px 0 rgba(255,255,255,.5),
+      inset 0 -1.5px 0 rgba(255,255,255,.10) !important;
+}
+/* GTA 模式：卡片跟随同一张封面 */
+html.lg.gta-mode .work, html.lg.gta-mode .card,
+html.lg.gta-mode .panel, html.lg.gta-mode .item,
+html.lg.gta-mode .ev li, html.lg.gta-mode header{
+  background-image:
+    var(--sheen),
+    linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .30)), rgba(var(--tint), calc(var(--tint-b) * .40)) 60%, rgba(255,255,255,.006)),
+    url('/images/gta6-cover.jpg') !important;
+  background-position: 0 0, 0 0, center 24% !important;
+}
+html.lg .work:hover, html.lg .card:hover{
+  border-color: rgba(255,255,255,.30) !important;
+}
