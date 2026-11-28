@@ -116,7 +116,9 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
 <style id="aero">
   /* 更新记录专用：轻度 Aero（不跟全站液态玻璃） */
-  body{background:#0a0b10}
+  html{background:#08090d}
+  body{background:#08090d}
+  /* 固定视口模糊层 + 整页拉伸的锐利底层都被压暗，避免长页露出未模糊区域 */
   body::before{content:"";position:fixed;inset:-8%;z-index:-3;
     background:url('/images/hue-bg.jpg') center 26%/cover no-repeat;
     filter:blur(38px) saturate(1.35) brightness(.66);opacity:1;pointer-events:none}
@@ -133,6 +135,10 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   .ev ul{padding-left:0}
   .plat,.tagx{border-radius:8px}
   h1{text-shadow:0 2px 26px rgba(167,139,250,.30)}
+</style>
+<style id="page-mask">
+  html,body{background-attachment:fixed}
+  body{background-image:radial-gradient(1200px 700px at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
 </style>
 </head><body>
 <div class="wrap"><header>
