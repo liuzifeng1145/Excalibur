@@ -170,6 +170,19 @@
   /* 文字切换时的淡出淡入 */
   #gta6{transition:opacity .45s ease}
 </style>
+
+<style id="cd-font">
+  .num, #gta6, #hano, #cd-bday, #cd-bili, [id^="cd-"]{
+    font-family:"ZTE ZhengYuan",Consolas,"HarmonyOS Sans SC",monospace !important;
+    font-weight:700;
+  }
+  /* 回顾层 */
+  #retro{display:none}
+  #retro.on{display:block}
+  #retro .retro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .work.done{opacity:.92;filter:saturate(.9)}
+  .work.done .num{font-size:15px;color:#9ca3af !important;text-shadow:none}
+</style>
 </head>
 <body>
 <div id="gta-veil"></div>
@@ -288,6 +301,11 @@
     <a href="/manosaba/" style="color:#22d3ee">死局档案</a>
     <a href="/changelog/" style="color:#22d3ee">更新日志</a>
   </div>
+
+<section id="retro"><div class="wrap"><h2>回顾</h2>
+  <div class="retro-grid" id="retro-grid"></div>
+</div></section>
+
 <footer>
     所有作品均由本人独立完成 · 代码开源（MIT） · 文档与考据持续更新<br>
     <span style="color:#4b5563">made with DeepSeek Harness</span>
@@ -369,7 +387,17 @@ function spoilerConfirm(e) {
         document.documentElement.classList.add('gta-out');
         var art = card.querySelector('.card-gta-art');
         if (art) art.classList.remove('on');
-        setTimeout(function(){ if (card) card.remove(); }, 1200);
+        setTimeout(function(){
+          var grid = document.getElementById('retro-grid');
+          var sec = document.getElementById('retro');
+          if (grid && card && card.parentNode !== grid) {
+            card.classList.add('done');
+            var dEl = card.querySelector('#gta6');
+            if (dEl) { dEl.textContent = '2026-11-18 已解禁 · 新西兰首发'; dEl.style.fontSize='15px'; dEl.style.color='#9ca3af'; dEl.style.textShadow='none'; }
+            grid.appendChild(card);
+            if (sec) sec.classList.add('on');
+          }
+        }, 1200);
         setTimeout(function(){ document.documentElement.classList.remove('gta-mode','gta-out'); }, 1600);
         var bgm0 = document.getElementById('bgm'), au0 = document.getElementById('bgm-audio');
         if (au0) { au0.volume = 0; setTimeout(function(){ try{au0.pause();}catch(e){} }, 1200); }
