@@ -386,7 +386,7 @@ function spoilerConfirm(e) {
       if (card && !document.documentElement.classList.contains('gta-out')) {
         document.documentElement.classList.add('gta-out');
         var art = card.querySelector('.card-gta-art');
-        if (art) art.classList.remove('on');
+        if (art) art.classList.add('on');   // 回顾层保留封面图，只恢复背景与 BGM
         setTimeout(function(){
           var grid = document.getElementById('retro-grid');
           var sec = document.getElementById('retro');
