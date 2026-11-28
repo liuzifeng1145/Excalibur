@@ -229,3 +229,62 @@ html.lg header, html.lg .ev li{
 @media (prefers-reduced-motion: reduce){
   html.lg *{ transition: none !important }
 }
+
+/* ══════════════════════════════════════════════════════════
+   有色液态玻璃：原来有颜色填充的卡片，玻璃也带对应色相
+   ══════════════════════════════════════════════════════════ */
+html.lg .work, html.lg .card, html.lg .item, html.lg .panel{
+  --tint: 255,255,255;
+  --tint-a: .16;         /* 顶部染色强度 */
+  --tint-b: .05;         /* 底部染色强度 */
+}
+
+/* 作品卡：沿用原来的四套配色 */
+html.lg .work.accent{--tint:139,92,246;  --tint-a:.26; --tint-b:.07}
+html.lg .work.ash   {--tint:245,158,11;  --tint-a:.24; --tint-b:.06}
+html.lg .work.moe   {--tint:52,211,153;  --tint-a:.24; --tint-b:.06}
+html.lg .work.dig   {--tint:236,72,153;  --tint-a:.24; --tint-b:.06}
+
+/* 倒计时卡：各自主题色 */
+html.lg .work.gta   {--tint:255,46,136;  --tint-a:.30; --tint-b:.09}
+html.lg .work.hano  {--tint:167,139,250; --tint-a:.26; --tint-b:.08}
+html.lg .work.done  {--tint:120,130,150; --tint-a:.14; --tint-b:.04}
+html.lg #card-bday  {--tint:220,38,38;   --tint-a:.22; --tint-b:.06}
+html.lg #cd-bili    {--tint:139,92,246;  --tint-a:.22; --tint-b:.06}
+
+/* 应用染色玻璃 */
+html.lg .work, html.lg .card, html.lg .panel{
+  background:
+    linear-gradient(180deg,
+      rgba(var(--tint), var(--tint-a)) 0%,
+      rgba(var(--tint), var(--tint-b)) 46%,
+      rgba(255,255,255,.018) 100%) !important;
+  border-color: rgba(var(--tint), .38) !important;
+  box-shadow:
+      0 30px 64px -26px rgba(0,0,0,.72),
+      0 10px 24px -12px rgba(var(--tint), .30),
+      inset 0 2px 0 rgba(255,255,255,.66),
+      inset 0 -2px 0 rgba(var(--tint), .22),
+      inset 0 0 30px rgba(var(--tint), .10) !important;
+}
+html.lg .work:hover, html.lg .card:hover{
+  border-color: rgba(var(--tint), .66) !important;
+  box-shadow:
+      0 40px 84px -28px rgba(0,0,0,.8),
+      0 14px 30px -12px rgba(var(--tint), .42),
+      inset 0 2px 0 rgba(255,255,255,.8),
+      inset 0 -2px 0 rgba(var(--tint), .3),
+      inset 0 0 36px rgba(var(--tint), .16) !important;
+}
+
+/* 彩条：恢复发光，颜色仍是各自原色 */
+html.lg .work .bar,
+html.lg .work > span[class$="-bar"]{
+  box-shadow: 0 0 14px rgba(var(--tint), .65), 0 0 34px rgba(var(--tint), .28);
+}
+
+/* 徽章也跟卡片色相走 */
+html.lg .work .tag, html.lg .card .tag{
+  background: linear-gradient(180deg, rgba(var(--tint), .34), rgba(var(--tint), .10)) !important;
+  border-color: rgba(var(--tint), .5) !important;
+}
