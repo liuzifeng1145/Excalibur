@@ -360,10 +360,10 @@ html.lg #bgm .dot{box-shadow:0 0 10px #34d399, 0 0 22px rgba(52,211,153,.55) !im
 @view-transition { navigation: auto; }
 
 ::view-transition-old(root){
-  animation: lg-page-out .26s cubic-bezier(.4,0,.2,1) both;
+  animation: lg-page-out 1s cubic-bezier(.4,0,.2,1) both;
 }
 ::view-transition-new(root){
-  animation: lg-page-in .34s cubic-bezier(.22,.61,.36,1) both;
+  animation: lg-page-in 1s cubic-bezier(.22,.61,.36,1) both;
 }
 @keyframes lg-page-out{
   to{ opacity:0; transform:scale(.994); filter:blur(2px) }
@@ -427,7 +427,7 @@ html.lg body{animation: lg-body-in .3s ease both}
 }
 
 /* 页面过渡：放慢到“呼吸级” */
-::view-transition-old(root){ animation: lg-page-out .38s cubic-bezier(.4,0,.2,1) both }
-::view-transition-new(root){ animation: lg-page-in .58s cubic-bezier(.22,.61,.36,1) both }
+::view-transition-old(root){ animation: lg-page-out 1s cubic-bezier(.4,0,.2,1) both }
+::view-transition-new(root){ animation: lg-page-in 1s cubic-bezier(.22,.61,.36,1) both }
 @keyframes lg-page-out{ from{opacity:1} to{ opacity:0; transform:scale(.988); filter:blur(3px) } }
 @keyframes lg-page-in{ from{ opacity:0; transform:scale(1.012); filter:blur(3px) } to{ opacity:1 } }

@@ -204,7 +204,7 @@
       <a href="#author">作者</a>
       <a href="/changelog/">更新记录</a>
       <a href="/bili/">B 站考古</a>
-      <a href="/excalibur/">Excαlibur</a>
+      <a href="/">主官网</a>
     </nav>
   </header>
 </div>
@@ -346,9 +346,9 @@
       if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
       if (a.dataset.nofade) return;
       e.preventDefault();
-      document.documentElement.style.transition = 'opacity .22s ease';
+      document.documentElement.style.transition = 'opacity 1s ease';
       document.documentElement.style.opacity = '0';
-      setTimeout(function(){ location.href = href; }, 200);
+      setTimeout(function(){ location.href = href; }, 1000);
     });
   }
   // 悬停预取，跳转更快

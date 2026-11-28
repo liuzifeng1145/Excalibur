@@ -589,9 +589,9 @@ function bvRun(){
       if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
       if (a.dataset.nofade) return;
       e.preventDefault();
-      document.documentElement.style.transition = 'opacity .22s ease';
+      document.documentElement.style.transition = 'opacity 1s ease';
       document.documentElement.style.opacity = '0';
-      setTimeout(function(){ location.href = href; }, 200);
+      setTimeout(function(){ location.href = href; }, 1000);
     });
   }
   // 悬停预取，跳转更快
