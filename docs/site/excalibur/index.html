@@ -142,6 +142,16 @@
 <style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
 </head>
 <body>
+  <nav id="lg-toc" aria-label="页面目录">
+    <div class="rail"></div><div class="t">目录</div>
+    <a href="#sec-1">它是什么</a>
+    <a href="#sec-2">界面</a>
+    <a href="#sec-3">下载</a>
+    <a href="#sec-4">更新日志</a>
+    <a href="#sec-5">作者</a>
+  </nav>
+  <div id="lg-toc-btn" title="目录">≡</div>
+
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
   <filter id="lg-refract" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="3" seed="7" result="noise"/>
@@ -188,7 +198,7 @@
 
 <section id="features">
   <div class="wrap">
-    <h2>它是什么</h2>
+    <h2 id="sec-1">它是什么</h2>
     <p class="sub">一个常驻托盘的桌面程序 + 一个 iOS 风格的手机端，数据在自己机器上。</p>
     <div class="grid g3">
       <div class="card"><div class="ico">🧩</div><h3>三源合一</h3><p>原生读 AIDA64 / HWiNFO 共享内存，都没有时自动回退内置引擎（WMI · PDH · NVML）。</p></div>
@@ -203,7 +213,7 @@
 
 <section id="shots">
   <div class="wrap">
-    <h2>界面</h2>
+    <h2 id="sec-2">界面</h2>
     <p class="sub">深色为主，浅色同样精修；数字用等宽，卡片有呼吸感。</p>
     <div class="shots">
       <img src="/images/desktop-overview.png" alt="桌面控制台">
@@ -216,7 +226,7 @@
 
 <section id="download">
   <div class="wrap">
-    <h2>下载</h2>
+    <h2 id="sec-3">下载</h2>
     <p class="sub">直链走 Gitee 发行版（国内直连、无需网盘会员）；网盘仅作备用。</p>
     <table>
       <tr><th>平台</th><th>文件</th><th>说明</th></tr>
@@ -236,7 +246,7 @@
 
 <section>
   <div class="wrap">
-    <h2>更新日志</h2>
+    <h2 id="sec-4">更新日志</h2>
     <p class="sub">当前 1.1.0（正式版）</p>
     <table>
       <tr><th>版本</th><th>内容</th></tr>
@@ -248,7 +258,7 @@
 
 <section id="author">
   <div class="wrap">
-    <h2>作者</h2>
+    <h2 id="sec-5">作者</h2>
     <p class="sub">我宣布个事叫我mc玩家 —— B 站 / 小黑盒 同名账号</p>
     <div class="card author">
       <img class="avatar" src="/images/app-icon.png" alt="icon" style="object-fit:cover;padding:0;border:1px solid #3a3a4a;border-radius:18px">
@@ -318,46 +328,32 @@
   });
 })();
 </script>
-<script id="lg-toc-js">
-(function(){
-  if (document.getElementById('lg-toc')) return;
-  var hs = Array.prototype.slice.call(document.querySelectorAll('main h2, .wrap h2, section h2, article h2'))
-    .filter(function(h){ return h.textContent.trim().length > 1; });
-  if (hs.length < 3) return;
 
-  var toc = document.createElement('nav');
-  toc.id = 'lg-toc';
-  toc.innerHTML = '<div class="rail"></div><div class="t">目录</div>';
-  var links = [];
-  hs.forEach(function(h, i){
-    if (!h.id) h.id = 'sec-' + (i + 1);
-    var a = document.createElement('a');
-    a.href = '#' + h.id;
-    a.textContent = h.textContent.trim().replace(/\s+/g, ' ');
+<script id="lg-spy">
+(function(){
+  var toc = document.getElementById('lg-toc'), btn = document.getElementById('lg-toc-btn');
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  links.forEach(function(a){
     a.addEventListener('click', function(e){
       e.preventDefault();
-      var top = h.getBoundingClientRect().top + window.scrollY - 24;
-      window.scrollTo({ top: top, behavior: 'smooth' });
-      history.replaceState(null, '', '#' + h.id);
+      var h = document.getElementById(a.getAttribute('href').slice(1));
+      if (!h) return;
+      window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+      toc.classList.remove('show');
     });
-    toc.appendChild(a);
-    links.push({ a: a, h: h });
   });
-  document.body.appendChild(toc);
-
-  var btn = document.createElement('div');
-  btn.id = 'lg-toc-btn'; btn.textContent = '≡';
-  btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
-  document.body.appendChild(btn);
-
-  var ticking = false;
+  if (btn) btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
+  var t = false;
   function spy(){
-    ticking = false;
-    var y = window.scrollY + 120, cur = 0;
-    links.forEach(function(it, i){ if (it.h.offsetTop <= y) cur = i; });
-    links.forEach(function(it, i){ it.a.classList.toggle('on', i === cur); });
+    t = false;
+    var y = window.scrollY + 130, cur = 0;
+    heads.forEach(function(h, i){ if (h && h.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
   }
-  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
+  window.addEventListener('scroll', function(){ if(!t){ t = true; requestAnimationFrame(spy); } }, {passive:true});
   spy();
 })();
 </script>
