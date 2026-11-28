@@ -431,3 +431,15 @@ html.lg body{animation: lg-body-in .3s ease both}
 ::view-transition-new(root){ animation: lg-page-in 1s cubic-bezier(.22,.61,.36,1) both }
 @keyframes lg-page-out{ from{opacity:1} to{ opacity:0; transform:scale(.988); filter:blur(3px) } }
 @keyframes lg-page-in{ from{ opacity:0; transform:scale(1.012); filter:blur(3px) } to{ opacity:1 } }
+
+/* ── WebGL 折射层生效时：卡片改为「薄玻璃」，折射由 canvas 提供 ── */
+body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel,
+body.lg-webgl .ev li, body.lg-webgl header{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  background:linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .35)) 0%,
+                                     rgba(var(--tint), calc(var(--tint-b) * .5)) 50%,
+                                     rgba(255,255,255,.008) 100%) !important;
+}
+body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel{ border-color:rgba(var(--tint), .42) !important }
+body.lg-webgl #lg-gl{display:block !important}
