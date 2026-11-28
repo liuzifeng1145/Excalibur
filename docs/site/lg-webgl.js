@@ -36,20 +36,19 @@
     'uniform sampler2D uTex;',
     'uniform vec2 uRes;',
     'uniform float uImgAspect;',
-    'uniform vec2 uImgCover;',
+    'uniform vec2 uImgSize;',      // 图片像素尺寸
+    'uniform float uScale;',       // cover 缩放
+    'uniform vec2 uOffset;',       // cover 偏移（CSS px）
     'uniform vec4 uRects[' + MAX_RECTS + '];',   // x,y,w,h  (CSS px)
     'uniform float uRadii[' + MAX_RECTS + '];',
     'uniform int uCount;',
     'uniform float uTime;',
+    'uniform float uDpr;',
 
-    // 覆盖裁剪：cover 模式下把画布坐标映射到图片纹理坐标
-    'vec2 coverUv(vec2 uv){',
-    '  vec2 st = uv;',
-    '  float sAspect = uRes.x/uRes.y;',
-    '  if (sAspect > uImgAspect) { float k = uImgAspect/sAspect; st.y = (st.y-0.5)*k + 0.5; }',
-    '  else { float k = sAspect/uImgAspect; st.x = (st.x-0.5)*k + 0.5; }',
-    '  st = (st - 0.5) * uImgCover + 0.5;',
-    '  return st;',
+    // 复刻 CSS: background: center 24% / cover
+    'vec2 bgUv(vec2 screenPx){',
+    '  vec2 t = (screenPx - uOffset) / uScale / uImgSize;',
+    '  return vec2(t.x, 1.0 - t.y);',
     '}',
 
     // 圆角矩形距离场
@@ -59,7 +58,7 @@
     '}',
 
     'void main(){',
-    '  vec2 px = gl_FragCoord.xy;',                 // 原点左下
+    '  vec2 px = gl_FragCoord.xy / uDpr;',           // 转 CSS 像素（左下原点）
     '  vec2 spx = vec2(px.x, uRes.y - px.y);',       // 转成左上原点，和 DOM 一致
     '  vec3 col = vec3(0.0);',
     '  float alpha = 0.0;',
@@ -81,7 +80,7 @@
     '    vec2 bend = normalize(rel + vec2(0.0001)) * (1.0 - edge) * 0.022;',
     // 轻微流动，模拟液态（很慢）
     '    float w = sin(uTime*0.30 + rel.y*2.2) * 0.0025 + cos(uTime*0.22 + rel.x*2.8) * 0.002;',
-    '    vec2 uv = coverUv(vUv + bend + vec2(w));',
+    '    vec2 uv = bgUv(spx + (bend + vec2(w)) * uRes);',
 
     '    vec3 sample_ = texture2D(uTex, uv).rgb;',
     // 玻璃增亮 + 饱和度提升
@@ -130,12 +129,14 @@
   var U = {
     tex: gl.getUniformLocation(prog, 'uTex'),
     res: gl.getUniformLocation(prog, 'uRes'),
-    aspect: gl.getUniformLocation(prog, 'uImgAspect'),
-    cover: gl.getUniformLocation(prog, 'uImgCover'),
+    imgSize: gl.getUniformLocation(prog, 'uImgSize'),
+    scale: gl.getUniformLocation(prog, 'uScale'),
+    offset: gl.getUniformLocation(prog, 'uOffset'),
     rects: gl.getUniformLocation(prog, 'uRects'),
     radii: gl.getUniformLocation(prog, 'uRadii'),
     count: gl.getUniformLocation(prog, 'uCount'),
-    time: gl.getUniformLocation(prog, 'uTime')
+    time: gl.getUniformLocation(prog, 'uTime'),
+    dpr: gl.getUniformLocation(prog, 'uDpr')
   };
 
   gl.enable(gl.BLEND);
@@ -201,12 +202,19 @@
     if (!loaded) return;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.res, innerWidth, innerHeight);
-    gl.uniform1f(U.aspect, imgAspect);
-    gl.uniform2f(U.cover, 1.0, 1.0);
+    var iw = img.width, ih = img.height;
+    var vw = innerWidth, vh = innerHeight;
+    var sc = Math.max(vw / iw, vh / ih);
+    var ox = (vw - iw * sc) / 2;
+    var oy = (vh - ih * sc) * 0.24;      // 对应 background-position: center 24%
+    gl.uniform2f(U.imgSize, iw, ih);
+    gl.uniform1f(U.scale, sc);
+    gl.uniform2f(U.offset, ox, oy);
     gl.uniform4fv(U.rects, rectArr);
     gl.uniform1fv(U.radii, radArr);
     gl.uniform1i(U.count, count);
     gl.uniform1f(U.time, (t || 0) / 1000);
+    gl.uniform1f(U.dpr, dpr);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(U.tex, 0);
