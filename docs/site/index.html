@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="lg">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -183,8 +183,17 @@
   .work.done{opacity:.92;filter:saturate(.9)}
   .work.done .num{font-size:15px;color:#9ca3af !important;text-shadow:none}
 </style>
-<link rel="stylesheet" href="/aero.css">
 <style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
 </head>
 <body>
 <div id="gta-veil"></div>

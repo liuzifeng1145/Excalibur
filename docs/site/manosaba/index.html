@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="lg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>魔法少女的魔女审判 · 死局档案</title>
 <link rel="canonical" href="https://www.liuzifeng.top/manosaba/">
 <style>
@@ -75,7 +75,6 @@ footer .author{margin-top:8px;line-height:2}
   .chip, .tag{border-color:#F59E0B44}
   ::selection{background:#F59E0B44}
 </style>
-<link rel="stylesheet" href="/aero.css">
 <style id="page-bg">html.lg{--g-bg-img:url('/images/manosaba-bg.jpg')}</style>
 <style id="lg-toc-css">
   aside#lg-toc{
@@ -109,6 +108,16 @@ footer .author{margin-top:8px;line-height:2}
   @media (max-width:1280px){ aside#lg-toc{display:none !important} aside#lg-toc.show{display:block !important} }
   @media (max-width:820px){ aside#lg-toc{right:12px !important;left:12px !important;width:auto !important;
     top:auto !important;bottom:150px !important;max-height:44vh !important} }
+</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
 </style>
 </head><body>
   <aside id="lg-toc" aria-label="页面目录">
