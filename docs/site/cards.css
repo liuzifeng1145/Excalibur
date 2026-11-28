@@ -39,3 +39,7 @@
   border:1px solid rgba(var(--tint), .40) !important;
   color:rgba(255,255,255,.92) !important;
 }
+
+/* 泛 WIKI 卡 */
+.work.wiki{ --tint:139,92,246 }
+.work.wiki .bar{ background:linear-gradient(180deg,#22d3ee,#8b5cf6)!important }
