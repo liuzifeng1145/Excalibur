@@ -4,9 +4,9 @@
    ────────────────────────────────────────────────────────────── */
 :root{
   /* 玻璃本体 */
-  --g-fill-top: rgba(255,255,255,.13);
-  --g-fill-mid: rgba(255,255,255,.055);
-  --g-fill-bot: rgba(255,255,255,.028);
+  --g-fill-top: rgba(255,255,255,.075);
+  --g-fill-mid: rgba(255,255,255,.032);
+  --g-fill-bot: rgba(255,255,255,.018);
   --g-border: rgba(255,255,255,.30);
   --g-rim-top: rgba(255,255,255,.75);
   --g-rim-bot: rgba(255,255,255,.10);
@@ -19,9 +19,9 @@
       inset 0 1px 0 rgba(255,255,255,.62),
       inset 0 -18px 30px -18px rgba(0,0,0,.55),
       inset 0 0 0 1px rgba(255,255,255,.08);
-  --g-blur: 44px;
-  --g-sat: 190%;
-  --g-bright: 1.06;
+  --g-blur: 4px;
+  --g-sat: 175%;
+  --g-bright: 1.05;
   --g-radius: 24px;
   --g-text: #f3f6fb;
   --g-muted: #c2c9d8;
@@ -34,7 +34,7 @@ html.lg body{background:transparent !important;color:var(--g-text)}
 html.lg body::before{
   content:"";position:absolute;inset:-12% -12% 0 -12%;height:112%;z-index:-3;pointer-events:none;
   background:var(--g-bg-img) center 24%/cover no-repeat;
-  filter:blur(64px) saturate(200%) brightness(.72) contrast(1.05);
+  filter:blur(26px) saturate(165%) brightness(.82) contrast(1.03);
   transform:translateZ(0);
 }
 /* 颜色晕染 + 顶光 + 暗角，让玻璃后面的颜色有层次 */
@@ -61,8 +61,8 @@ html.lg table{
   border:1px solid var(--g-border) !important;
   background:
     linear-gradient(180deg,var(--g-fill-top) 0%,var(--g-fill-mid) 38%,var(--g-fill-bot) 100%) !important;
-  -webkit-backdrop-filter:blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
-  backdrop-filter:blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  -webkit-backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.04);
+  backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.04);
   box-shadow:var(--g-shadow),var(--g-inner) !important;
   overflow:hidden;
 }
@@ -92,10 +92,11 @@ html.lg .panel::after,
 html.lg .ev li::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
   box-shadow:
-    inset 0 1.5px 0 var(--g-rim-top),
-    inset 0 -1.5px 0 var(--g-rim-bot),
-    inset 2px 0 0 rgba(255,255,255,.18),
-    inset -2px 0 0 rgba(255,255,255,.10);
+    inset 0 2px 0 rgba(255,255,255,.82),
+    inset 0 -2px 0 rgba(255,255,255,.18),
+    inset 3px 0 0 rgba(255,255,255,.30),
+    inset -3px 0 0 rgba(255,255,255,.16),
+    inset 0 0 24px rgba(255,255,255,.10);
 }
 
 /* 内容压在玻璃层之上 */
@@ -184,7 +185,7 @@ html.lg ::selection{background:rgba(167,139,250,.42)}
 /* ── GTA 模式期间同款底 ── */
 html.lg.gta-mode body::before{
   background:url('/images/gta6-cover.jpg') center 24%/cover no-repeat !important;
-  filter:blur(64px) saturate(200%) brightness(.72) contrast(1.05) !important;
+  filter:blur(26px) saturate(165%) brightness(.82) !important;
   opacity:1 !important;
 }
 html.lg.gta-mode body::after{
@@ -204,6 +205,6 @@ html.lg.gta-mode body::after{
 
 /* GTA 模式的全屏封面层同样模糊，避免露出锐利大图 */
 html.lg #gta-veil{
-  filter:blur(64px) saturate(200%) brightness(.74) !important;
+  filter:blur(26px) saturate(165%) brightness(.84) !important;
   opacity:.9 !important;
 }
