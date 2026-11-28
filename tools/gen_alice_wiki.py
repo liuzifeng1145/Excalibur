@@ -199,6 +199,15 @@ ALBUMS = [
     ("アリスシャッハ", "SCHACH", "2021-10-01", "最后一张，11 首；风格差异较大"),
 ]
 
+
+# ── 站外引用资料（所有页面共用） ────────────────────────────────
+EXTRA_REFS = [
+    ("Lost in the Fog · Bandcamp（前身时期作品）", "https://lostinthefog.bandcamp.com/"),
+    ("bilibili 视频（BV1mx411J7uB）", "https://www.bilibili.com/video/BV1mx411J7uB"),
+    ("YouTube 官方频道", "https://www.youtube.com/channel/UC-Tgzhfl_-F383X76kklrWg"),
+    ("X @inonote 相关推文（2022-12-08）", "https://x.com/inonote/status/1600877516172177409"),
+]
+
 # ── 模板片段 ────────────────────────────────────────────────────
 def sidebar(active):
     rows = ['<div class="sb-h">条目</div>']
@@ -242,6 +251,8 @@ def refs_block(data, extra=None):
         out.append(extra)
     for name, url in data.get("links", []):
         out.append(f'  <li>{name}：<a href="{url}" target="_blank" rel="noopener">{url}</a></li>')
+    for name, url in EXTRA_REFS:
+        out.append(f'  <li>站外资料 · {name}：<a href="{url}" target="_blank" rel="noopener">{url}</a></li>')
     out.append('  <li>游戏内定数、谱师与手元信息来自萌百原条目引用之游戏内数据与玩家录像。</li>')
     out.append('</ol></section>')
     return "\n".join(out)
@@ -348,6 +359,9 @@ def team_page():
     parts.append('<table data-tpl="diff" class="wiki-table"><thead><tr><th>时期</th><th>专辑 / EP</th><th>发行</th><th>备注</th></tr></thead>'
                  f'<tbody>{rows}</tbody></table>')
     parts.append('<p class="note" style="border:0;background:none;padding-left:0">点击表头可排序。</p>')
+    parts.append('<h2 id="ext">外部链接</h2>')
+    parts.append('<ul>' + "".join(f'<li>{n}：<a href="{u}" target="_blank" rel="noopener">{u}</a></li>'
+                                  for n, u in EXTRA_REFS) + '</ul>')
     parts.append('<h2 id="entries">曲目条目</h2>')
     parts.append('<ul>' + "".join(f'<li><a href="/alice/{k}/">{v["title"]}</a> · {v["ib"][4][1]}</li>'
                                    for k, v in SONGS.items()) + '</ul>')
