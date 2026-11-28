@@ -49,6 +49,34 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   .sub b,.k,.ev .v{color:#A78BFA}
   ::selection{background:#A78BFA44}
 </style>
+
+<style id="grp-style">
+  .ev li.grp{margin:8px 0 2px;list-style:none;padding-left:0}
+  .ev li.grp .grp-t{font-size:11px;font-weight:700;letter-spacing:1.2px;padding:1px 8px;border-radius:999px}
+  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+  .ev li{padding-left:2px}
+</style>
+
+<style id="hier">
+  /* 大标题 h1 → 一级子标题 h2 → 二级子标题 h3.ev-h → 正文 */
+  h2{font-size:20px;margin:38px 0 2px;color:#dbe1ec;letter-spacing:.3px}
+  h2 span{font-size:12px;color:#6b7386;font-weight:400;margin-left:8px;letter-spacing:1.5px}
+  .ev-h{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:15.5px;font-weight:600;color:#e9ecf2;letter-spacing:.2px}
+  .ev-h .plat{margin-right:0}
+  .ev-h .ev-t{font-weight:600;color:#c9d0dd}
+  .ev-h .ev-d{margin-left:auto;font-size:12px;font-weight:400;color:#6b7386;font-variant-numeric:tabular-nums}
+  .ev li.grp{margin:12px 0 4px;list-style:none;padding-left:0}
+  .ev li.grp .grp-t{font-size:10.5px;font-weight:700;letter-spacing:1.8px;padding:2px 9px;border-radius:5px}
+  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+  .ev ul{margin:2px 0 0;padding-left:16px}
+  .ev li{font-size:13.5px;line-height:1.78;color:#a4adbd;margin:4px 0}
+  .ev{padding-bottom:26px}
+  .ev::before{top:7px}
+</style>
 </head><body>
 <div class="wrap"><header>
 <img class="logo" src="/images/app-icon.png" alt="Excαlibur">
@@ -64,87 +92,89 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>时间线 <span>2026</span></h2>
 <div class="tl">
 
-  <div class="ev new"><span class="plat p-web">网页版</span><span class="v">站点更新</span><span class="d">2026-11-28</span>
-    <ul>
-      <li><span class="tagx t-new">新增</span>首页《配信少女ノ裏垢迷宮》倒计时卡：2027-01-29（JST）发售，此卡<strong>永久保留</strong>为固定定位</li>
-      <li><span class="tagx t-new">新增</span>死局档案收录定档公告（2026-11-27「Acacia放送局 第14回」），标「已证实」</li>
-      <li><span class="tagx t-new">新增</span>回顾层（Retro）：倒计时到期后卡片不再删除，降饱和后移入页面底部「回顾」区，配置（背景/BGM）照常恢复原样</li>
-      <li><span class="tagx t-chg">变更</span>倒计时区由三卡扩为四卡（GTA VI / 生日 / 裏垢迷宮 / BILI）</li>
-      <li><span class="tagx t-chg">变更</span>所有倒计时数字统一为中兴正圆（ZTE ZhengYuan）</li>
-      <li><span class="tagx t-chg">变更</span>本页从「按平台分三块」改为单条时间线，按日期倒序</li>
-      <li><span class="tagx t-chg">变更</span>死局档案页脚版权改为 © Acacia / Re,AER / CircleLineGames / G-MODE / GOOD SMILE COMPANY，并补三作「开发 + 发行」明细</li>
-      <li><span class="tagx t-new">新增</span>B 站考古页页脚补充版权声明：© 哔哩哔哩 / bilibili，商标与标识归上海宽娱数码科技有限公司，附非商业用途与侵权删除说明</li>
-      <li><span class="tagx t-chg">变更</span>死局档案删除「待定」区，条目并入「已证实」（保留半证实标签），导航同步移除入口</li>
-    </ul>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点更新</span><span class="ev-d">2026-11-28</span></h3>
+    <ul><li class="grp"><span class="grp-t g-t-new">新增</span></li>
+<li>首页《配信少女ノ裏垢迷宮》倒计时卡：2027-01-29（JST）发售，此卡<strong>永久保留</strong>为固定定位</li>
+<li>死局档案收录定档公告（2026-11-27「Acacia放送局 第14回」），标「已证实」</li>
+<li>回顾层（Retro）：倒计时到期后卡片不再删除，降饱和后移入页面底部「回顾」区，配置（背景/BGM）照常恢复原样</li>
+<li>B 站考古页页脚补充版权声明：© 哔哩哔哩 / bilibili，商标与标识归上海宽娱数码科技有限公司，附非商业用途与侵权删除说明</li>
+<li class="grp"><span class="grp-t g-t-chg">变更</span></li>
+<li>倒计时区由三卡扩为四卡（GTA VI / 生日 / 裏垢迷宮 / BILI）</li>
+<li>所有倒计时数字统一为中兴正圆（ZTE ZhengYuan）</li>
+<li>本页从「按平台分三块」改为单条时间线，按日期倒序</li>
+<li>死局档案页脚版权改为 © Acacia / Re,AER / CircleLineGames / G-MODE / GOOD SMILE COMPANY，并补三作「开发 + 发行」明细</li>
+<li>死局档案删除「待定」区，条目并入「已证实」（保留半证实标签），导航同步移除入口</li></ul>
   </div>
 
-  <div class="ev new"><span class="plat p-web">网页版</span><span class="v">站点更新</span><span class="d">2026-11-24</span>
-    <ul>
-      <li><span class="tagx t-new">新增</span>首页 GTA VI 倒计时：以新西兰首发（11-18 19:00 UTC+8）为标准</li>
-      <li><span class="tagx t-new">新增</span>解禁自动过渡：背景交叉淡化 1.4s、卡片封面淡入 1.2s、文案淡出淡入</li>
-      <li><span class="tagx t-new">新增</span>解禁期 BGM 强制播放《Love Is A Long Road》，LRC 歌词逐句同步；12-01 00:00 自动回收</li>
-      <li><span class="tagx t-new">新增</span>下载通道改为 Gitee 发行版直链（1.2 / 1.1 / 1.0 三版本），蓝奏云保留为备用</li>
-      <li><span class="tagx t-new">新增</span>萌百插件发行版「正式版」v1.0.0，首页加入口</li>
-      <li><span class="tagx t-chg">变更</span>死局档案：《因习村》《裏垢迷宮》延期升级为「已证实」（Acacia 2026-11-23 官方公告）</li>
-      <li><span class="tagx t-fix">修复</span>萌百卡片嵌套链接导致的布局分裂；部署脚本改用 wrangler 4.86 兼容 Node 20</li>
-    </ul>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点更新</span><span class="ev-d">2026-11-24</span></h3>
+    <ul><li class="grp"><span class="grp-t g-t-new">新增</span></li>
+<li>首页 GTA VI 倒计时：以新西兰首发（11-18 19:00 UTC+8）为标准</li>
+<li>解禁自动过渡：背景交叉淡化 1.4s、卡片封面淡入 1.2s、文案淡出淡入</li>
+<li>解禁期 BGM 强制播放《Love Is A Long Road》，LRC 歌词逐句同步；12-01 00:00 自动回收</li>
+<li>下载通道改为 Gitee 发行版直链（1.2 / 1.1 / 1.0 三版本），蓝奏云保留为备用</li>
+<li>萌百插件发行版「正式版」v1.0.0，首页加入口</li>
+<li class="grp"><span class="grp-t g-t-chg">变更</span></li>
+<li>死局档案：《因习村》《裏垢迷宮》延期升级为「已证实」（Acacia 2026-11-23 官方公告）</li>
+<li class="grp"><span class="grp-t g-t-fix">修复</span></li>
+<li>萌百卡片嵌套链接导致的布局分裂；部署脚本改用 wrangler 4.86 兼容 Node 20</li></ul>
   </div>
 
-  <div class="ev new"><span class="plat p-win">Windows</span><span class="v">1.2</span><span class="d">2026-11-08</span>
-    <ul>
-      <li><span class="tagx t-new">新增</span>安卓桌面小组件（2×1 / 4×2 自适应，断连显示「点击重连」）</li>
-      <li><span class="tagx t-new">新增</span>自定义背景：PC 控制台与手机端均可换图，带半透明遮罩</li>
-      <li><span class="tagx t-new">新增</span>开机 15 秒健康自检：中继未监听则自动重启，仅失败时提示</li>
-      <li><span class="tagx t-fix">修复</span>安装器按钮被裁（高 DPI 更明显）、覆盖安装闪退、单实例静默退出、autostart 脚本截断</li>
-      <li><span class="tagx t-chg">变更</span>安装前检查磁盘剩余（&lt;200 MB 中止）；版本号统一为 1.2</li>
-    </ul>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08</span></h3>
+    <ul><li class="grp"><span class="grp-t g-t-new">新增</span></li>
+<li>安卓桌面小组件（2×1 / 4×2 自适应，断连显示「点击重连」）</li>
+<li>自定义背景：PC 控制台与手机端均可换图，带半透明遮罩</li>
+<li>开机 15 秒健康自检：中继未监听则自动重启，仅失败时提示</li>
+<li class="grp"><span class="grp-t g-t-chg">变更</span></li>
+<li>安装前检查磁盘剩余（&lt;200 MB 中止）；版本号统一为 1.2</li>
+<li class="grp"><span class="grp-t g-t-fix">修复</span></li>
+<li>安装器按钮被裁（高 DPI 更明显）、覆盖安装闪退、单实例静默退出、autostart 脚本截断</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-and">Android</span><span class="v">1.2</span><span class="d">2026-11-08 · versionCode 21</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08 · versionCode 21</span></h3>
     <ul><li>桌面小组件、自定义背景、关于页版本号显示 1.2</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-web">网页版</span><span class="v">站点更新</span><span class="d">2026-11-08</span>
-    <ul>
-      <li><span class="tagx t-new">新增</span>「哔哩哔哩技术层考古」页：错误页考古（含故障分诊）、接口变迁、播放器与分发、弹幕协议</li>
-      <li><span class="tagx t-new">新增</span>av ↔ BV 转换器（前端纯 JS，用 av170001 ↔ BV17x411w7KC 验证过）</li>
-      <li><span class="tagx t-new">新增</span>站内存档画廊：2015 / 2016 / 2020 / 2021 登录页 / 2022 / 2026 首页，逐张标注来源</li>
-      <li><span class="tagx t-chg">变更</span>2020–2026 技术线 + 布局示意图（明确标注非截图）；<code>/hackios</code> 下线为 404</li>
-    </ul>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点更新</span><span class="ev-d">2026-11-08</span></h3>
+    <ul><li class="grp"><span class="grp-t g-t-new">新增</span></li>
+<li>「哔哩哔哩技术层考古」页：错误页考古（含故障分诊）、接口变迁、播放器与分发、弹幕协议</li>
+<li>av ↔ BV 转换器（前端纯 JS，用 av170001 ↔ BV17x411w7KC 验证过）</li>
+<li>站内存档画廊：2015 / 2016 / 2020 / 2021 登录页 / 2022 / 2026 首页，逐张标注来源</li>
+<li class="grp"><span class="grp-t g-t-chg">变更</span></li>
+<li>2020–2026 技术线 + 布局示意图（明确标注非截图）；<code>/hackios</code> 下线为 404</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-win">Windows</span><span class="v">1.1</span><span class="d">2026-11-07</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.1</span><span class="ev-d">2026-11-07</span></h3>
     <ul><li>风扇曲线与 NVML 直写、媒体控制、五语言界面、二维码配对</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-and">Android</span><span class="v">1.2.0</span><span class="d">2026-11-07 · versionCode 20</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2.0</span><span class="ev-d">2026-11-07 · versionCode 20</span></h3>
     <ul><li>小组件与背景功能的首个构建</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-and">Android</span><span class="v">1.1.0</span><span class="d">2026-11-07</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.1.0</span><span class="ev-d">2026-11-07</span></h3>
     <ul><li>完整功能集 release 构建</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-web">网页版</span><span class="v">站点更新</span><span class="d">2026-11-07</span>
-    <ul>
-      <li><span class="tagx t-new">新增</span>死局档案馆整页重写：五状态考据（已证实 / 半证实 / 待定 / 存疑 / 已推翻）</li>
-      <li><span class="tagx t-new">新增</span>档案馆本地化内容：13 囚人表、官方配音表、跨作声优矩阵、大魔女·月代雪、魔女因子</li>
-      <li><span class="tagx t-new">新增</span>剧透遮罩、新春祭 2027 倒计时、BGM《gDie Divil JIO》</li>
-      <li><span class="tagx t-chg">变更</span>官网背景换 Mili《Hue》封面；BGM《Excαlibur》</li>
-      <li><span class="tagx t-chg">变更</span>作品集拆分「作品 / 倒计时」：GTA VI、生日（100 天内）、B 站频道创立时间</li>
-      <li><span class="tagx t-chg">变更</span>全站图标统一为应用图标；迁移至 Cloudflare Pages，启用自定义 404</li>
-    </ul>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点更新</span><span class="ev-d">2026-11-07</span></h3>
+    <ul><li class="grp"><span class="grp-t g-t-new">新增</span></li>
+<li>死局档案馆整页重写：五状态考据（已证实 / 半证实 / 待定 / 存疑 / 已推翻）</li>
+<li>档案馆本地化内容：13 囚人表、官方配音表、跨作声优矩阵、大魔女·月代雪、魔女因子</li>
+<li>剧透遮罩、新春祭 2027 倒计时、BGM《gDie Divil JIO》</li>
+<li class="grp"><span class="grp-t g-t-chg">变更</span></li>
+<li>官网背景换 Mili《Hue》封面；BGM《Excαlibur》</li>
+<li>作品集拆分「作品 / 倒计时」：GTA VI、生日（100 天内）、B 站频道创立时间</li>
+<li>全站图标统一为应用图标；迁移至 Cloudflare Pages，启用自定义 404</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-web">网页版</span><span class="v">站点上线</span><span class="d">2026-11-06 及更早</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点上线</span><span class="ev-d">2026-11-06 及更早</span></h3>
     <ul><li>官网、作品集、死局档案馆初版；五语言内容、订阅与更新检查</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-win">Windows</span><span class="v">1.0</span><span class="d">2026-10-25</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.0</span><span class="ev-d">2026-10-25</span></h3>
     <ul><li>首个可用版本：WMI / PDH / NVML 三源合并、局域网直连、Web 控制台</li></ul>
   </div>
 
-  <div class="ev"><span class="plat p-and">Android</span><span class="v">0.x dev</span><span class="d">2026-10-25</span>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">0.x dev</span><span class="ev-d">2026-10-25</span></h3>
     <ul><li>早期开发构建（17.7 MB，无小组件 / 背景）</li></ul>
   </div>
 
