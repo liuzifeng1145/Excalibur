@@ -248,9 +248,20 @@
     </div>
     <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
       <div class="k">COUNTDOWN · BIRTHDAY</div>
+
+    
       <h3>生日</h3>
       <p>还有 100 天以内才会出现。</p>
       <div id="cd-bday" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#fca5a5">--</div>
+    </div>
+    <div class="work hano" id="card-hano" style="cursor:default">
+      <span class="bar hano-bar"></span>
+      <div class="k" style="color:#c4b5fd">COUNTDOWN · 裏垢迷宮</div>
+      <h3 style="color:#ede9fe">主播少女的秘密账号迷宫</h3>
+      <p>PC（Steam）版 <b>2027-01-29</b> 发售；Switch 版未定。<br>
+      <a href="https://store.steampowered.com/app/4078190/" target="_blank" rel="noopener">Steam 商店页 ↗</a> ·
+      <a href="/manosaba/" target="_blank">死局档案 ↗</a></p>
+      <div class="num" id="hano" style="margin-top:12px;font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px;color:#a78bfa">--</div>
     </div>
     <div class="work" style="cursor:default;border-color:#4c1d95">
       <div class="k">SINCE · BILIBILI</div>
@@ -534,6 +545,31 @@ function spoilerConfirm(e) {
       fetch('/audio/gta6-theme.lrc').then(function(r){return r.text();}).then(function(t){ lines=parse(t); tick(); }).catch(function(){});
     } else { lines=null; el.style.display='none'; }
   };
+})();
+</script>
+
+<style id="hano-style">
+  .work.hano{border:1px solid #3b2a5e;background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(34,211,238,.06) 60%,rgba(24,16,36,.5));position:relative;overflow:hidden}
+  .work.hano > .hano-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#a78bfa,#8b5cf6 55%,#22d3ee)}
+  .work.hano:hover{border-color:#4c3a78}
+  .work.hano a{color:#a78bfa}
+</style>
+<script>
+(function(){
+  var el = document.getElementById('hano');
+  if (!el) return;
+  var target = new Date('2027-01-29T00:00:00+09:00').getTime();   // JST 零点 = UTC+8 2027-01-28 23:00
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '已发售 · 秘密账号见'; el.style.fontSize='16px'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
 })();
 </script>
 </body>
