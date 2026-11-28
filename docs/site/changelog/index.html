@@ -110,20 +110,60 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   .tagx{font-weight:700 !important;letter-spacing:.4px}
 </style>
 
-<style id="hue-bg">
-  body{background:#08080b}
-  body::before{content:"";position:fixed;inset:0;z-index:-2;
-    background:url('/images/hue-bg.jpg') center 30%/cover no-repeat;
-    opacity:.82;filter:saturate(1.04);pointer-events:none}
-  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(1000px 560px at 50% 0%,rgba(10,10,14,.38),rgba(8,8,11,.72) 62%,rgba(8,8,11,.86) 100%)}
-  .wrap{position:relative}
-  header{border-bottom-color:#ffffff14;background:linear-gradient(180deg,rgba(10,10,14,.5),transparent)}
-  .tl{border-left-color:#ffffff1a}
-  .ev::before{background:#141018;border-color:#ffffff2a}
-  .ev.new::before{background:#A78BFA;border-color:#c4b5fd;box-shadow:0 0 12px #A78BFA99}
-  h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
-  .tagx.t-iss{background:#1a2330;color:#93c5fd;border:1px solid #1d4ed8}
+
+
+<style id="aero">
+  /* ── Aero 毛玻璃主题 ── */
+  body{background:#0a0b10;color:#e9ecf2}
+  /* 底层：Hue 封面高斯模糊后作为“雾面底” */
+  body::before{content:"";position:fixed;inset:-6%;z-index:-3;
+    background:url('/images/hue-bg.jpg') center 28%/cover no-repeat;
+    filter:blur(26px) saturate(1.25) brightness(.62);
+    opacity:.95;pointer-events:none}
+  /* 顶部高光 + 底部暗角 */
+  body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(1200px 420px at 50% -8%,rgba(255,255,255,.16),transparent 60%),
+      linear-gradient(180deg,rgba(10,11,16,.35),rgba(10,11,16,.72) 68%,rgba(8,9,13,.88))}
+
+  /* 玻璃面板 */
+  .glass{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.14);border-radius:18px;
+    backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+    box-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.2)}
+
+  header{padding:14px 18px;margin-top:18px;border:1px solid rgba(255,255,255,.12);border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+    backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:0 8px 26px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.2)}
+  nav a{padding:4px 10px;border-radius:9px;border:0;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  nav a:hover{background:rgba(255,255,255,.13)}
+
+  h1{color:#f5f7fb;text-shadow:0 2px 30px rgba(167,139,250,.35)}
+  .sub,.rule,.legend{color:#b9c0cf}
+  h2{color:#eef1f7;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+  .ev-h .ev-t{color:#f0f3f9}
+  .ev-h .ev-d{color:#9aa3b4}
+
+  /* 时间线：玻璃轨道 */
+  .tl{border-left:1px solid rgba(255,255,255,.16);padding-left:24px}
+  .ev::before{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35)}
+  .ev.new::before{background:#c4b5fd;border-color:#fff;box-shadow:0 0 14px #A78BFA99,0 0 30px #A78BFA55}
+
+  /* 正文玻璃条目 */
+  .ev ul{margin-top:8px}
+  .ev li{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:8px 12px;margin:6px 0;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);list-style:none;color:#cfd6e3}
+  .ev li:hover{border-color:rgba(255,255,255,.2);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
+
+  /* 徽章玻璃化 */
+  .plat,.tagx{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);border-radius:8px}
+  footer{border-top:1px solid rgba(255,255,255,.1);color:#98a1b2}
+  ::selection{background:#A78BFA55}
 </style>
 </head><body>
 <div class="wrap"><header>
