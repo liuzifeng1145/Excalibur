@@ -108,6 +108,7 @@ button.ghost{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px
       <div class="field"><label>署名 <span class="req">*必填</span></label><input id="f-name" placeholder="网名或真名"></div>
       <div class="field"><label>联系方式 <span class="req">*必填</span></label><input id="f-contact" placeholder="Gitee / X / bilibili / 邮箱"></div>
       <div class="field"><label>来源链接 <span class="req">*必填</span></label><input id="f-src" placeholder="https://…"></div>
+      <div class="field"><label>图片链接（可选）</label><input id="f-img" placeholder="上传到 Gitee 附件后粘贴直链"></div>
       <div class="agree" style="margin:10px 0">
         <input type="checkbox" id="f-agree">
         <span>我同意以 <b>CC BY-NC-SA 4.0</b> 发布本次修改并保留署名；未署名或未填来源的提案不予受理。</span>
@@ -126,6 +127,8 @@ button.ghost{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px
 </div>
 
 <script>
+const CONTRIB_API = '';   /* 部署 Cloudflare Worker 后填入，例如 https://edit-api.liuzifeng.top */
+
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
@@ -290,6 +293,31 @@ button.ghost{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px
     var e = validate();
     $('f-err').textContent = e; $('f-ok').textContent = '';
     if (e) return;
+
+    var payload = {
+      page: pageSel.value,
+      author: $('f-name').value.trim(),
+      contact: $('f-contact').value.trim(),
+      source: $('f-src').value.trim(),
+      image: ($('f-img') && $('f-img').value.trim()) || '',
+      note: '',
+      blocks: collect(),
+      agree: $('f-agree').checked
+    };
+
+    if (CONTRIB_API) {
+      $('f-ok').textContent = '提交中…';
+      fetch(CONTRIB_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); }).then(function(res){
+        if (res.ok) { $('f-ok').textContent = '已提交，提案编号 ' + res.id + '（待审核）。'; }
+        else { $('f-err').textContent = res.error || '提交失败'; }
+      }).catch(function(){ $('f-err').textContent = '接口不可用，请改用「复制提案文本」。'; });
+      return;
+    }
+
     var title = '[提案] ' + pageSel.value + ' · ' + $('f-name').value.trim();
     var url = 'https://gitee.com/liuzifeng114514/Excalibur/issues/new'
       + '?issue[title]=' + encodeURIComponent(title)

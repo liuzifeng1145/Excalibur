@@ -1,0 +1,118 @@
+{
+  "pages": [
+    {
+      "path": "/alice/",
+      "title": "爱丽丝夏赫与魔法乐团"
+    },
+    {
+      "path": "/alice/maze-no-9/",
+      "title": "Maze No.9"
+    },
+    {
+      "path": "/alice/a-little-servant/",
+      "title": "A Little Servant"
+    },
+    {
+      "path": "/alice/apocalypse/",
+      "title": "Apocalypse"
+    },
+    {
+      "path": "/alice/pygmalion/",
+      "title": "皮格马利翁的咒文"
+    },
+    {
+      "path": "/alice/wonder-shaffen/",
+      "title": "创造奇迹的法则"
+    },
+    {
+      "path": "/manosaba/",
+      "title": "魔法少女的魔女审判 · 死局档案"
+    },
+    {
+      "path": "/bili/",
+      "title": "哔哩哔哩 · 考古档案"
+    }
+  ],
+  "revisions": [
+    {
+      "page": "/alice/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/爱丽丝夏赫与魔法乐团",
+      "note": "从萌娘百科迁移并整理为 WIKI 结构（初版）",
+      "blocks": 0
+    },
+    {
+      "page": "/alice/maze-no-9/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/Maze_No.9",
+      "note": "初版迁移",
+      "blocks": 0
+    },
+    {
+      "page": "/alice/a-little-servant/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/A_Little_Servant",
+      "note": "初版迁移",
+      "blocks": 0
+    },
+    {
+      "page": "/alice/apocalypse/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/Apocalypse(爱丽丝夏赫与魔法乐团)",
+      "note": "初版迁移",
+      "blocks": 0
+    },
+    {
+      "page": "/alice/pygmalion/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/皮格马利翁的咒文",
+      "note": "初版迁移",
+      "blocks": 0
+    },
+    {
+      "page": "/alice/wonder-shaffen/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "https://zh.moegirl.org.cn/创造奇迹的法则",
+      "note": "初版迁移",
+      "blocks": 0
+    },
+    {
+      "page": "/manosaba/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "官方公告 / ファミ通 / 電撃オンライン",
+      "note": "开放公共编辑，署名制",
+      "blocks": 0
+    },
+    {
+      "page": "/bili/",
+      "rev": "r1",
+      "date": "2026-11-28",
+      "author": "我宣布个事叫我mc玩家",
+      "contact": "Gitee: liuzifeng114514",
+      "source": "站内截图 / bilibili opus 271116434720770584",
+      "note": "开放公共编辑，署名制",
+      "blocks": 0
+    }
+  ]
+}
