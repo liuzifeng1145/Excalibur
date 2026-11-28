@@ -114,32 +114,9 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
 
 
-<style id="aero">
-  /* 更新记录专用：轻度 Aero（不跟全站液态玻璃） */
-  html{background:#08090d}
-  body{background:#08090d}
-  /* 固定视口模糊层 + 整页拉伸的锐利底层都被压暗，避免长页露出未模糊区域 */
-  body::before{content:"";position:fixed;inset:-8%;z-index:-3;
-    background:url('/images/hue-bg.jpg') center 26%/cover no-repeat;
-    filter:blur(38px) saturate(1.35) brightness(.66);opacity:1;pointer-events:none}
-  body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-    background:radial-gradient(1200px 480px at 50% -10%,rgba(255,255,255,.16),transparent 62%),
-               linear-gradient(180deg,rgba(10,11,16,.34),rgba(10,11,16,.72) 66%,rgba(8,9,13,.88))}
-  header{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 18px;
-    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
-    backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
-    box-shadow:0 10px 30px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22)}
-  .ev li{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-    border:1px solid rgba(255,255,255,.10);border-radius:11px;padding:8px 12px;margin:6px 0;
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);list-style:none}
-  .ev ul{padding-left:0}
-  .plat,.tagx{border-radius:8px}
-  h1{text-shadow:0 2px 26px rgba(167,139,250,.30)}
-</style>
-<style id="page-mask">
-  html,body{background-attachment:fixed}
-  body{background-image:radial-gradient(1200px 700px at 50% -10%,rgba(255,255,255,.06),transparent 60%)}
-</style>
+
+
+<link rel="stylesheet" href="/aero.css">
 </head><body>
 <div class="wrap"><header>
 <img class="logo" src="/images/app-icon.png" alt="Excαlibur">

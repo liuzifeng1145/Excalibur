@@ -1,166 +1,209 @@
-/* ─────────────────────────────────────────────────────────────
-   Liquid Glass (iOS 26 style) — 全站共用视觉层
+/* ──────────────────────────────────────────────────────────────
+   Liquid Glass v2 — iOS 26 风格（厚玻璃 / 折射 / 镜面高光 / 深投影）
    用法：<link rel="stylesheet" href="/aero.css"> + <html class="lg">
-   ───────────────────────────────────────────────────────────── */
+   ────────────────────────────────────────────────────────────── */
 :root{
-  --lg-blur: 34px;
-  --lg-sat: 175%;
-  --lg-bg-img: url('/images/hue-bg.jpg');
-  --lg-surface: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,.03) 100%);
-  --lg-border: rgba(255,255,255,.26);
-  --lg-rim: rgba(255,255,255,.55);
-  --lg-shadow: 0 22px 60px rgba(0,0,0,.45), 0 6px 18px rgba(0,0,0,.32);
-  --lg-inner: inset 0 1px 0 rgba(255,255,255,.42), inset 0 -1px 0 rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.07);
-  --lg-text: #eef1f7;
-  --lg-muted: #b7bfd0;
+  /* 玻璃本体 */
+  --g-fill-top: rgba(255,255,255,.13);
+  --g-fill-mid: rgba(255,255,255,.055);
+  --g-fill-bot: rgba(255,255,255,.028);
+  --g-border: rgba(255,255,255,.30);
+  --g-rim-top: rgba(255,255,255,.75);
+  --g-rim-bot: rgba(255,255,255,.10);
+  /* 阴影：外投影 + 近贴影 + 底部内暗（玻璃厚度） */
+  --g-shadow:
+      0 40px 80px -28px rgba(0,0,0,.72),
+      0 12px 28px -10px rgba(0,0,0,.55),
+      0 2px 6px rgba(0,0,0,.35);
+  --g-inner:
+      inset 0 1px 0 rgba(255,255,255,.62),
+      inset 0 -18px 30px -18px rgba(0,0,0,.55),
+      inset 0 0 0 1px rgba(255,255,255,.08);
+  --g-blur: 44px;
+  --g-sat: 190%;
+  --g-bright: 1.06;
+  --g-radius: 24px;
+  --g-text: #f3f6fb;
+  --g-muted: #c2c9d8;
+  --g-bg-img: url('/images/hue-bg.jpg');
 }
 
-/* ── 底：模糊相片 + 高光 + 暗角 + 细噪 ── */
-html.lg body{background:#090a0f !important;color:var(--lg-text)}
+/* ── 底层：强模糊的彩色底（折射素材） ── */
+html.lg{background:#07080c}
+html.lg body{background:transparent !important;color:var(--g-text)}
 html.lg body::before{
-  content:"";position:fixed;inset:-10%;z-index:-3;pointer-events:none;
-  background:var(--lg-bg-img) center 26%/cover no-repeat;
-  filter:blur(46px) saturate(var(--lg-sat)) brightness(.62);
+  content:"";position:absolute;inset:-12% -12% 0 -12%;height:112%;z-index:-3;pointer-events:none;
+  background:var(--g-bg-img) center 24%/cover no-repeat;
+  filter:blur(64px) saturate(200%) brightness(.72) contrast(1.05);
+  transform:translateZ(0);
 }
+/* 颜色晕染 + 顶光 + 暗角，让玻璃后面的颜色有层次 */
 html.lg body::after{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(1400px 520px at 50% -12%, rgba(255,255,255,.20), transparent 62%),
-    radial-gradient(900px 700px at 85% 10%, rgba(167,139,250,.16), transparent 60%),
-    linear-gradient(180deg, rgba(9,10,15,.30), rgba(9,10,15,.70) 66%, rgba(7,8,12,.88));
+    radial-gradient(1200px 460px at 50% -14%, rgba(255,255,255,.22), transparent 60%),
+    radial-gradient(760px 520px at 84% 4%, rgba(255,120,220,.20), transparent 62%),
+    radial-gradient(700px 520px at 12% 16%, rgba(90,200,255,.18), transparent 62%),
+    linear-gradient(180deg, rgba(7,8,12,.28), rgba(7,8,12,.62) 62%, rgba(6,7,10,.86));
 }
 
-/* ── 玻璃基类 ── */
-html.lg .lg-glass{
-  position:relative;
-  background:var(--lg-surface);
-  border:1px solid var(--lg-border);
-  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));
-  backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));
-  box-shadow:var(--lg-shadow), var(--lg-inner);
-  border-radius:20px;
-  isolation:isolate;
-}
-/* 顶部镜面高光条（液态玻璃的“反光边”） */
-html.lg .lg-glass::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,0) 34%, rgba(255,255,255,0) 66%, rgba(255,255,255,.10));
-  mix-blend-mode:screen;opacity:.85;
-}
-/* 边缘折射亮线 */
-html.lg .lg-glass::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 1px 0 0 rgba(255,255,255,.14), inset -1px 0 0 rgba(255,255,255,.10);
-}
-
-/* ── 页头 / 导航 ── */
-html.lg header{
-  background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05)) !important;
-  border:1px solid var(--lg-border) !important;
-  border-radius:20px;
-  -webkit-backdrop-filter:blur(30px) saturate(var(--lg-sat));
-  backdrop-filter:blur(30px) saturate(var(--lg-sat));
-  box-shadow:var(--lg-shadow), var(--lg-inner) !important;
-  padding:12px 18px;
-}
-html.lg nav a{
-  border-radius:999px !important;
-  padding:5px 12px !important;
-  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)) !important;
-  border:1px solid rgba(255,255,255,.16) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:transform .18s ease, background .18s ease, border-color .18s ease;
-}
-html.lg nav a:hover{transform:translateY(-1px);background:rgba(255,255,255,.20) !important;border-color:rgba(255,255,255,.34) !important}
-
-/* ── 卡片类（作品卡 / 条目 / 面板） ── */
+/* ── 玻璃构件基类 ── */
+html.lg .lg-glass,
+html.lg header,
 html.lg .work,
 html.lg .item,
 html.lg .card,
 html.lg .panel,
-html.lg .ev li{
-  background:var(--lg-surface) !important;
-  border:1px solid var(--lg-border) !important;
-  border-radius:18px !important;
-  -webkit-backdrop-filter:blur(26px) saturate(var(--lg-sat));
-  backdrop-filter:blur(26px) saturate(var(--lg-sat));
-  box-shadow:var(--lg-shadow), var(--lg-inner) !important;
+html.lg .ev li,
+html.lg table{
+  position:relative;isolation:isolate;
+  border-radius:var(--g-radius) !important;
+  border:1px solid var(--g-border) !important;
+  background:
+    linear-gradient(180deg,var(--g-fill-top) 0%,var(--g-fill-mid) 38%,var(--g-fill-bot) 100%) !important;
+  -webkit-backdrop-filter:blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  backdrop-filter:blur(var(--g-blur)) saturate(var(--g-sat)) brightness(var(--g-bright));
+  box-shadow:var(--g-shadow),var(--g-inner) !important;
   overflow:hidden;
 }
-html.lg .work:hover,
-html.lg .item:hover,
-html.lg .card:hover{
-  border-color:rgba(255,255,255,.38) !important;
-  transform:translateY(-2px);
-  transition:transform .22s ease, border-color .22s ease;
-}
-/* 卡片左侧彩条保留，但改成发光玻璃条 */
-html.lg .work .bar,
-html.lg .work > span[class$="-bar"]{
-  width:4px;border-radius:4px;
-  box-shadow:0 0 14px currentColor, 0 0 30px rgba(255,255,255,.18);
+
+/* ① 镜面斜光带（左上→右下，模拟玻璃反光） */
+html.lg .lg-glass::before,
+html.lg header::before,
+html.lg .work::before,
+html.lg .item::before,
+html.lg .card::before,
+html.lg .panel::before,
+html.lg .ev li::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(122deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.12) 16%, rgba(255,255,255,0) 34%),
+    linear-gradient(300deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 26%);
+  mix-blend-mode:screen;opacity:.9;
 }
 
-/* ── 徽章 / 标签 ── */
-html.lg .tag,html.lg .tagx,html.lg .plat,html.lg .chip,html.lg .tagx{
+/* ② 边缘折射亮线（上亮下暗，形成玻璃“厚度”） */
+html.lg .lg-glass::after,
+html.lg header::after,
+html.lg .work::after,
+html.lg .item::after,
+html.lg .card::after,
+html.lg .panel::after,
+html.lg .ev li::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  box-shadow:
+    inset 0 1.5px 0 var(--g-rim-top),
+    inset 0 -1.5px 0 var(--g-rim-bot),
+    inset 2px 0 0 rgba(255,255,255,.18),
+    inset -2px 0 0 rgba(255,255,255,.10);
+}
+
+/* 内容压在玻璃层之上 */
+html.lg .work > *,
+html.lg .item > *,
+html.lg .card > *,
+html.lg .panel > *,
+html.lg header > *,
+html.lg .ev li > *{position:relative;z-index:1}
+
+/* ── 卡片尺寸/交互 ── */
+html.lg .work,html.lg .item,html.lg .card{
+  transition:transform .28s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease, border-color .28s ease;
+}
+html.lg .work:hover,html.lg .item:hover,html.lg .card:hover{
+  transform:translateY(-3px) scale(1.004);
+  border-color:rgba(255,255,255,.46) !important;
+  box-shadow:
+      0 52px 96px -30px rgba(0,0,0,.8),
+      0 16px 36px -12px rgba(0,0,0,.6),
+      0 0 0 1px rgba(255,255,255,.14),
+      var(--g-inner) !important;
+}
+
+/* ── 顶部导航：厚玻璃条 ── */
+html.lg header{padding:12px 18px;border-radius:22px !important;margin-top:18px}
+html.lg nav a{
+  border-radius:999px !important;padding:5px 13px !important;
+  border:1px solid rgba(255,255,255,.26) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05)) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -8px rgba(0,0,0,.6);
+  transition:transform .2s ease, background .2s ease;
+}
+html.lg nav a:hover{
+  transform:translateY(-1.5px);
+  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.10)) !important;
+}
+
+/* ── 徽章：小号玻璃胶囊 ── */
+html.lg .tag,html.lg .tagx,html.lg .plat,html.lg .chip{
   border-radius:999px !important;
-  background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06)) !important;
-  border:1px solid rgba(255,255,255,.28) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.34) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(190%);
+  backdrop-filter:blur(18px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px -6px rgba(0,0,0,.6);
+  text-shadow:0 1px 0 rgba(0,0,0,.28);
 }
 
-/* ── 表格 / 代码块 ── */
-html.lg table{background:rgba(255,255,255,.05);border-radius:14px;overflow:hidden;
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  box-shadow:var(--lg-inner)}
-html.lg th{background:rgba(255,255,255,.10) !important;color:#f3f5fa !important}
+/* ── 表格 / 代码 ── */
+html.lg th{background:rgba(255,255,255,.10) !important;color:#f5f7fb !important}
 html.lg td{border-color:rgba(255,255,255,.10) !important}
-html.lg code{background:rgba(255,255,255,.10) !important;border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:1px 6px}
-
-/* ── 文本对比 ── */
-html.lg h1,html.lg h2,html.lg h3{color:#f6f8fc;text-shadow:0 2px 26px rgba(0,0,0,.45)}
-html.lg p,html.lg li,html.lg td{color:var(--lg-muted)}
-html.lg a{color:#bfe9ff;text-decoration:none;border-bottom:1px solid rgba(191,233,255,.35)}
-html.lg a:hover{border-bottom-color:rgba(191,233,255,.8)}
-html.lg footer{border-top:1px solid rgba(255,255,255,.12) !important;color:#98a1b3}
-html.lg ::selection{background:rgba(167,139,250,.45)}
-
-/* ── 输入控件 ── */
-html.lg input,html.lg textarea,html.lg select{
-  background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04)) !important;
-  border:1px solid rgba(255,255,255,.20) !important;border-radius:12px !important;
-  color:#f2f5fa !important;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
-}
-html.lg button{
-  border-radius:12px !important;
-  background:linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08)) !important;
-  border:1px solid rgba(255,255,255,.28) !important;
-  box-shadow:var(--lg-inner);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+html.lg code{
+  background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.20);
+  border-radius:8px;padding:1px 7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
 }
 
-/* ── 滚动条（细节质感） ── */
+/* ── 文本 ── */
+html.lg h1,html.lg h2,html.lg h3{color:#f8fafd;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+html.lg p,html.lg li,html.lg td,html.lg .sub{color:var(--g-muted)}
+html.lg a{color:#c9ecff;text-decoration:none;border-bottom:1px solid rgba(201,236,255,.34)}
+html.lg a:hover{border-bottom-color:rgba(201,236,255,.85)}
+html.lg footer{border-top:1px solid rgba(255,255,255,.12) !important;color:#9aa3b6}
+
+/* ── 表单 / 按钮 ── */
+html.lg input,html.lg textarea,html.lg select,html.lg button{
+  border-radius:14px !important;
+  border:1px solid rgba(255,255,255,.30) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.06)) !important;
+  color:#f4f7fb !important;
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px -12px rgba(0,0,0,.7);
+}
+
+/* ── 细节：滚动条 / 选中 ── */
 html.lg ::-webkit-scrollbar{width:10px;height:10px}
 html.lg ::-webkit-scrollbar-track{background:transparent}
-html.lg ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px;border:2px solid transparent;background-clip:content-box}
-html.lg ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.30);background-clip:content-box}
+html.lg ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.20);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+html.lg ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34);background-clip:content-box}
+html.lg ::selection{background:rgba(167,139,250,.42)}
 
-/* ── 降级：不支持 backdrop-filter 时至少不透明 ── */
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  html.lg .lg-glass,html.lg .work,html.lg .item,html.lg .card,html.lg .ev li{background:rgba(20,22,30,.92) !important}
-}
-
-/* GTA 模式期间同样保持液态玻璃（背景图也要模糊） */
+/* ── GTA 模式期间同款底 ── */
 html.lg.gta-mode body::before{
-  background:url('/images/gta6-cover.jpg') center 26%/cover no-repeat !important;
-  filter:blur(46px) saturate(175%) brightness(.62) !important;
+  background:url('/images/gta6-cover.jpg') center 24%/cover no-repeat !important;
+  filter:blur(64px) saturate(200%) brightness(.72) contrast(1.05) !important;
   opacity:1 !important;
 }
-html.lg.gta-mode body::after{background:
-  radial-gradient(1400px 520px at 50% -12%, rgba(255,255,255,.18), transparent 62%),
-  radial-gradient(900px 700px at 85% 10%, rgba(255,46,136,.16), transparent 60%),
-  linear-gradient(180deg, rgba(9,10,15,.34), rgba(9,10,15,.72) 66%, rgba(7,8,12,.88))}
+html.lg.gta-mode body::after{
+  background:
+    radial-gradient(1200px 460px at 50% -14%, rgba(255,255,255,.20), transparent 60%),
+    radial-gradient(760px 520px at 84% 4%, rgba(255,46,136,.22), transparent 62%),
+    radial-gradient(700px 520px at 12% 16%, rgba(0,217,255,.16), transparent 62%),
+    linear-gradient(180deg, rgba(7,8,12,.30), rgba(7,8,12,.64) 62%, rgba(6,7,10,.86));
+}
+
+/* ── 不支持 backdrop-filter 的降级 ── */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  html.lg .work,html.lg .item,html.lg .card,html.lg .panel,html.lg .ev li,html.lg header{
+    background:rgba(24,26,34,.92) !important;
+  }
+}
+
+/* GTA 模式的全屏封面层同样模糊，避免露出锐利大图 */
+html.lg #gta-veil{
+  filter:blur(64px) saturate(200%) brightness(.74) !important;
+  opacity:.9 !important;
+}
