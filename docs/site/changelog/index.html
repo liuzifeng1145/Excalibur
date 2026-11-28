@@ -229,4 +229,29 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
 <footer>Excαlibur · 更新记录 · <a href="/">回主官网</a><br>
 <span style="color:#4b5563">完整文本见仓库 docs/CHANGELOG.md</span></footer>
-</div></body></html>
+</div><script id="lg-nav">
+(function(){
+  if (!('startViewTransition' in document)) {
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
+      if (a.dataset.nofade) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity .22s ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function(){ location.href = href; }, 200);
+    });
+  }
+  // 悬停预取，跳转更快
+  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
+    a.addEventListener('mouseenter', function(){
+      if (a.dataset.prefetched) return;
+      a.dataset.prefetched = '1';
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    }, {once:true});
+  });
+})();
+</script>
+</body></html>

@@ -353,3 +353,29 @@ html.lg #bgm:hover{
       inset 0 1.5px 0 rgba(255,255,255,.9) !important;
 }
 html.lg #bgm .dot{box-shadow:0 0 10px #34d399, 0 0 22px rgba(52,211,153,.55) !important}
+
+/* ══════════════════════════════════════════════════════════
+   页面间过渡动画（跨文档 View Transitions，静态站点可用）
+   ══════════════════════════════════════════════════════════ */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root){
+  animation: lg-page-out .26s cubic-bezier(.4,0,.2,1) both;
+}
+::view-transition-new(root){
+  animation: lg-page-in .34s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes lg-page-out{
+  to{ opacity:0; transform:scale(.994); filter:blur(2px) }
+}
+@keyframes lg-page-in{
+  from{ opacity:0; transform:scale(1.006); filter:blur(2px) }
+}
+
+/* 降级：不支持 View Transitions 时，用 body 淡入 */
+html.lg body{animation: lg-body-in .3s ease both}
+@keyframes lg-body-in{from{opacity:.001} to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  html.lg body{animation:none !important}
+}
