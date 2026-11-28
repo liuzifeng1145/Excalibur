@@ -24,7 +24,9 @@
       var dd = dt.nextElementSibling;
       rows.push([dt.textContent.trim(), dd ? dd.innerHTML.trim() : '']);
     });
+    var img = box.dataset.img || '';
     box.innerHTML =
+      (img ? '<img class="ib-img" src="' + img + '" alt="' + title + '">' : '') +
       '<div class="ib-h"><div class="ib-t">' + title + '</div>' +
       (jp ? '<div class="ib-jp">' + jp + '</div>' : '') + '</div>' +
       '<table class="ib-tb">' + rows.map(function (r) {

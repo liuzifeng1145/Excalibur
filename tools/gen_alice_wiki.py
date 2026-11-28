@@ -22,7 +22,7 @@ SERIES = [
 
 SONGS = {
     "maze-no-9": {
-        "title": "Maze No.9", "jp": "九番目の迷路", "src": "Maze_No.9",
+        "title": "Maze No.9", "jp": "九番目の迷路", "src": "Maze_No.9", "img": "/images/alice/maze-no-9.svg",
         "cat": "曲目",
         "ib": [
             ("曲名", "Maze No.9（九番目の迷路）"),
@@ -55,7 +55,7 @@ SONGS = {
                   ("Fandom（英文）", "https://lowiro.fandom.com/wiki/Maze_No.9")],
     },
     "a-little-servant": {
-        "title": "A Little Servant", "jp": "A Little Servant", "src": "A_Little_Servant", "cat": "曲目",
+        "title": "A Little Servant", "jp": "A Little Servant", "src": "A_Little_Servant", "cat": "曲目", "img": "/images/alice/a-little-servant.svg",
         "ib": [
             ("曲名", "A Little Servant"),
             ("作曲 / 作词", "アリスシャッハと魔法の楽団"),
@@ -78,7 +78,7 @@ SONGS = {
         "links": [],
     },
     "apocalypse": {
-        "title": "Apocalypse", "jp": "Apocalypse", "src": "Apocalypse(%E7%88%B1%E4%B8%BD%E4%B8%9D%E5%A4%8F%E8%B5%AB%E4%B8%8E%E9%AD%94%E6%B3%95%E4%B9%90%E5%9B%A2)", "cat": "曲目",
+        "title": "Apocalypse", "jp": "Apocalypse", "src": "Apocalypse(%E7%88%B1%E4%B8%BD%E4%B8%9D%E5%A4%8F%E8%B5%AB%E4%B8%8E%E9%AD%94%E6%B3%95%E4%B9%90%E5%9B%A2)", "cat": "曲目", "img": "/images/alice/apocalypse.svg",
         "ib": [
             ("曲名", "Apocalypse"),
             ("作曲 / 作词", "アリスシャッハと魔法の楽団"),
@@ -110,7 +110,7 @@ SONGS = {
         "links": [],
     },
     "pygmalion": {
-        "title": "皮格马利翁的咒文", "jp": "ピュグマリオンの呪文", "src": "%E7%9A%AE%E6%A0%BC%E9%A9%AC%E5%88%A9%E7%BF%81%E7%9A%84%E5%92%92%E6%96%87", "cat": "曲目",
+        "title": "皮格马利翁的咒文", "jp": "ピュグマリオンの呪文", "src": "%E7%9A%AE%E6%A0%BC%E9%A9%AC%E5%88%A9%E7%BF%81%E7%9A%84%E5%92%92%E6%96%87", "cat": "曲目", "img": "/images/alice/pygmalion.svg",
         "ib": [
             ("曲名", "ピュグマリオンの呪文（皮格马利翁的咒文）"),
             ("作曲", "南ゆに"),
@@ -133,7 +133,7 @@ SONGS = {
         "links": [],
     },
     "wonder-shaffen": {
-        "title": "创造奇迹的法则", "jp": "ワンダーシャッフェンの法則", "src": "%E5%88%9B%E9%80%A0%E5%A5%87%E8%BF%B9%E7%9A%84%E6%B3%95%E5%88%99", "cat": "曲目",
+        "title": "创造奇迹的法则", "jp": "ワンダーシャッフェンの法則", "src": "%E5%88%9B%E9%80%A0%E5%A5%87%E8%BF%B9%E7%9A%84%E6%B3%95%E5%88%99", "cat": "曲目", "img": "/images/alice/wonder-shaffen.svg",
         "ib": [
             ("曲名", "ワンダーシャッフェンの法則（创造奇迹的法则）"),
             ("作曲", "南ゆに"),
@@ -159,7 +159,7 @@ SONGS = {
 
 TEAM = {
     "title": "爱丽丝夏赫与魔法乐团", "jp": "アリスシャッハと魔法の楽団 · Alice Schach and the Magic Orchestra",
-    "src": "%E7%88%B1%E4%B8%BD%E4%B8%9D%E5%A4%8F%E8%B5%AB%E4%B8%8E%E9%AD%94%E6%B3%95%E4%B9%90%E5%9B%A2", "cat": "团体",
+    "src": "%E7%88%B1%E4%B8%BD%E4%B8%9D%E5%A4%8F%E8%B5%AB%E4%B8%8E%E9%AD%94%E6%B3%95%E4%B9%90%E5%9B%A2", "cat": "团体", "img": "/images/alice/team.svg",
     "ib": [
         ("团体名", "アリスシャッハと魔法の楽団"),
         ("中文名", "爱丽丝夏赫与魔法乐团"),
@@ -205,6 +205,8 @@ EXTRA_REFS = [
     ("Lost in the Fog · Bandcamp（前身时期作品）", "https://lostinthefog.bandcamp.com/"),
     ("bilibili 视频（BV1mx411J7uB）", "https://www.bilibili.com/video/BV1mx411J7uB"),
     ("YouTube 官方频道", "https://www.youtube.com/channel/UC-Tgzhfl_-F383X76kklrWg"),
+    ("YouTube 官方频道 @alice-orchestra", "https://www.youtube.com/@alice-orchestra"),
+    ("Discogs · アリスシャッハと魔法の楽団", "https://www.discogs.com/artist/7604845-%E3%82%A2%E3%83%AA%E3%82%B9%E3%82%B7%E3%83%A3%E3%83%83%E3%83%8F%E3%81%A8%E9%AD%94%E6%B3%95%E3%81%AE%E6%A5%BD%E5%9B%A3"),
     ("X @inonote 相关推文（2022-12-08）", "https://x.com/inonote/status/1600877516172177409"),
 ]
 
@@ -344,11 +346,11 @@ def team_page():
                  '<button data-cat="曲目">曲目</button>'
                  '</div>')
     rows = ['<div id="wiki-list">']
-    rows.append(f'<div class="wi" data-cat="团体"><span class="wi-k">团体</span>'
+    rows.append(f'<div class="wi" data-cat="团体"><img class="wi-thumb" src="/images/alice/team.svg" alt=""><span class="wi-k">团体</span>'
                 f'<div><div class="wi-t"><a href="/alice/">爱丽丝夏赫与魔法乐团</a></div>'
                 f'<div class="wi-d">アリスシャッハと魔法の楽団 · Saihate Records · 2012–2024</div></div></div>')
     for k, v in SONGS.items():
-        rows.append(f'<div class="wi" data-cat="曲目"><span class="wi-k">{v.get("jp","")}</span>'
+        rows.append(f'<div class="wi" data-cat="曲目"><img class="wi-thumb" src="{v.get("img","")}" alt=""><span class="wi-k">{v.get("jp","")}</span>'
                     f'<div><div class="wi-t"><a href="/alice/{k}/">{v["title"]}</a></div>'
                     f'<div class="wi-d">{html.escape(v["lead"][:64])}</div></div></div>')
     rows.append('</div>')

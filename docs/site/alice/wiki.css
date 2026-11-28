@@ -138,3 +138,7 @@ aside#lg-toc a:hover{background:rgba(255,255,255,.08);color:#fff}
 aside#lg-toc a.on{background:linear-gradient(90deg,rgba(192,132,252,.5),rgba(192,132,252,.08));color:#fff}
 
 footer{margin:40px 0 10px;color:#6b7386;font-size:12.3px;text-align:center}
+
+/* 封面图 */
+.ib .ib-img{display:block;width:100%;height:auto;border-bottom:1px solid #2a3140}
+.wi .wi-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid #2a3140;flex:0 0 auto}

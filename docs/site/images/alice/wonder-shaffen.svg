@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2a1f"/><stop offset="1" stop-color="#16a34a"/>
+    </linearGradient>
+    <radialGradient id="v" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="rgba(255,255,255,.28)"/><stop offset="1" stop-color="rgba(0,0,0,.45)"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <rect width="600" height="600" fill="url(#v)"/>
+  <circle cx="300" cy="238" r="104" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+  <circle cx="300" cy="238" r="74" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+  <text x="300" y="248" text-anchor="middle" font-family="Georgia,serif" font-size="42" fill="rgba(255,255,255,.92)">α</text>
+  <text x="300" y="404" text-anchor="middle" font-family="'HarmonyOS Sans SC',system-ui,sans-serif" font-size="34" fill="rgba(255,255,255,.95)">ワンダーシャッフェンの法則</text>
+  <text x="300" y="444" text-anchor="middle" font-family="'HarmonyOS Sans SC',system-ui,sans-serif" font-size="19" fill="rgba(255,255,255,.62)">maimai / CHUNITHM</text>
+  <text x="300" y="556" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" letter-spacing="3" fill="rgba(255,255,255,.35)">ALICE SCHACH ARCHIVE</text>
+</svg>
