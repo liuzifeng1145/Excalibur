@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提案编辑 · 爱丽丝夏赫与魔法乐团 Wiki</title>
+<link rel="canonical" href="https://www.liuzifeng.top/alice/edit/">
+<link rel="stylesheet" href="/alice/wiki.css?v=4">
+<link rel="stylesheet" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<style>
+.editor{display:grid;gap:14px;margin:16px 0 8px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;color:#9aa3b6}
+.field .req{color:#f472b6;margin-left:4px}
+.field input,.field select,.field textarea{
+  padding:10px 13px;border-radius:11px;border:1px solid #2a3140;
+  background:rgba(255,255,255,.05);color:#eef1f7;font-size:14px;font-family:inherit;line-height:1.7}
+.field textarea{min-height:220px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.field .hint{font-size:11.5px;color:#6b7386}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.row2{grid-template-columns:1fr}}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#c3cad9;
+  border:1px solid #2a3140;border-radius:11px;padding:11px 13px;background:rgba(255,255,255,.03)}
+.agree input{margin-top:3px}
+.err{color:#f87171;font-size:12.5px;min-height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.primary{padding:10px 20px;border-radius:12px;border:1px solid rgba(192,132,252,.6);
+  background:linear-gradient(180deg,rgba(192,132,252,.85),rgba(139,92,246,.55));color:#fff;
+  font-size:14px;font-family:inherit;cursor:pointer}
+button.ghost{padding:10px 16px;border-radius:12px;border:1px solid #2a3140;background:rgba(255,255,255,.04);
+  color:#c3cad9;font-size:13.5px;font-family:inherit;cursor:pointer}
+.policy{font-size:13px;color:#b9c1d1}
+.policy li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <img class="wikilogo" src="/images/app-icon.png" alt="">
+  <div><b>爱丽丝夏赫与魔法乐团 Wiki</b> <span class="sb-tag">EDIT</span></div>
+  <nav><a href="/alice/">首页</a><a href="/alice/maze-no-9/">曲目</a><a href="/">主官网</a></nav>
+</div>
+
+<div class="wiki-layout">
+  <aside class="sidebar">
+    <div class="sb-h">编辑</div>
+    <a href="#policy">提交规范</a>
+    <a href="#form">提案表单</a>
+    <div class="sb-h sb-grp">条目</div>
+    <a href="/alice/">乐团主页</a>
+    <a href="/alice/maze-no-9/">Maze No.9</a>
+    <a href="/alice/a-little-servant/">A Little Servant</a>
+    <a href="/alice/apocalypse/">Apocalypse</a>
+    <a href="/alice/pygmalion/">皮格马利翁的咒文</a>
+    <a href="/alice/wonder-shaffen/">创造奇迹的法则</a>
+    <div class="sb-h sb-grp">其他</div>
+    <a href="/changelog/">更新记录</a>
+    <a href="/">主官网</a>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="/alice/">Wiki 首页</a> › <span>提案编辑</span></div>
+    <h1>提案编辑</h1>
+    <div class="jp">Public Contribution · 署名强制</div>
+    <p class="lead">本站是静态站点，没有可写的服务端。「提案」会以结构化文本提交到 Gitee Issue，由维护者审核后合并；<b>所有提案必须署名</b>，未署名的提交会被直接关闭，不进入审核队列。</p>
+
+    <h2 id="policy">提交规范</h2>
+    <ol class="policy">
+      <li><b>必须署名</b>：填写真实可识别的署名（网名亦可），并留下一种联系方式（Gitee / X / bilibili / 邮箱任选其一）。这是硬性要求，不是建议。</li>
+      <li><b>必须授权</b>：提交内容视为你同意以 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 发布，并保留你的署名。</li>
+      <li><b>必须给来源</b>：新增事实需附可核验来源（官方公告、游戏内截图、官方频道、Discogs 等）；无法出处的推测只能写入「存疑」性质的段落。</li>
+      <li><b>不收录侵权素材</b>：官方曲绘、音频、专辑封面原图未经许可不接收；可提交官方链接代替。</li>
+      <li><b>写作风格</b>：第三人称、陈述事实、标明时间；不写主观评价（要写请分段标注「评价」）。</li>
+      <li><b>审核时限</b>：一般 3–7 天；被拒时会附理由。</li>
+    </ol>
+
+    <h2 id="form">提案表单</h2>
+    <div class="editor">
+      <div class="row2">
+        <div class="field">
+          <label>署名 <span class="req">*必填</span></label>
+          <input id="f-name" placeholder="例如：某某某 / @handle" autocomplete="nickname">
+          <span class="hint">将显示在条目页的「贡献者」处</span>
+        </div>
+        <div class="field">
+          <label>联系方式 <span class="req">*必填</span></label>
+          <input id="f-contact" placeholder="Gitee / X / bilibili / 邮箱，任选其一">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>目标条目 <span class="req">*必填</span></label>
+          <select id="f-page">
+            <option value="/alice/">乐团主页</option>
+            <option value="/alice/maze-no-9/">Maze No.9</option>
+            <option value="/alice/a-little-servant/">A Little Servant</option>
+            <option value="/alice/apocalypse/">Apocalypse</option>
+            <option value="/alice/pygmalion/">皮格马利翁的咒文</option>
+            <option value="/alice/wonder-shaffen/">创造奇迹的法则</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>改动类型</label>
+          <select id="f-kind">
+            <option>修正错误</option>
+            <option>补充资料</option>
+            <option>新增段落</option>
+            <option>新增条目</option>
+            <option>来源替换</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>来源链接 <span class="req">*新增事实必填</span></label>
+        <input id="f-src" placeholder="https://…（官方公告 / 游戏内截图 / 官方频道）">
+      </div>
+
+      <div class="field">
+        <label>改动内容 <span class="req">*必填</span></label>
+        <textarea id="f-body" placeholder="用 Markdown 写：改哪一段、原文是什么、改成什么。&#10;&#10;示例：&#10;## 收录情况&#10;- 原文：2023 年 6 月 28 日收录于 Cytus II&#10;- 改为：2023 年 6 月 28 日收录于 Cytus II（Tairitsu 曲包）"></textarea>
+      </div>
+
+      <label class="agree"><input type="checkbox" id="f-agree">
+        <span>我确认：以上内容由我撰写或整理，同意以 <b>CC BY-NC-SA 4.0</b> 发布并保留我的署名；我未上传无权使用的图片或音频；我理解该提案需人工审核，未署名或缺来源的提案会被关闭。</span>
+      </label>
+
+      <div class="err" id="f-err"></div>
+      <div class="actions">
+        <button class="primary" id="btn-go">生成提案并前往提交</button>
+        <button class="ghost" id="btn-copy">仅复制提案文本</button>
+        <span class="hint" id="f-status"></span>
+      </div>
+    </div>
+
+    <div class="note">提交去向：Gitee Issue（仓库 <a href="https://gitee.com/liuzifeng114514/Excalibur/issues" target="_blank" rel="noopener">liuzifeng114514/Excalibur</a>）。若你没有 Gitee 账号，可先把提案文本复制到任意渠道发给维护者。</div>
+
+    <footer>
+      本站为个人存档，非官方站点。正文依 CC BY-NC-SA 4.0 提供；贡献者署名随提案记录保留。
+    </footer>
+  </main>
+  <div class="aside-toc"><aside id="lg-toc"><div class="t">目录</div>
+    <a href="#policy">提交规范</a>
+    <a href="#form">提案表单</a>
+  </aside></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var name = $('f-name'), contact = $('f-contact'), page = $('f-page'),
+      kind = $('f-kind'), src = $('f-src'), body = $('f-body'),
+      agree = $('f-agree'), err = $('f-err'), status = $('f-status');
+
+  // 预填目标条目
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) { [].slice.call(page.options).forEach(function(o){ if (o.value === q) page.value = q; }); }
+
+  function validate() {
+    if (!name.value.trim()) return '请填写署名 —— 未署名的提案不予受理。';
+    if (!contact.value.trim()) return '请留下一种联系方式，便于审核沟通。';
+    if (!body.value.trim() || body.value.trim().length < 10) return '改动内容太短，请写清「原文 → 改为」。';
+    if (!src.value.trim()) return '新增或修改事实必须附来源链接。';
+    if (!agree.checked) return '请勾选授权与署名确认。';
+    return '';
+  }
+
+  function compose() {
+    var lines = [
+      '**提案类型**：' + kind.value,
+      '**目标条目**：' + page.value,
+      '**署名**：' + name.value.trim(),
+      '**联系方式**：' + contact.value.trim(),
+      '**来源**：' + src.value.trim(),
+      '',
+      '---',
+      '',
+      body.value.trim(),
+      '',
+      '---',
+      '本提案同意以 CC BY-NC-SA 4.0 发布，并保留上述署名。'
+    ];
+    return lines.join('\n');
+  }
+
+  $('btn-go').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) { (name.value.trim() ? null : name.focus()); return; }
+    var title = '[提案] ' + page.options[page.selectedIndex].text + ' · ' + kind.value + ' · ' + name.value.trim();
+    var url = 'https://gitee.com/liuzifeng114514/Excalibur/issues/new'
+      + '?issue[title]=' + encodeURIComponent(title)
+      + '&issue[description]=' + encodeURIComponent(compose());
+    window.open(url, '_blank', 'noopener');
+    status.textContent = '已在新标签页打开 Gitee 提案页；若被拦截，用「仅复制提案文本」手动提交。';
+  });
+
+  $('btn-copy').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) return;
+    var text = compose();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function(){ status.textContent = '提案文本已复制。'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+      status.textContent = '提案文本已复制。';
+    }
+  });
+})();
+</script>
+<script src="/alice/wiki.js?v=4" defer></script>
+</body></html>

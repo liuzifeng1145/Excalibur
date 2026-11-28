@@ -219,6 +219,8 @@ def sidebar(active):
     rows.append('<div class="sb-h sb-grp">分类</div>')
     for c in ["团体", "曲目", "专辑"]:
         rows.append(f'<a href="/alice/#cat-{c}">{c}</a>')
+    rows.append('<div class="sb-h sb-grp">参与</div>')
+    rows.append('<a href="/alice/edit/">提案编辑（需署名）</a>')
     rows.append('<div class="sb-h sb-grp">其他</div>')
     rows.append('<a href="/">主官网</a>')
     rows.append('<a href="/manosaba/">死局档案</a>')
@@ -268,7 +270,7 @@ SHELL = """<!doctype html>
 <title>{title} · 爱丽丝夏赫与魔法乐团 Wiki</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://www.liuzifeng.top{path}">
-<link rel="stylesheet" href="/alice/wiki.css?v=3">
+<link rel="stylesheet" href="/alice/wiki.css?v=4">
 <link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style id="harmony-font">
 @font-face{{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}}
@@ -298,7 +300,7 @@ SHELL = """<!doctype html>
 </main>
 {toc}
 </div>
-<script src="/alice/wiki.js?v=3" defer></script>
+<script src="/alice/wiki.js?v=4" defer></script>
 </body></html>
 """
 
@@ -308,7 +310,8 @@ def song_page(key, d):
     heads.append(("diff", "难度一览"))
     heads.append(("refs", "引用资料"))
     parts = ['<div class="crumb"><a href="/alice/">Wiki 首页</a> › <span>' + d["title"] + "</span></div>",
-             f'<h1>{d["title"]}</h1>', f'<div class="jp">{d.get("jp","")}</div>', infobox(d),
+             f'<h1>{d["title"]}<a class="edit-link" href="/alice/edit/?page=/alice/{key}/" title="提案编辑">✎ 提案编辑</a></h1>',
+             f'<div class="jp">{d.get("jp","")}</div>', infobox(d),
              f'<p class="lead">{d["lead"]}</p>']
     if d.get("note"):
         parts.append(f'<div class="note">{d["note"]}</div>')
@@ -329,9 +332,10 @@ def song_page(key, d):
 
 def team_page():
     path = "/alice/"
-    heads = [("s1", "乐团历史"), ("s2", "主要成员"), ("albums", "专辑年表"), ("s3", "曲风转变的原因"), ("refs", "引用资料")]
+    heads = [("s1", "乐团历史"), ("s2", "主要成员"), ("albums", "专辑年表"), ("s3", "曲风转变的原因"), ("contrib", "公共编辑"), ("index", "条目索引"), ("refs", "引用资料")]
     parts = ['<div class="crumb"><span>Wiki 首页</span></div>',
-             f'<h1>{TEAM["title"]}</h1>', f'<div class="jp">{TEAM["jp"]}</div>', infobox(TEAM),
+             f'<h1>{TEAM["title"]}<a class="edit-link" href="/alice/edit/?page=/alice/" title="提案编辑">✎ 提案编辑</a></h1>',
+             f'<div class="jp">{TEAM["jp"]}</div>', infobox(TEAM),
              f'<p class="lead">{TEAM["lead"]}</p>']
     for i, (h, paras) in enumerate(TEAM["sections"], 1):
         parts.append(f'<h2 id="s{i}">{h}</h2>')
@@ -342,6 +346,10 @@ def team_page():
             else:
                 parts.append(f"<p>{p}</p>")
     # WIKI 首页：搜索 + 分类 + 条目索引
+    parts.append('<h2 id="contrib">公共编辑</h2>')
+    parts.append('<div class="card"><b>本站开放公共编辑。</b>任何人都可以提案补充或修正内容，但<b>必须署名</b>并留下联系方式，'
+                 '否则提案不会进入审核队列。新增事实还需附可核验来源；提交内容视为同意以 CC BY-NC-SA 4.0 发布。'
+                 '<br><a href="/alice/edit/">→ 前往提案编辑</a></div>')
     parts.append('<h2 id="index">条目索引</h2>')
     parts.append('<div class="search"><input id="wiki-q" type="search" placeholder="搜索条目、曲名、平台…"></div>')
     parts.append('<div class="catbar">'

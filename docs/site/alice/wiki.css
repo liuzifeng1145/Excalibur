@@ -142,3 +142,10 @@ footer{margin:40px 0 10px;color:#6b7386;font-size:12.3px;text-align:center}
 /* 封面图 */
 .ib .ib-img{display:block;width:100%;height:auto;border-bottom:1px solid #2a3140}
 .wi .wi-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid #2a3140;flex:0 0 auto}
+
+/* 提案编辑入口 */
+h1{position:relative}
+h1 .edit-link{float:right;font-size:12px;font-weight:400;letter-spacing:0;
+  padding:4px 10px;border-radius:8px;border:1px solid #2a3140;background:rgba(255,255,255,.04);
+  color:#b9c1d1;border-bottom:1px solid #2a3140;margin-top:10px}
+h1 .edit-link:hover{background:rgba(192,132,252,.18);border-color:rgba(192,132,252,.5);color:#fff}
