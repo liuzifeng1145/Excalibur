@@ -71,7 +71,7 @@
     '    vec2 half_ = r.zw*0.5;',
     '    float d = sdRound(spx - c, half_, min(uRadii[i], min(half_.x, half_.y)));',
     '    if (d > 1.0) continue;',
-    '    float inside = smoothstep(1.0, -1.0, d);',
+    '    float inside = smoothstep(6.0, -10.0, d);',
 
     // —— 折射：用卡片内相对坐标构造“厚玻璃”法线 ——
     '    vec2 rel = (spx - c) / max(half_.x, half_.y);',
@@ -90,14 +90,14 @@
 
     // 顶部斜向镜面高光
     '    float sheen = smoothstep(0.9, -0.2, rel.x + rel.y*0.8);',
-    '    sample_ += vec3(sheen) * 0.055;',
+    '    sample_ += vec3(sheen) * 0.030;',
 
     // 边缘亮线
     '    float rim = smoothstep(0.0, -3.0, d) - smoothstep(-3.0, -9.0, d);',
-    '    sample_ += vec3(rim) * 0.16;',
+    '    sample_ += vec3(rim) * 0.10;',
 
-    '    col = mix(col, sample_, inside * 0.52);',       // 玻璃整体半透
-    '    alpha = max(alpha, inside * 0.52);',
+    '    col = mix(col, sample_, inside * 0.78);',       // 玻璃整体半透
+    '    alpha = max(alpha, inside * 0.78);',
     '  }',
 
     '  if (alpha <= 0.001) discard;',

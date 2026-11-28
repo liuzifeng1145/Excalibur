@@ -437,9 +437,16 @@ body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel,
 body.lg-webgl .ev li, body.lg-webgl header{
   -webkit-backdrop-filter:none !important;
   backdrop-filter:none !important;
-  background:linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .35)) 0%,
-                                     rgba(var(--tint), calc(var(--tint-b) * .5)) 50%,
-                                     rgba(255,255,255,.008) 100%) !important;
+  background:linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .22)) 0%,
+                                     rgba(var(--tint), calc(var(--tint-b) * .30)) 55%,
+                                     rgba(255,255,255,.004) 100%) !important;
 }
-body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel{ border-color:rgba(var(--tint), .42) !important }
+body.lg-webgl .work, body.lg-webgl .card, body.lg-webgl .panel{
+  border-color:rgba(255,255,255,.10) !important;
+  box-shadow: 0 26px 60px -30px rgba(0,0,0,.55) !important;
+}
+body.lg-webgl .work:hover, body.lg-webgl .card:hover{
+  border-color:rgba(255,255,255,.22) !important;
+  box-shadow: 0 34px 74px -30px rgba(0,0,0,.65) !important;
+}
 body.lg-webgl #lg-gl{display:block !important}
