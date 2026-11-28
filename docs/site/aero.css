@@ -31,11 +31,14 @@
 /* ── 底层：强模糊的彩色底（折射素材） ── */
 html.lg{background:#07080c}
 html.lg body{background:transparent !important;color:var(--g-text)}
-html.lg body::before{
-  content:"";position:fixed;inset:-2px;z-index:-3;pointer-events:none;background-attachment:fixed;
-  background:var(--g-bg-img) center 24%/cover no-repeat;
-  filter:brightness(.86) saturate(112%);
-  transform:translateZ(0);
+html.lg body{
+  background-color:#07080c !important;
+  background-image:var(--g-bg-img) !important;
+  background-attachment:fixed !important;
+  background-size:cover !important;
+  background-position:center 24% !important;
+  background-repeat:no-repeat !important;
+  color:var(--g-text);
 }
 /* 颜色晕染 + 顶光 + 暗角，让玻璃后面的颜色有层次 */
 html.lg body::after{
@@ -108,17 +111,9 @@ html.lg header > *,
 html.lg .ev li > *{position:relative;z-index:1}
 
 /* ── 卡片尺寸/交互 ── */
-html.lg .work,html.lg .item,html.lg .card{
-  transition:transform .28s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease, border-color .28s ease;
-}
+html.lg .work,html.lg .item,html.lg .card{ transition:box-shadow .25s ease, border-color .25s ease }
 html.lg .work:hover,html.lg .item:hover,html.lg .card:hover{
-  transform:translateY(-3px) scale(1.004);
-  border-color:rgba(255,255,255,.46) !important;
-  box-shadow:
-      0 52px 96px -30px rgba(0,0,0,.8),
-      0 16px 36px -12px rgba(0,0,0,.6),
-      0 0 0 1px rgba(255,255,255,.14),
-      var(--g-inner) !important;
+  border-color:rgba(255,255,255,.30) !important;   /* 只改颜色，不做位移 */
 }
 
 /* ── 顶部导航：厚玻璃条 ── */
@@ -183,10 +178,11 @@ html.lg ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34);backgro
 html.lg ::selection{background:rgba(167,139,250,.42)}
 
 /* ── GTA 模式期间同款底 ── */
-html.lg.gta-mode body::before{
-  background:url('/images/gta6-cover.jpg') center 24%/cover no-repeat !important;
-  filter:brightness(.86) saturate(112%) !important;
-  opacity:1 !important;
+html.lg.gta-mode body{
+  background-image:url('/images/gta6-cover.jpg') !important;
+  background-attachment:fixed !important;
+  background-size:cover !important;
+  background-position:center 24% !important;
 }
 html.lg.gta-mode body::after{
   background:
@@ -210,12 +206,8 @@ html.lg #gta-veil{
 }
 
 /* ── 性能与移动端优化（GPU 合成，尽量少重绘） ── */
-html.lg .work, html.lg .item, html.lg .card, html.lg .panel,
-html.lg header, html.lg .ev li{
-  will-change: transform;
-  transform: translateZ(0);              /* 提升为独立合成层，走 GPU */
-  contain: paint;
-}
+/* 注意：玻璃卡片【不能】有 transform / will-change: transform / contain:paint，
+   否则 background-attachment:fixed 会退化成随元素滚动，滚动时与页面背景错位 */
 @media (max-width: 820px), (prefers-reduced-motion: reduce){
   /* 手机：SVG 折射太贵 → 用轻模糊 + 更强透明度代替，帧率优先 */
   html.lg .work, html.lg .item, html.lg .card, html.lg .panel,
