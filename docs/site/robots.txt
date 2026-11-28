@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /edit/?
+Disallow: /alice/edit/
+
+Sitemap: https://www.liuzifeng.top/sitemap.xml
