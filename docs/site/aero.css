@@ -1,464 +1,221 @@
-/* ──────────────────────────────────────────────────────────────
-   Liquid Glass v2 — iOS 26 风格（厚玻璃 / 折射 / 镜面高光 / 深投影）
-   用法：<link rel="stylesheet" href="/aero.css"> + <html class="lg">
-   ────────────────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════
+   Excαlibur · 液态玻璃视觉层（重制版 v3）
+   设计原则
+   1. 背景绝不模糊：body 用固定 cover 背景，滚动时钉在视口
+   2. 玻璃无缝：卡片背景与页面背景「同图 / 同 fixed / 同 cover / 同位置」
+      → 共用同一坐标系，卡片内外像素天然连续，滚动也同步
+   3. 玻璃质感靠光学层叠加，而非模糊：
+      色相染色 + 斜向镜面高光 + 上缘亮线 + 下缘暗线 + 深投影 + 内发光
+   4. 不使用 transform / will-change / contain（会破坏 fixed 背景绑定）
+   ══════════════════════════════════════════════════════════════ */
+
 :root{
-  /* 玻璃本体 */
-  --g-fill-top: rgba(255,255,255,.055);
-  --g-fill-mid: rgba(255,255,255,.022);
-  --g-fill-bot: rgba(255,255,255,.012);
-  --g-border: rgba(255,255,255,.30);
-  --g-rim-top: rgba(255,255,255,.75);
-  --g-rim-bot: rgba(255,255,255,.10);
-  /* 阴影：外投影 + 近贴影 + 底部内暗（玻璃厚度） */
-  --g-shadow:
-      0 40px 80px -28px rgba(0,0,0,.72),
-      0 12px 28px -10px rgba(0,0,0,.55),
-      0 2px 6px rgba(0,0,0,.35);
-  --g-inner:
-      inset 0 1px 0 rgba(255,255,255,.62),
-      inset 0 -18px 30px -18px rgba(0,0,0,.55),
-      inset 0 0 0 1px rgba(255,255,255,.08);
-  --g-blur: 0px;
-  --g-sat: 185%;
-  --g-bright: 1.05;
-  --g-radius: 24px;
-  --g-text: #f3f6fb;
-  --g-muted: #c2c9d8;
   --g-bg-img: url('/images/hue-bg.jpg');
+  --g-bg-pos: center 24%;
+  --tint: 255,255,255;
+  --tint-a: .16;
+  --tint-b: .05;
+  --g-text: #eef1f7;
+  --g-muted: #b9c1d1;
+  --g-radius: 20px;
 }
 
-/* ── 底层：强模糊的彩色底（折射素材） ── */
-html.lg{background:#07080c}
-html.lg body{background:transparent !important;color:var(--g-text)}
+/* ── 1. 底：固定背景（不模糊、不滚动） ── */
+html.lg{ background:#07080c }
 html.lg body{
   background-color:#07080c !important;
   background-image:var(--g-bg-img) !important;
   background-attachment:fixed !important;
   background-size:cover !important;
-  background-position:center 24% !important;
+  background-position:var(--g-bg-pos) !important;
   background-repeat:no-repeat !important;
   color:var(--g-text);
+  min-height:100%;
 }
-/* 颜色晕染 + 顶光 + 暗角，让玻璃后面的颜色有层次 */
+/* 顶光 + 暗角（固定，不参与滚动） */
 html.lg body::after{
-  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
-    radial-gradient(1200px 460px at 50% -14%, rgba(255,255,255,.22), transparent 60%),
-    radial-gradient(760px 520px at 84% 4%, rgba(255,120,220,.20), transparent 62%),
-    radial-gradient(700px 520px at 12% 16%, rgba(90,200,255,.18), transparent 62%),
-    linear-gradient(180deg, rgba(7,8,12,.28), rgba(7,8,12,.62) 62%, rgba(6,7,10,.86));
+    radial-gradient(1200px 440px at 50% -12%, rgba(255,255,255,.13), transparent 62%),
+    linear-gradient(180deg, rgba(7,8,12,.20), rgba(7,8,12,.46) 58%, rgba(6,7,10,.66));
 }
 
-/* ── 玻璃构件基类 ── */
-html.lg .lg-glass,
-html.lg header,
+/* ── 2. 玻璃：与背景同源，保证无缝 ── */
 html.lg .work,
-html.lg .item,
 html.lg .card,
 html.lg .panel,
+html.lg .item,
 html.lg .ev li,
-html.lg table{
-  position:relative;isolation:isolate;
+html.lg header{
+  position:relative;
   border-radius:var(--g-radius) !important;
-  border:1px solid var(--g-border) !important;
-  background:
-    linear-gradient(180deg,var(--g-fill-top) 0%,var(--g-fill-mid) 38%,var(--g-fill-bot) 100%) !important;
-  -webkit-backdrop-filter:saturate(var(--g-sat)) brightness(var(--g-bright));
-  backdrop-filter:saturate(var(--g-sat)) brightness(var(--g-bright));
-  box-shadow:var(--g-shadow),var(--g-inner) !important;
-  overflow:hidden;
-}
-
-/* ① 镜面斜光带（左上→右下，模拟玻璃反光） */
-html.lg .lg-glass::before,
-html.lg header::before,
-html.lg .work::before,
-html.lg .item::before,
-html.lg .card::before,
-html.lg .panel::before,
-html.lg .ev li::before{
-  content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:0;
-  background:
-    linear-gradient(122deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.12) 16%, rgba(255,255,255,0) 34%),
-    linear-gradient(300deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 26%);
-  mix-blend-mode:screen;opacity:.9;
-}
-
-/* ② 边缘折射亮线（上亮下暗，形成玻璃“厚度”） */
-html.lg .lg-glass::after,
-html.lg header::after,
-html.lg .work::after,
-html.lg .item::after,
-html.lg .card::after,
-html.lg .panel::after,
-html.lg .ev li::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,.82),
-    inset 0 -2px 0 rgba(255,255,255,.18),
-    inset 3px 0 0 rgba(255,255,255,.30),
-    inset -3px 0 0 rgba(255,255,255,.16),
-    inset 0 0 24px rgba(255,255,255,.10);
-}
-
-/* 内容压在玻璃层之上 */
-html.lg .work > *,
-html.lg .item > *,
-html.lg .card > *,
-html.lg .panel > *,
-html.lg header > *,
-html.lg .ev li > *{position:relative;z-index:1}
-
-/* ── 卡片尺寸/交互 ── */
-html.lg .work,html.lg .item,html.lg .card{ transition:box-shadow .25s ease, border-color .25s ease }
-html.lg .work:hover,html.lg .item:hover,html.lg .card:hover{
-  border-color:rgba(255,255,255,.30) !important;   /* 只改颜色，不做位移 */
-}
-
-/* ── 顶部导航：厚玻璃条 ── */
-html.lg header{padding:12px 18px;border-radius:22px !important;margin-top:18px}
-html.lg nav a{
-  border-radius:999px !important;padding:5px 13px !important;
-  border:1px solid rgba(255,255,255,.26) !important;
-  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05)) !important;
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 16px -8px rgba(0,0,0,.6);
-  transition:transform .2s ease, background .2s ease;
-}
-html.lg nav a:hover{
-  transform:translateY(-1.5px);
-  background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.10)) !important;
-}
-
-/* ── 徽章：小号玻璃胶囊 ── */
-html.lg .tag,html.lg .tagx,html.lg .plat,html.lg .chip{
-  border-radius:999px !important;
-  border:1px solid rgba(255,255,255,.34) !important;
-  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.07)) !important;
-  -webkit-backdrop-filter:blur(18px) saturate(190%);
-  backdrop-filter:blur(18px) saturate(190%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 4px 12px -6px rgba(0,0,0,.6);
-  text-shadow:0 1px 0 rgba(0,0,0,.28);
-}
-
-/* ── 表格 / 代码 ── */
-html.lg th{background:rgba(255,255,255,.10) !important;color:#f5f7fb !important}
-html.lg td{border-color:rgba(255,255,255,.10) !important}
-html.lg code{
-  background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.20);
-  border-radius:8px;padding:1px 7px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30);
-}
-
-/* ── 文本 ── */
-html.lg h1,html.lg h2,html.lg h3{text-shadow:0 2px 24px rgba(0,0,0,.5)}
-
-html.lg a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18)}
-html.lg a:hover{border-bottom-color:rgba(255,255,255,.5)}
-html.lg footer{border-top:1px solid rgba(255,255,255,.12) !important;color:#9aa3b6}
-
-/* ── 表单 / 按钮 ── */
-html.lg input,html.lg textarea,html.lg select,html.lg button{
-  border-radius:14px !important;
-  border:1px solid rgba(255,255,255,.30) !important;
-  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.06)) !important;
-  color:#f4f7fb !important;
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  backdrop-filter:blur(20px) saturate(180%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 8px 20px -12px rgba(0,0,0,.7);
-}
-
-/* ── 细节：滚动条 / 选中 ── */
-html.lg ::-webkit-scrollbar{width:10px;height:10px}
-html.lg ::-webkit-scrollbar-track{background:transparent}
-html.lg ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.20);border-radius:999px;border:2px solid transparent;background-clip:content-box}
-html.lg ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.34);background-clip:content-box}
-html.lg ::selection{background:rgba(167,139,250,.42)}
-
-/* ── GTA 模式期间同款底 ── */
-html.lg.gta-mode body{
-  background-image:url('/images/gta6-cover.jpg') !important;
-  background-attachment:fixed !important;
-  background-size:cover !important;
-  background-position:center 24% !important;
-}
-html.lg.gta-mode body::after{
-  background:
-    radial-gradient(1200px 460px at 50% -14%, rgba(255,255,255,.20), transparent 60%),
-    radial-gradient(760px 520px at 84% 4%, rgba(255,46,136,.22), transparent 62%),
-    radial-gradient(700px 520px at 12% 16%, rgba(0,217,255,.16), transparent 62%),
-    linear-gradient(180deg, rgba(7,8,12,.30), rgba(7,8,12,.64) 62%, rgba(6,7,10,.86));
-}
-
-/* ── 不支持 backdrop-filter 的降级 ── */
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  html.lg .work,html.lg .item,html.lg .card,html.lg .panel,html.lg .ev li,html.lg header{
-    background:rgba(24,26,34,.92) !important;
-  }
-}
-
-/* GTA 模式的全屏封面层同样模糊，避免露出锐利大图 */
-html.lg #gta-veil{
-  filter:brightness(.88) saturate(112%) !important;
-  opacity:.9 !important;
-}
-
-/* ── 性能与移动端优化（GPU 合成，尽量少重绘） ── */
-/* 注意：玻璃卡片【不能】有 transform / will-change: transform / contain:paint，
-   否则 background-attachment:fixed 会退化成随元素滚动，滚动时与页面背景错位 */
-@media (max-width: 820px), (prefers-reduced-motion: reduce){
-  /* 手机：SVG 折射太贵 → 用轻模糊 + 更强透明度代替，帧率优先 */
-  html.lg .work, html.lg .item, html.lg .card, html.lg .panel,
-  html.lg header, html.lg .ev li{
-    -webkit-backdrop-filter: blur(10px) saturate(150%) !important;
-    backdrop-filter: blur(10px) saturate(150%) !important;
-    box-shadow: 0 14px 34px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.5) !important;
-  }
-  html.lg .work:hover, html.lg .item:hover, html.lg .card:hover{ transform: none !important }
-}
-@media (prefers-reduced-motion: reduce){
-  html.lg *{ transition: none !important }
-}
-
-/* ══════════════════════════════════════════════════════════
-   有色液态玻璃：原来有颜色填充的卡片，玻璃也带对应色相
-   ══════════════════════════════════════════════════════════ */
-html.lg .work, html.lg .card, html.lg .item, html.lg .panel{
-  --tint: 255,255,255;
-  --tint-a: .16;         /* 顶部染色强度 */
-  --tint-b: .05;         /* 底部染色强度 */
-}
-
-/* 作品卡：沿用原来的四套配色 */
-html.lg .work.accent{--tint:139,92,246;  --tint-a:.26; --tint-b:.07}
-html.lg .work.ash   {--tint:245,158,11;  --tint-a:.24; --tint-b:.06}
-html.lg .work.moe   {--tint:52,211,153;  --tint-a:.24; --tint-b:.06}
-html.lg .work.dig   {--tint:236,72,153;  --tint-a:.24; --tint-b:.06}
-
-/* 倒计时卡：各自主题色 */
-html.lg .work.gta   {--tint:255,46,136;  --tint-a:.30; --tint-b:.09}
-html.lg .work.hano  {--tint:167,139,250; --tint-a:.26; --tint-b:.08}
-html.lg .work.done  {--tint:120,130,150; --tint-a:.14; --tint-b:.04}
-html.lg #card-bday  {--tint:220,38,38;   --tint-a:.22; --tint-b:.06}
-html.lg #cd-bili    {--tint:139,92,246;  --tint-a:.22; --tint-b:.06}
-
-/* 应用染色玻璃 */
-html.lg .work, html.lg .card, html.lg .panel{
-  background:
-    linear-gradient(180deg,
-      rgba(var(--tint), var(--tint-a)) 0%,
-      rgba(var(--tint), var(--tint-b)) 46%,
-      rgba(255,255,255,.018) 100%) !important;
-  border-color: rgba(var(--tint), .38) !important;
-  box-shadow:
-      0 30px 64px -26px rgba(0,0,0,.72),
-      0 10px 24px -12px rgba(var(--tint), .30),
-      inset 0 2px 0 rgba(255,255,255,.66),
-      inset 0 -2px 0 rgba(var(--tint), .22),
-      inset 0 0 30px rgba(var(--tint), .10) !important;
-}
-html.lg .work:hover, html.lg .card:hover{
-  border-color: rgba(var(--tint), .66) !important;
-  box-shadow:
-      0 40px 84px -28px rgba(0,0,0,.8),
-      0 14px 30px -12px rgba(var(--tint), .42),
-      inset 0 2px 0 rgba(255,255,255,.8),
-      inset 0 -2px 0 rgba(var(--tint), .3),
-      inset 0 0 36px rgba(var(--tint), .16) !important;
-}
-
-/* 彩条：恢复发光，颜色仍是各自原色 */
-html.lg .work .bar,
-html.lg .work > span[class$="-bar"]{
-  box-shadow: 0 0 14px rgba(var(--tint), .65), 0 0 34px rgba(var(--tint), .28);
-}
-
-/* 徽章也跟卡片色相走 */
-html.lg .work .tag, html.lg .card .tag{
-  background: linear-gradient(180deg, rgba(var(--tint), .34), rgba(var(--tint), .10)) !important;
-  border-color: rgba(var(--tint), .5) !important;
-}
-
-/* ══════════════════════════════════════════════════════════
-   代码区 / 引用块：不用死黑，统一毛玻璃黑（避免割裂）
-   ══════════════════════════════════════════════════════════ */
-html.lg pre,
-html.lg .codeblock,
-html.lg .hljs{
-  background:
-    linear-gradient(180deg, rgba(18,20,28,.52), rgba(12,14,20,.44)) !important;
-  border:1px solid rgba(255,255,255,.14) !important;
-  border-radius:14px !important;
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow:
-      0 14px 34px -18px rgba(0,0,0,.7),
-      inset 0 1px 0 rgba(255,255,255,.22),
-      inset 0 -1px 0 rgba(0,0,0,.28) !important;
-  color:#d7e2f0 !important;
-  padding:14px 16px !important;
-}
-html.lg code{
-  background: rgba(255,255,255,.10) !important;
-  border:1px solid rgba(255,255,255,.18) !important;
-  border-radius:8px !important;
-  padding:1px 7px !important;
-  color:#e8eef7 !important;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
-}
-html.lg pre code{background:transparent !important;border:0 !important;padding:0 !important;box-shadow:none}
-html.lg blockquote,
-html.lg .note,
-html.lg .tip{
-  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)) !important;
-  border:1px solid rgba(255,255,255,.18) !important;
-  border-radius:14px !important;
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.30) !important;
-}
-
-/* ══════════════════════════════════════════════════════════
-   右下角 BGM 胶囊：液态玻璃
-   ══════════════════════════════════════════════════════════ */
-html.lg #bgm{
-  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.06)) !important;
-  border:1px solid rgba(255,255,255,.34) !important;
-  border-radius:999px !important;
-  -webkit-backdrop-filter: blur(26px) saturate(190%);
-  backdrop-filter: blur(26px) saturate(190%);
-  box-shadow:
-      0 16px 40px -16px rgba(0,0,0,.8),
-      0 0 0 1px rgba(255,255,255,.06),
-      inset 0 1.5px 0 rgba(255,255,255,.75),
-      inset 0 -1.5px 0 rgba(255,255,255,.14) !important;
-  transform: translateZ(0);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-html.lg #bgm:hover{
-  transform: translateY(-2px);
-  box-shadow:
-      0 22px 52px -18px rgba(0,0,0,.85),
-      inset 0 1.5px 0 rgba(255,255,255,.9) !important;
-}
-html.lg #bgm .dot{box-shadow:0 0 10px #34d399, 0 0 22px rgba(52,211,153,.55) !important}
-
-/* ══════════════════════════════════════════════════════════
-   页面间过渡动画（跨文档 View Transitions，静态站点可用）
-   ══════════════════════════════════════════════════════════ */
-@view-transition { navigation: auto; }
-
-::view-transition-old(root){
-  animation: lg-page-out 1s cubic-bezier(.4,0,.2,1) both;
-}
-::view-transition-new(root){
-  animation: lg-page-in 1s cubic-bezier(.22,.61,.36,1) both;
-}
-@keyframes lg-page-out{
-  to{ opacity:0; transform:scale(.994); filter:blur(2px) }
-}
-@keyframes lg-page-in{
-  from{ opacity:0; transform:scale(1.006); filter:blur(2px) }
-}
-
-/* 降级：不支持 View Transitions 时，用 body 淡入 */
-html.lg body{animation: lg-body-in .3s ease both}
-@keyframes lg-body-in{from{opacity:.001} to{opacity:1}}
-@media (prefers-reduced-motion: reduce){
-  ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
-  html.lg body{animation:none !important}
-}
-
-
-
-/* ══════════════════════════════════════════════════════════
-   页面目录（右侧竖排，固定在标题下方）
-   ══════════════════════════════════════════════════════════ */
-#lg-toc{
-  position:fixed;right:24px;top:112px;z-index:9000;
-  display:block;width:212px;max-height:calc(100vh - 180px);overflow-y:auto;
-  padding:12px 10px 12px 14px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(18,20,28,.72),rgba(12,14,20,.62));
-  border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
-  box-shadow:0 24px 54px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.22);
-  font-size:12.5px;scrollbar-width:thin;
-}
-#lg-toc::-webkit-scrollbar{width:6px}
-#lg-toc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px}
-#lg-toc .t{font-size:10.5px;letter-spacing:2.4px;color:#98a1b3;font-weight:700;margin:0 0 8px 4px}
-#lg-toc .rail{display:none}
-#lg-toc a{
-  display:block;padding:6px 9px;margin:1px 0;border-radius:9px;
-  color:#b9c1d1 !important;text-decoration:none;border:0 !important;
-  line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-size:12.5px;transition:background .16s ease,color .16s ease;
-}
-#lg-toc a:hover{background:rgba(255,255,255,.10);color:#fff !important}
-#lg-toc a.on{background:linear-gradient(90deg,rgba(139,92,246,.55),rgba(139,92,246,.12));
-  color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-#lg-toc-btn{display:none}
-@media (max-width:1280px){
-  #lg-toc{display:none}
-  #lg-toc.show{display:block}
-  #lg-toc-btn{
-    display:grid;position:fixed;right:18px;bottom:84px;z-index:9001;
-    width:46px;height:46px;border-radius:50%;place-items:center;cursor:pointer;
-    color:#eef1f7;font-size:17px;font-weight:700;
-    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07));
-    border:1px solid rgba(255,255,255,.3);
-    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
-    box-shadow:0 18px 40px -18px rgba(0,0,0,.85), inset 0 1.5px 0 rgba(255,255,255,.6);
-  }
-}
-@media (max-width:820px){
-  #lg-toc{right:12px;left:12px;width:auto;top:auto;bottom:140px;max-height:46vh}
-}
-
-/* 页面过渡：放慢到“呼吸级” */
-::view-transition-old(root){ animation: lg-page-out 1s cubic-bezier(.4,0,.2,1) both }
-::view-transition-new(root){ animation: lg-page-in 1s cubic-bezier(.22,.61,.36,1) both }
-@keyframes lg-page-out{ from{opacity:1} to{ opacity:0; transform:scale(.988); filter:blur(3px) } }
-@keyframes lg-page-in{ from{ opacity:0; transform:scale(1.012); filter:blur(3px) } to{ opacity:1 } }
-
-
-
-/* ══════════════════════════════════════════════════════════
-   无缝玻璃：卡片背景 = 页面背景（同图 / 同 fixed / 同 cover）
-   因为对齐同一坐标系，玻璃内外像素天然无缝
-   ══════════════════════════════════════════════════════════ */
-html.lg .work, html.lg .card, html.lg .panel, html.lg .item,
-html.lg .ev li, html.lg header{
-  --sheen: linear-gradient(122deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.08) 18%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 70%, rgba(255,255,255,.10) 100%);
+  border:1px solid rgba(255,255,255,.16) !important;
+  background-color:transparent !important;
   background-image:
-    var(--sheen),
-    linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .30)), rgba(var(--tint), calc(var(--tint-b) * .40)) 60%, rgba(255,255,255,.006)),
-    var(--g-bg-img) !important;
+      linear-gradient(126deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.05) 15%, rgba(255,255,255,0) 34%,
+                              rgba(255,255,255,0) 68%, rgba(255,255,255,.07) 100%),
+      linear-gradient(180deg, rgba(var(--tint), var(--tint-a)) 0%,
+                              rgba(var(--tint), var(--tint-b)) 54%,
+                              rgba(255,255,255,.010) 100%),
+      var(--g-bg-img) !important;
   background-attachment: scroll, scroll, fixed !important;
   background-size: auto, auto, cover !important;
-  background-position: 0 0, 0 0, center 24% !important;
+  background-position: 0 0, 0 0, var(--g-bg-pos) !important;
   background-repeat: no-repeat !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border: 1px solid rgba(255,255,255,.14) !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
   box-shadow:
-      0 24px 60px -30px rgba(0,0,0,.7),
-      inset 0 1.5px 0 rgba(255,255,255,.5),
-      inset 0 -1.5px 0 rgba(255,255,255,.10) !important;
+      0 26px 62px -32px rgba(0,0,0,.72),
+      0 6px 16px -10px rgba(0,0,0,.45),
+      inset 0 1.5px 0 rgba(255,255,255,.52),
+      inset 0 -1.5px 0 rgba(255,255,255,.10),
+      inset 0 0 40px rgba(var(--tint), .07) !important;
+  transition:border-color .24s ease, box-shadow .24s ease;
 }
-/* GTA 模式：卡片跟随同一张封面 */
-html.lg.gta-mode .work, html.lg.gta-mode .card,
-html.lg.gta-mode .panel, html.lg.gta-mode .item,
-html.lg.gta-mode .ev li, html.lg.gta-mode header{
+html.lg .work:hover,
+html.lg .card:hover,
+html.lg .panel:hover,
+html.lg .item:hover{
+  border-color:rgba(255,255,255,.34) !important;
+  box-shadow:
+      0 34px 78px -32px rgba(0,0,0,.82),
+      0 8px 20px -10px rgba(0,0,0,.5),
+      inset 0 1.5px 0 rgba(255,255,255,.68),
+      inset 0 -1.5px 0 rgba(255,255,255,.14),
+      inset 0 0 48px rgba(var(--tint), .12) !important;
+}
+
+/* GTA 模式：背景与玻璃同时切到封面（同一张图，仍然无缝） */
+html.lg.gta-mode body{
+  background-image:url('/images/gta6-cover.jpg') !important;
+}
+html.lg.gta-mode .work,
+html.lg.gta-mode .card,
+html.lg.gta-mode .panel,
+html.lg.gta-mode .item,
+html.lg.gta-mode .ev li,
+html.lg.gta-mode header{
   background-image:
-    var(--sheen),
-    linear-gradient(180deg, rgba(var(--tint), calc(var(--tint-a) * .30)), rgba(var(--tint), calc(var(--tint-b) * .40)) 60%, rgba(255,255,255,.006)),
-    url('/images/gta6-cover.jpg') !important;
-  background-position: 0 0, 0 0, center 24% !important;
+      linear-gradient(126deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.05) 15%, rgba(255,255,255,0) 34%,
+                              rgba(255,255,255,0) 68%, rgba(255,255,255,.07) 100%),
+      linear-gradient(180deg, rgba(var(--tint), var(--tint-a)) 0%,
+                              rgba(var(--tint), var(--tint-b)) 54%,
+                              rgba(255,255,255,.010) 100%),
+      url('/images/gta6-cover.jpg') !important;
+  background-attachment: scroll, scroll, fixed !important;
+  background-size: auto, auto, cover !important;
+  background-position: 0 0, 0 0, var(--g-bg-pos) !important;
 }
-html.lg .work:hover, html.lg .card:hover{
-  border-color: rgba(255,255,255,.30) !important;
+
+/* ── 3. 每张卡的原配色染色 ── */
+html.lg .work.accent{ --tint:139,92,246;  --tint-a:.26; --tint-b:.07 }
+html.lg .work.ash   { --tint:245,158,11;  --tint-a:.24; --tint-b:.06 }
+html.lg .work.moe   { --tint:52,211,153;  --tint-a:.24; --tint-b:.06 }
+html.lg .work.dig   { --tint:236,72,153;  --tint-a:.24; --tint-b:.06 }
+html.lg .work.gta   { --tint:255,46,136;  --tint-a:.30; --tint-b:.09 }
+html.lg .work.hano  { --tint:167,139,250; --tint-a:.26; --tint-b:.08 }
+html.lg .work.done  { --tint:120,130,150; --tint-a:.12; --tint-b:.04 }
+html.lg #card-bday  { --tint:220,38,38;   --tint-a:.22; --tint-b:.06 }
+html.lg #cd-bili    { --tint:139,92,246;  --tint-a:.22; --tint-b:.06 }
+html.lg .ev li      { --tint:139,92,246;  --tint-a:.10; --tint-b:.03 }
+
+/* 彩条：沿用各自渐变色，加同色辉光 */
+html.lg .work .bar,
+html.lg .work > span[class$="-bar"]{
+  box-shadow:0 0 12px rgba(var(--tint), .55), 0 0 28px rgba(var(--tint), .22);
 }
+
+/* ── 4. 页头 ── */
+html.lg header{ padding:12px 18px; margin-top:18px }
+html.lg nav a{
+  border-radius:999px !important;
+  padding:5px 13px !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px -12px rgba(0,0,0,.7);
+  transition:background .18s ease, border-color .18s ease;
+}
+html.lg nav a:hover{
+  background:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.08)) !important;
+  border-color:rgba(255,255,255,.36) !important;
+}
+
+/* ── 5. 徽章 / 标签 ── */
+html.lg .tag, html.lg .tagx, html.lg .plat, html.lg .chip, html.lg .badge{
+  border-radius:999px !important;
+  border:1px solid rgba(255,255,255,.26) !important;
+  background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+  text-shadow:0 1px 0 rgba(0,0,0,.3);
+}
+html.lg .work .tag{
+  background:linear-gradient(180deg, rgba(var(--tint), .30), rgba(var(--tint), .08)) !important;
+  border-color:rgba(var(--tint), .45) !important;
+}
+
+/* ── 6. 代码 / 表格 / 引用 ── */
+html.lg pre{
+  background:linear-gradient(180deg, rgba(16,18,26,.58), rgba(10,12,18,.50)) !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  border-radius:14px !important; padding:14px 16px !important;
+  box-shadow:0 16px 36px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.20) !important;
+  color:#dbe3f0 !important;
+}
+html.lg code{
+  background:rgba(255,255,255,.10) !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:7px !important; padding:1px 6px !important; color:#e9eff8 !important;
+}
+html.lg pre code{ background:transparent !important; border:0 !important; padding:0 !important }
+html.lg table{ border-radius:14px !important; overflow:hidden; background:rgba(255,255,255,.05) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18) }
+html.lg th{ background:rgba(255,255,255,.10) !important; color:#f4f7fc !important }
+html.lg td{ border-color:rgba(255,255,255,.10) !important }
+
+/* ── 7. 文本与表单 ── */
+html.lg h1, html.lg h2, html.lg h3{ text-shadow:0 2px 26px rgba(0,0,0,.5) }
+html.lg a{ text-decoration:none; border-bottom:1px solid rgba(255,255,255,.18) }
+html.lg a:hover{ border-bottom-color:rgba(255,255,255,.48) }
+html.lg footer{ border-top:0 !important; color:#98a1b3 }
+html.lg input, html.lg textarea, html.lg select, html.lg button{
+  border-radius:13px !important;
+  border:1px solid rgba(255,255,255,.26) !important;
+  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05)) !important;
+  color:#f3f6fb !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 8px 22px -16px rgba(0,0,0,.8);
+}
+
+/* ── 8. BGM 胶囊 ── */
+html.lg #bgm{
+  background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05)) !important;
+  border:1px solid rgba(255,255,255,.30) !important;
+  border-radius:999px !important;
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.8),
+             inset 0 1.5px 0 rgba(255,255,255,.62),
+             inset 0 -1.5px 0 rgba(255,255,255,.12) !important;
+}
+html.lg #bgm .dot{ box-shadow:0 0 10px #34d399, 0 0 22px rgba(52,211,153,.5) !important }
+
+/* ── 9. 页面过渡 1s ── */
+@view-transition{ navigation:auto }
+::view-transition-old(root){ animation: lg-out 1s cubic-bezier(.4,0,.2,1) both }
+::view-transition-new(root){ animation: lg-in  1s cubic-bezier(.22,.61,.36,1) both }
+@keyframes lg-out{ to{ opacity:0; transform:scale(.99); filter:blur(2px) } }
+@keyframes lg-in{ from{ opacity:0; transform:scale(1.008); filter:blur(2px) } }
+
+/* ── 10. 性能与降级 ── */
+html.lg .work, html.lg .card, html.lg .panel, html.lg .item, html.lg .ev li{ backface-visibility:hidden }
+@media (max-width:820px){
+  html.lg body{ background-attachment:scroll !important }         /* 手机避免 fixed 背景抖动 */
+  html.lg .work, html.lg .card, html.lg .panel, html.lg .item, html.lg .ev li{
+    background-attachment: scroll, scroll, scroll !important;
+    background-size: auto, auto, cover !important;
+  }
+  html.lg .work:hover, html.lg .card:hover{ box-shadow:inherit !important }
+}
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+}
+
+/* ── 11. 侧边目录 ── */
+#lg-toc{ display:none }
