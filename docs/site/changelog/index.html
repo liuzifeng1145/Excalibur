@@ -109,6 +109,22 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   .ev li b{font-weight:500 !important}
   .tagx{font-weight:700 !important;letter-spacing:.4px}
 </style>
+
+<style id="hue-bg">
+  body{background:#08080b}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center 30%/cover no-repeat;
+    opacity:.5;filter:saturate(1.06);pointer-events:none}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(900px 500px at 50% 0%,rgba(10,10,14,.72),rgba(8,8,11,.94) 60%,#08080b 100%)}
+  .wrap{position:relative}
+  header{border-bottom-color:#ffffff14;background:linear-gradient(180deg,rgba(10,10,14,.5),transparent)}
+  .tl{border-left-color:#ffffff1a}
+  .ev::before{background:#141018;border-color:#ffffff2a}
+  .ev.new::before{background:#A78BFA;border-color:#c4b5fd;box-shadow:0 0 12px #A78BFA99}
+  h1{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+  .tagx.t-iss{background:#1a2330;color:#93c5fd;border:1px solid #1d4ed8}
+</style>
 </head><body>
 <div class="wrap"><header>
 <img class="logo" src="/images/app-icon.png" alt="Excαlibur">
@@ -204,9 +220,9 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <div class="tl" style="border-left-color:transparent;padding-left:0">
   <div class="ev" style="padding-left:0">
     <ul style="margin:0;padding-left:18px">
-      <li>WebView2 未安装时内嵌控制台不可用（会提示，可用浏览器打开）</li>
-      <li>Netlify 冷备待 2026-12-06 额度重置后同步</li>
-      <li>档案馆 2023–2025 年份截图仍缺</li>
+      <li><span class="tagx t-iss">问题</span>WebView2 未安装时内嵌控制台不可用（会提示，可用浏览器打开）</li>
+      <li><span class="tagx t-iss">问题</span>Netlify 冷备待 2026-12-06 额度重置后同步</li>
+      <li><span class="tagx t-iss">问题</span>档案馆 2023–2025 年份截图仍缺</li>
     </ul>
   </div>
 </div>
