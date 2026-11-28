@@ -556,4 +556,47 @@ function bvRun(){
   });
 })();
 </script>
+<script id="lg-toc-js">
+(function(){
+  if (document.getElementById('lg-toc')) return;
+  var hs = Array.prototype.slice.call(document.querySelectorAll('main h2, .wrap h2, section h2, article h2'))
+    .filter(function(h){ return h.textContent.trim().length > 1; });
+  if (hs.length < 3) return;
+
+  var toc = document.createElement('nav');
+  toc.id = 'lg-toc';
+  toc.innerHTML = '<div class="rail"></div><div class="t">目录</div>';
+  var links = [];
+  hs.forEach(function(h, i){
+    if (!h.id) h.id = 'sec-' + (i + 1);
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent.trim().replace(/\s+/g, ' ');
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var top = h.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + h.id);
+    });
+    toc.appendChild(a);
+    links.push({ a: a, h: h });
+  });
+  document.body.appendChild(toc);
+
+  var btn = document.createElement('div');
+  btn.id = 'lg-toc-btn'; btn.textContent = '≡';
+  btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
+  document.body.appendChild(btn);
+
+  var ticking = false;
+  function spy(){
+    ticking = false;
+    var y = window.scrollY + 120, cur = 0;
+    links.forEach(function(it, i){ if (it.h.offsetTop <= y) cur = i; });
+    links.forEach(function(it, i){ it.a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+})();
+</script>
 </body></html>

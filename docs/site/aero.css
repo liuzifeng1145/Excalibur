@@ -379,3 +379,44 @@ html.lg body{animation: lg-body-in .3s ease both}
   ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
   html.lg body{animation:none !important}
 }
+
+/* ══════════════════════════════════════════════════════════
+   页面目录（萌百式可互动 TOC）
+   ══════════════════════════════════════════════════════════ */
+#lg-toc{
+  position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:9000;
+  width:234px;max-height:70vh;overflow:auto;
+  padding:14px 12px 12px;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.26);
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:0 26px 60px -24px rgba(0,0,0,.8), inset 0 1.5px 0 rgba(255,255,255,.6);
+  font-size:12.5px;transition:opacity .25s ease, transform .25s ease;
+}
+#lg-toc .t{font-size:11px;letter-spacing:2px;color:#9aa3b6;margin:0 0 8px 6px;font-weight:700}
+#lg-toc a{
+  display:block;padding:6px 10px;margin:2px 0;border-radius:10px;border:0 !important;
+  color:#cbd3e2;text-decoration:none;line-height:1.45;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#lg-toc a.lv3{padding-left:22px;font-size:12px;color:#a9b2c4}
+#lg-toc a:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateX(-2px)}
+#lg-toc a.on{background:linear-gradient(90deg,rgba(139,92,246,.42),rgba(139,92,246,.10));
+  color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#lg-toc .rail{position:absolute;left:6px;top:14px;bottom:12px;width:2px;border-radius:2px;background:rgba(255,255,255,.10)}
+#lg-toc.collapsed{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(20px)}
+#lg-toc-btn{
+  position:fixed;right:22px;bottom:88px;z-index:9001;display:none;
+  width:44px;height:44px;border-radius:50%;place-items:center;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.8), inset 0 1.5px 0 rgba(255,255,255,.7);
+  color:#eef1f7;font-size:17px;font-weight:700;
+}
+@media (max-width:1180px){
+  #lg-toc{display:none}
+  #lg-toc-btn{display:grid}
+  #lg-toc.show{display:block;opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0);right:18px}
+}
