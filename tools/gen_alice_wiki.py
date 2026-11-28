@@ -234,7 +234,11 @@ def topbar():
 
 def infobox(data):
     rows = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in data["ib"])
-    return f'<div data-tpl="infobox" data-title="{data["title"]}" data-jp="{data.get("jp","")}">{rows}</div>'
+    img = data.get("img", "")
+    attrs = f' data-title="{data["title"]}" data-jp="{data.get("jp","")}"'
+    if img:
+        attrs += f' data-img="{img}"'
+    return f'<div data-tpl="infobox"{attrs}>{rows}</div>'
 
 def diff_table(rows):
     body = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
@@ -264,7 +268,7 @@ SHELL = """<!doctype html>
 <title>{title} · 爱丽丝夏赫与魔法乐团 Wiki</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://www.liuzifeng.top{path}">
-<link rel="stylesheet" href="/alice/wiki.css?v=2">
+<link rel="stylesheet" href="/alice/wiki.css?v=3">
 <link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style id="harmony-font">
 @font-face{{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}}
@@ -294,7 +298,7 @@ SHELL = """<!doctype html>
 </main>
 {toc}
 </div>
-<script src="/alice/wiki.js?v=2" defer></script>
+<script src="/alice/wiki.js?v=3" defer></script>
 </body></html>
 """
 
