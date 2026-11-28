@@ -19,8 +19,8 @@
       inset 0 1px 0 rgba(255,255,255,.62),
       inset 0 -18px 30px -18px rgba(0,0,0,.55),
       inset 0 0 0 1px rgba(255,255,255,.08);
-  --g-blur: 4px;
-  --g-sat: 175%;
+  --g-blur: 1.5px;
+  --g-sat: 185%;
   --g-bright: 1.05;
   --g-radius: 24px;
   --g-text: #f3f6fb;
@@ -34,7 +34,7 @@ html.lg body{background:transparent !important;color:var(--g-text)}
 html.lg body::before{
   content:"";position:absolute;inset:-12% -12% 0 -12%;height:112%;z-index:-3;pointer-events:none;
   background:var(--g-bg-img) center 24%/cover no-repeat;
-  filter:blur(26px) saturate(165%) brightness(.82) contrast(1.03);
+  filter:blur(30px) saturate(160%) brightness(.78);
   transform:translateZ(0);
 }
 /* 颜色晕染 + 顶光 + 暗角，让玻璃后面的颜色有层次 */
@@ -61,8 +61,8 @@ html.lg table{
   border:1px solid var(--g-border) !important;
   background:
     linear-gradient(180deg,var(--g-fill-top) 0%,var(--g-fill-mid) 38%,var(--g-fill-bot) 100%) !important;
-  -webkit-backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.04);
-  backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.04);
+  -webkit-backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.08);
+  backdrop-filter:blur(var(--g-blur)) url(#lg-refract) saturate(var(--g-sat)) brightness(var(--g-bright)) contrast(1.08);
   box-shadow:var(--g-shadow),var(--g-inner) !important;
   overflow:hidden;
 }
@@ -185,7 +185,7 @@ html.lg ::selection{background:rgba(167,139,250,.42)}
 /* ── GTA 模式期间同款底 ── */
 html.lg.gta-mode body::before{
   background:url('/images/gta6-cover.jpg') center 24%/cover no-repeat !important;
-  filter:blur(26px) saturate(165%) brightness(.82) !important;
+  filter:blur(30px) saturate(160%) brightness(.78) !important;
   opacity:1 !important;
 }
 html.lg.gta-mode body::after{
@@ -205,6 +205,6 @@ html.lg.gta-mode body::after{
 
 /* GTA 模式的全屏封面层同样模糊，避免露出锐利大图 */
 html.lg #gta-veil{
-  filter:blur(26px) saturate(165%) brightness(.84) !important;
+  filter:blur(30px) saturate(160%) brightness(.80) !important;
   opacity:.9 !important;
 }
