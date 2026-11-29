@@ -141,16 +141,38 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
         document.getElementById('ktoday').textContent = fmt(daily[today]);
         document.getElementById('kavg').textContent = fmt(Math.round((d.total14d || 0) / 14));
         document.getElementById('kcc').textContent = Object.keys(d.countries || {}).length;
-        document.getElementById('chart').innerHTML = bars(daily);
-        document.getElementById('pages').innerHTML = table(d.pages || {}, '页面');
-        document.getElementById('countries').innerHTML = table(d.countries || {}, '国家/地区');
-        document.getElementById('ts').textContent = '更新于 ' +
-          new Date(d.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
+        LIVE = d; renderLive();
       })
       .catch(function(){
         document.getElementById('ts').textContent = '读取失败，稍后自动重试';
       });
   }
+  var LIVE = null, HIST = null, done = { live: false, hist: false };
+  function renderLive(){
+    if (!LIVE || !HIST) return;
+    var days = LIVE.days || [];
+    var merged = {};
+    days.forEach(function(d){
+      var live = (LIVE.daily || {})[d] || 0;
+      var hpv = (HIST.daily && HIST.daily[d]) ? (HIST.daily[d].pv || HIST.daily[d].requests || 0) : 0;
+      merged[d] = Math.max(live, hpv);          // 取较大值，避免重复计数
+    });
+    var total = days.reduce(function(a, d){ return a + merged[d]; }, 0);
+    var today = days[days.length - 1] || '';
+    document.getElementById('k14').textContent = fmt(total);
+    document.getElementById('ktoday').textContent = fmt(merged[today] || 0);
+    document.getElementById('kavg').textContent = fmt(Math.round(total / Math.max(1, days.length)));
+    var cc = {};
+    Object.keys(LIVE.countries || {}).forEach(function(k){ cc[k] = LIVE.countries[k]; });
+    Object.keys(HIST.countries || {}).forEach(function(k){ cc[k] = Math.max(cc[k] || 0, HIST.countries[k]); });
+    document.getElementById('kcc').textContent = Object.keys(cc).length;
+    document.getElementById('chart').innerHTML = bars(merged);
+    document.getElementById('pages').innerHTML = table(LIVE.pages || {}, '页面');
+    document.getElementById('countries').innerHTML = table(cc, '国家/地区');
+    document.getElementById('ts').textContent = '更新于 ' +
+      new Date(LIVE.generatedAt).toLocaleTimeString('zh-CN', { hour12: false }) + '（空白日已用 Cloudflare PV 回填）';
+  }
+
   load();
   setInterval(load, 60000);
 
@@ -166,6 +188,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
       Object.keys(h.daily).forEach(function(k){ daily[k] = h.daily[k].pv || h.daily[k].requests; });
       document.getElementById('hist-chart').innerHTML = bars(daily);
       document.getElementById('hist-cc').innerHTML = table(h.countries, '国家/地区');
+      HIST = h; renderLive();
     })
     .catch(function(){
       document.getElementById('hist-chart').textContent = '历史数据加载失败';
