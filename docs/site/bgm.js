@@ -33,8 +33,9 @@
   #bgm-bar.paused .name,#bgm-bar.paused .note{opacity:.7;transition:opacity .45s ease}
   #bgm-bar .name{transition:opacity 2s ease}
   #bgm-bar .note{color:#b6e8f5;font-size:14px;line-height:1;flex:none;transition:color 2s ease}
-  #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none}
-  #bgm-bar .lyr{color:#b6e8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
+  #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none;
+    background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  #bgm-bar .lyr{background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
   #bgm-bar .lyr::before{content:'· ';color:#5c6478}
   @media (max-width:620px){
     #bgm-bar .name{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
@@ -154,16 +155,35 @@
   audio.addEventListener('pause', function () { ui(false); });
 
   if (AUTO) {
-    var kick = function () { audio.currentTime = 0; play(); };   // 每次刷新从头
-    if (audio.readyState >= 2) kick();
-    else audio.addEventListener('canplay', kick, { once: true });
+    var started = false;
+    var kick = function () {
+      if (started && !audio.paused) return;
+      try { audio.currentTime = 0; } catch (e) {}   // 每次刷新从头播放
+      started = true; play();
+    };
+    kick();
+    audio.addEventListener('loadedmetadata', kick);
+    audio.addEventListener('canplay', kick);
+    audio.addEventListener('canplaythrough', kick);
 
     var firstGesture = function () {
-      if (audio.paused) play();
+      if (audio.paused) { try { audio.currentTime = 0; } catch (e) {} play(); }
       window.removeEventListener('pointerdown', firstGesture);
       window.removeEventListener('keydown', firstGesture);
+      window.removeEventListener('touchstart', firstGesture);
     };
     window.addEventListener('pointerdown', firstGesture);
     window.addEventListener('keydown', firstGesture);
+    window.addEventListener('touchstart', firstGesture);
+
+    /* 被拦截时静音兜底：静音自动播放通常允许，随后恢复音量 */
+    setTimeout(function () {
+      if (!audio.paused) return;
+      var v = audio.volume;
+      audio.muted = true;
+      audio.play().then(function () {
+        audio.muted = false; audio.volume = v; ui(true);
+      }).catch(function () { audio.muted = false; audio.volume = v; });
+    }, 900);
   }
 })();

@@ -48,6 +48,25 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
   }
 </style>
+
+<style id="text-gradient">
+  /* 统一文字三色渐变：#b6e8f5 → #7adefc → #0049a7 */
+  body, h1, h2, .sub, .kpi b, .kpi span, th, td, td.num, .note, footer,
+  .live, .live span, .rew, .rev-row, .legend span, p, li, b, strong, code{
+    background-image: linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  /* 小字号：整段偏亮，保证可读 */
+  td, td.num, th, .note, footer, .sub, .live span, #bgm-bar .lyr{
+    background-image: linear-gradient(100deg,#b6e8f5 0%,#7adefc 60%,#b6e8f5 100%);
+  }
+  /* 需要保留实心底色的元素排除 */
+  a{ -webkit-text-fill-color: currentColor !important; color:#7adefc !important; background-image:none !important; }
+  .card, .kpi div, #bgm-bar, #bgm-panel, .bar, .bar i, .dot, .live i{ background-image:none; }
+</style>
 </head>
 <body data-bgm-autoplay="1"><div class="wrap">
 <header>
@@ -261,5 +280,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 </script>
 <script src="/stats/map.js?v=17" defer></script>
 
-<script src="/bgm.js?v=10" defer></script>
+<script src="/bgm.js?v=13" defer></script>
 </body></html>
