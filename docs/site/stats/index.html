@@ -1,73 +1,143 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>访问统计 · liuzifeng.top</title>
-<meta name="description" content="liuzifeng.top 访问统计：2026-11 月度 PV/UV、每日请求曲线与全球国家分布。数据来自 Cloudflare Web Analytics。">
+<title>实时访问统计 · liuzifeng.top</title>
+<meta name="description" content="liuzifeng.top 实时访问统计：最近 14 天页面浏览、热门页面、来源国家/地区。数据由本站 Worker 自建统计，60 秒刷新。">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.liuzifeng.top/stats/">
 <style>
 :root{--bg:#0b0d12;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--acc:#c084fc}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);line-height:1.8;
  font-family:"HarmonyOS Sans SC","HarmonyOS Sans","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/hue-bg.jpg') center 8%/cover no-repeat;opacity:.2}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,10,14,.78),rgba(9,10,14,.92))}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/hue-bg.jpg') center 8%/cover no-repeat;opacity:.18}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,10,14,.8),rgba(9,10,14,.93))}
 a{color:#22d3ee;text-decoration:none}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid #1b212c}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid #1b212c;flex-wrap:wrap}
 header .logo{width:32px;height:32px;border-radius:9px;border:1px solid #2a3040}
-nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
 nav a{color:var(--t2)}
-h1{font-size:30px;margin:28px 0 4px;background:linear-gradient(90deg,#f4f6fb,#c9d1e0 55%,var(--acc));
+h1{font-size:30px;margin:26px 0 2px;background:linear-gradient(90deg,#f4f6fb,#c9d1e0 55%,var(--acc));
  -webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--t3);font-size:13px;margin:0 0 18px}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
-.kpi div{border:1px solid #232a36;border-radius:13px;padding:14px 16px;background:rgba(19,23,32,.6)}
-.kpi b{display:block;font-size:26px;letter-spacing:.5px;color:#f4f6fb}
+.sub{color:var(--t3);font-size:13px;margin:0 0 6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#34d399}
+.live i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpi div{border:1px solid #232a36;border-radius:13px;padding:14px 16px;background:rgba(19,23,32,.62)}
+.kpi b{display:block;font-size:26px;color:#f4f6fb;letter-spacing:.5px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--t3)}
-h2{font-size:18px;margin:30px 0 10px;padding-left:11px;border-left:3px solid var(--acc)}
+h2{font-size:17px;margin:28px 0 10px;padding-left:11px;border-left:3px solid var(--acc)}
 .card{border:1px solid #232a36;border-radius:14px;padding:14px;background:rgba(19,23,32,.55)}
-img.map{width:100%;border-radius:14px;border:1px solid #232a36;display:block}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:7px 8px;border-bottom:1px solid #1e2531;text-align:left}
 th{color:#8f99ab;font-size:12px;font-weight:500}
-td.num{font-variant-numeric:tabular-nums;text-align:right;color:#dfe5f0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:#dfe5f0}
 .bar{height:8px;background:#1a1f29;border-radius:6px;overflow:hidden;min-width:60px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#c084fc)}
 .note{font-size:12.3px;color:var(--t3);margin-top:10px}
-footer{margin:40px 0;padding-top:18px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
+.empty{color:#6b7386;font-size:13px;padding:14px;text-align:center}
+footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
 </style></head>
 <body><div class="wrap">
 <header>
   <img class="logo" src="/images/app-icon.png" alt="">
-  <div><b>访问统计</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">ANALYTICS</div></div>
+  <div><b>实时访问统计</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">LIVE STATS</div></div>
   <nav><a href="/">主官网</a><a href="/WIKI/">泛 WIKI</a><a href="/changelog/">更新记录</a></nav>
 </header>
 
-<h1>访问统计</h1>
-<p class="sub">统计区间 2026-11-01 → 2026-11-29（29 天）· 数据源 Cloudflare Web Analytics</p>
-
-<div class="kpi">
-  <div><b>89,476</b><span>总请求数</span></div>
-  <div><b>11,300</b><span>页面浏览（PV）</span></div>
-  <div><b>6,134</b><span>独立访客（按日累加）</span></div>
-  <div><b>56</b><span>覆盖国家 / 地区</span></div>
+<h1>实时访问统计</h1>
+<div class="sub">
+  <span class="live"><i></i>实时</span>
+  <span id="ts">正在读取…</span>
+  <span>· 每 60 秒自动刷新</span>
+  <span>· 数据来源：本站 Worker 自建打点（无第三方追踪）</span>
 </div>
 
-<h2>每日请求量</h2>
-<div class="card"><svg viewBox="0 0 880 190" width="100%" height="190" role="img" aria-label="每日请求量"><rect x="5.8" y="162.0" width="18.8" height="2.0" rx="2" fill="#6d5a99"/><rect x="36.1" y="162.0" width="18.8" height="2.0" rx="2" fill="#6d5a99"/><rect x="66.5" y="162.0" width="18.8" height="2.0" rx="2" fill="#6d5a99"/><rect x="96.8" y="162.0" width="18.8" height="2.0" rx="2" fill="#6d5a99"/><rect x="127.1" y="162.0" width="18.8" height="2.0" rx="2" fill="#6d5a99"/><rect x="157.5" y="153.9" width="18.8" height="10.1" rx="2" fill="#6d5a99"/><rect x="187.8" y="67.3" width="18.8" height="96.7" rx="2" fill="#6d5a99"/><rect x="218.2" y="122.5" width="18.8" height="41.5" rx="2" fill="#6d5a99"/><rect x="248.5" y="141.7" width="18.8" height="22.3" rx="2" fill="#6d5a99"/><rect x="278.9" y="142.5" width="18.8" height="21.5" rx="2" fill="#6d5a99"/><rect x="309.2" y="80.3" width="18.8" height="83.7" rx="2" fill="#6d5a99"/><rect x="339.6" y="150.0" width="18.8" height="14.0" rx="2" fill="#6d5a99"/><rect x="369.9" y="155.3" width="18.8" height="8.7" rx="2" fill="#6d5a99"/><rect x="400.2" y="155.5" width="18.8" height="8.5" rx="2" fill="#6d5a99"/><rect x="430.6" y="137.9" width="18.8" height="26.1" rx="2" fill="#6d5a99"/><rect x="460.9" y="150.9" width="18.8" height="13.1" rx="2" fill="#6d5a99"/><rect x="491.3" y="147.6" width="18.8" height="16.4" rx="2" fill="#6d5a99"/><rect x="521.6" y="147.2" width="18.8" height="16.8" rx="2" fill="#6d5a99"/><rect x="552.0" y="146.3" width="18.8" height="17.7" rx="2" fill="#6d5a99"/><rect x="582.3" y="145.0" width="18.8" height="19.0" rx="2" fill="#6d5a99"/><rect x="612.7" y="140.0" width="18.8" height="24.0" rx="2" fill="#6d5a99"/><rect x="643.0" y="151.7" width="18.8" height="12.3" rx="2" fill="#6d5a99"/><rect x="673.4" y="154.7" width="18.8" height="9.3" rx="2" fill="#6d5a99"/><rect x="703.7" y="146.7" width="18.8" height="17.3" rx="2" fill="#6d5a99"/><rect x="734.0" y="153.4" width="18.8" height="10.6" rx="2" fill="#6d5a99"/><rect x="764.4" y="148.8" width="18.8" height="15.2" rx="2" fill="#6d5a99"/><rect x="794.7" y="146.0" width="18.8" height="18.0" rx="2" fill="#6d5a99"/><rect x="825.1" y="14.0" width="18.8" height="150.0" rx="2" fill="#c084fc"/><rect x="855.4" y="157.8" width="18.8" height="6.2" rx="2" fill="#6d5a99"/><text x="15.2" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-01</text><text x="136.6" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-05</text><text x="257.9" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-09</text><text x="379.3" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-13</text><text x="500.7" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-17</text><text x="622.1" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-21</text><text x="743.4" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-25</text><text x="864.8" y="182" font-size="9" fill="#6b7386" text-anchor="middle">11-29</text></svg>
-<p class="note">峰值 2026-11-28：19,758 请求 / 3,201 PV / 514 UV（WIKI 系统上线当天）</p></div>
+<div class="kpi">
+  <div><b id="k14">—</b><span>最近 14 天浏览</span></div>
+  <div><b id="ktoday">—</b><span>今日浏览</span></div>
+  <div><b id="kavg">—</b><span>日均（14 天）</span></div>
+  <div><b id="kcc">—</b><span>来源国家/地区</span></div>
+</div>
 
-<h2>全球覆盖</h2>
-<div class="card"><img class="map" src="/images/stats/geo-2026-11.png" alt="全球访问覆盖图">
-<p class="note">气泡大小与该国家/地区请求量成正比；右侧为 TOP 10。数据含桌面与移动端。</p></div>
+<h2>每日浏览（14 天）</h2>
+<div class="card"><div id="chart" class="empty">加载中…</div></div>
 
-<h2>国家 / 地区 TOP 10</h2>
-<div class="card"><table>
-<tr><th>国家/地区</th><th style="text-align:right">请求</th><th>占比</th><th style="text-align:right">百分比</th></tr>
-<tr><td><b>CN</b></td><td class="num">33,830</td><td><div class="bar"><i style="width:98.8%"></i></div></td><td class="num">23.7%</td></tr><tr><td><b>US</b></td><td class="num">24,140</td><td><div class="bar"><i style="width:70.5%"></i></div></td><td class="num">16.9%</td></tr><tr><td><b>HK</b></td><td class="num">23,800</td><td><div class="bar"><i style="width:69.5%"></i></div></td><td class="num">16.7%</td></tr><tr><td><b>BE</b></td><td class="num">18,470</td><td><div class="bar"><i style="width:53.9%"></i></div></td><td class="num">12.9%</td></tr><tr><td><b>NL</b></td><td class="num">9,790</td><td><div class="bar"><i style="width:28.6%"></i></div></td><td class="num">6.9%</td></tr><tr><td><b>TW</b></td><td class="num">5,100</td><td><div class="bar"><i style="width:14.9%"></i></div></td><td class="num">3.6%</td></tr><tr><td><b>PL</b></td><td class="num">3,370</td><td><div class="bar"><i style="width:9.8%"></i></div></td><td class="num">2.4%</td></tr><tr><td><b>QA</b></td><td class="num">3,290</td><td><div class="bar"><i style="width:9.6%"></i></div></td><td class="num">2.3%</td></tr><tr><td><b>DE</b></td><td class="num">2,940</td><td><div class="bar"><i style="width:8.6%"></i></div></td><td class="num">2.1%</td></tr><tr><td><b>FR</b></td><td class="num">2,880</td><td><div class="bar"><i style="width:8.4%"></i></div></td><td class="num">2.0%</td></tr>
-</table>
-<p class="note">其他 46 个国家/地区合计 10.6%。</p></div>
+<h2>热门页面（14 天累计）</h2>
+<div class="card"><div id="pages" class="empty">加载中…</div></div>
 
-<p class="note" style="margin-top:22px">说明：本页只展示聚合统计（请求数、PV、UV、国家分布），不包含任何访客标识信息；数据取自 Cloudflare 的边缘日志聚合，与真实访问存在少量采样误差。</p>
+<h2>来源国家 / 地区（最近 7 天）</h2>
+<div class="card"><div id="countries" class="empty">加载中…</div></div>
 
-<footer>liuzifeng.top · 个人站点统计 · 更新于 2026-11-29</footer>
-</div></body></html>
+<h2>历史快照</h2>
+<div class="card">
+  <img src="/images/stats/geo-2026-11.png" alt="2026-11 全球访问覆盖" style="width:100%;border-radius:12px;border:1px solid #232a36;display:block">
+  <p class="note">2026-11-01 → 11-29 的 Cloudflare 边缘日志聚合快照（含搜索引擎/爬虫流量），与上方"主动打点"口径不同，两者不可直接相加。</p>
+</div>
+
+<p class="note">口径说明：上方数字来自本站 Worker 的主动打点，只统计加载了页面并在浏览器中执行脚本的真实访客，每个页面每浏览器每小时计 1 次；不含爬虫与纯静态抓取。历史快照来自 Cloudflare 边缘日志。</p>
+
+<footer>liuzifeng.top · 自建统计 · 不收集任何个人标识</footer>
+</div>
+<script src="/pv.js" defer></script>
+<script>
+(function(){
+  var API = 'https://edit-api.liuzifeng.top/stats';
+  function fmt(n){ return (n || 0).toLocaleString('en-US'); }
+  function bars(daily){
+    var keys = Object.keys(daily).sort();
+    var max = Math.max(1, Math.max.apply(null, keys.map(function(k){ return daily[k]; })));
+    var W = 880, H = 180, n = keys.length, bw = W / n * 0.6;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">';
+    keys.forEach(function(k, i){
+      var v = daily[k], h = Math.max(2, v / max * (H - 44));
+      var x = i * (W / n) + (W / n - bw) / 2, y = H - 26 - h;
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
+             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#c084fc' : '#6d5a99') + '"/>';
+      if (v) svg += '<text x="' + (x + bw/2).toFixed(1) + '" y="' + (y - 4).toFixed(1) +
+             '" font-size="10" fill="#9aa3b6" text-anchor="middle">' + v + '</text>';
+      svg += '<text x="' + (i * (W/n) + W/n/2).toFixed(1) + '" y="' + (H - 8) +
+             '" font-size="9" fill="#6b7386" text-anchor="middle">' + k.slice(5) + '</text>';
+    });
+    return svg + '</svg>';
+  }
+  function table(obj, label){
+    var rows = Object.keys(obj).map(function(k){ return [k, obj[k]]; })
+      .sort(function(a, b){ return b[1] - a[1]; });
+    if (!rows.length) return '<div class="empty">暂无数据（打点从本次上线开始累计）</div>';
+    var total = rows.reduce(function(s, r){ return s + r[1]; }, 0);
+    var max = rows[0][1];
+    return '<table><tr><th>' + label + '</th><th style="text-align:right">次数</th><th>占比</th><th style="text-align:right">百分比</th></tr>' +
+      rows.slice(0, 12).map(function(r){
+        return '<tr><td>' + r[0] + '</td><td class="num">' + fmt(r[1]) + '</td>' +
+          '<td><div class="bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div></td>' +
+          '<td class="num">' + (r[1] / total * 100).toFixed(1) + '%</td></tr>';
+      }).join('') + '</table>';
+  }
+  function load(){
+    fetch(API + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d.ok) throw new Error('bad');
+        var days = d.days || [], daily = d.daily || {};
+        var today = days[days.length - 1];
+        document.getElementById('k14').textContent = fmt(d.total14d);
+        document.getElementById('ktoday').textContent = fmt(daily[today]);
+        document.getElementById('kavg').textContent = fmt(Math.round((d.total14d || 0) / 14));
+        document.getElementById('kcc').textContent = Object.keys(d.countries || {}).length;
+        document.getElementById('chart').innerHTML = bars(daily);
+        document.getElementById('pages').innerHTML = table(d.pages || {}, '页面');
+        document.getElementById('countries').innerHTML = table(d.countries || {}, '国家/地区');
+        document.getElementById('ts').textContent = '更新于 ' +
+          new Date(d.generatedAt).toLocaleTimeString('zh-CN', { hour12: false });
+      })
+      .catch(function(){
+        document.getElementById('ts').textContent = '读取失败，稍后自动重试';
+      });
+  }
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body></html>
