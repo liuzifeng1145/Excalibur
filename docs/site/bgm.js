@@ -33,16 +33,23 @@
   #bgm-bar.paused .name,#bgm-bar.paused .note{opacity:.7;transition:opacity .45s ease}
   #bgm-bar .name{transition:opacity 2s ease}
   #bgm-bar .note{color:#b6e8f5;font-size:14px;line-height:1;flex:none;transition:color 2s ease}
-  #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none;
-    background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-  #bgm-bar .lyr{background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
+  #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none;color:#b6e8f5}
+  #bgm-bar .lyr{color:#7adefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
   #bgm-bar .lyr::before{content:'· ';color:#5c6478}
   @media (max-width:620px){
     #bgm-bar .name{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
     #bgm-bar .lyr{display:none}
   }
 
-  /* 展开面板：只有 播放/暂停 + 音量 */
+
+  /* 仅 /stats/ 页面使用三色渐变文字 */
+  #bgm-bar.grad .name{
+    background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent}
+  #bgm-bar.grad .lyr{
+    background-image:linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);background-clip:text;-webkit-background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent}
+    /* 展开面板：只有 播放/暂停 + 音量 */
   #bgm-panel{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:9999;
     display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
     border:1px solid rgba(122,222,252,.38);background:rgba(0,24,52,.4);backdrop-filter:blur(20px) saturate(1.35);
@@ -91,6 +98,8 @@
   var playBtn = panel.querySelector('#bgm-play');
   var lines = [], lastIdx = -1;
 
+  var IS_STATS = /^\/stats(\/|$)/.test(location.pathname);
+  if (IS_STATS) bar.classList.add('grad');
   if (/bgm=open/.test(location.search)) panel.classList.add('open');
 
   volEl.value = Math.round(vol * 100);
