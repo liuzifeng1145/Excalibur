@@ -82,6 +82,8 @@
   audio.preload = 'metadata';
   audio.volume = state.vol;
 
+  window.__bgm = { audio: audio, lines: [], ready: false };
+
   var lyr = panel.querySelector('#bgm-lyr');
   var bar = panel.querySelector('#bgm-bar i');
   var timeEl = panel.querySelector('#bgm-time');
@@ -100,6 +102,7 @@
     .then(function (r) { return r.json(); })
     .then(function (d) {
       lines = d.lines || [];
+      window.__bgm.lines = lines; window.__bgm.ready = true;
       lyr.innerHTML = lines.map(function (l, i) {
         return '<div class="ln" data-i="' + i + '">' + (l.x || '⋯') + '</div>';
       }).join('');
@@ -171,8 +174,30 @@
 
   if (forceOpen) { panel.classList.add('open'); }
 
+  /* 自动播放：data-bgm-autoplay="1" 的页面加载即尝试；被浏览器拦截则首次交互时补播 */
+  var AUTO = document.body.getAttribute('data-bgm-autoplay') === '1';
+  if (AUTO) {
+    audio.volume = state.vol || 0.45;
+    var tryAuto = function () {
+      audio.play().then(function () {
+        fab.classList.add('on'); playBtn.textContent = '暂停';
+        state.playing = true; save();
+      }).catch(function () { /* 等用户交互 */ });
+    };
+    if (audio.readyState >= 2) tryAuto();
+    else audio.addEventListener('canplay', tryAuto, { once: true });
+  }
+
   // 首次交互后再尝试续播（浏览器自动播放策略）
   function resumeOnce() {
+    if (AUTO && audio.paused) {
+      audio.play().then(function () {
+        fab.classList.add('on'); playBtn.textContent = '暂停'; state.playing = true; save();
+      }).catch(function () {});
+      window.removeEventListener('pointerdown', resumeOnce);
+      window.removeEventListener('keydown', resumeOnce);
+      return;
+    }
     if (state.playing) {
       audio.currentTime = state.time || 0;
       audio.play().then(function () {
