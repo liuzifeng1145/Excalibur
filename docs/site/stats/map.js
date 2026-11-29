@@ -1,8 +1,11 @@
-/* /stats/map.js · 实时墨卡托世界地图（无国境线，仅陆地轮廓）
-   - 数据：/stats（实时打点）+ /stats/history.json（Cloudflare 历史）
-   - 投影：Web Mercator
-   - 标注：国家中文名（前 10），气泡大小按访问量
-*/
+/* /stats/map.js · 在标准地图 GS(2016)2948号 上叠加访问气泡
+ *
+ * 标定依据（来自底图上标注的中国/日本/美国锚点，反解线性映射）：
+ *   120°E → x 39.2%     138°E → x 42.1%     150°W → x 57.4%   98°W → x 66.8%
+ *   → 经度比例 ≈ 0.19 %/°，中央经线取 120°E，跨 180° 时环绕
+ *   36°N → y 37.5%      64°N → y 24.0%       0°   → y 54.9%
+ *   → 纬度比例 ≈ 0.482 %/°
+ */
 (function () {
   'use strict';
 
@@ -27,12 +30,11 @@
     TT:'特立尼达和多巴哥', SN:'塞内加尔', CI:'科特迪瓦', CM:'喀麦隆', AO:'安哥拉',
     MZ:'莫桑比克', ZM:'赞比亚', BW:'博茨瓦纳', NA:'纳米比亚', AF:'阿富汗', IQ:'伊拉克',
     SY:'叙利亚', SD:'苏丹', LY:'利比亚', MR:'毛里塔尼亚', ML:'马里', NE:'尼日尔', TD:'乍得',
-    MG:'马达加斯加', RE:'留尼汪', XA:'未知', XX:'未知'
+    MG:'马达加斯加', RE:'留尼汪'
   };
 
-  // 国家质心（近似）
   var CENTROID = {
-    CN:[104,35],US:[-98,39],HK:[114.2,22.3],BE:[4.5,50.5],NL:[5.3,52.1],TW:[121,23.7],
+    CN:[106,34],US:[-98,39],HK:[114.2,22.3],BE:[4.5,50.5],NL:[5.3,52.1],TW:[121,23.7],
     PL:[19,52],QA:[51.2,25.3],DE:[10.4,51.2],FR:[2.2,46.6],SG:[103.8,1.35],GB:[-1.5,54],
     FI:[25.7,62],CH:[8.2,46.8],CA:[-106,56],JP:[138,36],RU:[90,61],ZA:[24,-29],CL:[-71,-35],
     BR:[-51,-10],AU:[134,-25],IN:[78,22],KR:[127.8,36],MY:[102,4],TH:[101,15],VN:[106,16],
@@ -55,161 +57,86 @@
     MG:[46.7,-19],RE:[55.5,-21.1]
   };
 
-  var W = 1000, H = 520;          // 画布（SVG viewBox）
-  var LAT_MAX = 80, LAT_MIN = -56;   // 墨卡托裁剪纬度（下界排除南极）
-  var svg = document.getElementById('worldmap');
-  if (!svg) return;
+  /* 个别国家微调（百分比坐标），用于锚点拟合后的残余误差修正 */
+  var NUDGE = {
+    US:[-1.5, 1.2],   /* 美国含阿拉斯加，取本土位置略修正 */
+    JP:[0.4, 0.6],
+    KR:[-0.4, 0.8],
+    TW:[0.3, 0.5],
+    HK:[0.2, 0.8]
+  };
 
-  function mercY(lat) {
-    lat = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
-    var r = lat * Math.PI / 180;
-    return Math.log(Math.tan(Math.PI / 4 + r / 2));
-  }
-  var yTop = mercY(LAT_MAX), yBot = mercY(LAT_MIN);
-  function proj(lon, lat) {
-    var x = (lon + 180) / 360 * W;
-    var y = (mercY(lat) - yTop) / (yBot - yTop) * H;
-    return [x, y];
-  }
-
-  /* ── 解码 TopoJSON（仅 land，无国境线） ── */
-  function decodeTopo(topo) {
-    var tr = topo.transform, sx = tr.scale[0], sy = tr.scale[1], tx = tr.translate[0], ty = tr.translate[1];
-    var arcs = topo.arcs.map(function (arc) {
-      var x = 0, y = 0;
-      return arc.map(function (d) { x += d[0]; y += d[1]; return [x * sx + tx, y * sy + ty]; });
-    });
-    function ring(idx) {
-      var out = [];
-      idx.forEach(function (a) {
-        var pts = a >= 0 ? arcs[a] : arcs[~a].slice().reverse();
-        out = out.concat(out.length ? pts.slice(1) : pts);
-      });
-      return out;
-    }
-
-    /* 陆地筛选：
-       - 去掉南极洲（均纬 < -58）
-       - 去掉跨 180° 经线的环（经度跨度 > 180），避免墨卡托下的横向拉带 */
-    function keepRing(r) {
-      if (r.length < 3) return false;
-      var latSum = 0, lonMin = 180, lonMax = -180;
-      for (var i = 0; i < r.length; i++) {
-        latSum += r[i][1];
-        if (r[i][0] < lonMin) lonMin = r[i][0];
-        if (r[i][0] > lonMax) lonMax = r[i][0];
-      }
-      var latMax = -90;
-      for (var j = 0; j < r.length; j++) if (r[j][1] > latMax) latMax = r[j][1];
-      if (latMax < -55) return false;                 /* 南极洲整体剔除 */
-      if (latSum / r.length < -58) return false;
-      if (lonMax - lonMin > 180) return false;
-      return true;
-    }
-    var polys = [];
-    topo.objects.land.geometries.forEach(function (g) {
-      var push = function (rings) {
-        var rr = rings.map(ring);
-        var kept = rr.filter(keepRing);
-        if (kept.length) polys.push(kept);
-      };
-      if (g.type === 'MultiPolygon') g.arcs.forEach(push);
-      else if (g.type === 'Polygon') push(g.arcs);
-    });
-    return polys;
-  }
-
-  function pathOf(rings) {
-    var d = '';
-    rings.forEach(function (r) {
-      d += r.map(function (p, i) {
-        var q = proj(p[0], p[1]);
-        return (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1);
-      }).join('') + 'Z';
-    });
+  function wrap180(d) {
+    d = ((d + 180) % 360 + 360) % 360 - 180;
     return d;
   }
 
-  var NS = 'http://www.w3.org/2000/svg';
-  function mk(tag, attrs) {
-    var el = document.createElementNS(NS, tag);
-    for (var k in attrs) el.setAttribute(k, attrs[k]);
-    return el;
+  /* 经纬 → 百分比坐标（标定所得） */
+  var X0 = 39.2, LON0 = 120, SX = 0.190;
+  var Y0 = 54.9, SY = 0.482;
+  function project(lon, lat) {
+    var x = X0 + wrap180(lon - LON0) * SX;
+    var y = Y0 - lat * SY;
+    return [x, y];
   }
 
-  function drawLand(polys) {
-    var landLayer = mk('g', { fill: '#2f3550', stroke: '#2f3550', 'stroke-width': '0.8' });
-    polys.forEach(function (poly) {
-      var p = mk('path', { d: pathOf(poly) });
-      landLayer.appendChild(p);
-    });
-    svg.insertBefore(landLayer, svg.firstChild);
-  }
+  var layer = document.getElementById('wm-dots');
+  if (!layer) return;
 
-  function drawBubbles(geo) {
-    var g = document.getElementById('wm-dots');
-    while (g.firstChild) g.removeChild(g.firstChild);
-    var total = Object.keys(geo).reduce(function (a, k) { return a + geo[k]; }, 0) || 1;
-    var items = Object.keys(geo)
-      .filter(function (k) { return CENTROID[k] && geo[k] > 0; })
-      .map(function (k) { return { k: k, v: geo[k] }; })
-      .sort(function (a, b) { return a.v - b.v; });
-    var max = Math.max.apply(null, items.map(function (i) { return i.v; })) || 1;
+  function render(geo) {
+    while (layer.firstChild) layer.removeChild(layer.firstChild);
+    var codes = Object.keys(geo).filter(function (k) { return CENTROID[k] && geo[k] > 0; });
+    if (!codes.length) return;
+    var total = codes.reduce(function (a, k) { return a + geo[k]; }, 0) || 1;
+    var max = Math.max.apply(null, codes.map(function (k) { return geo[k]; })) || 1;
 
-    items.forEach(function (it) {
-      var c = CENTROID[it.k];
-      var q = proj(c[0], c[1]);
-      var r = 1.6 + Math.pow(it.v / max, 0.5) * 16;
-      g.appendChild(mk('circle', { cx: q[0], cy: q[1], r: r * 2.1, fill: 'rgba(192,132,252,.12)' }));
-      g.appendChild(mk('circle', { cx: q[0], cy: q[1], r: r, fill: 'rgba(168,110,240,.62)',
-                                   stroke: 'rgba(255,255,255,.55)', 'stroke-width': '.7' }));
-      it.p = q; it.r = r;
+    var pts = codes.map(function (k) {
+      var c = CENTROID[k], p = project(c[0], c[1]), n = NUDGE[k] || [0, 0];
+      return { k: k, v: geo[k], x: p[0] + n[0], y: p[1] + n[1],
+               r: 0.55 + Math.pow(geo[k] / max, 0.5) * 2.2 };
     });
 
-    // 前 8 名标注中文名 + 百分比（8 向避让）
-    var top = items.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
-    var boxes = [];
-    top.forEach(function (it) {
-      var label = (NAMES[it.k] || it.k) + ' ' + (it.v / total * 100).toFixed(1) + '%';
-      var tw = label.length * 11 + 8, th = 15;
-      var cand = [[it.r + 6, -8], [it.r + 6, 6], [-tw - 6, -8], [-tw - 6, 6],
-                  [-tw / 2, -it.r - 18], [-tw / 2, it.r + 4], [it.r + 4, -it.r - 16], [-tw - 4, -it.r - 16]];
-      var box = null;
-      for (var i = 0; i < cand.length; i++) {
-        var bx = it.p[0] + cand[i][0], by = it.p[1] + cand[i][1];
-        var b = [bx, by, bx + tw, by + th];
-        if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
-        if (boxes.some(function (o) { return !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]); })) continue;
-        box = b; break;
+    pts.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (p) {
+      var halo = document.createElement('i');
+      halo.className = 'wm-halo';
+      halo.style.cssText = 'left:' + p.x + '%;top:' + p.y + '%;width:' + (p.r * 2.4) + '%;padding-bottom:' + (p.r * 2.4) + '%';
+      layer.appendChild(halo);
+      var dot = document.createElement('i');
+      dot.className = 'wm-dot';
+      dot.style.cssText = 'left:' + p.x + '%;top:' + p.y + '%;width:' + p.r + '%;padding-bottom:' + p.r + '%';
+      layer.appendChild(dot);
+    });
+
+    var top = pts.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
+    var placed = [];
+    top.forEach(function (p, i) {
+      var el = document.createElement('b');
+      el.className = 'wm-label';
+      el.textContent = (NAMES[p.k] || p.k) + ' ' + (p.v / total * 100).toFixed(1) + '%';
+      var cands = [[-50, -170], [-50, 75], [-118, -55], [18, -55], [18, 35], [-50, -260], [-50, 165], [-130, 20]];
+      var pick = cands[i % cands.length];
+      for (var c = 0; c < cands.length; c++) {
+        var tx = cands[c][0], ty = cands[c][1];
+        var clash = placed.some(function (o) {
+          return Math.abs(o.x - p.x) < 7.5 && Math.abs(o.ty - ty) < 52;
+        });
+        if (!clash) { pick = [tx, ty]; break; }
       }
-      if (!box) return;
-      boxes.push(box);
-      g.appendChild(mk('rect', { x: box[0] - 3, y: box[1] - 1, width: tw + 6, height: th + 3,
-                                 rx: 4, fill: 'rgba(9,10,15,.72)' }));
-      var t = mk('text', { x: box[0], y: box[1] + 12, fill: '#eef1f7', 'font-size': '12' });
-      t.textContent = label;
-      g.appendChild(t);
+      el.style.left = p.x + '%';
+      el.style.top = p.y + '%';
+      el.style.transform = 'translate(' + pick[0] + '%,' + pick[1] + '%)';
+      layer.appendChild(el);
+      placed.push({ x: p.x, ty: pick[1] });
     });
   }
 
-  var polysCache = null;
-  function renderMap(geo) {
-    if (!polysCache) return;
-    drawBubbles(geo);
-  }
-
-  fetch('/stats/land.json', { cache: 'force-cache' })
-    .then(function (r) { return r.json(); })
-    .then(function (topo) {
-      polysCache = decodeTopo(topo);
-      drawLand(polysCache);
-      if (window.__wmGeo) renderMap(window.__wmGeo);
-    })
-    .catch(function () {
-      var t = document.createElement('div');
-      t.className = 'empty'; t.textContent = '地图底图加载失败';
-      svg.parentNode.appendChild(t);
-    });
-
-  window.__wmRender = renderMap;
+  window.__wmRender = render;
+  if (window.__wmGeo) render(window.__wmGeo);
+  // 数据可能晚到：轮询等待并自动渲染
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    if (window.__wmGeo) { render(window.__wmGeo); clearInterval(timer); }
+    else if (tries > 40) clearInterval(timer);
+  }, 500);
 })();
