@@ -358,11 +358,4 @@ const CONTRIB_API = 'https://edit-api.liuzifeng.top';   /* 部署 Cloudflare Wor
   if (q) { [].slice.call(pageSel.options).forEach(function(o){ if (o.value === q) pageSel.value = q; }); $('load').click(); }
 })();
 </script>
-<script id="page-transition-js">
-(function(){
-  document.documentElement.style.opacity = '0';
-  document.documentElement.style.transition = 'opacity 1s ease';
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.style.opacity = '1'; }); });
-})();
-</script>
 </body></html>
