@@ -55,7 +55,7 @@
     border:1px solid rgba(122,222,252,.38);background:rgba(0,24,52,.4);backdrop-filter:blur(20px) saturate(1.35);
     box-shadow:0 20px 50px rgba(0,0,0,.6);font:12.5px "HarmonyOS Sans SC","PingFang SC",system-ui,sans-serif;color:#eaf8ff}
   #bgm-panel.open{display:flex}
-  #bgm-panel .btn{border:1px solid rgba(122,222,252,.4);background:rgba(182,232,245,.08);color:#eaf8ff;border-radius:9px;
+  #bgm-panel .btn{border:1px solid rgba(122,222,252,.45);background:rgba(182,232,245,.10);color:#eaf8ff !important;-webkit-text-fill-color:#eaf8ff !important;border-radius:9px;
     cursor:pointer;font:12px inherit;padding:6px 14px;white-space:nowrap}
   #bgm-panel .btn:hover{border-color:rgba(182,232,245,.85)}
   #bgm-panel .vol{display:flex;align-items:center;gap:7px}

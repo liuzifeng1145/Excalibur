@@ -17,7 +17,7 @@ header{padding:16px 0;display:flex;gap:12px;align-items:center;border-bottom:1px
 header .logo{width:32px;height:32px;border-radius:9px;border:1px solid #2a3040}
 nav{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
 nav a{color:var(--t2)}
-h1{font-size:30px;margin:26px 0 2px;background:linear-gradient(90deg,#eaf8ff,#b6e8f5 55%,var(--acc));
+h1{font-size:42px;margin:30px 0 4px;letter-spacing:1px;background:linear-gradient(90deg,#eaf8ff,#b6e8f5 55%,var(--acc));
  -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--t3);font-size:13px;margin:0 0 6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3fa9e3}
@@ -63,9 +63,21 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   td, td.num, th, .note, footer, .sub, .live span, #bgm-bar .lyr{
     background-image: linear-gradient(100deg,#b6e8f5 0%,#7adefc 60%,#b6e8f5 100%);
   }
+  /* 按钮/输入框保留实色，避免被渐变裁掉 */
+  button, input, #bgm-panel .btn{
+    -webkit-text-fill-color:#eaf8ff !important; color:#eaf8ff !important;
+    background-image:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important}
+  #bgm-panel .btn{font-weight:700}
   /* 需要保留实心底色的元素排除 */
   a{ -webkit-text-fill-color: currentColor !important; color:#7adefc !important; background-image:none !important; }
   .card, .kpi div, #bgm-bar, #bgm-panel, .bar, .bar i, .dot, .live i{ background-image:none; }
+</style>
+<style id="zte-font">
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
+  font-family:"ZTE ZhengYuan","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif !important}
 </style>
 </head>
 <body data-bgm-autoplay="1"><div class="wrap">
@@ -280,5 +292,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 </script>
 <script src="/stats/map.js?v=17" defer></script>
 
-<script src="/bgm.js?v=14" defer></script>
+<script src="/bgm.js?v=15" defer></script>
 </body></html>
