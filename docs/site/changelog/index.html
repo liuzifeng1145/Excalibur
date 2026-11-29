@@ -170,6 +170,14 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">变更</span>统计页刷新由 60 秒改为 <b>10 分钟</b>，接口缓存同步延长，降低 KV 消耗</li>
       <li><span class="tagx t-chg">变更</span>导航新增「实时统计」入口（全站 14 个页面）</li>
       <li><span class="tagx t-fix">修复</span>Worker 统计改为<b>单键聚合</b>（<code>STATS</code>）：打点由 2 读 2 写降为 1 读 1 写，<code>/stats</code> 由「按天 list + 逐个 get」几十次读降为 1 次读 + 10 分钟缓存，修复免费额度被迅速耗尽的问题</li>
+      <li><span class="tagx t-new">新增</span><b>统计页 BGM 播放器</b>（仅 <a href="/stats/">/stats/</a>）：底部胶囊条显示曲名与内嵌歌词，单曲《RADICAL DREAMERS ～盗めない宝石～》/ みとせのりこ（Chrono Cross ED），支持播放/暂停与音量</li>
+      <li><span class="tagx t-new">新增</span>统计页整页背景替换为 Chrono Cross 封面图，叠加暗化层保证可读；底部胶囊条与展开面板为半透明毛玻璃</li>
+      <li><span class="tagx t-chg">变更</span>统计页配色统一为 <code>#0049a7</code> / <code>#7adefc</code> / <code>#b6e8f5</code> 三色体系，文字同样使用三色渐变（仅该页生效）</li>
+      <li><span class="tagx t-chg">变更</span>统计页全页字体切换为<b>中兴正圆</b>（ZTE ZhengYuan，400 / 500 / 700 三档），标题放大至 42px</li>
+      <li><span class="tagx t-chg">变更</span>播放器去掉进度条与音符图标，只保留「播放/暂停 + 音量（带文字标注）」；暂停改为 2 秒音量淡出与状态过渡，避免突兀</li>
+      <li><span class="tagx t-chg">变更</span>14 天浏览与热门页面改以 Cloudflare 历史数据为主轴、实时打点补齐，KV 额度耗尽时不再显示 0</li>
+      <li><span class="tagx t-chg">变更</span>热门页面补齐历史数据（按路径统计并过滤静态资源与扫描噪声）</li>
+      <li><span class="tagx t-fix">修复</span>播放器按钮文字因渐变样式被裁掉而不可见；已为按钮/输入框单独还原实色</li>
       <li><span class="tagx t-fix">修复</span>地图叠层位置错误：改用底图锚点反解映射替代经验猜点；同时修复一次 PowerShell 误改导致的页面编码乱码</li>
     </ul>
   </div>
