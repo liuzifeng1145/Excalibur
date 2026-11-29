@@ -221,7 +221,11 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     document.getElementById('kcc').textContent = Object.keys(cc).length;
 
     document.getElementById('chart').innerHTML = bars(merged);
-    document.getElementById('pages').innerHTML = table((LIVE && LIVE.pages) || {}, '页面');
+    // 热门页面：实时打点 ∪ Cloudflare 历史路径（同一路径取较大值）
+    var pg = {};
+    Object.keys((LIVE && LIVE.pages) || {}).forEach(function (k) { pg[k] = LIVE.pages[k]; });
+    Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = Math.max(pg[k] || 0, HIST.pages[k]); });
+    document.getElementById('pages').innerHTML = table(pg, '页面');
     document.getElementById('countries').innerHTML = table(cc, '国家/地区');
     window.__wmGeo = cc;
     if (window.__wmRender) window.__wmRender(cc);
