@@ -157,6 +157,23 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>时间线 <span>2026</span></h2>
 <div class="tl">
 
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">访问统计与覆盖图</span><span class="ev-d">2026-11-29</span></h3>
+    <ul>
+      <li><span class="tagx t-new">新增</span><b>实时访问统计页</b>（<a href="/stats/">/stats/</a>）：今日/14 天/日均/来源国家四项 KPI，14 天柱状图、热门页面、国家分布，<b>每 10 分钟自动刷新</b></li>
+      <li><span class="tagx t-new">新增</span>自建打点脚本 <code>/pv.js</code>：每页每浏览器每小时最多计一次，<code>sendBeacon</code> 上报，失败静默，已接入全站 14 个页面</li>
+      <li><span class="tagx t-new">新增</span><b>全球覆盖图</b>：以<b>中国标准地图 GS(2016)2948号</b>（自然资源部监制）为底图叠加实时访问气泡，保留审图号与图例；坐标按底图锚点反解标定（120°E 中央经线，0.19%/°、0.482%/°）</li>
+      <li><span class="tagx t-new">新增</span>统计页导入 11 月 Cloudflare 历史数据（<code>/stats/history.json</code>）：89,553 请求 / 11,330 PV / 6,137 UV / 56 个国家与地区，空白日自动回填</li>
+      <li><span class="tagx t-new">新增</span>坐标标定工具 <a href="/stats/cal/">/stats/cal/</a>：在地图上点选国家即可输出百分比坐标 JSON，供后续精调</li>
+      <li><span class="tagx t-chg">变更</span>覆盖图<b>取消全部文字标注</b>（悬停显示名称），避免小图上文字挤压；<b>中国与港澳台合并为一个统计单元</b>，标注为 <code>China (incl. Hong Kong, Macao &amp; Taiwan)</code></li>
+      <li><span class="tagx t-chg">变更</span>国家/地区统一使用<b>官方英文名</b>（United States / Türkiye / Viet Nam / Republic of Korea / Czechia 等），地图与表格口径一致</li>
+      <li><span class="tagx t-chg">变更</span>美国按<b>本土 + 阿拉斯加</b>两个点呈现；其余气泡按国家质心落点</li>
+      <li><span class="tagx t-chg">变更</span>统计页刷新由 60 秒改为 <b>10 分钟</b>，接口缓存同步延长，降低 KV 消耗</li>
+      <li><span class="tagx t-chg">变更</span>导航新增「实时统计」入口（全站 14 个页面）</li>
+      <li><span class="tagx t-fix">修复</span>Worker 统计改为<b>单键聚合</b>（<code>STATS</code>）：打点由 2 读 2 写降为 1 读 1 写，<code>/stats</code> 由「按天 list + 逐个 get」几十次读降为 1 次读 + 10 分钟缓存，修复免费额度被迅速耗尽的问题</li>
+      <li><span class="tagx t-fix">修复</span>地图叠层位置错误：改用底图锚点反解映射替代经验猜点；同时修复一次 PowerShell 误改导致的页面编码乱码</li>
+    </ul>
+  </div>
+
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">站点更新</span><span class="ev-d">2026-11-28</span></h3>
     <ul>      <li><span class="tagx t-new">新增</span>新建<b>泛 WIKI 主首页</b>（<a href="/WIKI/">/WIKI/</a>）：聚合死局档案、B 站考古、乐团 Wiki 三栏目，含栏目卡、最近修订、公共编辑入口；/wiki/ 301 指向 /WIKI/</li>
       <li><span class="tagx t-new">新增</span>资料存档 WIKI 化：迁移萌娘百科《爱丽丝夏赫与魔法乐团》及 Maze No.9 / A Little Servant / Apocalypse / 皮格马利翁的咒文 / 创造奇迹的法则 五个条目，三栏布局 + JS 模板渲染 infobox + 可排序难度表 + 引用资料</li>
