@@ -82,35 +82,23 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <p class="note">该曲线为 Cloudflare 边缘请求量（含爬虫与代理出口），与上方"主动打点"口径不同。</p></div>
 <h2>历史国家分布 TOP 12</h2>
 <div class="card"><div id="hist-cc" class="empty">加载中…</div></div>
-<h2>全球覆盖图 <span style="font-size:12px;color:#6b7386">以标准地图 GS(2016)2948号 为基准 · 实时</span></h2>
+<h2>标准地图参考 <span style="font-size:12px;color:#6b7386">自然资源部监制 · 审图号 GS(2016)2948号</span></h2>
 <div class="card">
-  <div id="wm-stage" style="position:relative;border-radius:12px;overflow:hidden;border:1px solid #232a36;background:#eaf3f8">
-    <img src="/images/stats/worldmap-gs2016-2948.jpg" alt="世界地图 GS(2016)2948号" style="display:block;width:100%">
-    <div id="wm-dots" style="position:absolute;inset:0"></div>
-  </div>
-  <p class="note">底图：中国标准地图（世界地图 1:130 000 000，审图号 <b>GS(2016)2948号</b>，自然资源部监制）。
-  叠层为本站在线访问的正比气泡与中文标注（前 8），每 60 秒随页面刷新；气泡位置按经度/纬度经验标定，
-  仅表示访问来源国家/地区的地理位置，不改变底图任何边界表示。<br>
+  <a href="/images/stats/worldmap-gs2016-2948.jpg" target="_blank" rel="noopener">
+    <img src="/images/stats/worldmap-gs2016-2948.jpg" alt="世界地图 标准地图 GS(2016)2948号"
+         style="width:100%;border-radius:12px;border:1px solid #232a36;display:block">
+  </a>
+  <p class="note">上图为中国标准地图（世地图 · 1:130 000 000，审图号 GS(2016)2948号，自然资源部监制），
+  用于对照阅览；本页下方的气泡图为<b>示意性数据可视化</b>，不含国界、领海与领土表示。<br>
   标准地图来源：<a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务系统</a>。</p>
 </div>
-<style>
-  #wm-dots .wm-dot, #wm-dots .wm-halo{
-    position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:block;
-  }
-  #wm-dots .wm-dot{
-    width:1%;padding-bottom:1%;
-    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,46,136,.9) 45%,rgba(139,92,246,.85));
-    box-shadow:0 0 0 1px rgba(255,255,255,.75), 0 2px 8px rgba(0,0,0,.35);
-  }
-  #wm-dots .wm-halo{
-    background:radial-gradient(circle,rgba(255,46,136,.28),rgba(139,92,246,.10) 60%,transparent 72%);
-  }
-  #wm-dots .wm-label{
-    position:absolute;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
-    padding:1px 6px;border-radius:5px;background:rgba(12,10,18,.72);
-    box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none;
-  }
-</style>
+<h2>全球覆盖图 <span style="font-size:12px;color:#6b7386">实时 · 墨卡托投影 · 无国境线</span></h2>
+<div class="card">
+  <svg id="worldmap" viewBox="0 0 1000 520" width="100%" style="display:block;border-radius:12px;background:radial-gradient(600px 300px at 50% 0%,rgba(120,90,200,.10),rgba(9,10,15,.9))">
+    <g id="wm-dots"></g>
+  </svg>
+  <p class="note">口径：实时打点为主，缺失日用 Cloudflare 历史 PV 回填；标注为访问量前 8 的国家/地区中文名。<br>底图为<b>示意性陆地轮廓</b>（墨卡托投影，不含国界、领海与任何领土表示），不构成地图意义上的国界主张；如需标准地图请以 <a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务</a> 为准。</p>
+</div>
 <p class="note">口径说明：上方数字来自本站 Worker 的主动打点，只统计加载了页面并在浏览器中执行脚本的真实访客，每个页面每浏览器每小时计 1 次；不含爬虫与纯静态抓取。历史快照来自 Cloudflare 边缘日志。</p>
 
 <footer>liuzifeng.top · 自建统计 · 不收集任何个人标识</footer>
@@ -218,5 +206,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     });
 })();
 </script>
-<script src="/stats/map.js?v=7"></script>
+<script src="/stats/map.js?v=4"></script>
 </body></html>
