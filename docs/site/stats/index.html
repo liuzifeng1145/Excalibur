@@ -130,8 +130,22 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     });
     return svg + '</svg>';
   }
+  var NAME_EN = {"CN":"China (incl. Hong Kong, Macao & Taiwan)","HK":"Hong Kong SAR (China)","TW":"Taiwan (China)","MO":"Macao SAR (China)","US":"United States","CA":"Canada","MX":"Mexico","BR":"Brazil","AR":"Argentina","CL":"Chile","PE":"Peru","CO":"Colombia","VE":"Venezuela","UY":"Uruguay","PY":"Paraguay","BO":"Bolivia","EC":"Ecuador","CU":"Cuba","CR":"Costa Rica","PA":"Panama","GT":"Guatemala","DO":"Dominican Republic","PR":"Puerto Rico","JM":"Jamaica","GB":"United Kingdom","IE":"Ireland","FR":"France","DE":"Germany","NL":"Netherlands","BE":"Belgium","LU":"Luxembourg","CH":"Switzerland","AT":"Austria","IT":"Italy","ES":"Spain","PT":"Portugal","PL":"Poland","CZ":"Czechia","SK":"Slovakia","HU":"Hungary","RO":"Romania","BG":"Bulgaria","GR":"Greece","HR":"Croatia","SI":"Slovenia","RS":"Serbia","ME":"Montenegro","MK":"North Macedonia","AL":"Albania","MD":"Moldova","UA":"Ukraine","BY":"Belarus","LT":"Lithuania","LV":"Latvia","EE":"Estonia","FI":"Finland","SE":"Sweden","NO":"Norway","DK":"Denmark","IS":"Iceland","RU":"Russia","TR":"Türkiye","CY":"Cyprus","MT":"Malta","JP":"Japan","KR":"Republic of Korea","IN":"India","PK":"Pakistan","BD":"Bangladesh","NP":"Nepal","LK":"Sri Lanka","SG":"Singapore","MY":"Malaysia","TH":"Thailand","VN":"Viet Nam","ID":"Indonesia","PH":"Philippines","MM":"Myanmar","KH":"Cambodia","LA":"Lao PDR","AU":"Australia","NZ":"New Zealand","FJ":"Fiji","PG":"Papua New Guinea","KZ":"Kazakhstan","UZ":"Uzbekistan","AZ":"Azerbaijan","GE":"Georgia","AM":"Armenia","AF":"Afghanistan","IR":"Iran","IQ":"Iraq","SA":"Saudi Arabia","AE":"United Arab Emirates","QA":"Qatar","KW":"Kuwait","BH":"Bahrain","OM":"Oman","IL":"Israel","JO":"Jordan","LB":"Lebanon","SY":"Syria","EG":"Egypt","LY":"Libya","TN":"Tunisia","DZ":"Algeria","MA":"Morocco","SD":"Sudan","ET":"Ethiopia","KE":"Kenya","TZ":"Tanzania","UG":"Uganda","NG":"Nigeria","GH":"Ghana","SN":"Senegal","CM":"Cameroon","ZA":"South Africa","NA":"Namibia","BW":"Botswana","ZW":"Zimbabwe","ZM":"Zambia","MZ":"Mozambique","AO":"Angola","MG":"Madagascar","MU":"Mauritius","MR":"Mauritania","ML":"Mali","NE":"Niger","TD":"Chad"};
+
+  /* 中国 + 港澳台 合并为一个统计单元（与地图口径一致） */
+  function mergeCNTable(obj){
+    var out = {}, cn = 0;
+    Object.keys(obj).forEach(function(k){
+      if (k === 'CN' || k === 'HK' || k === 'TW' || k === 'MO') { cn += obj[k]; }
+      else { out[k] = obj[k]; }
+    });
+    if (cn > 0) out['CN'] = cn;
+    return out;
+  }
+
   function table(obj, label){
-    var rows = Object.keys(obj).map(function(k){ return [k, obj[k]]; })
+    obj = mergeCNTable(obj);
+    var rows = Object.keys(obj).map(function(k){ return [NAME_EN[k] || k, obj[k]]; })
       .sort(function(a, b){ return b[1] - a[1]; });
     if (!rows.length) return '<div class="empty">暂无数据（打点从本次上线开始累计）</div>';
     var total = rows.reduce(function(s, r){ return s + r[1]; }, 0);
@@ -211,5 +225,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     });
 })();
 </script>
-<script src="/stats/map.js?v=12" defer></script>
+<script src="/stats/map.js?v=15" defer></script>
 </body></html>

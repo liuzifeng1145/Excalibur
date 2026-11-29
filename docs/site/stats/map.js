@@ -9,29 +9,7 @@
 (function () {
   'use strict';
 
-  var NAMES = {
-    CN:'中国', US:'美国', HK:'中国香港', TW:'中国台湾', MO:'中国澳门', BE:'比利时', NL:'荷兰',
-    PL:'波兰', QA:'卡塔尔', DE:'德国', FR:'法国', SG:'新加坡', GB:'英国', FI:'芬兰', CH:'瑞士',
-    CA:'加拿大', JP:'日本', RU:'俄罗斯', ZA:'南非', CL:'智利', BR:'巴西', AU:'澳大利亚',
-    IN:'印度', KR:'韩国', MY:'马来西亚', TH:'泰国', VN:'越南', ID:'印度尼西亚', PH:'菲律宾',
-    TR:'土耳其', ES:'西班牙', IT:'意大利', SE:'瑞典', NO:'挪威', DK:'丹麦', AT:'奥地利',
-    CZ:'捷克', UA:'乌克兰', RO:'罗马尼亚', IL:'以色列', AE:'阿联酋', SA:'沙特阿拉伯',
-    EG:'埃及', NG:'尼日利亚', KE:'肯尼亚', AR:'阿根廷', MX:'墨西哥', PE:'秘鲁', CO:'哥伦比亚',
-    PT:'葡萄牙', GR:'希腊', HU:'匈牙利', BD:'孟加拉国', PK:'巴基斯坦', NP:'尼泊尔', IE:'爱尔兰',
-    IS:'冰岛', LU:'卢森堡', SK:'斯洛伐克', SI:'斯洛文尼亚', HR:'克罗地亚', RS:'塞尔维亚',
-    BG:'保加利亚', LT:'立陶宛', LV:'拉脱维亚', EE:'爱沙尼亚', BY:'白俄罗斯', MD:'摩尔多瓦',
-    AL:'阿尔巴尼亚', MK:'北马其顿', BA:'波黑', ME:'黑山', CY:'塞浦路斯', MT:'马耳他',
-    LB:'黎巴嫩', JO:'约旦', KW:'科威特', OM:'阿曼', BH:'巴林', MA:'摩洛哥', DZ:'阿尔及利亚',
-    TN:'突尼斯', GH:'加纳', ET:'埃塞俄比亚', TZ:'坦桑尼亚', UG:'乌干达', ZW:'津巴布韦',
-    MU:'毛里求斯', KZ:'哈萨克斯坦', UZ:'乌兹别克斯坦', AZ:'阿塞拜疆', GE:'格鲁吉亚',
-    AM:'亚美尼亚', FJ:'斐济', PG:'巴布亚新几内亚', PR:'波多黎各', DO:'多米尼加', CR:'哥斯达黎加',
-    PA:'巴拿马', UY:'乌拉圭', PY:'巴拉圭', BO:'玻利维亚', EC:'厄瓜多尔', VE:'委内瑞拉',
-    GT:'危地马拉', SV:'萨尔瓦多', HN:'洪都拉斯', NI:'尼加拉瓜', CU:'古巴', JM:'牙买加',
-    TT:'特立尼达和多巴哥', SN:'塞内加尔', CI:'科特迪瓦', CM:'喀麦隆', AO:'安哥拉',
-    MZ:'莫桑比克', ZM:'赞比亚', BW:'博茨瓦纳', NA:'纳米比亚', AF:'阿富汗', IQ:'伊拉克',
-    SY:'叙利亚', SD:'苏丹', LY:'利比亚', MR:'毛里塔尼亚', ML:'马里', NE:'尼日尔', TD:'乍得',
-    MG:'马达加斯加', RE:'留尼汪'
-  };
+  var NAMES = {"CN":"China (incl. Hong Kong, Macao & Taiwan)","HK":"Hong Kong SAR (China)","TW":"Taiwan (China)","MO":"Macao SAR (China)","US":"United States","CA":"Canada","MX":"Mexico","BR":"Brazil","AR":"Argentina","CL":"Chile","PE":"Peru","CO":"Colombia","VE":"Venezuela","UY":"Uruguay","PY":"Paraguay","BO":"Bolivia","EC":"Ecuador","CU":"Cuba","CR":"Costa Rica","PA":"Panama","GT":"Guatemala","DO":"Dominican Republic","PR":"Puerto Rico","JM":"Jamaica","GB":"United Kingdom","IE":"Ireland","FR":"France","DE":"Germany","NL":"Netherlands","BE":"Belgium","LU":"Luxembourg","CH":"Switzerland","AT":"Austria","IT":"Italy","ES":"Spain","PT":"Portugal","PL":"Poland","CZ":"Czechia","SK":"Slovakia","HU":"Hungary","RO":"Romania","BG":"Bulgaria","GR":"Greece","HR":"Croatia","SI":"Slovenia","RS":"Serbia","BA":"Bosnia and Herzegovina","ME":"Montenegro","MK":"North Macedonia","AL":"Albania","MD":"Moldova","UA":"Ukraine","BY":"Belarus","LT":"Lithuania","LV":"Latvia","EE":"Estonia","FI":"Finland","SE":"Sweden","NO":"Norway","DK":"Denmark","IS":"Iceland","RU":"Russia","TR":"Türkiye","CY":"Cyprus","MT":"Malta","JP":"Japan","KR":"Republic of Korea","IN":"India","PK":"Pakistan","BD":"Bangladesh","NP":"Nepal","LK":"Sri Lanka","SG":"Singapore","MY":"Malaysia","TH":"Thailand","VN":"Viet Nam","ID":"Indonesia","PH":"Philippines","MM":"Myanmar","KH":"Cambodia","LA":"Lao PDR","AU":"Australia","NZ":"New Zealand","FJ":"Fiji","PG":"Papua New Guinea","KZ":"Kazakhstan","UZ":"Uzbekistan","AZ":"Azerbaijan","GE":"Georgia","AM":"Armenia","AF":"Afghanistan","IR":"Iran","IQ":"Iraq","SA":"Saudi Arabia","AE":"United Arab Emirates","QA":"Qatar","KW":"Kuwait","BH":"Bahrain","OM":"Oman","IL":"Israel","JO":"Jordan","LB":"Lebanon","SY":"Syria","EG":"Egypt","LY":"Libya","TN":"Tunisia","DZ":"Algeria","MA":"Morocco","SD":"Sudan","ET":"Ethiopia","KE":"Kenya","TZ":"Tanzania","UG":"Uganda","NG":"Nigeria","GH":"Ghana","CI":"Côte d Ivoire","SN":"Senegal","CM":"Cameroon","ZA":"South Africa","NA":"Namibia","BW":"Botswana","ZW":"Zimbabwe","ZM":"Zambia","MZ":"Mozambique","AO":"Angola","MG":"Madagascar","MU":"Mauritius","RE":"Réunion","MR":"Mauritania","ML":"Mali","NE":"Niger","TD":"Chad"};
 
   var CENTROID = {
     CN:[106,34],US:[-98,39],HK:[114.2,22.3],BE:[4.5,50.5],NL:[5.3,52.1],TW:[121,23.7],
@@ -83,7 +61,19 @@
   var layer = document.getElementById('wm-dots');
   if (!layer) return;
 
-  function render(geo) {
+  /* 中国 + 香港 + 澳门 + 台湾 合并为一个统计单元 */
+  function mergeCN(geo) {
+    var out = {}, cn = 0;
+    Object.keys(geo).forEach(function (k) {
+      if (k === 'CN' || k === 'HK' || k === 'TW' || k === 'MO') { cn += geo[k]; }
+      else { out[k] = geo[k]; }
+    });
+    if (cn > 0) { out['CN'] = cn; }
+    return out;
+  }
+
+  function render(raw) {
+    var geo = mergeCN(raw);
     while (layer.firstChild) layer.removeChild(layer.firstChild);
     var codes = Object.keys(geo).filter(function (k) { return CENTROID[k] && geo[k] > 0; });
     if (!codes.length) return;
@@ -112,7 +102,8 @@
     top.forEach(function (p, i) {
       var el = document.createElement('b');
       el.className = 'wm-label';
-      el.textContent = (NAMES[p.k] || p.k) + ' ' + (p.v / total * 100).toFixed(1) + '%';
+      var nm = NAMES[p.k] || p.k;
+      el.textContent = nm + ' ' + (p.v / total * 100).toFixed(1) + '%';
       var cands = [[-50, -170], [-50, 75], [-118, -55], [18, -55], [18, 35], [-50, -260], [-50, 165], [-130, 20]];
       var pick = cands[i % cands.length];
       for (var c = 0; c < cands.length; c++) {
