@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://www.liuzifeng.top/stats/">
 <style>
-:root{--bg:#0b0d12;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--acc:#0e6aad}
+:root{--bg:#050b16;--c1:#0049a7;--c2:#7adefc;--c3:#b6e8f5;--t1:#eaf8ff;--t2:#b6e8f5;--t3:#7faac6;--acc:#0049a7}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--t1);line-height:1.8;
  font-family:"HarmonyOS Sans SC","HarmonyOS Sans","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
@@ -17,7 +17,7 @@ header{padding:16px 0;display:flex;gap:12px;align-items:center;border-bottom:1px
 header .logo{width:32px;height:32px;border-radius:9px;border:1px solid #2a3040}
 nav{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
 nav a{color:var(--t2)}
-h1{font-size:30px;margin:26px 0 2px;background:linear-gradient(90deg,#f4f6fb,#c9d1e0 55%,var(--acc));
+h1{font-size:30px;margin:26px 0 2px;background:linear-gradient(90deg,#eaf8ff,#b6e8f5 55%,var(--acc));
  -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--t3);font-size:13px;margin:0 0 6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3fa9e3}
@@ -25,16 +25,16 @@ h1{font-size:30px;margin:26px 0 2px;background:linear-gradient(90deg,#f4f6fb,#c9
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .kpi div{border:1px solid #232a36;border-radius:13px;padding:14px 16px;background:rgba(19,23,32,.62)}
-.kpi b{display:block;font-size:26px;color:#f4f6fb;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font-size:26px;color:#eaf8ff;letter-spacing:.5px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--t3)}
-h2{font-size:17px;margin:28px 0 10px;padding-left:11px;border-left:3px solid var(--acc)}
+h2{font-size:17px;margin:28px 0 10px;padding-left:11px;border-left:3px solid #7adefc}
 .card{border:1px solid #232a36;border-radius:14px;padding:14px;background:rgba(19,23,32,.55)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:7px 8px;border-bottom:1px solid #1e2531;text-align:left}
 th{color:#8f99ab;font-size:12px;font-weight:500}
 td.num{text-align:right;font-variant-numeric:tabular-nums;color:#dfe5f0}
 .bar{height:8px;background:#1a1f29;border-radius:6px;overflow:hidden;min-width:60px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#0e6aad,#3fa9e3)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0049a7,#7adefc)}
 .note{font-size:12.3px;color:var(--t3);margin-top:10px}
 .empty{color:#6b7386;font-size:13px;padding:14px;text-align:center}
 footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
@@ -106,9 +106,9 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <style>
   #wm-dots .wm-dot, #wm-dots .wm-halo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:block}
   #wm-dots .wm-dot{width:1%;padding-bottom:1%;
-    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(63,169,227,.92) 45%,rgba(14,106,173,.92));
-    box-shadow:0 0 0 1px rgba(255,255,255,.8),0 2px 10px rgba(6,40,70,.45)}
-  #wm-dots .wm-halo{background:radial-gradient(circle,rgba(63,169,227,.32),rgba(14,106,173,.12) 60%,transparent 72%)}
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(182,232,245,.95) 42%,rgba(122,222,252,.95) 62%,rgba(0,73,167,.95));
+    box-shadow:0 0 0 1px rgba(234,248,255,.85),0 2px 10px rgba(0,40,90,.5)}
+  #wm-dots .wm-halo{background:radial-gradient(circle,rgba(122,222,252,.34),rgba(0,73,167,.16) 60%,transparent 74%)}
   #wm-dots .wm-label{position:absolute;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
     padding:1px 6px;border-radius:5px;background:rgba(12,10,18,.72);box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
   #wm-stage img{display:block;width:100%}
@@ -133,7 +133,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
       var v = daily[k], h = Math.max(2, v / max * (H - 44));
       var x = i * (W / n) + (W / n - bw) / 2, y = H - 26 - h;
       svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
-             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#38bdf8' : '#0e6aad') + '"/>';
+             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#7adefc' : '#0049a7') + '"/>';
       if (v) svg += '<text x="' + (x + bw/2).toFixed(1) + '" y="' + (y - 4).toFixed(1) +
              '" font-size="10" fill="#9aa3b6" text-anchor="middle">' + v + '</text>';
       svg += '<text x="' + (i * (W/n) + W/n/2).toFixed(1) + '" y="' + (H - 8) +
@@ -261,5 +261,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 </script>
 <script src="/stats/map.js?v=17" defer></script>
 
-<script src="/bgm.js?v=9" defer></script>
+<script src="/bgm.js?v=10" defer></script>
 </body></html>

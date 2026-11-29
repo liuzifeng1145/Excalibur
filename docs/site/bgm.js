@@ -21,20 +21,20 @@
   /* 底部胶囊条 */
   #bgm-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;
     display:flex;align-items:center;gap:10px;max-width:calc(100vw - 40px);
-    padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(14,106,173,.38);
-    background:linear-gradient(180deg,rgba(10,16,26,.30),rgba(10,16,26,.42));backdrop-filter:blur(18px) saturate(1.35);cursor:pointer;
+    padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(122,222,252,.42);
+    background:linear-gradient(180deg,rgba(0,28,62,.32),rgba(0,20,46,.46));backdrop-filter:blur(18px) saturate(1.35);cursor:pointer;
     box-shadow:0 10px 30px rgba(0,0,0,.5);font:12.5px "HarmonyOS Sans SC","PingFang SC",system-ui,sans-serif;
-    color:#e9ecf2;transition:border-color 2s ease,transform 2s ease,background 2s ease,box-shadow 2s ease,opacity 2s ease}
-  #bgm-bar:hover{border-color:rgba(192,132,252,.65);transform:translateX(-50%) translateY(-1px)}
-  #bgm-bar .dot{width:8px;height:8px;border-radius:50%;background:#0e6aad;box-shadow:0 0 10px rgba(14,106,173,.9);flex:none;
+    color:#eaf8ff;transition:border-color 2s ease,transform 2s ease,background 2s ease,box-shadow 2s ease,opacity 2s ease}
+  #bgm-bar:hover{border-color:rgba(122,222,252,.75);transform:translateX(-50%) translateY(-1px)}
+  #bgm-bar .dot{width:8px;height:8px;border-radius:50%;background:#7adefc;box-shadow:0 0 12px rgba(122,222,252,.9);flex:none;
     transition:background 2s ease,box-shadow 2s ease,transform 2s ease}
   #bgm-bar.paused .dot{background:#4c5568;box-shadow:none;transform:scale(.78)}
   #bgm-bar.paused{opacity:.72;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   #bgm-bar.paused .name,#bgm-bar.paused .note{opacity:.7;transition:opacity .45s ease}
   #bgm-bar .name{transition:opacity 2s ease}
-  #bgm-bar .note{color:#3fa9e3;font-size:14px;line-height:1;flex:none;transition:color 2s ease}
+  #bgm-bar .note{color:#b6e8f5;font-size:14px;line-height:1;flex:none;transition:color 2s ease}
   #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none}
-  #bgm-bar .lyr{color:#9fb3c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
+  #bgm-bar .lyr{color:#b6e8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
   #bgm-bar .lyr::before{content:'· ';color:#5c6478}
   @media (max-width:620px){
     #bgm-bar .name{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
@@ -44,17 +44,17 @@
   /* 展开面板：只有 播放/暂停 + 音量 */
   #bgm-panel{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:9999;
     display:none;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;
-    border:1px solid rgba(14,106,173,.35);background:rgba(10,16,26,.36);backdrop-filter:blur(20px) saturate(1.35);
-    box-shadow:0 20px 50px rgba(0,0,0,.6);font:12.5px "HarmonyOS Sans SC","PingFang SC",system-ui,sans-serif;color:#e9ecf2}
+    border:1px solid rgba(122,222,252,.38);background:rgba(0,24,52,.4);backdrop-filter:blur(20px) saturate(1.35);
+    box-shadow:0 20px 50px rgba(0,0,0,.6);font:12.5px "HarmonyOS Sans SC","PingFang SC",system-ui,sans-serif;color:#eaf8ff}
   #bgm-panel.open{display:flex}
-  #bgm-panel .btn{border:1px solid #3a4152;background:rgba(255,255,255,.07);color:#e9ecf2;border-radius:9px;
+  #bgm-panel .btn{border:1px solid rgba(122,222,252,.4);background:rgba(182,232,245,.08);color:#eaf8ff;border-radius:9px;
     cursor:pointer;font:12px inherit;padding:6px 14px;white-space:nowrap}
-  #bgm-panel .btn:hover{border-color:rgba(192,132,252,.7)}
+  #bgm-panel .btn:hover{border-color:rgba(182,232,245,.85)}
   #bgm-panel .vol{display:flex;align-items:center;gap:7px}
-  #bgm-panel .vol .lb{font-size:11px;color:#9aa3b6;white-space:nowrap}
-  #bgm-panel .vol input{width:110px;accent-color:#c084fc;height:3px}
-  #bgm-panel .vol .pc{font-size:10.5px;color:#8f99ab;width:30px;text-align:right;font-variant-numeric:tabular-nums}
-  #bgm-panel .meta{font-size:10.5px;color:#6b7386;white-space:nowrap}
+  #bgm-panel .vol .lb{font-size:11px;color:#b6e8f5;white-space:nowrap}
+  #bgm-panel .vol input{width:110px;accent-color:#7adefc;height:3px}
+  #bgm-panel .vol .pc{font-size:10.5px;color:#7faac6;width:30px;text-align:right;font-variant-numeric:tabular-nums}
+  #bgm-panel .meta{font-size:10.5px;color:#7faac6;white-space:nowrap}
   `;
   document.head.appendChild(css);
 
