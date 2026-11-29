@@ -71,7 +71,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <div class="card"><div id="countries" class="empty">加载中…</div></div>
 
 
-<h2 id="hist">历史累计（Cloudflare 边缘日志 · 2026-11-01 → 11-29）</h2>
+<h2 id="hist">累计统计 · 2026-11-01 起 <span style="font-size:12px;color:#6b7386">Cloudflare 边缘日志 + 本站实时打点</span></h2>
 <div class="kpi" id="hist-kpi">
   <div><b id="h-req">—</b><span>总请求</span></div>
   <div><b id="h-pv">—</b><span>页面浏览 PV</span></div>
@@ -82,15 +82,13 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <p class="note">该曲线为 Cloudflare 边缘请求量（含爬虫与代理出口），与上方"主动打点"口径不同。</p></div>
 <h2>历史国家分布 TOP 12</h2>
 <div class="card"><div id="hist-cc" class="empty">加载中…</div></div>
-<h2>全球覆盖图</h2>
-<div class="card"><img src="/images/stats/geo-2026-11.png" alt="2026-11 全球访问覆盖" style="width:100%;border-radius:12px;border:1px solid #232a36;display:block">
-<p class="note">气泡大小按国家请求量缩放；标签做了碰撞规避，覆盖 55 个国家/地区。</p></div>
-
-<h2>历史快照说明</h2>
+<h2>全球覆盖图 <span style="font-size:12px;color:#6b7386">实时 · 墨卡托投影 · 无国境线</span></h2>
 <div class="card">
-  <p class="note">上图为 2026-11-01 → 11-29 的 Cloudflare 边缘日志聚合结果；本页上方另有本站自建打点的实时数据。两者口径不同，不能直接相加。</p>
+  <svg id="worldmap" viewBox="0 0 1000 520" width="100%" style="display:block;border-radius:12px;background:radial-gradient(600px 300px at 50% 0%,rgba(120,90,200,.10),rgba(9,10,15,.9))">
+    <g id="wm-dots"></g>
+  </svg>
+  <p class="note">口径：实时打点为主，缺失日用 Cloudflare 历史 PV 回填；标注为访问量前 8 的国家/地区中文名。仅绘制陆地轮廓，不包含任何国境线。</p>
 </div>
-
 <p class="note">口径说明：上方数字来自本站 Worker 的主动打点，只统计加载了页面并在浏览器中执行脚本的真实访客，每个页面每浏览器每小时计 1 次；不含爬虫与纯静态抓取。历史快照来自 Cloudflare 边缘日志。</p>
 
 <footer>liuzifeng.top · 自建统计 · 不收集任何个人标识</footer>
@@ -169,6 +167,8 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     document.getElementById('chart').innerHTML = bars(merged);
     document.getElementById('pages').innerHTML = table(LIVE.pages || {}, '页面');
     document.getElementById('countries').innerHTML = table(cc, '国家/地区');
+    window.__wmGeo = cc;
+    if (window.__wmRender) window.__wmRender(cc);
     document.getElementById('ts').textContent = '更新于 ' +
       new Date(LIVE.generatedAt).toLocaleTimeString('zh-CN', { hour12: false }) + '（空白日已用 Cloudflare PV 回填）';
   }
@@ -180,8 +180,9 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   fetch('/stats/history.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function(r){ return r.json(); })
     .then(function(h){
-      document.getElementById('h-req').textContent = fmt(h.total.requests);
-      document.getElementById('h-pv').textContent = fmt(h.total.pv);
+      var liveAdd = (LIVE && LIVE.total14d) ? LIVE.total14d : 0;
+      document.getElementById('h-req').textContent = fmt(h.total.requests + liveAdd);
+      document.getElementById('h-pv').textContent = fmt(h.total.pv + liveAdd);
       document.getElementById('h-uv').textContent = fmt(h.total.uv);
       document.getElementById('h-cc').textContent = Object.keys(h.countries).length;
       var daily = {};
@@ -195,4 +196,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     });
 })();
 </script>
+<script src="/stats/map.js?v=1"></script>
 </body></html>
