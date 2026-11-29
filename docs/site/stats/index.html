@@ -133,7 +133,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
       var v = daily[k], h = Math.max(2, v / max * (H - 44));
       var x = i * (W / n) + (W / n - bw) / 2, y = H - 26 - h;
       svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
-             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#3fa9e3' : '#255a7d') + '"/>';
+             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#38bdf8' : '#0e6aad') + '"/>';
       if (v) svg += '<text x="' + (x + bw/2).toFixed(1) + '" y="' + (y - 4).toFixed(1) +
              '" font-size="10" fill="#9aa3b6" text-anchor="middle">' + v + '</text>';
       svg += '<text x="' + (i * (W/n) + W/n/2).toFixed(1) + '" y="' + (H - 8) +
@@ -261,5 +261,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 </script>
 <script src="/stats/map.js?v=17" defer></script>
 
-<script src="/bgm.js?v=8" defer></script>
+<script src="/bgm.js?v=9" defer></script>
 </body></html>
