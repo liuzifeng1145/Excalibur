@@ -21,6 +21,8 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type,Authorization',
 };
 const INDEX_KEY = 'index';
+const STATS_KEY = 'STATS';   // 单键聚合：{days:{date:{total,pages,countries}}}
+const KEEP_DAYS = 14;
 const MAX_ITEMS = 300;
 
 const json = (body, status = 200, extra = {}) =>
@@ -72,72 +74,62 @@ export default {
       return json({ ok: true, items: (page ? idx.filter(x => x.page === page) : idx).slice(0, 100) });
     }
 
-    /* ── 打点：页面浏览 ── */
+    /* ── 打点：页面浏览（单键聚合，1 读 + 1 写） ── */
     if (url.pathname === '/pv' && request.method === 'POST') {
       let body;
       try { body = await request.json(); } catch { return bad('invalid json'); }
-      let p = String(body.p || '/').split('?')[0].slice(0, 120);
-      if (p.charAt(0) !== '/') p = '/' + p;
+      let page = String(body.p || '/').split('?')[0].slice(0, 120);
+      if (page.charAt(0) !== '/') page = '/' + page;
       const country = request.headers.get('CF-IPCountry') || 'XX';
       const day = dstr();
 
-      const key = 'PV:' + day + ':' + p;
-      const n = Number(await env.CONTRIB.get(key) || 0);       // 1 读
-      await env.CONTRIB.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 120 });  // 1 写
+      let stats = { days: {} };
+      try {
+        const raw = await env.CONTRIB.get(STATS_KEY);
+        if (raw) stats = JSON.parse(raw);
+      } catch { stats = { days: {} }; }
+      if (!stats.days) stats.days = {};
 
-      const ckey = 'CT:' + day + ':' + country;
-      const c = Number(await env.CONTRIB.get(ckey) || 0);
-      await env.CONTRIB.put(ckey, String(c + 1), { expirationTtl: 60 * 60 * 24 * 120 });
+      const d = stats.days[day] || { total: 0, pages: {}, countries: {} };
+      d.total += 1;
+      d.pages[page] = (d.pages[page] || 0) + 1;
+      d.countries[country] = (d.countries[country] || 0) + 1;
+      stats.days[day] = d;
 
+      const keys = Object.keys(stats.days).sort();
+      while (keys.length > KEEP_DAYS) { delete stats.days[keys.shift()]; }
+
+      await env.CONTRIB.put(STATS_KEY, JSON.stringify(stats));
       return json({ ok: true });
     }
 
-    /* ── 实时统计 ── */
+    /* ── 实时统计（单键读取 + 10 分钟缓存） ── */
     if (url.pathname === '/stats' && request.method === 'GET') {
       const cache = caches.default;
       const ck = new Request(url.origin + '/__stats', { method: 'GET' });
       let hit = await cache.match(ck);
       if (hit) return hit;
 
-      // 最近 14 天的键
-      const days = [];
-      for (let i = 13; i >= 0; i--) {
-        const d = new Date(); d.setUTCDate(d.getUTCDate() - i); days.push(dstr(d));
-      }
-      const daily = {};
-      const pages = {};
-      for (const day of days) {
-        const list = await env.CONTRIB.list({ prefix: 'PV:' + day + ':' });   // 1 读/天
-        let sum = 0;
-        for (const k of list.keys) {
-          const v = Number(await env.CONTRIB.get(k.name) || 0);
-          sum += v;
-          const path = k.name.slice(('PV:' + day + ':').length);
-          pages[path] = (pages[path] || 0) + v;
-        }
-        daily[day] = sum;
-      }
-      // 国家（累加最近 7 天）
-      const countries = {};
-      const cdays = days.slice(-7);
-      for (const day of cdays) {
-        const list = await env.CONTRIB.list({ prefix: 'CT:' + day + ':' });
-        for (const k of list.keys) {
-          const v = Number(await env.CONTRIB.get(k.name) || 0);
-          const cc = k.name.slice(('CT:' + day + ':').length);
-          countries[cc] = (countries[cc] || 0) + v;
-        }
-      }
-      const body = {
-        ok: true,
-        generatedAt: new Date().toISOString(),
-        days,
-        daily,
-        pages,
-        countries,
-        total14d: Object.values(daily).reduce((a, b) => a + b, 0),
-      };
-      const resp = json(body, 200, { 'Cache-Control': 'public, max-age=60' });
+      let stats = { days: {} };
+      try {
+        const raw = await env.CONTRIB.get(STATS_KEY);
+        if (raw) stats = JSON.parse(raw);
+      } catch { stats = { days: {} }; }
+
+      const days = Object.keys(stats.days || {}).sort().slice(-KEEP_DAYS);
+      const daily = {}, pages = {}, countries = {};
+      let total = 0;
+      days.forEach(function (day) {
+        const d = stats.days[day] || {};
+        daily[day] = d.total || 0;
+        total += d.total || 0;
+        Object.keys(d.pages || {}).forEach(function (k) { pages[k] = (pages[k] || 0) + d.pages[k]; });
+        Object.keys(d.countries || {}).forEach(function (k) { countries[k] = (countries[k] || 0) + d.countries[k]; });
+      });
+
+      const body = { ok: true, generatedAt: new Date().toISOString(), days: days,
+                     daily: daily, pages: pages, countries: countries, total14d: total };
+      const resp = json(body, 200, { 'Cache-Control': 'public, max-age=600' });
       await cache.put(ck, resp.clone());
       return resp;
     }

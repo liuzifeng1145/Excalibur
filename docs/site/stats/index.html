@@ -50,7 +50,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <div class="sub">
   <span class="live"><i></i>实时</span>
   <span id="ts">正在读取…</span>
-  <span>· 每 60 秒自动刷新</span>
+  <span>· 每 10 分钟自动刷新</span>
   <span>· 数据来源：本站 Worker 自建打点（无第三方追踪）</span>
 </div>
 
@@ -89,7 +89,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     <div id="wm-dots" style="position:absolute;inset:0"></div>
   </div>
   <p class="note">底图：中国标准地图（世界地图 1:130 000 000，审图号 <b>GS(2016)2948号</b>，自然资源部监制）。
-  叠层为本站在线访问的气泡（无文字标注，鼠标悬停可看名称；美国按本土 + 阿拉斯加两点表示），每 60 秒随页面刷新；气泡位置按底图锚点标定，
+  叠层为本站在线访问的气泡（无文字标注，鼠标悬停可看名称；美国按本土 + 阿拉斯加两点表示），每 10 分钟随页面刷新；气泡位置按底图锚点标定，
   仅表示访问来源国家/地区的位置，不改变底图任何边界表示。<br>
   标准地图来源：<a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务系统</a>。</p>
 </div>
@@ -199,11 +199,11 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     window.__wmGeo = cc;
     if (window.__wmRender) window.__wmRender(cc);
     document.getElementById('ts').textContent = '更新于 ' +
-      new Date(LIVE.generatedAt).toLocaleTimeString('zh-CN', { hour12: false }) + '（空白日已用 Cloudflare PV 回填）';
+      new Date(LIVE.generatedAt).toLocaleTimeString('zh-CN', { hour12: false }) + '（空白日已用 Cloudflare PV 回填 · 10 分钟刷新）';
   }
 
   load();
-  setInterval(load, 60000);
+  setInterval(load, 600000);   /* 10 分钟，降低 KV 消耗 */
 
   /* 历史累计（Cloudflare） */
   fetch('/stats/history.json?v=' + Date.now(), { cache: 'no-store' })
