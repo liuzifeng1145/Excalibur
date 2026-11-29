@@ -186,30 +186,49 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   }
   var LIVE = null, HIST = null, done = { live: false, hist: false };
   function renderLive(){
-    if (!LIVE || !HIST) return;
-    var days = LIVE.days || [];
-    var merged = {};
-    days.forEach(function(d){
-      var live = (LIVE.daily || {})[d] || 0;
-      var hpv = (HIST.daily && HIST.daily[d]) ? (HIST.daily[d].pv || HIST.daily[d].requests || 0) : 0;
-      merged[d] = Math.max(live, hpv);          // 取较大值，避免重复计数
+    if (!HIST) return;                       // 只要历史到了就先画，不依赖 LIVE
+
+    // 以历史数据的日期为主轴（最近 14 天），再并入实时打点的日期
+    var histDays = Object.keys(HIST.daily || {}).sort().slice(-14);
+    var liveDays = (LIVE && LIVE.days) ? LIVE.days : [];
+    var days = histDays.slice();
+    liveDays.forEach(function (d) { if (days.indexOf(d) < 0) days.push(d); });
+    days.sort();
+    if (days.length > 14) days = days.slice(-14);
+
+    function histPV(day) {
+      var h = (HIST.daily || {})[day];
+      return h ? (h.pv || h.requests || 0) : 0;
+    }
+
+    var merged = {}, total = 0;
+    days.forEach(function (d) {
+      var live = (LIVE && LIVE.daily && LIVE.daily[d]) ? LIVE.daily[d] : 0;
+      var v = Math.max(live, histPV(d));     // 取较大值，避免重复计数
+      merged[d] = v; total += v;
     });
-    var total = days.reduce(function(a, d){ return a + merged[d]; }, 0);
+
     var today = days[days.length - 1] || '';
     document.getElementById('k14').textContent = fmt(total);
     document.getElementById('ktoday').textContent = fmt(merged[today] || 0);
     document.getElementById('kavg').textContent = fmt(Math.round(total / Math.max(1, days.length)));
+
     var cc = {};
-    Object.keys(LIVE.countries || {}).forEach(function(k){ cc[k] = LIVE.countries[k]; });
-    Object.keys(HIST.countries || {}).forEach(function(k){ cc[k] = Math.max(cc[k] || 0, HIST.countries[k]); });
+    Object.keys((LIVE && LIVE.countries) || {}).forEach(function (k) { cc[k] = LIVE.countries[k]; });
+    Object.keys(HIST.countries || {}).forEach(function (k) {
+      cc[k] = Math.max(cc[k] || 0, HIST.countries[k]);
+    });
     document.getElementById('kcc').textContent = Object.keys(cc).length;
+
     document.getElementById('chart').innerHTML = bars(merged);
-    document.getElementById('pages').innerHTML = table(LIVE.pages || {}, '页面');
+    document.getElementById('pages').innerHTML = table((LIVE && LIVE.pages) || {}, '页面');
     document.getElementById('countries').innerHTML = table(cc, '国家/地区');
     window.__wmGeo = cc;
     if (window.__wmRender) window.__wmRender(cc);
+
+    var stamp = LIVE && LIVE.generatedAt ? new Date(LIVE.generatedAt) : new Date();
     document.getElementById('ts').textContent = '更新于 ' +
-      new Date(LIVE.generatedAt).toLocaleTimeString('zh-CN', { hour12: false }) + '（空白日已用 Cloudflare PV 回填 · 10 分钟刷新）';
+      stamp.toLocaleTimeString('zh-CN', { hour12: false }) + '（14 天窗口以 Cloudflare 历史为主轴，缺失日用实时打点补齐）';
   }
 
   load();
