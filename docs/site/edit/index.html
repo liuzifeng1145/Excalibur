@@ -62,6 +62,16 @@ button.ghost{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px
 .changes{border:1px dashed #2a3140;border-radius:10px;padding:10px;font-size:12.3px;color:#9aa3b6;
   max-height:220px;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace}
 </style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -346,6 +356,13 @@ const CONTRIB_API = 'https://edit-api.liuzifeng.top';   /* 部署 Cloudflare Wor
   /* 预选目标页 */
   var q = new URLSearchParams(location.search).get('page');
   if (q) { [].slice.call(pageSel.options).forEach(function(o){ if (o.value === q) pageSel.value = q; }); $('load').click(); }
+})();
+</script>
+<script id="page-transition-js">
+(function(){
+  document.documentElement.style.opacity = '0';
+  document.documentElement.style.transition = 'opacity 1s ease';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.style.opacity = '1'; }); });
 })();
 </script>
 </body></html>

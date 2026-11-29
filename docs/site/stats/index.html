@@ -38,7 +38,17 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;color:#dfe5f0}
 .note{font-size:12.3px;color:var(--t3);margin-top:10px}
 .empty{color:#6b7386;font-size:13px;padding:14px;text-align:center}
 footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
-</style></head>
+</style><style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+</head>
 <body><div class="wrap">
 <header>
   <img class="logo" src="/images/app-icon.png" alt="">
@@ -226,4 +236,11 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 })();
 </script>
 <script src="/stats/map.js?v=17" defer></script>
+<script id="page-transition-js">
+(function(){
+  document.documentElement.style.opacity = '0';
+  document.documentElement.style.transition = 'opacity 1s ease';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.style.opacity = '1'; }); });
+})();
+</script>
 </body></html>

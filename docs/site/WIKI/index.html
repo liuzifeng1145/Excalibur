@@ -43,6 +43,16 @@
   {"@type":"WebPage","name":"爱丽丝夏赫与魔法乐团 Wiki","url":"https://www.liuzifeng.top/alice/"}
  ]}
 </script>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -127,4 +137,11 @@
 })();
 </script>
 <script src="/pv.js" defer></script>
+<script id="page-transition-js">
+(function(){
+  document.documentElement.style.opacity = '0';
+  document.documentElement.style.transition = 'opacity 1s ease';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.style.opacity = '1'; }); });
+})();
+</script>
 </body></html>

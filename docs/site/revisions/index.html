@@ -19,6 +19,16 @@
 .page-pick button.on{background:rgba(192,132,252,.2);border-color:rgba(192,132,252,.55);color:#fff}
 .empty{color:#6b7386;font-size:13px;padding:16px;text-align:center;border:1px dashed #232a36;border-radius:12px}
 </style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -90,4 +100,11 @@
 })();
 </script>
 <script src="/pv.js" defer></script>
+<script id="page-transition-js">
+(function(){
+  document.documentElement.style.opacity = '0';
+  document.documentElement.style.transition = 'opacity 1s ease';
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ document.documentElement.style.opacity = '1'; }); });
+})();
+</script>
 </body></html>
