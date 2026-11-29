@@ -70,10 +70,25 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
 <h2>来源国家 / 地区（最近 7 天）</h2>
 <div class="card"><div id="countries" class="empty">加载中…</div></div>
 
-<h2>历史快照</h2>
+
+<h2 id="hist">历史累计（Cloudflare 边缘日志 · 2026-11-01 → 11-29）</h2>
+<div class="kpi" id="hist-kpi">
+  <div><b id="h-req">—</b><span>总请求</span></div>
+  <div><b id="h-pv">—</b><span>页面浏览 PV</span></div>
+  <div><b id="h-uv">—</b><span>独立访客（按日累加）</span></div>
+  <div><b id="h-cc">—</b><span>国家 / 地区</span></div>
+</div>
+<div class="card"><div id="hist-chart" class="empty">加载中…</div>
+<p class="note">该曲线为 Cloudflare 边缘请求量（含爬虫与代理出口），与上方"主动打点"口径不同。</p></div>
+<h2>历史国家分布 TOP 12</h2>
+<div class="card"><div id="hist-cc" class="empty">加载中…</div></div>
+<h2>全球覆盖图</h2>
+<div class="card"><img src="/images/stats/geo-2026-11.png" alt="2026-11 全球访问覆盖" style="width:100%;border-radius:12px;border:1px solid #232a36;display:block">
+<p class="note">气泡大小按国家请求量缩放；标签做了碰撞规避，覆盖 55 个国家/地区。</p></div>
+
+<h2>历史快照说明</h2>
 <div class="card">
-  <img src="/images/stats/geo-2026-11.png" alt="2026-11 全球访问覆盖" style="width:100%;border-radius:12px;border:1px solid #232a36;display:block">
-  <p class="note">2026-11-01 → 11-29 的 Cloudflare 边缘日志聚合快照（含搜索引擎/爬虫流量），与上方"主动打点"口径不同，两者不可直接相加。</p>
+  <p class="note">上图为 2026-11-01 → 11-29 的 Cloudflare 边缘日志聚合结果；本页上方另有本站自建打点的实时数据。两者口径不同，不能直接相加。</p>
 </div>
 
 <p class="note">口径说明：上方数字来自本站 Worker 的主动打点，只统计加载了页面并在浏览器中执行脚本的真实访客，每个页面每浏览器每小时计 1 次；不含爬虫与纯静态抓取。历史快照来自 Cloudflare 边缘日志。</p>
@@ -138,6 +153,23 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   }
   load();
   setInterval(load, 60000);
+
+  /* 历史累计（Cloudflare） */
+  fetch('/stats/history.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(h){
+      document.getElementById('h-req').textContent = fmt(h.total.requests);
+      document.getElementById('h-pv').textContent = fmt(h.total.pv);
+      document.getElementById('h-uv').textContent = fmt(h.total.uv);
+      document.getElementById('h-cc').textContent = Object.keys(h.countries).length;
+      var daily = {};
+      Object.keys(h.daily).forEach(function(k){ daily[k] = h.daily[k].pv || h.daily[k].requests; });
+      document.getElementById('hist-chart').innerHTML = bars(daily);
+      document.getElementById('hist-cc').innerHTML = table(h.countries, '国家/地区');
+    })
+    .catch(function(){
+      document.getElementById('hist-chart').textContent = '历史数据加载失败';
+    });
 })();
 </script>
 </body></html>
