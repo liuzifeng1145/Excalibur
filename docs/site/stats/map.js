@@ -138,7 +138,7 @@
   }
 
   function drawLand(polys) {
-    var landLayer = mk('g', { fill: '#252a3a', stroke: '#252a3a', 'stroke-width': '0.6' });
+    var landLayer = mk('g', { fill: '#2f3550', stroke: '#2f3550', 'stroke-width': '0.8' });
     polys.forEach(function (poly) {
       var p = mk('path', { d: pathOf(poly) });
       landLayer.appendChild(p);

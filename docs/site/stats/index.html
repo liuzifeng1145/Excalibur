@@ -87,7 +87,7 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   <svg id="worldmap" viewBox="0 0 1000 520" width="100%" style="display:block;border-radius:12px;background:radial-gradient(600px 300px at 50% 0%,rgba(120,90,200,.10),rgba(9,10,15,.9))">
     <g id="wm-dots"></g>
   </svg>
-  <p class="note">口径：实时打点为主，缺失日用 Cloudflare 历史 PV 回填；标注为访问量前 8 的国家/地区中文名。仅绘制陆地轮廓，不包含任何国境线。</p>
+  <p class="note">口径：实时打点为主，缺失日用 Cloudflare 历史 PV 回填；标注为访问量前 8 的国家/地区中文名。<br>底图为<b>示意性陆地轮廓</b>（墨卡托投影，不含国界、领海与任何领土表示），不构成地图意义上的国界主张；如需标准地图请以 <a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务</a> 为准。</p>
 </div>
 <p class="note">口径说明：上方数字来自本站 Worker 的主动打点，只统计加载了页面并在浏览器中执行脚本的真实访客，每个页面每浏览器每小时计 1 次；不含爬虫与纯静态抓取。历史快照来自 Cloudflare 边缘日志。</p>
 
@@ -196,5 +196,5 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
     });
 })();
 </script>
-<script src="/stats/map.js?v=3"></script>
+<script src="/stats/map.js?v=4"></script>
 </body></html>
