@@ -99,6 +99,9 @@
         if (r[i][0] < lonMin) lonMin = r[i][0];
         if (r[i][0] > lonMax) lonMax = r[i][0];
       }
+      var latMax = -90;
+      for (var j = 0; j < r.length; j++) if (r[j][1] > latMax) latMax = r[j][1];
+      if (latMax < -55) return false;                 /* 南极洲整体剔除 */
       if (latSum / r.length < -58) return false;
       if (lonMax - lonMin > 180) return false;
       return true;
@@ -135,7 +138,7 @@
   }
 
   function drawLand(polys) {
-    var landLayer = mk('g', { fill: '#1d2130', stroke: '#1d2130', 'stroke-width': '0.6' });
+    var landLayer = mk('g', { fill: '#252a3a', stroke: '#252a3a', 'stroke-width': '0.6' });
     polys.forEach(function (poly) {
       var p = mk('path', { d: pathOf(poly) });
       landLayer.appendChild(p);
