@@ -37,7 +37,8 @@
 
   /* 个别国家微调（百分比坐标），用于锚点拟合后的残余误差修正 */
   var NUDGE = {
-    US:[-1.5, 1.2],   /* 美国含阿拉斯加，取本土位置略修正 */
+    US:[2.2, -2.2],   /* 美国：本土点位右移上移，贴合北美大陆 */
+    US_AK:[-0.3, 0.8],
     JP:[0.4, 0.6],
     KR:[-0.4, 0.8],
     TW:[0.3, 0.5],
@@ -86,6 +87,14 @@
                r: 0.55 + Math.pow(geo[k] / max, 0.5) * 2.2 };
     });
 
+    /* 美国：本土 + 阿拉斯加两个点 */
+    var us = pts.filter(function (p) { return p.k === 'US'; })[0];
+    if (us) {
+      var al = project(-150, 64), alN = NUDGE['US_AK'] || [0, 0];
+      pts.push({ k: 'US_AK', v: Math.max(1, Math.round(us.v * 0.03)),
+                 x: al[0] + alN[0], y: al[1] + alN[1], r: Math.max(0.55, us.r * 0.42) });
+    }
+
     pts.slice().sort(function (a, b) { return a.v - b.v; }).forEach(function (p) {
       var halo = document.createElement('i');
       halo.className = 'wm-halo';
@@ -93,32 +102,11 @@
       layer.appendChild(halo);
       var dot = document.createElement('i');
       dot.className = 'wm-dot';
+      dot.title = (p.k === 'US_AK' ? 'United States (Alaska)' : (NAMES[p.k] || p.k));
       dot.style.cssText = 'left:' + p.x + '%;top:' + p.y + '%;width:' + p.r + '%;padding-bottom:' + p.r + '%';
       layer.appendChild(dot);
     });
 
-    var top = pts.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
-    var placed = [];
-    top.forEach(function (p, i) {
-      var el = document.createElement('b');
-      el.className = 'wm-label';
-      var nm = NAMES[p.k] || p.k;
-      el.textContent = nm + ' ' + (p.v / total * 100).toFixed(1) + '%';
-      var cands = [[-50, -170], [-50, 75], [-118, -55], [18, -55], [18, 35], [-50, -260], [-50, 165], [-130, 20]];
-      var pick = cands[i % cands.length];
-      for (var c = 0; c < cands.length; c++) {
-        var tx = cands[c][0], ty = cands[c][1];
-        var clash = placed.some(function (o) {
-          return Math.abs(o.x - p.x) < 7.5 && Math.abs(o.ty - ty) < 52;
-        });
-        if (!clash) { pick = [tx, ty]; break; }
-      }
-      el.style.left = p.x + '%';
-      el.style.top = p.y + '%';
-      el.style.transform = 'translate(' + pick[0] + '%,' + pick[1] + '%)';
-      layer.appendChild(el);
-      placed.push({ x: p.x, ty: pick[1] });
-    });
   }
 
   window.__wmRender = render;
