@@ -56,16 +56,16 @@
   };
 
   var W = 1000, H = 520;          // 画布（SVG viewBox）
-  var LAT_MAX = 78;               // 墨卡托裁剪纬度
+  var LAT_MAX = 80, LAT_MIN = -56;   // 墨卡托裁剪纬度（下界排除南极）
   var svg = document.getElementById('worldmap');
   if (!svg) return;
 
   function mercY(lat) {
-    lat = Math.max(-LAT_MAX, Math.min(LAT_MAX, lat));
+    lat = Math.max(LAT_MIN, Math.min(LAT_MAX, lat));
     var r = lat * Math.PI / 180;
     return Math.log(Math.tan(Math.PI / 4 + r / 2));
   }
-  var yTop = mercY(LAT_MAX), yBot = mercY(-LAT_MAX);
+  var yTop = mercY(LAT_MAX), yBot = mercY(LAT_MIN);
   function proj(lon, lat) {
     var x = (lon + 180) / 360 * W;
     var y = (mercY(lat) - yTop) / (yBot - yTop) * H;
