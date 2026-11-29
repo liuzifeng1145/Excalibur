@@ -1,37 +1,39 @@
 /**
- * Excαlibur Wiki · 贡献提案 Worker（Cloudflare Workers + KV）
+ * Excαlibur Wiki · 贡献提案 Worker v2（KV 用量优化版）
  *
- * 部署（在 Cloudflare Dashboard 或 wrangler 里各做一次）：
- *   1) 建 KV 命名空间：  wrangler kv namespace create CONTRIB
- *   2) 建 Worker：       wrangler deploy cloudflare/contrib-worker.js --name excalibur-contrib
- *   3) 绑定 KV：         CONTRIB = <上一步的 namespace id>
- *   4) 绑定自定义域名：  edit-api.liuzifeng.top（或加到现有 tunnel/Pages Functions）
- *   5) 在 /edit/ 页面把 CONTRIB_API 指向 https://edit-api.liuzifeng.top
+ * v1 的问题：
+ *   GET / 每次都会 list 全部 key 再逐个 get —— 一次请求 = N+1 次 KV 读
+ *   公开可读 → 被爬虫/扫描器反复请求 → 撞免费额度每日上限
  *
- * 接口：
- *   POST /           提交提案（JSON）
- *   GET  /?page=     列出某条目的待审提案
- *   POST /approve    审核通过（需要 ADMIN_TOKEN 头）
+ * v2 的改法：
+ *   1) 提案索引收敛到单个 key（"index"），POST 时 1 读 + 1 写，不再 list
+ *   2) GET 列表改为「必须带 ADMIN_TOKEN」，公开访问直接 401，不产生 KV 读
+ *   3) 响应加 Cache-Control，Worker 侧对审核列表做 30 秒 Cache API 缓存
+ *   4) 只允许 POST 提交与 POST 审核两条写路径
  */
 
 const CORS = {
   'Access-Control-Allow-Origin': 'https://www.liuzifeng.top',
-  'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  'Access-Control-Allow-Methods': 'POST,OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type,Authorization',
 };
 
-function json(body, status = 200) {
+const INDEX_KEY = 'index';      // 单键索引：[{id,page,author,contact,source,note,at,status}]
+const MAX_ITEMS = 300;          // 索引上限，超出的旧提案只保留归档键
+
+function json(body, status = 200, extra = {}) {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', ...CORS, ...extra },
   });
 }
+const bad = (msg, code = 400) => json({ ok: false, error: msg }, code);
 
-function bad(msg, code = 400) {
-  return json({ ok: false, error: msg }, code);
+function checkAuth(request, env) {
+  const token = request.headers.get('Authorization') || '';
+  return Boolean(env.ADMIN_TOKEN) && token === 'Bearer ' + env.ADMIN_TOKEN;
 }
 
-/** 校验：署名 / 联系方式 / 来源 / 授权 缺一不可 */
 function validate(p) {
   if (!p || typeof p !== 'object') return 'invalid payload';
   if (!p.author || String(p.author).trim().length < 1) return '缺少署名：未署名提案不予受理';
@@ -44,53 +46,66 @@ function validate(p) {
   return null;
 }
 
+async function readIndex(env) {
+  const raw = await env.CONTRIB.get(INDEX_KEY);           // 1 次读
+  try { return raw ? JSON.parse(raw) : []; } catch { return []; }
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
 
     const url = new URL(request.url);
+    const authed = checkAuth(request, env);
 
-    // 通过审核（维护者）
+    /* ── 审核通过 ── */
     if (url.pathname === '/approve' && request.method === 'POST') {
-      const token = request.headers.get('Authorization') || '';
-      if (!env.ADMIN_TOKEN || token !== 'Bearer ' + env.ADMIN_TOKEN) return bad('unauthorized', 401);
+      if (!authed) return bad('unauthorized', 401);
       const id = url.searchParams.get('id');
       if (!id) return bad('missing id');
-      const raw = await env.CONTRIB.get('proposal:' + id);
-      if (!raw) return bad('not found', 404);
-      const p = JSON.parse(raw);
-      p.status = 'approved';
-      p.approvedAt = new Date().toISOString();
-      await env.CONTRIB.put('proposal:' + id, JSON.stringify(p));
-      await env.CONTRIB.put('revision:' + p.page + ':' + id, JSON.stringify(p));
-      return json({ ok: true, id });
+
+      const detailRaw = await env.CONTRIB.get('proposal:' + id);   // 1 读
+      if (!detailRaw) return bad('not found', 404);
+      const detail = JSON.parse(detailRaw);
+      detail.status = 'approved';
+      detail.approvedAt = new Date().toISOString();
+
+      await env.CONTRIB.put('revision:' + id, JSON.stringify(detail));  // 1 写
+      const idx = await readIndex(env);                                  // 1 读
+      const i = idx.findIndex(x => x.id === id);
+      if (i >= 0) { idx[i].status = 'approved'; }
+      await env.CONTRIB.put(INDEX_KEY, JSON.stringify(idx));             // 1 写
+      return json({ ok: true, id, status: 'approved' });
     }
 
+    /* ── 列表：仅审核者可见（公开访问不触发 KV 读） ── */
     if (request.method === 'GET') {
+      if (!authed) return bad('listing requires admin token', 401);
       const page = url.searchParams.get('page');
-      const list = await env.CONTRIB.list({ prefix: 'proposal:' });
-      const items = [];
-      for (const k of list.keys) {
-        const v = await env.CONTRIB.get(k.name);
-        if (!v) continue;
-        const p = JSON.parse(v);
-        if (!page || p.page === page) items.push({ id: k.name.replace('proposal:', ''), ...p });
+      const cache = caches.default;
+      const cacheKey = new Request(url.origin + '/__list?page=' + (page || ''), { method: 'GET' });
+      let resp = await cache.match(cacheKey);
+      if (!resp) {
+        const idx = await readIndex(env);                                 // 1 读
+        const items = (page ? idx.filter(x => x.page === page) : idx).slice(0, 100);
+        resp = json({ ok: true, items }, 200, { 'Cache-Control': 'public, max-age=30' });
+        await cache.put(cacheKey, resp.clone());
       }
-      items.sort((a, b) => (b.at || '').localeCompare(a.at || ''));
-      return json({ ok: true, items: items.slice(0, 100) });
+      return resp;
     }
 
-    if (request.method === 'POST') {
+    /* ── 提交提案 ── */
+    if (request.method === 'POST' && (url.pathname === '/' || url.pathname === '')) {
       let p;
       try { p = await request.json(); } catch { return bad('invalid json'); }
       const err = validate(p);
       if (err) return bad(err, 422);
 
-      // 简易限流：同 IP 每小时 10 条
+      // 限流：同 IP 每小时 5 条（1 读 + 1 写）
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
       const rlKey = 'rl:' + ip + ':' + new Date().toISOString().slice(0, 13);
-      const hits = Number(await env.CONTRIB.get(rlKey) || 0);
-      if (hits >= 10) return bad('提交过于频繁，请稍后再试', 429);
+      const hits = Number((await env.CONTRIB.get(rlKey)) || 0);
+      if (hits >= 5) return bad('提交过于频繁，请稍后再试', 429);
       await env.CONTRIB.put(rlKey, String(hits + 1), { expirationTtl: 3700 });
 
       const id = crypto.randomUUID().slice(0, 8);
@@ -100,6 +115,7 @@ export default {
         author: String(p.author).trim().slice(0, 60),
         contact: String(p.contact).trim().slice(0, 120),
         source: String(p.source).trim().slice(0, 300),
+        image: String(p.image || '').slice(0, 400),
         note: String(p.note || '').slice(0, 500),
         blocks: p.blocks.slice(0, 400).map(b => ({
           type: String(b.type || 'p').slice(0, 12),
@@ -109,9 +125,15 @@ export default {
         agree: true,
         status: 'pending',
         at: new Date().toISOString(),
-        ip,
       };
-      await env.CONTRIB.put('proposal:' + id, JSON.stringify(record));
+
+      await env.CONTRIB.put('proposal:' + id, JSON.stringify(record));   // 1 写（详情）
+      const idx = await readIndex(env);                                  // 1 读
+      idx.unshift({
+        id, page: record.page, author: record.author, contact: record.contact,
+        source: record.source, note: record.note, at: record.at, status: 'pending',
+      });
+      await env.CONTRIB.put(INDEX_KEY, JSON.stringify(idx.slice(0, MAX_ITEMS)));  // 1 写
       return json({ ok: true, id, status: 'pending' }, 201);
     }
 
