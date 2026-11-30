@@ -180,7 +180,9 @@
   #retro{display:none}
   #retro.on{display:block}
   #retro .retro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-  .work.done{opacity:.92;filter:saturate(.9)}
+  /* 回顾层：只弱化文字与描边，卡片背景图本身保持原色 */
+  .work.done{opacity:1;filter:none;border-color:rgba(255,46,136,.35) !important}
+  .work.done > *:not(.card-gta-art):not(.card-hano-art){opacity:.92;filter:saturate(.92)}
   .work.done .num{font-size:15px;color:#9ca3af !important;text-shadow:none}
   /* 裏垢迷宮卡片背景（2026-12-01 启用） */
   .card-hano-art{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
@@ -459,8 +461,17 @@ function spoilerConfirm(e) {
     if ((Date.now() > DELETE_AT || RETRO_TEST) && !FORCE) {
       if (card && !document.documentElement.classList.contains('gta-out')) {
         document.documentElement.classList.add('gta-out');
+        /* 回顾层保留封面图：没有就建一层，保持原色不降饱和 */
         var art = card.querySelector('.card-gta-art');
-        if (art) art.classList.add('on');   // 回顾层保留封面图，只恢复背景与 BGM
+        if (!art) {
+          art = document.createElement('div');
+          art.className = 'card-gta-art';
+          card.insertBefore(art, card.firstChild);
+        }
+        card.style.background = 'transparent';
+        card.style.position = 'relative';
+        card.style.overflow = 'hidden';
+        setTimeout(function(){ art.classList.add('on'); }, 60);
         setTimeout(function(){
           var grid = document.getElementById('retro-grid');
           var sec = document.getElementById('retro');
