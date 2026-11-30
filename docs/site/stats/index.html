@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--t1);line-height:1.8;
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/bgm-cover.jpg') center center/cover no-repeat;filter:saturate(1.05) brightness(.86)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,18,.62),rgba(8,10,18,.82) 45%,rgba(8,10,18,.92))}
 a{color:#22d3ee;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 110px}   /* 底部留白：给 BGM 胶囊条让位 */
 header{padding:16px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid #1b212c;flex-wrap:wrap}
 header .logo{width:32px;height:32px;border-radius:9px;border:1px solid #2a3040}
 nav{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
@@ -37,7 +37,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;color:#dfe5f0}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#0049a7,#7adefc)}
 .note{font-size:12.3px;color:var(--t3);margin-top:10px}
 .empty{color:#6b7386;font-size:13px;padding:14px;text-align:center}
-footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
+footer{margin:36px 0 24px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
 </style><style id="page-transition">
   @view-transition{ navigation:auto }
   ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
@@ -139,7 +139,7 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
   <p class="note">底图：中国标准地图（世界地图 1:130 000 000，审图号 <b>GS(2016)2948号</b>，自然资源部监制）。
   叠层为本站在线访问的气泡（无文字标注，鼠标悬停可看名称；美国按本土 + 阿拉斯加两点表示），每 10 分钟随页面刷新；气泡位置按底图锚点标定，
   仅表示访问来源国家/地区的位置，不改变底图任何边界表示。气泡坐标由底图锚点反解标定，<b>精度有限，仅供参考</b>（不构成任何精确地理定位依据）。<br>
-  标准地图来源：<a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">自然资源部标准地图服务系统</a>。</p>
+  标准地图来源：<a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">中国自然资源部标准地图服务系统</a>。</p>
 </div>
 <style>
   #wm-dots .wm-dot, #wm-dots .wm-halo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:block}
@@ -155,7 +155,10 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 
 <p class="note">底图坐标标定工具（内部用）：<a href="/stats/cal/">/stats/cal/</a></p>
 
-<footer>liuzifeng.top · 自建统计 · 不收集任何个人标识</footer>
+<footer>
+  <div style="margin-bottom:6px">数据来源：<b>中国自然资源部</b>（标准地图 GS(2016)2948号） · <b>Cloudflare</b>（官方流量分析）</div>
+  liuzifeng.top · 自建统计 · 不收集任何个人标识
+</footer>
 </div>
 <script>
 (function(){
