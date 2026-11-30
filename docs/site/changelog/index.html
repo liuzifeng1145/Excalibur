@@ -28,6 +28,8 @@ h2 span{font-size:12px;color:var(--t3);font-weight:400;margin-left:8px}
 .t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
 .t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
 .t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+/* 删除：Windows 错误提示红 #C42B1C */
+.t-del{background:#3a1110;color:#ff7a6e;border:1px solid #c42b1c}
 .plat{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-right:8px;font-weight:600;letter-spacing:.3px;vertical-align:1px}
 .p-win{background:#0b1f3a;color:#93c5fd;border:1px solid #1d4ed8}
 .p-and{background:#0b2a1a;color:#86efac;border:1px solid #15803d}
@@ -165,6 +167,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">变更</span>新增「<b>总请求（14 天）</b>」「<b>今日请求</b>」两项 KPI，与 PV 并列展示；日期轴以当天为右端，每天自动累积更新</li>
       <li><span class="tagx t-chg">变更</span>「热门页面」「来源国家 / 地区」两表改用实时官方数据（历史数据仅在实时缺失时兜底），每 5 分钟随接口刷新</li>
       <li><span class="tagx t-chg">变更</span>统计页 BGM 播放器暂停过渡由 2 秒缩短为 <b>1.5 秒</b>（音量淡出与状态过渡同步）</li>
+      <li><span class="tagx t-del">删除</span>死局档案移除<b>《Children in the Ashes》</b>澄清条目（非本作曲目，内容归入乐团资料）</li>
       <li><span class="tagx t-fix">修复</span>统计页「占比」列的蓝色条形被渐变文字规则清空，两表占比条恢复显示</li>
       <li><span class="tagx t-fix">修复</span>统计接口缓存写死导致<b>当天数据不显示</b>；改为 5 分钟分桶缓存，并支持 <code>?fresh=1</code> 强制绕过</li>
       <li><span class="tagx t-fix">修复</span>14 天日期轴原先以历史数据结尾，当天缺行；现以今天为右端、缺失日补 0</li>
