@@ -182,6 +182,14 @@
   #retro .retro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
   .work.done{opacity:.92;filter:saturate(.9)}
   .work.done .num{font-size:15px;color:#9ca3af !important;text-shadow:none}
+  /* 裏垢迷宮卡片背景（2026-12-01 启用） */
+  .card-hano-art{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+    background:linear-gradient(180deg,rgba(12,4,20,.78),rgba(12,4,20,.92)),
+               url('/images/uragaku-hero.jpg') center 34%/cover no-repeat;
+    transition:opacity 1.2s ease}
+  #card-hano.hano-art-on .card-hano-art{opacity:1}
+  #card-hano.hano-art-on > *:not(.card-hano-art){position:relative;z-index:1}
+  #card-hano.hano-art-on{border-color:#c026d3}
 </style>
 <style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
 <style id="page-transition">
@@ -281,7 +289,8 @@
       <p>还有 100 天以内才会出现。</p>
       <div id="cd-bday" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#fca5a5">--</div>
     </div>
-    <div class="work hano" id="card-hano" style="cursor:default">
+    <div class="work hano" id="card-hano" style="cursor:default;position:relative;overflow:hidden">
+      <div class="card-hano-art" aria-hidden="true"></div>
       <span class="bar hano-bar"></span>
       <div class="k" style="color:#c4b5fd">COUNTDOWN · 裏垢迷宮</div>
       <h3 style="color:#ede9fe">主播少女的秘密账号迷宫</h3>
@@ -336,6 +345,23 @@ function spoilerConfirm(e) {
   e.preventDefault();
   return false;
 }
+</script>
+
+<script>
+(function(){
+  /* 裏垢迷宮卡片背景：2026-12-01 00:00 起启用（图 insai-hero-reserved.jpg 为因习村预约，未启用） */
+  var HANO_ART_AT = new Date('2026-12-01T00:00:00+08:00').getTime();
+  var hanoOn = /[?&]hano=1/.test(location.search);
+  function applyHano(){
+    var c = document.getElementById('card-hano');
+    if (!c) return;
+    if (hanoOn || Date.now() >= HANO_ART_AT) {
+      c.classList.add('hano-art-on');
+      c.dataset.hanoArtOn = '1';
+    }
+  }
+  applyHano();
+})();
 </script>
 
 <script>
