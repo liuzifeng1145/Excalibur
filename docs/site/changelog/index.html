@@ -157,6 +157,19 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>时间线 <span>2026</span></h2>
 <div class="tl">
 
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">统计接入官方分析</span><span class="ev-d">2026-11-30</span></h3>
+    <ul>
+      <li><span class="tagx t-chg">变更</span>统计页数据源切换为 <b>Cloudflare 官方流量分析</b>（GraphQL），并采用<b>双 Token 主备</b>（主失效自动切备用，响应回传实际使用的 token）；自建打点暂停，KV 读写消耗归零</li>
+      <li><span class="tagx t-chg">变更</span>新增「<b>总请求（14 天）</b>」「<b>今日请求</b>」两项 KPI，与 PV 并列展示；日期轴以当天为右端，每天自动累积更新</li>
+      <li><span class="tagx t-chg">变更</span>「热门页面」「来源国家 / 地区」两表改用实时官方数据（历史数据仅在实时缺失时兜底），每 5 分钟随接口刷新</li>
+      <li><span class="tagx t-chg">变更</span>统计页 BGM 播放器暂停过渡由 2 秒缩短为 <b>1.5 秒</b>（音量淡出与状态过渡同步）</li>
+      <li><span class="tagx t-fix">修复</span>统计页「占比」列的蓝色条形被渐变文字规则清空，两表占比条恢复显示</li>
+      <li><span class="tagx t-fix">修复</span>统计接口缓存写死导致<b>当天数据不显示</b>；改为 5 分钟分桶缓存，并支持 <code>?fresh=1</code> 强制绕过</li>
+      <li><span class="tagx t-fix">修复</span>14 天日期轴原先以历史数据结尾，当天缺行；现以今天为右端、缺失日补 0</li>
+      <li><span class="tagx t-fix">修复</span>旧版统计按天 <code>list</code> KV 导致「KV 每日 list 操作超限」告警；现完全不再调用 list，且统计不依赖 KV</li>
+    </ul>
+  </div>
+
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">访问统计与覆盖图</span><span class="ev-d">2026-11-29</span></h3>
     <ul>
       <li><span class="tagx t-new">新增</span><b>实时访问统计页</b>（<a href="/stats/">/stats/</a>）：今日/14 天/日均/来源国家四项 KPI，14 天柱状图、热门页面、国家分布，<b>每 10 分钟自动刷新</b></li>
