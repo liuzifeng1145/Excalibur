@@ -364,6 +364,7 @@ function spoilerConfirm(e) {
   var target = new Date('2026-11-18T19:00:00+08:00').getTime();
   var DELETE_AT = new Date('2026-12-01T00:00:00+08:00').getTime();
   var FORCE = /[?&]gta=1/.test(location.search);
+  var RETRO_TEST = /[?&]retro=1/.test(location.search);   // 演练回顾层
   function enterMode(){
     document.documentElement.classList.add('gta-mode');   // 全屏封面 1.4s 淡入
     var c0 = document.getElementById('card-gta');
@@ -396,7 +397,7 @@ function spoilerConfirm(e) {
   }
   function tick(){
     var card = document.getElementById('card-gta');
-    if (Date.now() > DELETE_AT && !FORCE) {
+    if ((Date.now() > DELETE_AT || RETRO_TEST) && !FORCE) {
       if (card && !document.documentElement.classList.contains('gta-out')) {
         document.documentElement.classList.add('gta-out');
         var art = card.querySelector('.card-gta-art');

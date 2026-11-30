@@ -159,6 +159,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">统计接入官方分析</span><span class="ev-d">2026-11-30</span></h3>
     <ul>
+      <li><span class="tagx t-new">新增</span>正式启用<b>「回顾」层</b>：倒计时到期后卡片不再删除，降饱和后移入页面底部「回顾」区；封面保留，背景与 BGM 恢复原样（首批 GTA VI 于 2026-12-01 00:00 归档）</li>
       <li><span class="tagx t-chg">变更</span>统计页数据源切换为 <b>Cloudflare 官方流量分析</b>（GraphQL），并采用<b>双 Token 主备</b>（主失效自动切备用，响应回传实际使用的 token）；自建打点暂停，KV 读写消耗归零</li>
       <li><span class="tagx t-chg">变更</span>新增「<b>总请求（14 天）</b>」「<b>今日请求</b>」两项 KPI，与 PV 并列展示；日期轴以当天为右端，每天自动累积更新</li>
       <li><span class="tagx t-chg">变更</span>「热门页面」「来源国家 / 地区」两表改用实时官方数据（历史数据仅在实时缺失时兜底），每 5 分钟随接口刷新</li>
