@@ -96,7 +96,8 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 </div>
 
 <div class="kpi">
-  <div><b id="k14">—</b><span>最近 14 天浏览</span></div>
+  <div><b id="kreq">—</b><span>总请求（14 天）</span></div>
+  <div><b id="k14">—</b><span>页面浏览 PV（14 天）</span></div>
   <div><b id="ktoday">—</b><span>今日浏览</span></div>
   <div><b id="kavg">—</b><span>日均（14 天）</span></div>
   <div><b id="kcc">—</b><span>来源国家/地区</span></div>
@@ -244,6 +245,8 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     });
 
     var today = days[days.length - 1] || '';
+    var reqTotal = (LIVE && LIVE.totalReq14d) ? LIVE.totalReq14d : 0;
+    document.getElementById('kreq').textContent = reqTotal ? fmt(reqTotal) : '—';
     document.getElementById('k14').textContent = fmt(total);
     document.getElementById('ktoday').textContent = fmt(merged[today] || 0);
     document.getElementById('kavg').textContent = fmt(Math.round(total / Math.max(1, days.length)));

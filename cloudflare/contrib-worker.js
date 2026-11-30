@@ -83,8 +83,11 @@ async function zoneStats(token, days) {
 
   const NOISE = /^\/(favicon\.ico|cdn-cgi\/|images\/|fonts\/|audio\/|pv\.js|bgm\.js|robots\.txt|sitemap\.xml|_headers|wp-|\.well-known|stats\/(map|history|land)|\.git)/;
   const daysArr = d1.httpRequests1dGroups.map(x => x.dimensions.date).sort();
-  const daily = {};
-  d1.httpRequests1dGroups.forEach(x => { daily[x.dimensions.date] = x.sum.pageViews || 0; });
+  const daily = {}, dailyReq = {};
+  d1.httpRequests1dGroups.forEach(x => {
+    daily[x.dimensions.date] = x.sum.pageViews || 0;
+    dailyReq[x.dimensions.date] = x.sum.requests || 0;
+  });
 
   const pages = {};
   d2.httpRequestsAdaptiveGroups.forEach(x => {
@@ -100,8 +103,9 @@ async function zoneStats(token, days) {
     countries[c] = (countries[c] || 0) + x.count;
   });
 
-  return { days: daysArr, daily, pages, countries,
-           total14d: Object.values(daily).reduce((a, b) => a + b, 0) };
+  return { days: daysArr, daily, dailyReq, pages, countries,
+           total14d: Object.values(daily).reduce((a, b) => a + b, 0),
+           totalReq14d: Object.values(dailyReq).reduce((a, b) => a + b, 0) };
 }
 
 
@@ -213,8 +217,9 @@ export default {
       if (official && official.days && official.days.length) {
         body = { ok: true, generatedAt: new Date().toISOString(), source: 'cloudflare',
                  token: usedKey,
-                 days: official.days, daily: official.daily, pages: official.pages,
-                 countries: official.countries, total14d: official.total14d };
+                 days: official.days, daily: official.daily, dailyReq: official.dailyReq,
+                 pages: official.pages, countries: official.countries,
+                 total14d: official.total14d, totalReq14d: official.totalReq14d };
       } else {
         body = { ok: true, generatedAt: new Date().toISOString(), source: 'beacon',
                  days: days, daily: daily, pages: pages, countries: countries, total14d: total };
