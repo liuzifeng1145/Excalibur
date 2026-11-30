@@ -144,13 +144,12 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     padding:1px 6px;border-radius:5px;background:rgba(12,10,18,.72);box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
   #wm-stage img{display:block;width:100%}
 </style>
-<p class="note">口径说明：上方数字取自 Cloudflare 边缘日志聚合（页面浏览量 PV），覆盖真实访客与抓取请求；Worker 自建打点保留为兜底通道。</p>
+<p class="note">口径说明：上方数字取自 Cloudflare 边缘日志聚合（页面浏览量 PV），覆盖真实访客与抓取请求；数据直接取自 Cloudflare 官方（不消耗 KV 额度）；Worker 自建打点已暂停，仅作为接口兜底保留。</p>
 
 <p class="note">底图坐标标定工具（内部用）：<a href="/stats/cal/">/stats/cal/</a></p>
 
 <footer>liuzifeng.top · 自建统计 · 不收集任何个人标识</footer>
 </div>
-<script src="/pv.js" defer></script>
 <script>
 (function(){
   var API = 'https://edit-api.liuzifeng.top/stats';
