@@ -162,6 +162,10 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 </div>
 <script>
 (function(){
+  window.onerror = function(msg, src, line, col){
+    var el = document.getElementById('ts');
+    if (el) el.textContent = 'JS 错误: ' + msg + ' @' + line + ':' + col;
+  };
   var API = 'https://edit-api.liuzifeng.top/stats';
   function fmt(n){ return (n || 0).toLocaleString('en-US'); }
   function bars(daily){
@@ -275,10 +279,14 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     document.getElementById('kcc').textContent = Object.keys(cc).length;
 
     document.getElementById('chart').innerHTML = bars(merged);
-    // 热门页面：实时打点 ∪ Cloudflare 历史路径（同一路径取较大值）
+    // 热门页面：优先用实时官方数据，缺失才回退历史
     var pg = {};
-    Object.keys((LIVE && LIVE.pages) || {}).forEach(function (k) { pg[k] = LIVE.pages[k]; });
-    Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = Math.max(pg[k] || 0, HIST.pages[k]); });
+    var livePG = (LIVE && LIVE.pages) || {};
+    if (Object.keys(livePG).length) {
+      Object.keys(livePG).forEach(function (k) { pg[k] = livePG[k]; });
+    } else {
+      Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = HIST.pages[k]; });
+    }
     document.getElementById('pages').innerHTML = table(pg, '页面');
     document.getElementById('countries').innerHTML = table(cc, '国家/地区');
     window.__wmGeo = cc;
