@@ -49,10 +49,10 @@ const dstr = (d = new Date()) => d.toISOString().slice(0, 10);
  */
 const ZONE_ID = '0c2ab06c894d44e2d8decb8fd9996d08';
 
-async function cfGraphQL(env, query, variables) {
+async function cfGraphQL(token, query, variables) {
   const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
     method: 'POST',
-    headers: { 'Authorization': 'Bearer ' + env.CF_ANALYTICS_TOKEN, 'Content-Type': 'application/json' },
+    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
   });
   if (!res.ok) throw new Error('graphql http ' + res.status);
@@ -61,7 +61,7 @@ async function cfGraphQL(env, query, variables) {
   return j.data.viewer.zones[0];
 }
 
-async function zoneStats(env, days) {
+async function zoneStats(token, days) {
   const D = new Date();
   const to = D.toISOString().slice(0, 10);
   const F = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
@@ -78,7 +78,7 @@ async function zoneStats(env, days) {
 
   const v = { z: ZONE_ID, f: F, t: to };
   const [d1, d2, d3] = await Promise.all([
-    cfGraphQL(env, qDaily, v), cfGraphQL(env, qPath, v), cfGraphQL(env, qCountry, v),
+    cfGraphQL(token, qDaily, v), cfGraphQL(token, qPath, v), cfGraphQL(token, qCountry, v),
   ]);
 
   const NOISE = /^\/(favicon\.ico|cdn-cgi\/|images\/|fonts\/|audio\/|pv\.js|bgm\.js|robots\.txt|sitemap\.xml|_headers|wp-|\.well-known|stats\/(map|history|land)|\.git)/;
@@ -179,9 +179,17 @@ export default {
       }
 
       /* 首选：Cloudflare 官方数据分析（无需自建打点、不受 KV 额度影响） */
-      let official = null;
-      if (env.CF_ANALYTICS_TOKEN) {
-        try { official = await zoneStats(env, KEEP_DAYS); } catch (e) { official = null; }
+      /* 双 token：主 → 备，任一可用即成功 */
+      let official = null, usedKey = null;
+      const tokens = [
+        ['CF_ANALYTICS_TOKEN', env.CF_ANALYTICS_TOKEN],
+        ['CF_ANALYTICS_TOKEN_2', env.CF_ANALYTICS_TOKEN_2],
+      ].filter(function (t) { return !!t[1]; });
+      for (let i = 0; i < tokens.length && !official; i++) {
+        try {
+          official = await zoneStats(tokens[i][1], KEEP_DAYS);
+          usedKey = tokens[i][0];
+        } catch (e) { official = null; }
       }
 
       let stats = { days: {} };
@@ -204,6 +212,7 @@ export default {
       let body;
       if (official && official.days && official.days.length) {
         body = { ok: true, generatedAt: new Date().toISOString(), source: 'cloudflare',
+                 token: usedKey,
                  days: official.days, daily: official.daily, pages: official.pages,
                  countries: official.countries, total14d: official.total14d };
       } else {
