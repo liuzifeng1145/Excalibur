@@ -61,6 +61,30 @@ async function cfGraphQL(token, query, variables) {
   return j.data.viewer.zones[0];
 }
 
+/* 累计统计：从站点评测起始日到今天，含当天 */
+async function zoneCumulative(token, since) {
+  const to = new Date().toISOString().slice(0, 10);
+  const q = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
+    httpRequests1dGroups(limit:120,filter:{date_geq:$f,date_leq:$t}){
+      dimensions{date} sum{requests pageViews} uniq{uniques} }}}}`;
+  const z = await cfGraphQL(token, q, { z: ZONE_ID, f: since, t: to });
+  const rows = z.httpRequests1dGroups || [];
+  const days = [], dailyReq = {}, dailyPV = {}, dailyUV = {};
+  let totalReq = 0, totalPV = 0, totalUV = 0;
+  rows.forEach(function (x) {
+    const d = x.dimensions.date;
+    days.push(d);
+    dailyReq[d] = x.sum.requests || 0;
+    dailyPV[d] = x.sum.pageViews || 0;
+    dailyUV[d] = (x.uniq && x.uniq.uniques) || 0;
+    totalReq += dailyReq[d]; totalPV += dailyPV[d]; totalUV += dailyUV[d];
+  });
+  days.sort();
+  return { from: since, to: to, days: days, dailyReq: dailyReq,
+           dailyPV: dailyPV, dailyUV: dailyUV,
+           totalReq: totalReq, totalPV: totalPV, totalUV: totalUV };
+}
+
 async function zoneStats(token, days) {
   const D = new Date();
   const to = D.toISOString().slice(0, 10);
@@ -192,6 +216,7 @@ export default {
       for (let i = 0; i < tokens.length && !official; i++) {
         try {
           official = await zoneStats(tokens[i][1], KEEP_DAYS);
+          try { official.cumulative = await zoneCumulative(tokens[i][1], '2026-11-01'); } catch (e2) {}
           usedKey = tokens[i][0];
         } catch (e) { official = null; }
       }
@@ -219,7 +244,8 @@ export default {
                  token: usedKey,
                  days: official.days, daily: official.daily, dailyReq: official.dailyReq,
                  pages: official.pages, countries: official.countries,
-                 total14d: official.total14d, totalReq14d: official.totalReq14d };
+                 total14d: official.total14d, totalReq14d: official.totalReq14d,
+                 cumulative: official.cumulative || null };
       } else {
         body = { ok: true, generatedAt: new Date().toISOString(), source: 'beacon',
                  days: days, daily: daily, pages: pages, countries: countries, total14d: total };
