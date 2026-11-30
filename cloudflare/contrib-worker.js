@@ -106,9 +106,14 @@ export default {
     /* ── 实时统计（单键读取 + 10 分钟缓存） ── */
     if (url.pathname === '/stats' && request.method === 'GET') {
       const cache = caches.default;
-      const ck = new Request(url.origin + '/__stats', { method: 'GET' });
-      let hit = await cache.match(ck);
-      if (hit) return hit;
+      /* 10 分钟一个缓存桶：到点自然刷新，而不是永远命中第一次的结果 */
+      const bucket = Math.floor(Date.now() / 600000);
+      const fresh = url.searchParams.get('fresh') === '1';
+      const ck = new Request(url.origin + '/__stats?b=' + bucket, { method: 'GET' });
+      if (!fresh) {
+        const hit = await cache.match(ck);
+        if (hit) return hit;
+      }
 
       let stats = { days: {} };
       try {

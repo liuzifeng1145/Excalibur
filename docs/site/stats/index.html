@@ -221,12 +221,16 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     if (!HIST) return;                       // 只要历史到了就先画，不依赖 LIVE
 
     // 以历史数据的日期为主轴（最近 14 天），再并入实时打点的日期
-    var histDays = Object.keys(HIST.daily || {}).sort().slice(-14);
-    var liveDays = (LIVE && LIVE.days) ? LIVE.days : [];
-    var days = histDays.slice();
-    liveDays.forEach(function (d) { if (days.indexOf(d) < 0) days.push(d); });
-    days.sort();
-    if (days.length > 14) days = days.slice(-14);
+    /* 日期轴以「今天」为右端，往前 14 天；历史缺的日子补 0 */
+    function ymd(d){ return d.toISOString().slice(0,10); }
+    var axis = [];
+    for (var k = 13; k >= 0; k--) {
+      var dd = new Date(); dd.setUTCDate(dd.getUTCDate() - k);
+      axis.push(ymd(dd));
+    }
+
+    var histDays = axis.slice();
+    var days = histDays;
 
     function histPV(day) {
       var h = (HIST.daily || {})[day];
