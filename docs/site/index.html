@@ -316,7 +316,7 @@
       <span class="bar hano-bar"></span>
       <div class="k" style="color:#c4b5fd;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans',system-ui,sans-serif">COUNTDOWN · 电子游戏 / Video Games</div>
       <h3 style="color:#ede9fe">主播少女的秘密账号迷宫</h3>
-      <p>PC（Steam）版 <b>2027-01-29</b> 发售；Switch 版未定。<br>
+      <p>PC（Steam）版 <b>2027-01-29</b> 解禁（10:00 PST / 香港 01-30 02:00）；Switch 版未定。<br>
       <a href="https://store.steampowered.com/app/4078190/" target="_blank" rel="noopener">Steam 商店页 ↗</a> ·
       <a href="/manosaba/" target="_blank">死局档案 ↗</a></p>
       <div class="num" id="hano" style="margin-top:12px;font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px;color:#a78bfa">--</div>
@@ -649,7 +649,8 @@ function spoilerConfirm(e) {
 (function(){
   var el = document.getElementById('hano');
   if (!el) return;
-  var target = new Date('2027-01-29T00:00:00+09:00').getTime();   // JST 零点 = UTC+8 2027-01-28 23:00
+  /* Steam 解禁时间：2027-01-29 10:00 PST（= 18:00 UTC = 香港 2027-01-30 02:00）*/
+  var target = new Date('2027-01-29T10:00:00-08:00').getTime();
   function tick(){
     var d = target - Date.now();
     if (d <= 0) { el.textContent = '已发售 · 秘密账号见'; el.style.fontSize='16px'; return; }
