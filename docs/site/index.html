@@ -190,6 +190,28 @@
   #card-hano.hano-art-on .card-hano-art{opacity:1}
   #card-hano.hano-art-on > *:not(.card-hano-art){position:relative;z-index:1}
   #card-hano.hano-art-on{border-color:#c026d3}
+
+  /* B 站建号卡：B 站同款粉/蓝，半透明 */
+  .work.bili-card{
+    border-color:rgba(251,114,153,.55) !important;
+    background:
+      radial-gradient(120% 120% at 12% 0%, rgba(251,114,153,.18), rgba(251,114,153,0) 60%),
+      radial-gradient(120% 120% at 100% 100%, rgba(0,161,214,.16), rgba(0,161,214,0) 62%),
+      linear-gradient(180deg,rgba(24,10,20,.72),rgba(8,12,22,.82)) !important;
+    backdrop-filter:blur(2px);
+  }
+  .work.bili-card .bar{background:linear-gradient(180deg,#fb7299,#00a1d6) !important}
+  .work.bili-card #cd-bili, .work.bili-card #cd-bday{color:#ffb3c8 !important}
+
+  /* 统一倒计时卡片尺寸 */
+  #countdown .works, .works{grid-auto-rows:1fr}
+  .works > .work{min-height:238px;display:flex;flex-direction:column;box-sizing:border-box}
+  .works > .work h3{min-height:26px}
+  .works > .work > .num,
+  .works > .work > #gta6,
+  .works > .work > #hano,
+  .works > .work > #cd-bili,
+  .works > .work > #cd-bday{margin-top:auto !important}
 </style>
 <style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
 <style id="page-transition">
@@ -281,8 +303,8 @@
       <p>2026-11-18 19:00（UTC+8）· 新西兰首发<br><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">Rockstar 官网 ↗</a> · <a href="https://www.bilibili.com/video/BV1boJ168En2" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">官方宣传片（B 站）↗</a> · 按 UTC+8 倒计时<br>罪城见！！！佛罗里达不养闲人！！！</p>
       <div id="gta6" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#ff2e88">-- 天 --:--:--</div>
     </div>
-    <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
-      <div class="k">COUNTDOWN · BIRTHDAY</div>
+    <div class="work bili-card" id="card-bday" style="cursor:default;display:none">
+      <div class="k" style="color:#fb7299">COUNTDOWN · BIRTHDAY</div>
 
     
       <h3>生日</h3>
@@ -299,8 +321,8 @@
       <a href="/manosaba/" target="_blank">死局档案 ↗</a></p>
       <div class="num" id="hano" style="margin-top:12px;font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px;color:#a78bfa">--</div>
     </div>
-    <div class="work" style="cursor:default;border-color:#4c1d95">
-      <div class="k">SINCE · BILIBILI</div>
+    <div class="work bili-card" style="cursor:default">
+      <div class="k" style="color:#fb7299">SINCE · BILIBILI</div>
       <h3>本人哔哩哔哩频道创立时间</h3>
       <p>注册时间为 2021-09-19</p>
       <div id="cd-bili" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#c4b5fd">--</div>
