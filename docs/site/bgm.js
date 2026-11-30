@@ -24,17 +24,17 @@
     padding:8px 16px 8px 12px;border-radius:999px;border:1px solid rgba(122,222,252,.42);
     background:linear-gradient(180deg,rgba(0,28,62,.32),rgba(0,20,46,.46));backdrop-filter:blur(18px) saturate(1.35);cursor:pointer;
     box-shadow:0 10px 30px rgba(0,0,0,.5);font:12.5px "HarmonyOS Sans SC","PingFang SC",system-ui,sans-serif;
-    color:#eaf8ff;transition:border-color 2s ease,transform 2s ease,background 2s ease,box-shadow 2s ease,opacity 2s ease}
+    color:#eaf8ff;transition:border-color 1.5s ease,transform 1.5s ease,background 1.5s ease,box-shadow 1.5s ease,opacity 1.5s ease}
   #bgm-bar:hover{border-color:rgba(122,222,252,.75);transform:translateX(-50%) translateY(-1px)}
   #bgm-bar .dot{width:8px;height:8px;border-radius:50%;background:#7adefc;box-shadow:0 0 12px rgba(122,222,252,.9);flex:none;
-    transition:background 2s ease,box-shadow 2s ease,transform 2s ease}
+    transition:background 1.5s ease,box-shadow 1.5s ease,transform 1.5s ease}
   #bgm-bar.paused .dot{background:#4c5568;box-shadow:none;transform:scale(.78)}
   #bgm-bar.paused{opacity:.72;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   #bgm-bar.paused .name,#bgm-bar.paused .note{opacity:.7;transition:opacity .45s ease}
-  #bgm-bar .name{transition:opacity 2s ease}
-  #bgm-bar .note{color:#b6e8f5;font-size:14px;line-height:1;flex:none;transition:color 2s ease}
+  #bgm-bar .name{transition:opacity 1.5s ease}
+  #bgm-bar .note{color:#b6e8f5;font-size:14px;line-height:1;flex:none;transition:color 1.5s ease}
   #bgm-bar .name{font-weight:700;white-space:nowrap;flex:none;color:#b6e8f5}
-  #bgm-bar .lyr{color:#7adefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 2s ease}
+  #bgm-bar .lyr{color:#7adefc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);transition:opacity 1.5s ease}
   #bgm-bar .lyr::before{content:'· ';color:#5c6478}
   @media (max-width:620px){
     #bgm-bar .name{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
@@ -113,7 +113,7 @@
   var fadeTimer = null;
   function fadeTo(target, done) {
     clearInterval(fadeTimer);
-    var start = audio.volume, t0 = Date.now(), dur = 2000;
+    var start = audio.volume, t0 = Date.now(), dur = 1500;
     fadeTimer = setInterval(function () {
       var k = Math.min(1, (Date.now() - t0) / dur);
       audio.volume = start + (target - start) * k;

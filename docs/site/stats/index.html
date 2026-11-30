@@ -70,7 +70,12 @@ footer{margin:36px 0 40px;padding-top:16px;border-top:1px solid #1b212c;color:#6
   #bgm-panel .btn{font-weight:700}
   /* 需要保留实心底色的元素排除 */
   a{ -webkit-text-fill-color: currentColor !important; color:#7adefc !important; background-image:none !important; }
-  .card, .kpi div, #bgm-bar, #bgm-panel, .bar, .bar i, .dot, .live i{ background-image:none; }
+  .card, .kpi div, #bgm-bar, #bgm-panel, .dot, .live i{ background-image:none; }
+  /* 占比条必须有底色，不能被渐变文字规则影响 */
+  .bar{ background:#12203a !important; }
+  .bar i{ background-image:linear-gradient(90deg,#0049a7,#7adefc) !important;
+           -webkit-background-clip:border-box !important; background-clip:border-box !important;
+           -webkit-text-fill-color:initial !important; }
 </style>
 <style id="zte-font">
 @font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -256,11 +261,14 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     document.getElementById('kreqtoday').textContent = fmt(reqMap[today] || 0);
     document.getElementById('kavg').textContent = fmt(Math.round(total / Math.max(1, days.length)));
 
+    /* 优先使用实时（官方）数据；只有实时缺失时才用历史兜底 */
     var cc = {};
-    Object.keys((LIVE && LIVE.countries) || {}).forEach(function (k) { cc[k] = LIVE.countries[k]; });
-    Object.keys(HIST.countries || {}).forEach(function (k) {
-      cc[k] = Math.max(cc[k] || 0, HIST.countries[k]);
-    });
+    var liveCC = (LIVE && LIVE.countries) || {};
+    if (Object.keys(liveCC).length) {
+      Object.keys(liveCC).forEach(function (k) { cc[k] = liveCC[k]; });
+    } else {
+      Object.keys(HIST.countries || {}).forEach(function (k) { cc[k] = HIST.countries[k]; });
+    }
     document.getElementById('kcc').textContent = Object.keys(cc).length;
 
     document.getElementById('chart').innerHTML = bars(merged);
@@ -303,5 +311,5 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 </script>
 <script src="/stats/map.js?v=17" defer></script>
 
-<script src="/bgm.js?v=16" defer></script>
+<script src="/bgm.js?v=17" defer></script>
 </body></html>
