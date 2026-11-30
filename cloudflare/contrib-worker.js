@@ -43,6 +43,69 @@ function validateProposal(p) {
 
 const dstr = (d = new Date()) => d.toISOString().slice(0, 10);
 
+/* ── Cloudflare 官方数据分析通道（优先级高于自建打点） ──
+ * 需要 secret：CF_ANALYTICS_TOKEN（Zone → Analytics → Read）
+ * 以及 var：CF_ZONE_ID
+ */
+const ZONE_ID = '0c2ab06c894d44e2d8decb8fd9996d08';
+
+async function cfGraphQL(env, query, variables) {
+  const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + env.CF_ANALYTICS_TOKEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) throw new Error('graphql http ' + res.status);
+  const j = await res.json();
+  if (j.errors && j.errors.length) throw new Error('graphql: ' + JSON.stringify(j.errors).slice(0, 160));
+  return j.data.viewer.zones[0];
+}
+
+async function zoneStats(env, days) {
+  const D = new Date();
+  const to = D.toISOString().slice(0, 10);
+  const F = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+
+  const qDaily = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
+    httpRequests1dGroups(limit:${days},filter:{date_geq:$f,date_leq:$t}){
+      dimensions{date} sum{pageViews requests} }}}}`;
+  const qPath = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
+    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t},orderBy:[count_DESC]){
+      count dimensions{clientRequestPath} }}}}`;
+  const qCountry = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
+    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t},orderBy:[count_DESC]){
+      count dimensions{clientCountryName} }}}}`;
+
+  const v = { z: ZONE_ID, f: F, t: to };
+  const [d1, d2, d3] = await Promise.all([
+    cfGraphQL(env, qDaily, v), cfGraphQL(env, qPath, v), cfGraphQL(env, qCountry, v),
+  ]);
+
+  const NOISE = /^\/(favicon\.ico|cdn-cgi\/|images\/|fonts\/|audio\/|pv\.js|bgm\.js|robots\.txt|sitemap\.xml|_headers|wp-|\.well-known|stats\/(map|history|land)|\.git)/;
+  const daysArr = d1.httpRequests1dGroups.map(x => x.dimensions.date).sort();
+  const daily = {};
+  d1.httpRequests1dGroups.forEach(x => { daily[x.dimensions.date] = x.sum.pageViews || 0; });
+
+  const pages = {};
+  d2.httpRequestsAdaptiveGroups.forEach(x => {
+    const p = x.dimensions.clientRequestPath || '/';
+    if (NOISE.test(p)) return;
+    if (!(p === '/' || p.endsWith('/'))) return;
+    pages[p] = (pages[p] || 0) + x.count;
+  });
+
+  const countries = {};
+  d3.httpRequestsAdaptiveGroups.forEach(x => {
+    const c = x.dimensions.clientCountryName || 'XX';
+    countries[c] = (countries[c] || 0) + x.count;
+  });
+
+  return { days: daysArr, daily, pages, countries,
+           total14d: Object.values(daily).reduce((a, b) => a + b, 0) };
+}
+
+
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
@@ -106,13 +169,19 @@ export default {
     /* ── 实时统计（单键读取 + 10 分钟缓存） ── */
     if (url.pathname === '/stats' && request.method === 'GET') {
       const cache = caches.default;
-      /* 10 分钟一个缓存桶：到点自然刷新，而不是永远命中第一次的结果 */
-      const bucket = Math.floor(Date.now() / 600000);
+      /* 5 分钟一个缓存桶：到点自然刷新，而不是永远命中第一次的结果 */
+      const bucket = Math.floor(Date.now() / 300000);
       const fresh = url.searchParams.get('fresh') === '1';
       const ck = new Request(url.origin + '/__stats?b=' + bucket, { method: 'GET' });
       if (!fresh) {
         const hit = await cache.match(ck);
         if (hit) return hit;
+      }
+
+      /* 首选：Cloudflare 官方数据分析（无需自建打点、不受 KV 额度影响） */
+      let official = null;
+      if (env.CF_ANALYTICS_TOKEN) {
+        try { official = await zoneStats(env, KEEP_DAYS); } catch (e) { official = null; }
       }
 
       let stats = { days: {} };
@@ -132,9 +201,16 @@ export default {
         Object.keys(d.countries || {}).forEach(function (k) { countries[k] = (countries[k] || 0) + d.countries[k]; });
       });
 
-      const body = { ok: true, generatedAt: new Date().toISOString(), days: days,
-                     daily: daily, pages: pages, countries: countries, total14d: total };
-      const resp = json(body, 200, { 'Cache-Control': 'public, max-age=600' });
+      let body;
+      if (official && official.days && official.days.length) {
+        body = { ok: true, generatedAt: new Date().toISOString(), source: 'cloudflare',
+                 days: official.days, daily: official.daily, pages: official.pages,
+                 countries: official.countries, total14d: official.total14d };
+      } else {
+        body = { ok: true, generatedAt: new Date().toISOString(), source: 'beacon',
+                 days: days, daily: daily, pages: pages, countries: countries, total14d: total };
+      }
+      const resp = json(body, 200, { 'Cache-Control': 'public, max-age=300' });
       await cache.put(ck, resp.clone());
       return resp;
     }
