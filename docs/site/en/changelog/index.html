@@ -33,6 +33,8 @@ h2 span{font-size:12px;color:var(--t3);font-weight:400;margin-left:8px}
 .p-win{background:#0b1f3a;color:#93c5fd;border:1px solid #1d4ed8}
 .p-and{background:#0b2a1a;color:#86efac;border:1px solid #15803d}
 .p-web{background:#2a1030;color:#f0abfc;border:1px solid #a21caf}
+.p-exc{background:#1b1730;color:#c4b5fd;border:1px solid #7c3aed}
+.p-gasw{background:#0b2a24;color:#5eead4;border:1px solid #0f766e}
 footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
 .legend{font-size:12px;color:var(--t3);margin:10px 0 0}
 @media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
@@ -167,22 +169,54 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <div class="wrap"><header>
 <img class="logo" src="/images/app-icon.png" alt="Excαlibur">
 <div><b>Changelog</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">CHANGELOG</div></div>
-<nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/en/alice/">Band Archive</a><a href="/en/bili/">Bilibili Archaeology</a><a href="/en/manosaba/">Deadlock Archive</a></nav>
+<nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/Ga1ahad-and-Scientific-Witchery/">GASW</a><a href="/en/alice/">Band Archive</a><a href="/en/bili/">Bilibili Archaeology</a><a href="/en/manosaba/">Deadlock Archive</a></nav>
 </header>
 
 <h1>Changelog</h1>
-<p class="sub">Desktop, Android, and Web releases merged into a single timeline, newest first.</p>
-<p class="rule">Version rule: keep only “major.minor”, with no patch number (1.2, not 1.2.0). Purple dot = latest.<br>Classification: <b>every entry carries exactly one tag</b> — New (new features/content), Changed (modifications/adjustments/replacements), or Fixed (bug fixes); within a date, entries are ordered New → Changed → Fixed, and the same applies to small releases.</p>
-<p class="legend"><span class="plat p-win">Windows</span><span class="plat p-and">Android</span><span class="plat p-web">Web</span></p>
+<p class="sub">Excαlibur and GASW releases for Windows, Android and the Web, merged into a single timeline, newest first.</p>
+<p class="rule">Versions are split by product line: <b>Excαlibur 1.x</b> (hardware monitoring, archived) and <b>GASW 0.x</b> (PC-side orchestration, in development); every title carries the product name + version. Keep only “major.minor”, with no patch number (1.2, not 1.2.0). Purple dot = latest.<br>Classification: <b>every entry carries exactly one tag</b> — New (new features/content), Changed (modifications/adjustments/replacements), or Fixed (bug fixes); within a date, entries are ordered New → Changed → Fixed, and the same applies to small releases.</p>
+<p class="legend"><span class="plat p-exc">Excαlibur 1.x</span><span class="plat p-gasw">GASW 0.x</span> · <span class="plat p-win">Windows</span><span class="plat p-and">Android</span><span class="plat p-web">Web</span></p>
 
 <h2>Timeline <span>2026</span></h2>
 <div class="tl">
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>Capability registry: <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> are usable; volume, DND and process launch are marked as 1.0 targets</li>
+      <li><span class="tagx t-new">New</span>Discovery and invoke APIs <code>GET /api/capabilities</code> / <code>POST /api/capabilities/invoke</code>, plus the <code>--capabilities</code> CLI and recent-call audit</li>
+      <li><span class="tagx t-chg">Changed</span>Relay moved back to <code>relay.liuzifeng.top</code>; two agents sharing one config could write the local address back, and TLS 1.2 was added</li>
+      <li><span class="tagx t-fix">Fixed</span>Remote-access credential generation failed with 401 / request errors: single instance, config migration and a clean sign-in</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>A Capabilities tab on the device page, synced with the PC registry over WebSocket <code>capabilities</code> / <code>invoke</code> frames</li>
+      <li><span class="tagx t-chg">Changed</span>The original Now Playing card moved into the Capabilities tab and keeps SMTC play / pause / previous / next</li>
+      <li><span class="tagx t-fix">Fixed</span>Older builds sent capability requests as ordinary commands, leaving the list empty; the agent keeps command compatibility while the new APK sends capability frames</li>
+    </ul>
+  </div>
 
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW site and works entry</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>The works section gained a large <b>APPS · GASW</b> card for Ga1ahad and Scientific Witchery, linking to the official site and the 0.1dev release</li>
       <li><span class="tagx t-new">New</span>The GASW site preview is live at <code>/Ga1ahad-and-Scientific-Witchery/</code> in Chinese and English; downloads use the Gitee release and the page notes the dev stage</li>
       <li><span class="tagx t-chg">Changed</span><b>Excαlibur 1.x was removed from the roadmap</b>: it is no longer a future plan; only GASW, the naming policy and the long-term items remain, while past releases and changelog entries are kept</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>GASW's first independent rework: own brand / package id / install directory / uninstall entry; installer and APK both build from source</li>
+      <li><span class="tagx t-new">New</span>Windows console, tray, independent visuals and onboarding; no music in onboarding or the installer payload</li>
+      <li><span class="tagx t-chg">Changed</span>Inherits Excαlibur 1.2 sensors, relay, pairing, fan curve and media control as the rewrite baseline</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>Android package <code>top.liuzifeng.gasw</code>, GASW label, icon and theme</li>
+      <li><span class="tagx t-chg">Changed</span>Inherits the home-screen widget, custom background, relay and QR pairing; debug signed, no update channel</li>
     </ul>
   </div>
 
@@ -267,7 +301,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <li><span class="tagx t-fix">Fixed</span>Fixed layout breakage from nested links in the Moegirlpedia card; the deploy script now uses wrangler 4.86 for Node 20 compatibility</li></ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.2</span><span class="ev-d">2026-11-08</span></h3>
     <ul><li><span class="tagx t-new">New</span>Android home-screen widgets (2×1 / 4×2 adaptive; shows “Tap to reconnect” when disconnected)</li>
 <li><span class="tagx t-new">New</span>Custom backgrounds: changeable from both the PC console and mobile, with a translucent overlay</li>
 <li><span class="tagx t-new">New</span>15-second health check at startup: restarts automatically if the relay is not listening, and only notifies on failure</li>
@@ -275,7 +309,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <li><span class="tagx t-fix">Fixed</span>Installer buttons clipped (worse at high DPI), crashes on overwrite installs, silent exit in single-instance mode, and truncated autostart scripts</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08 · versionCode 21</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.2</span><span class="ev-d">2026-11-08 · versionCode 21</span></h3>
     <ul><li><span class="tagx t-new">New</span>Home-screen widgets, custom backgrounds, and the About page now shows version 1.2</li></ul>
   </div>
 
@@ -286,15 +320,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <li><span class="tagx t-chg">Changed</span>A 2020–2026 tech timeline + layout diagrams (clearly labelled as not screenshots); <code>/hackios</code> retired to a 404</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.1</span><span class="ev-d">2026-11-07</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.1</span><span class="ev-d">2026-11-07</span></h3>
     <ul><li><span class="tagx t-new">New</span>Fan curves and direct NVML writes, media controls, a five-language UI, and QR-code pairing</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2.0</span><span class="ev-d">2026-11-07 · versionCode 20</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.2.0</span><span class="ev-d">2026-11-07 · versionCode 20</span></h3>
     <ul><li><span class="tagx t-new">New</span>First build with widgets and background support</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.1.0</span><span class="ev-d">2026-11-07</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.1.0</span><span class="ev-d">2026-11-07</span></h3>
     <ul><li><span class="tagx t-new">New</span>Release build with the full feature set</li></ul>
   </div>
 
@@ -311,11 +345,11 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     <ul><li><span class="tagx t-new">New</span>First versions of the official site, personal homepage, and Deadlock Archive; five-language content, subscriptions, and update checks</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.0</span><span class="ev-d">2026-10-25</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.0</span><span class="ev-d">2026-10-25</span></h3>
     <ul><li><span class="tagx t-new">New</span>First usable release: merged WMI / PDH / NVML sources, direct LAN connection, and a web console</li></ul>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">0.x dev</span><span class="ev-d">2026-10-25</span></h3>
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 0.x dev</span><span class="ev-d">2026-10-25</span></h3>
     <ul><li><span class="tagx t-new">New</span>Early development build (17.7 MB, no widgets / backgrounds)</li></ul>
   </div>
 
