@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live traffic stats · liuzifeng.top</title>
+<meta name="description" content="Live traffic stats for liuzifeng.top: page views, top pages, and countries/regions over the last 14 days. Data comes from the site's own Worker statistics and refreshes every 60 seconds.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#050b16;--c1:#0049a7;--c2:#7adefc;--c3:#b6e8f5;--t1:#eaf8ff;--t2:#b6e8f5;--t3:#7faac6;--acc:#0049a7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);line-height:1.8;
+ font-family:"HarmonyOS Sans SC","HarmonyOS Sans","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('/images/bgm-cover.jpg') center center/cover no-repeat;filter:saturate(1.05) brightness(.86)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,18,.62),rgba(8,10,18,.82) 45%,rgba(8,10,18,.92))}
+a{color:#22d3ee;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 110px}   /* 底部留白：给 BGM 胶囊条让位 */
+header{padding:16px 0;display:flex;gap:12px;align-items:center;border-bottom:1px solid #1b212c;flex-wrap:wrap}
+header .logo{width:32px;height:32px;border-radius:9px;border:1px solid #2a3040}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;flex-wrap:wrap}
+nav a{color:var(--t2)}
+h1{font-size:42px;margin:30px 0 4px;letter-spacing:1px;background:linear-gradient(90deg,#eaf8ff,#b6e8f5 55%,var(--acc));
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t3);font-size:13px;margin:0 0 6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#3fa9e3}
+.live i{width:7px;height:7px;border-radius:50%;background:#0e6aad;box-shadow:0 0 8px #0e6aad;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.kpi div{border:1px solid #232a36;border-radius:13px;padding:14px 16px;background:rgba(19,23,32,.62)}
+.kpi b{display:block;font-size:26px;color:#eaf8ff;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--t3)}
+h2{font-size:17px;margin:28px 0 10px;padding-left:11px;border-left:3px solid #7adefc}
+.card{border:1px solid #232a36;border-radius:14px;padding:14px;background:rgba(19,23,32,.55)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #1e2531;text-align:left}
+th{color:#8f99ab;font-size:12px;font-weight:500}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:#dfe5f0}
+.bar{height:8px;background:#1a1f29;border-radius:6px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0049a7,#7adefc)}
+.note{font-size:12.3px;color:var(--t3);margin-top:10px}
+.empty{color:#6b7386;font-size:13px;padding:14px;text-align:center}
+footer{margin:36px 0 24px;padding-top:16px;border-top:1px solid #1b212c;color:#6b7386;font-size:12.3px;text-align:center}
+</style><style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+
+<style id="text-gradient">
+  /* 统一文字三色渐变：#b6e8f5 → #7adefc → #0049a7 */
+  h1, h2, .sub, .kpi b, .kpi span, th, td, td.num, .note, footer,
+  .live, .live span, .rew, .rev-row, .legend span, p, li, b, strong, code{
+    background-image: linear-gradient(100deg,#0049a7 0%,#7adefc 18%,#b6e8f5 46%,#7adefc 76%,#b6e8f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+  /* 小字号：整段偏亮，保证可读 */
+  td, td.num, th, .note, footer, .sub, .live span, #bgm-bar .lyr{
+    background-image: linear-gradient(100deg,#b6e8f5 0%,#7adefc 60%,#b6e8f5 100%);
+  }
+  /* 按钮/输入框保留实色，避免被渐变裁掉 */
+  button, input, #bgm-panel .btn{
+    -webkit-text-fill-color:#eaf8ff !important; color:#eaf8ff !important;
+    background-image:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important}
+  #bgm-panel .btn{font-weight:700}
+  /* 需要保留实心底色的元素排除 */
+  a{ -webkit-text-fill-color: currentColor !important; color:#7adefc !important; background-image:none !important; }
+  .card, .kpi div, #bgm-bar, #bgm-panel, .dot, .live i{ background-image:none; }
+  /* 占比条必须有底色，不能被渐变文字规则影响 */
+  .bar{ background:#12203a !important; }
+  .bar i{ background-image:linear-gradient(90deg,#0049a7,#7adefc) !important;
+           -webkit-background-clip:border-box !important; background-clip:border-box !important;
+           -webkit-text-fill-color:initial !important; }
+</style>
+<style id="zte-font">
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
+  font-family:"ZTE ZhengYuan","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif !important}
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="Live traffic stats · liuzifeng.top">
+<meta property="og:description" content="Live traffic stats for liuzifeng.top: page views, top pages, and countries/regions over the last 14 days. Data comes from the site's own Worker statistics and refreshes every 60 seconds.">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<meta property="og:url" content="https://www.liuzifeng.top/en/stats/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/en/stats/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/stats/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/stats/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/stats/">
+</head>
+<body data-bgm-autoplay="1"><div class="wrap">
+<header>
+  <img class="logo" src="/images/app-icon.png" alt="">
+  <div><b>Live traffic stats</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">LIVE STATS</div></div>
+  <nav><a href="/en/">Main site</a><a href="/en/WIKI/">WIKI</a><a href="/en/changelog/">Changelog</a></nav>
+</header>
+
+<h1>Live traffic stats</h1>
+<div class="sub">
+  <span class="live"><i></i>Live</span>
+  <span id="ts">Loading…</span>
+  <span>· Auto-refreshes every 10 minutes</span>
+  <span>· Source: Cloudflare official traffic analytics (falls back to site beacons on failure)</span>
+</div>
+
+<div class="kpi">
+  <div><b id="kreq">—</b><span>Total requests (14 days)</span></div>
+  <div><b id="k14">—</b><span>Page views (14 days)</span></div>
+  <div><b id="kreqtoday">—</b><span>Requests today</span></div>
+  <div><b id="ktoday">—</b><span>Views today</span></div>
+  <div><b id="kavg">—</b><span>Daily average (14 days)</span></div>
+  <div><b id="kcc">—</b><span>Countries / regions</span></div>
+</div>
+
+<h2>Daily views (14 days)</h2>
+<div class="card"><div id="chart" class="empty">Loading…</div></div>
+
+<h2>Top pages (14-day total)</h2>
+<div class="card"><div id="pages" class="empty">Loading…</div></div>
+
+<h2>Countries / regions (last 7 days)</h2>
+<div class="card"><div id="countries" class="empty">Loading…</div></div>
+
+
+<h2 id="hist">Cumulative stats · since 2026-11-01 <span style="font-size:12px;color:#6b7386">Official Cloudflare data, including today, updated daily</span></h2>
+<div class="kpi" id="hist-kpi">
+  <div><b id="h-req">—</b><span>Total requests</span></div>
+  <div><b id="h-pv">—</b><span>Page views</span></div>
+  <div><b id="h-uv">—</b><span>Unique visitors (summed by day)</span></div>
+  <div><b id="h-cc">—</b><span>Countries / regions</span></div>
+</div>
+<div class="card"><div id="hist-chart" class="empty">Loading…</div>
+<p class="note">This curve shows official Cloudflare page views (PV), including crawlers and proxy egress; the previous day is finalized after 08:00 each day while today accumulates live.</p></div>
+<h2>Historical country distribution · TOP 12</h2>
+<div class="card"><div id="hist-cc" class="empty">Loading…</div></div>
+<h2>Global coverage map <span style="font-size:12px;color:#6b7386">Live · based on standard map GS(2016)2948</span></h2>
+<div class="card">
+  <div id="wm-stage" style="position:relative;border-radius:12px;overflow:hidden;border:1px solid #232a36;background:#eaf3f8">
+    <img src="/images/stats/worldmap-gs2016-2948.jpg" alt="World map GS(2016)2948" style="display:block;width:100%">
+    <div id="wm-dots" style="position:absolute;inset:0"></div>
+  </div>
+  <p class="note">Base map: China standard map (world map 1:130,000,000, approval number <b>GS(2016)2948</b>, supervised by the Ministry of Natural Resources).
+  The overlay shows live visits to this site as bubbles (no text labels; hover to see names; the United States is shown as two points, mainland + Alaska), refreshed with the page every 10 minutes. Bubble positions are calibrated to base-map anchors;
+  they only indicate the country/region of origin; they do not alter any boundary representation on the base map. Bubble coordinates are inverse-mapped from map anchors, <b>so accuracy is limited and indicative only</b> (not a basis for precise geolocation).<br>
+  Standard map source: <a href="http://bzdt.ch.mnr.gov.cn/" target="_blank" rel="noopener">Standard Map Service System, Ministry of Natural Resources of China</a>.</p>
+</div>
+<style>
+  #wm-dots .wm-dot, #wm-dots .wm-halo{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:block}
+  #wm-dots .wm-dot{width:1%;padding-bottom:1%;
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(182,232,245,.95) 42%,rgba(122,222,252,.95) 62%,rgba(0,73,167,.95));
+    box-shadow:0 0 0 1px rgba(234,248,255,.85),0 2px 10px rgba(0,40,90,.5)}
+  #wm-dots .wm-halo{background:radial-gradient(circle,rgba(122,222,252,.34),rgba(0,73,167,.16) 60%,transparent 74%)}
+  #wm-dots .wm-label{position:absolute;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;
+    padding:1px 6px;border-radius:5px;background:rgba(12,10,18,.72);box-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+  #wm-stage img{display:block;width:100%}
+</style>
+<p class="note">Definitions: all figures come from Cloudflare official traffic analytics (including today, refreshed every 5 minutes) and consume no KV quota; self-hosted Worker beacons are paused and kept only as an API fallback.</p>
+
+<p class="note">Base-map coordinate calibration tool (internal): <a href="/en/stats/cal/">/stats/cal/</a></p>
+
+<footer>
+  <div style="margin-bottom:6px">Data sources: <b>Ministry of Natural Resources of China</b> (standard map GS(2016)2948) · <b>Cloudflare</b> (official traffic analytics)</div>
+  liuzifeng.top · self-hosted stats · no personal identifiers collected
+</footer>
+</div>
+<script>
+(function(){
+  window.onerror = function(msg, src, line, col){
+    var el = document.getElementById('ts');
+    if (el) el.textContent = 'JS error: ' + msg + ' @' + line + ':' + col;
+  };
+  var API = 'https://edit-api.liuzifeng.top/stats';
+  function fmt(n){ return (n || 0).toLocaleString('en-US'); }
+  function bars(daily){
+    var keys = Object.keys(daily).sort();
+    var max = Math.max(1, Math.max.apply(null, keys.map(function(k){ return daily[k]; })));
+    var W = 880, H = 180, n = keys.length, bw = W / n * 0.6;
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">';
+    keys.forEach(function(k, i){
+      var v = daily[k], h = Math.max(2, v / max * (H - 44));
+      var x = i * (W / n) + (W / n - bw) / 2, y = H - 26 - h;
+      svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) +
+             '" height="' + h.toFixed(1) + '" rx="2" fill="' + (i === n - 1 ? '#7adefc' : '#0049a7') + '"/>';
+      if (v) svg += '<text x="' + (x + bw/2).toFixed(1) + '" y="' + (y - 4).toFixed(1) +
+             '" font-size="10" fill="#9aa3b6" text-anchor="middle">' + v + '</text>';
+      svg += '<text x="' + (i * (W/n) + W/n/2).toFixed(1) + '" y="' + (H - 8) +
+             '" font-size="9" fill="#6b7386" text-anchor="middle">' + k.slice(5) + '</text>';
+    });
+    return svg + '</svg>';
+  }
+  var NAME_EN = {"CN":"China (incl. Hong Kong, Macao & Taiwan)","HK":"Hong Kong SAR (China)","TW":"Taiwan (China)","MO":"Macao SAR (China)","US":"United States","CA":"Canada","MX":"Mexico","BR":"Brazil","AR":"Argentina","CL":"Chile","PE":"Peru","CO":"Colombia","VE":"Venezuela","UY":"Uruguay","PY":"Paraguay","BO":"Bolivia","EC":"Ecuador","CU":"Cuba","CR":"Costa Rica","PA":"Panama","GT":"Guatemala","DO":"Dominican Republic","PR":"Puerto Rico","JM":"Jamaica","GB":"United Kingdom","IE":"Ireland","FR":"France","DE":"Germany","NL":"Netherlands","BE":"Belgium","LU":"Luxembourg","CH":"Switzerland","AT":"Austria","IT":"Italy","ES":"Spain","PT":"Portugal","PL":"Poland","CZ":"Czechia","SK":"Slovakia","HU":"Hungary","RO":"Romania","BG":"Bulgaria","GR":"Greece","HR":"Croatia","SI":"Slovenia","RS":"Serbia","ME":"Montenegro","MK":"North Macedonia","AL":"Albania","MD":"Moldova","UA":"Ukraine","BY":"Belarus","LT":"Lithuania","LV":"Latvia","EE":"Estonia","FI":"Finland","SE":"Sweden","NO":"Norway","DK":"Denmark","IS":"Iceland","RU":"Russia","TR":"Türkiye","CY":"Cyprus","MT":"Malta","JP":"Japan","KR":"Republic of Korea","IN":"India","PK":"Pakistan","BD":"Bangladesh","NP":"Nepal","LK":"Sri Lanka","SG":"Singapore","MY":"Malaysia","TH":"Thailand","VN":"Viet Nam","ID":"Indonesia","PH":"Philippines","MM":"Myanmar","KH":"Cambodia","LA":"Lao PDR","AU":"Australia","NZ":"New Zealand","FJ":"Fiji","PG":"Papua New Guinea","KZ":"Kazakhstan","UZ":"Uzbekistan","AZ":"Azerbaijan","GE":"Georgia","AM":"Armenia","AF":"Afghanistan","IR":"Iran","IQ":"Iraq","SA":"Saudi Arabia","AE":"United Arab Emirates","QA":"Qatar","KW":"Kuwait","BH":"Bahrain","OM":"Oman","IL":"Israel","JO":"Jordan","LB":"Lebanon","SY":"Syria","EG":"Egypt","LY":"Libya","TN":"Tunisia","DZ":"Algeria","MA":"Morocco","SD":"Sudan","ET":"Ethiopia","KE":"Kenya","TZ":"Tanzania","UG":"Uganda","NG":"Nigeria","GH":"Ghana","SN":"Senegal","CM":"Cameroon","ZA":"South Africa","NA":"Namibia","BW":"Botswana","ZW":"Zimbabwe","ZM":"Zambia","MZ":"Mozambique","AO":"Angola","MG":"Madagascar","MU":"Mauritius","MR":"Mauritania","ML":"Mali","NE":"Niger","TD":"Chad"};
+
+  /* 中国 + 港澳台 合并为一个统计单元（与地图口径一致） */
+  function mergeCNTable(obj){
+    var out = {}, cn = 0;
+    Object.keys(obj).forEach(function(k){
+      if (k === 'CN' || k === 'HK' || k === 'TW' || k === 'MO') { cn += obj[k]; }
+      else { out[k] = obj[k]; }
+    });
+    if (cn > 0) out['CN'] = cn;
+    return out;
+  }
+
+  function table(obj, label){
+    obj = mergeCNTable(obj);
+    var rows = Object.keys(obj).map(function(k){ return [NAME_EN[k] || k, obj[k]]; })
+      .sort(function(a, b){ return b[1] - a[1]; });
+    if (!rows.length) return '<div class="empty">No data yet (beacons started accumulating in this release)</div>';
+    var total = rows.reduce(function(s, r){ return s + r[1]; }, 0);
+    var max = rows[0][1];
+    return '<table><tr><th>' + label + '</th><th style="text-align:right">Hits</th><th>Share</th><th style="text-align:right">Percent</th></tr>' +
+      rows.slice(0, 12).map(function(r){
+        return '<tr><td>' + r[0] + '</td><td class="num">' + fmt(r[1]) + '</td>' +
+          '<td><div class="bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div></td>' +
+          '<td class="num">' + (r[1] / total * 100).toFixed(1) + '%</td></tr>';
+      }).join('') + '</table>';
+  }
+  function load(){
+    fetch(API + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d.ok) throw new Error('bad');
+        var days = d.days || [], daily = d.daily || {};
+        var today = days[days.length - 1];
+        document.getElementById('k14').textContent = fmt(d.total14d);
+        document.getElementById('ktoday').textContent = fmt(daily[today]);
+        document.getElementById('kavg').textContent = fmt(Math.round((d.total14d || 0) / 14));
+        document.getElementById('kcc').textContent = Object.keys(d.countries || {}).length;
+        LIVE = d; renderLive();
+      })
+      .catch(function(){
+        document.getElementById('ts').textContent = 'Failed to load; retrying automatically';
+      });
+  }
+  var LIVE = null, HIST = null, done = { live: false, hist: false };
+  function renderLive(){
+    if (!HIST) return;                       // 只要历史到了就先画，不依赖 LIVE
+
+    // 以历史数据的日期为主轴（最近 14 天），再并入实时打点的日期
+    /* 日期轴以「今天」为右端，往前 14 天；历史缺的日子补 0 */
+    function ymd(d){ return d.toISOString().slice(0,10); }
+    var axis = [];
+    for (var k = 13; k >= 0; k--) {
+      var dd = new Date(); dd.setUTCDate(dd.getUTCDate() - k);
+      axis.push(ymd(dd));
+    }
+
+    var histDays = axis.slice();
+    var days = histDays;
+
+    function histPV(day) {
+      var h = (HIST.daily || {})[day];
+      return h ? (h.pv || h.requests || 0) : 0;
+    }
+
+    var merged = {}, total = 0;
+    days.forEach(function (d) {
+      var live = (LIVE && LIVE.daily && LIVE.daily[d]) ? LIVE.daily[d] : 0;
+      var v = Math.max(live, histPV(d));     // 取较大值，避免重复计数
+      merged[d] = v; total += v;
+    });
+
+    var today = days[days.length - 1] || '';
+    var reqTotal = (LIVE && LIVE.totalReq14d) ? LIVE.totalReq14d : 0;
+    document.getElementById('kreq').textContent = reqTotal ? fmt(reqTotal) : '—';
+    document.getElementById('k14').textContent = fmt(total);
+    document.getElementById('ktoday').textContent = fmt(merged[today] || 0);
+    /* 今日请求：取自官方每日 requests */
+    var todayIdx = days.indexOf(today);
+    var reqMap = (LIVE && LIVE.dailyReq) ? LIVE.dailyReq : {};
+    document.getElementById('kreqtoday').textContent = fmt(reqMap[today] || 0);
+    document.getElementById('kavg').textContent = fmt(Math.round(total / Math.max(1, days.length)));
+
+    /* 优先使用实时（官方）数据；只有实时缺失时才用历史兜底 */
+    var cc = {};
+    var liveCC = (LIVE && LIVE.countries) || {};
+    if (Object.keys(liveCC).length) {
+      Object.keys(liveCC).forEach(function (k) { cc[k] = liveCC[k]; });
+    } else {
+      Object.keys(HIST.countries || {}).forEach(function (k) { cc[k] = HIST.countries[k]; });
+    }
+    document.getElementById('kcc').textContent = Object.keys(cc).length;
+
+    document.getElementById('chart').innerHTML = bars(merged);
+    // 热门页面：优先用实时官方数据，缺失才回退历史
+    var pg = {};
+    var livePG = (LIVE && LIVE.pages) || {};
+    if (Object.keys(livePG).length) {
+      Object.keys(livePG).forEach(function (k) { pg[k] = livePG[k]; });
+    } else {
+      Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = HIST.pages[k]; });
+    }
+    document.getElementById('pages').innerHTML = table(pg, 'Page');
+    document.getElementById('countries').innerHTML = table(cc, 'Country / region');
+    window.__wmGeo = cc;
+    if (window.__wmRender) window.__wmRender(cc);
+
+    if (LIVE && LIVE.cumulative) renderCumulative(LIVE.cumulative);
+
+    var stamp = LIVE && LIVE.generatedAt ? new Date(LIVE.generatedAt) : new Date();
+    document.getElementById('ts').textContent = 'Updated ' +
+      stamp.toLocaleTimeString('en-US', { hour12: false }) + ' (14-day window based on Cloudflare history, with live beacons filling missing days)';
+  }
+
+  load();
+  setInterval(load, 600000);   /* 10 分钟，降低 KV 消耗 */
+
+  /* 历史累计：优先用官方接口的 cumulative（含当天），失败才回退本地 history.json */
+  function renderCumulative(c){
+    if (!c || !c.days || !c.days.length) return false;
+    document.getElementById('h-req').textContent = fmt(c.totalReq);
+    document.getElementById('h-pv').textContent = fmt(c.totalPV);
+    document.getElementById('h-uv').textContent = fmt(c.totalUV);
+    document.getElementById('h-cc').textContent = (LIVE && LIVE.countries) ? Object.keys(LIVE.countries).length : '—';
+    document.getElementById('hist-chart').innerHTML = bars(c.dailyPV);
+    document.getElementById('hist-cc').innerHTML = table((LIVE && LIVE.countries) || {}, 'Country / region');
+    var noteEl = document.getElementById('hist-note');
+    if (noteEl) noteEl.textContent = 'Period ' + c.from + ' → ' + c.to + ' (including today, updated daily)';
+    return true;
+  }
+
+  fetch('/stats/history.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(h){
+      var liveAdd = (LIVE && LIVE.total14d) ? LIVE.total14d : 0;
+      document.getElementById('h-req').textContent = fmt(h.total.requests + liveAdd);
+      document.getElementById('h-pv').textContent = fmt(h.total.pv + liveAdd);
+      document.getElementById('h-uv').textContent = fmt(h.total.uv);
+      document.getElementById('h-cc').textContent = Object.keys(h.countries).length;
+      var daily = {};
+      Object.keys(h.daily).forEach(function(k){ daily[k] = h.daily[k].pv || h.daily[k].requests; });
+      document.getElementById('hist-chart').innerHTML = bars(daily);
+      document.getElementById('hist-cc').innerHTML = table(h.countries, 'Country / region');
+      HIST = h;
+      if (!(LIVE && renderCumulative(LIVE.cumulative))) renderLive();
+    })
+    .catch(function(){
+      document.getElementById('hist-chart').textContent = 'Failed to load historical data';
+    });
+})();
+</script>
+<script src="/stats/map.js?v=17" defer></script>
+
+<script src="/bgm.js?v=17" defer></script>
+</body></html>

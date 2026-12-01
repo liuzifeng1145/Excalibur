@@ -149,3 +149,6 @@ h1 .edit-link{float:right;font-size:12px;font-weight:400;letter-spacing:0;
   padding:4px 10px;border-radius:8px;border:1px solid #2a3140;background:rgba(255,255,255,.04);
   color:#b9c1d1;border-bottom:1px solid #2a3140;margin-top:10px}
 h1 .edit-link:hover{background:rgba(192,132,252,.18);border-color:rgba(192,132,252,.5);color:#fff}
+
+/* Long external URLs (Discogs etc.) must wrap on narrow screens */
+a[href^="http"]{overflow-wrap:anywhere;word-break:break-word}

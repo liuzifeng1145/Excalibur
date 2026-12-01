@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposal editor · Alice Schach and the Magic Orchestra Wiki</title>
+<link rel="stylesheet" href="/alice/wiki.css?v=4">
+<link rel="stylesheet" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<style>
+.editor{display:grid;gap:14px;margin:16px 0 8px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;color:#9aa3b6}
+.field .req{color:#f472b6;margin-left:4px}
+.field input,.field select,.field textarea{
+  padding:10px 13px;border-radius:11px;border:1px solid #2a3140;
+  background:rgba(255,255,255,.05);color:#eef1f7;font-size:14px;font-family:inherit;line-height:1.7}
+.field textarea{min-height:220px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.field .hint{font-size:11.5px;color:#6b7386}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.row2{grid-template-columns:1fr}}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#c3cad9;
+  border:1px solid #2a3140;border-radius:11px;padding:11px 13px;background:rgba(255,255,255,.03)}
+.agree input{margin-top:3px}
+.err{color:#f87171;font-size:12.5px;min-height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.primary{padding:10px 20px;border-radius:12px;border:1px solid rgba(192,132,252,.6);
+  background:linear-gradient(180deg,rgba(192,132,252,.85),rgba(139,92,246,.55));color:#fff;
+  font-size:14px;font-family:inherit;cursor:pointer}
+button.ghost{padding:10px 16px;border-radius:12px;border:1px solid #2a3140;background:rgba(255,255,255,.04);
+  color:#c3cad9;font-size:13.5px;font-family:inherit;cursor:pointer}
+.policy{font-size:13px;color:#b9c1d1}
+.policy li{margin:6px 0}
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="Proposal editor · Alice Schach and the Magic Orchestra Wiki">
+<meta property="og:description" content="Indie developer / tech enthusiast / Bilibili creator · Excαlibur and archival projects.">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<meta property="og:url" content="https://www.liuzifeng.top/en/alice/edit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/en/alice/edit/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/alice/edit/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/alice/edit/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/alice/edit/">
+</head>
+<body>
+<div class="topbar">
+  <img class="wikilogo" src="/images/app-icon.png" alt="">
+  <div><b>Alice Schach and the Magic Orchestra Wiki</b> <span class="sb-tag">EDIT</span></div>
+  <nav><a href="/en/alice/">Home</a><a href="/en/alice/maze-no-9/">Tracks</a><a href="/en/">Main site</a></nav>
+</div>
+
+<div class="wiki-layout">
+  <aside class="sidebar">
+    <div class="sb-h">Editing</div>
+    <a href="#policy">Submission rules</a>
+    <a href="#form">Proposal form</a>
+    <div class="sb-h sb-grp">Entries</div>
+    <a href="/en/alice/">Band home</a>
+    <a href="/en/alice/maze-no-9/">Maze No.9</a>
+    <a href="/en/alice/a-little-servant/">A Little Servant</a>
+    <a href="/en/alice/apocalypse/">Apocalypse</a>
+    <a href="/en/alice/pygmalion/">ピュグマリオンの呪文</a>
+    <a href="/en/alice/wonder-shaffen/">ワンダーシャッフェンの法則</a>
+    <div class="sb-h sb-grp">Other</div>
+    <a href="/en/changelog/">Changelog</a>
+    <a href="/en/">Main site</a>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="/en/alice/">Wiki home</a> › <span>Proposal editor</span></div>
+    <h1>Proposal editor</h1>
+    <div class="jp">Public Contribution · Attribution required</div>
+    <p class="lead">This site is static and has no writable server. A “proposal” is submitted as structured text to a Gitee issue and merged by the maintainer after review; <b>every proposal must be attributed</b> — unattributed submissions are closed without entering the review queue.</p>
+
+    <h2 id="policy">Submission rules</h2>
+    <ol class="policy">
+      <li><b>Attribution required</b>: provide a real, identifiable attribution (a handle is fine) and one contact method (Gitee / X / bilibili / email — any one). This is mandatory, not a suggestion.</li>
+      <li><b>Licence required</b>: submitting content means you agree to release it under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> with your attribution retained.</li>
+      <li><b>Sources required</b>: new facts need a verifiable source (official announcement, in-game screenshot, official channel, Discogs, etc.); speculation without a source may only go in sections marked as “Doubtful”.</li>
+      <li><b>No infringing material</b>: official artwork, audio, and original album covers are not accepted without permission; submit official links instead.</li>
+      <li><b>Writing style</b>: third person, factual, with dates; no subjective commentary (if needed, put it in a separate section labelled “Commentary”).</li>
+      <li><b>Review time</b>: usually 3–7 days; rejections come with a reason.</li>
+    </ol>
+
+    <h2 id="form">Proposal form</h2>
+    <div class="editor">
+      <div class="row2">
+        <div class="field">
+          <label>Attribution <span class="req">*Required</span></label>
+          <input id="f-name" placeholder="e.g. Jane Doe / @handle" autocomplete="nickname">
+          <span class="hint">Shown under “Contributors” on the entry page</span>
+        </div>
+        <div class="field">
+          <label>Contact <span class="req">*Required</span></label>
+          <input id="f-contact" placeholder="Gitee / X / bilibili / email — any one">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Target entry <span class="req">*Required</span></label>
+          <select id="f-page">
+            <option value="/alice/">Band home</option>
+            <option value="/alice/maze-no-9/">Maze No.9</option>
+            <option value="/alice/a-little-servant/">A Little Servant</option>
+            <option value="/alice/apocalypse/">Apocalypse</option>
+            <option value="/alice/pygmalion/">ピュグマリオンの呪文</option>
+            <option value="/alice/wonder-shaffen/">ワンダーシャッフェンの法則</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Change type</label>
+          <select id="f-kind">
+            <option>Fix an error</option>
+            <option>Add information</option>
+            <option>New section</option>
+            <option>New entry</option>
+            <option>Replace a source</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Source link <span class="req">*Required for new facts</span></label>
+        <input id="f-src" placeholder="https://… (official announcement / in-game screenshot / official channel)">
+      </div>
+
+      <div class="field">
+        <label>Changes <span class="req">*Required</span></label>
+        <textarea id="f-body" placeholder="Write in Markdown: which paragraph, the original text, and the new text.&#10;&#10;Example:&#10;## Inclusion&#10;- Original: included in Cytus II on 2023-06-28&#10;- Changed to: included in Cytus II on 2023-06-28 (Tairitsu pack)"></textarea>
+      </div>
+
+      <label class="agree"><input type="checkbox" id="f-agree">
+        <span>I confirm that I wrote or compiled this content, agree to release it under <b>CC BY-NC-SA 4.0</b> with my attribution retained, have not uploaded images or audio I lack the rights to use, and understand that the proposal is reviewed manually and that proposals without attribution or a source will be closed.</span>
+      </label>
+
+      <div class="err" id="f-err"></div>
+      <div class="actions">
+        <button class="primary" id="btn-go">Generate proposal and submit</button>
+        <button class="ghost" id="btn-copy">Copy proposal text only</button>
+        <span class="hint" id="f-status"></span>
+      </div>
+    </div>
+
+    <div class="note">Where it goes: a Gitee issue (repository <a href="https://gitee.com/liuzifeng114514/Excalibur/issues" target="_blank" rel="noopener">liuzifeng114514/Excalibur</a>). If you don’t have a Gitee account, copy the proposal text and send it to the maintainer through any channel.</div>
+
+    <footer>
+      This site is a personal archive, not an official site. Content is provided under CC BY-NC-SA 4.0; contributor attribution is retained with the proposal record.
+    </footer>
+  </main>
+  <div class="aside-toc"><aside id="lg-toc"><div class="t">Contents</div>
+    <a href="#policy">Submission rules</a>
+    <a href="#form">Proposal form</a>
+  </aside></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var name = $('f-name'), contact = $('f-contact'), page = $('f-page'),
+      kind = $('f-kind'), src = $('f-src'), body = $('f-body'),
+      agree = $('f-agree'), err = $('f-err'), status = $('f-status');
+
+  // 预填目标条目
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) { [].slice.call(page.options).forEach(function(o){ if (o.value === q) page.value = q; }); }
+
+  function validate() {
+    if (!name.value.trim()) return 'Enter an attribution — unattributed proposals are not accepted.';
+    if (!contact.value.trim()) return 'Leave one contact method so the review can reach you.';
+    if (!body.value.trim() || body.value.trim().length < 10) return 'The changes are too short; state “original → changed” clearly.';
+    if (!src.value.trim()) return 'New or changed facts must include a source link.';
+    if (!agree.checked) return 'Tick the licence and attribution confirmation.';
+    return '';
+  }
+
+  function compose() {
+    var lines = [
+      '**Proposal type**: ' + kind.value,
+      '**Target entry**: ' + page.value,
+      '**Attribution**: ' + name.value.trim(),
+      '**Contact**: ' + contact.value.trim(),
+      '**Source**: ' + src.value.trim(),
+      '',
+      '---',
+      '',
+      body.value.trim(),
+      '',
+      '---',
+      'This proposal is released under CC BY-NC-SA 4.0, with the attribution above retained.'
+    ];
+    return lines.join('\n');
+  }
+
+  $('btn-go').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) { (name.value.trim() ? null : name.focus()); return; }
+    var title = '[Proposal] ' + page.options[page.selectedIndex].text + ' · ' + kind.value + ' · ' + name.value.trim();
+    var url = 'https://gitee.com/liuzifeng114514/Excalibur/issues/new'
+      + '?issue[title]=' + encodeURIComponent(title)
+      + '&issue[description]=' + encodeURIComponent(compose());
+    window.open(url, '_blank', 'noopener');
+    status.textContent = 'Opened the Gitee proposal page in a new tab; if it was blocked, submit manually with “Copy proposal text only”.';
+  });
+
+  $('btn-copy').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) return;
+    var text = compose();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function(){ status.textContent = 'Proposal text copied.'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+      status.textContent = 'Proposal text copied.';
+    }
+  });
+})();
+</script>
+<script src="/alice/wiki.js?v=4" defer></script>
+</body></html>

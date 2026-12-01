@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /edit/?
 Disallow: /alice/edit/
+Disallow: /en/edit/?
+Disallow: /en/alice/edit/
 
 Sitemap: https://www.liuzifeng.top/sitemap.xml

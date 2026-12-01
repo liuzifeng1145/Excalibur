@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bilibili · Archaeology Archive</title>
+<style>
+:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--pink:#fb7299;--blue:#00a1d6}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.78}
+a{color:var(--pink);text-decoration:none;border-bottom:1px dotted #fb729955}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b212c}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3a1020,#0f2b36);display:grid;place-items:center;font-size:16px;color:#fca5a5}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--t2);flex-wrap:wrap}
+h1{font-size:32px;margin:32px 0 8px;background:linear-gradient(90deg,#e9ecf2,#8b93a5 55%,#fb7299);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t2);font-size:14.5px;margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{font-size:12px;border:1px solid var(--st);border-radius:999px;padding:3px 11px;color:var(--t2)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+.pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+section{padding:26px 0;border-top:1px solid #1b212c}
+h2{font-size:20px;margin:0 0 6px}
+.item{background:var(--card);border:1px solid var(--st);border-radius:14px;padding:15px 17px;margin-bottom:12px}
+.item h3{margin:0 0 8px;font-size:15.5px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.item p{color:var(--t2);font-size:13.5px;margin:0 0 6px}
+.src{display:block;margin-top:8px;font-size:12px;color:var(--t3)}
+code{font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;background:#0e1218;border:1px solid var(--st);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#7dd3fc}
+pre{background:#0e1218;border:1px solid var(--st);border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;color:#9fb3c8}
+.quote{border-left:3px solid var(--pink);padding:8px 0 8px 14px;color:#c9c4bf;font-size:13.5px;margin:14px 0 0}
+footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
+@media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
+  .diag{margin:10px 0;border:1px solid #232a36;border-radius:10px;overflow:hidden;max-width:560px;font-size:11px;color:#8b93a5}
+  .diag .hd{background:#1a1f2a;padding:5px 8px;color:#c3c9d6;font-size:11.5px}
+  .diag .row{display:flex}
+  .diag .b{flex:1;border:1px dashed #2f3a4a;margin:3px;border-radius:5px;padding:7px 4px;text-align:center;background:#12161f}
+  .diag .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px}
+  .diag .f{background:#1f2735;border-radius:4px;height:34px;display:grid;place-items:center;font-size:10px;color:#7b8496}
+  .diag .sid{width:64px;border-right:1px solid #232a36;padding:6px 4px;color:#7b8496}
+</style><style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="bili-bg">
+  body::before{content:"";position:fixed;inset:-40px;z-index:-2;
+    background:url('/images/bili-building.jpg') center 30%/cover no-repeat;
+    filter:blur(6px) saturate(.85) brightness(.85);opacity:.62}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,9,13,.62),rgba(8,9,13,.78) 55%,rgba(8,9,13,.88))}
+</style>
+
+<style id="sys">
+  :root{--acc:#FB7299;--acc2:#C9A227}
+  a{color:var(--acc)}
+  h1{background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#FB7299);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub b, .k, .ev .v{color:#FB7299}
+  .tl20 .tl-year{color:#FB7299}
+  .tl20 .tl-item:hover::before{background:#FB7299;border-color:#FB7299;box-shadow:0 0 10px #FB729988}
+  .chip, .tag{border-color:#FB729944}
+  ::selection{background:#FB729944}
+</style>
+<style id="page-bg">html.lg{--g-bg-img:url('/images/bili-building.jpg')}</style>
+<style id="lg-toc-css">
+  aside#lg-toc{
+    position:fixed !important; right:24px !important; top:108px !important; left:auto !important;
+    z-index:9000 !important; display:block !important;
+    width:212px !important; max-height:calc(100vh - 176px) !important; overflow-y:auto !important;
+    margin:0 !important; padding:12px 10px 12px 14px !important;
+    border-radius:18px !important;
+    background:linear-gradient(180deg,rgba(18,20,28,.74),rgba(12,14,20,.64)) !important;
+    border:1px solid rgba(255,255,255,.16) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(160%) !important;
+    backdrop-filter:blur(26px) saturate(160%) !important;
+    box-shadow:0 24px 54px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.22) !important;
+    font-size:12.5px !important;
+  }
+  aside#lg-toc .t{font-size:10.5px !important;letter-spacing:2.4px !important;color:#98a1b3 !important;
+    font-weight:700 !important;margin:0 0 8px 4px !important;display:block !important}
+  aside#lg-toc .rail{display:none !important}
+  aside#lg-toc a{
+    display:block !important;box-sizing:border-box !important;width:100% !important;
+    padding:6px 9px !important;margin:1px 0 !important;border-radius:9px !important;
+    color:#b9c1d1 !important;text-decoration:none !important;border:0 !important;
+    background:transparent !important;font-size:12.5px !important;font-weight:400 !important;
+    line-height:1.45 !important;white-space:nowrap !important;overflow:hidden !important;
+    text-overflow:ellipsis !important;text-align:left !important;
+    transition:background .16s ease,color .16s ease !important;
+  }
+  aside#lg-toc a:hover{background:rgba(255,255,255,.10) !important;color:#fff !important}
+  aside#lg-toc a.on{background:linear-gradient(90deg,rgba(139,92,246,.55),rgba(139,92,246,.12)) !important;
+    color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28) !important}
+  @media (max-width:1280px){ aside#lg-toc{display:none !important} aside#lg-toc.show{display:block !important} }
+  @media (max-width:820px){ aside#lg-toc{right:12px !important;left:12px !important;width:auto !important;
+    top:auto !important;bottom:150px !important;max-height:44vh !important} }
+</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+<link rel="stylesheet" href="/cards.css?v=1">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="bilibili · Archaeology Archive">
+<meta property="og:description" content="Independent developer / tech enthusiast / Bilibili creator · Excαlibur and reference archives.">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<meta property="og:url" content="https://www.liuzifeng.top/en/bili/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/en/bili/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/bili/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/bili/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/bili/">
+</head><body >
+  <aside id="lg-toc" aria-label="Page contents">
+    <div class="rail"></div><div class="t">Contents</div>
+    <a href="#sec-1">1. Error-page archaeology</a>
+    <a href="#sec-2">2. API evolution</a>
+    <a href="#sec-3">3. Player and delivery</a>
+    <a href="#sec-4">4. Danmaku protocol</a>
+    <a href="#sec-5">5. Where else to dig</a>
+    <a href="#sec-6">6. Tool: av ↔ BV conversion</a>
+    <a href="#sec-7">7. Page archives (Wayback Machine)</a>
+    <a href="#sec-8">8. On-site archive preview</a>
+    <a href="#sec-9">9. 2020–2025 tech timeline</a>
+    <a href="#sec-10">10. 2009–2020 web UI time slices</a>
+  </aside>
+
+<div class="wrap"><header>
+<img class="logo" src="/images/bili-logo.png" alt="bilibili" style="object-fit:contain;background:none;border:1px solid #2a3040">
+<div><b>bilibili · Archaeology Archive</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">BILIBILI TECH ARCHAEOLOGY</div></div>
+<nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/en/WIKI/">Pan-WIKI</a><a href="/en/manosaba/">Deadlock Archive</a><a href="/en/alice/">Band Archive</a><a href="/en/stats/">Live stats</a></nav>
+</header>
+
+<h1>bilibili: A Technical Archaeology</h1><div style="margin:6px 0 0"><a href="/en/edit/?page=/bili/" style="display:inline-block;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid #2a3140;background:rgba(255,255,255,.04);color:#b9c1d1;text-decoration:none">✎ Propose an edit (attribution required)</a></div>
+<p class="sub">Not a history of operations, but an archaeology of <b>APIs, protocols, error pages and clients</b> — the things you saw only once during an outage, and could never find again.</p>
+<div class="chips"><span class="chip">Error-page archaeology</span><span class="chip">API evolution</span><span class="chip">Player architecture</span><span class="chip">Danmaku protocol</span><span class="chip">Risk control and signing</span></div>
+
+<section>
+<h2 id="sec-1">1. Error-page archaeology</h2>
+
+<div class="item">
+<h3>The full-screen "Very sorry" error page</h3>
+<p>This is one of Bilibili's most famous "failure screens": a light grey or white full page, a single line in the middle reading "<b>Very sorry</b>", a small line beneath it (roughly "page failed to load" or "the server had a little hiccup"), and no Bilibili palette, no logo, no back button.</p>
+<p>It is worth digging into because it <b>doesn't look like Bilibili</b> — no pink, no little TV, as if it had been pasted straight in from some generic error template. After later redesigns the error page was gradually replaced by stylised pages with illustrations, and those words "very sorry" became a shared memory among long-time users.</p>
+<p>Similar pages include "<b>Huh? The video is gone?</b>" when a video is deleted, the notice page for videos still under review, and the 412 / risk-control interception page.</p>
+<p><b>Further: it even had a notification sound.</b> The WeChat account "ARC" has a dedicated piece, "When 'Very sorry' fell silent: an archaeology of Bilibili's failure sound", tracing where that sound came from and how it disappeared — rare in Chinese writing for treating the "error page" itself as the object of a full archaeological study.</p><span class="src">References: <a href="http://mp.weixin.qq.com/s?__biz=MzA3MjU1MTczOQ==&mid=2652379127&idx=1&sn=ab17a54ee034006149a16efb0115a87b" target="_blank" rel="noopener">ARC, "When 'Very sorry' fell silent: an archaeology of Bilibili's failure sound"</a> · <a href="https://m.bilibili.com/opus/271116434720770584" target="_blank" rel="noopener">Column, "Bilibili UI: ten years of change, 2009-2019"</a> · <a href="https://news.qq.com/rain/a/20210714A014CH00" target="_blank" rel="noopener">2021-07-14 report on the data-center outage</a></span>
+</div>
+
+<div class="item">
+<h3>Still alive: this page is really a failure triage chart</h3>
+<p>"Very sorry" was never retired — it is still in service today, and its appearance is itself a piece of diagnostic information:</p>
+<pre>Seeing "Very sorry"
+ ├─ Hard refresh (Ctrl+F5) → back to normal
+ │    ⇒ CDN node problem: stale edge cache / origin fetch failure / node pulled
+ │       Typical: reproduces only in one region, on one ISP
+ │
+ └─ Still there after several refreshes, and switching networks (4G/hotspot) does not help
+      ⇒ Origin problem: server down / gateway 5xx / upstream database unavailable
+         Typical: reports from everywhere at once (e.g. the 2021-07-14 data-center outage)</pre>
+<p>In other words, this page is a <b>free triage chart on the user side</b>: reproducing at one point means CDN, reproducing globally means origin. Operations teams also use it as a "degraded fallback page", holding back failure traffic with the lightest possible static page so the backend doesn't get hammered through.</p>
+<span class="src">Note: the reasoning comes from observed failure behaviour (single point vs global), not from official documentation; but "lightweight static fallback page" is standard industry practice.</span>
+</div>
+
+<div class="item">
+<h3>412 and "request intercepted"</h3>
+<p>When risk control trips, the server returns <code>412 Precondition Failed</code> and the page shows a minimal interception notice. Early checks on UA, Referer and Cookie were far looser than they are now, and many third-party clients worked by forging just those headers.</p><span class="src">Reference: <a href="https://www.bilibili.com/opus/1179472146349424645" target="_blank" rel="noopener">Column, "412 errors on the Bilibili PC web page, plus other network problems caused by unconfigured DNS"</a></span>
+</div>
+</section>
+
+<section>
+<h2 id="sec-2">2. API evolution</h2>
+
+<div class="item">
+<h3>av IDs → BV IDs (2020-03)</h3>
+<p>In March 2020 Bilibili moved video IDs from the all-numeric <code>av</code> to <code>BV</code>. The two have a <b>deterministic conversion</b> (the av↔BV algorithm circulated publicly), which is why old links still redirect today.</p>
+<pre>// Idea: obfuscate the av ID with bitwise ops → map through a fixed alphabet → prefix with "BV1"
+// Most community implementations: XOR a constant + swap tables + splice segments</pre>
+<span class="src">Source: the migration announcement and publicly available conversion implementations.</span>
+</div>
+
+<div class="item">
+<h3>Domains and entry points</h3>
+<p>From the AVFUN lineage of the <code>bilibili.us</code> era to the <code>bilibili.com</code> main site; early on there were also invitation-code registration and a 100-question exam to become a full member. The API domain was long dominated by <code>api.bilibili.com</code>, with <code>app.bilibili.com</code> on the app side; in recent years a large share of endpoints has moved to gRPC.</p>
+</div>
+
+<div class="item">
+<h3>Signing and risk-control parameters</h3>
+<p>For a long time web endpoints carried the <code>appkey</code> + <code>sign</code> combination (sort the parameters, add a salt, md5). The app API adds <code>access_key</code>, <code>ts</code>, and later <code>w_rid</code>/<code>wts</code> (a signature computed by front-end JS). This is the eternal pain of third-party clients, and the root cause of every "API broken" episode.</p>
+</div>
+</section>
+
+<section>
+<h2 id="sec-3">3. Player and delivery</h2>
+
+<div class="item">
+<h3>Flash → HTML5 → DASH</h3>
+<p>The early player was Flash; around 2016 it moved wholesale to HTML5; then DASH segmentation arrived (a <code>dash/</code> directory plus <code>baseUrl</code> lists), with 1080P+ and HDR using separate quality IDs. Later came PCDN (a P2P + CDN hybrid), and with it the long-running "uploads eat your bandwidth" controversy.</p>
+</div>
+
+<div class="item">
+<h3>Quality IDs, plainly</h3>
+<p>The <code>qn</code> / <code>quality</code> fields in the API are numeric codes (e.g. 80 = 1080P, 112 = 1080P+, 120 = 4K); the ceiling differs by login state and Premium membership. That mapping table was a must-have in old third-party clients.</p>
+</div>
+</section>
+
+<section>
+<h2 id="sec-4">4. Danmaku protocol</h2>
+
+<div class="item">
+<h3>XML → protobuf segments</h3>
+<p>Early danmaku came as a single XML per video (<code>comment.bilibili.com/&lt;cid&gt;.xml</code>); later it became protobuf segments of six minutes each (<code>I0</code>…<code>In</code>), with the server returning them segment by segment and the client stitching them together. This is also why "danmaku load slowly on very long videos".</p>
+<pre>Segment naming: {cid}/I{segment}.bin     segment length: 360 s
+Fields: progress(ms) / mode / fontsize / color / midHash / content</pre>
+</div>
+</section>
+
+<section>
+<h2 id="sec-5">5. Where else to dig</h2>
+<ul style="color:#a4adbd;font-size:14px">
+<li>Wayback Machine captures of historical pages: 2013–2016 error pages and login pages</li>
+<li>Decompiling old APKs: the API constants and obfuscation tables of the time</li>
+<li>Historical snapshots of the open-platform docs: traces of fields added and removed</li>
+<li>Community archive threads (Tieba / NGA): collections of outage screenshots</li>
+</ul>
+<div class="quote">Those words "very sorry" are worth recording because this is <b>the only Bilibili page with no design at all</b> — and precisely for that reason, it is the most honest one.</div>
+</section>
+<div style="font-size:12px;color:#6b7386;text-align:center;padding:6px 0 0">Note: the boxes in section 9 are <b>layout diagrams</b> (not real screenshots), used to show changes in page structure.</div>
+
+<footer>
+<b style="color:#a8a29c">bilibili · Archaeology Archive · personal compilation, not an official site</b><br>
+<span style="color:#6b7386">API details on this page are recorded for technical archaeology only; please respect the platform's terms. Anything uncertain is marked "to be verified".</span><br><br>
+<span style="color:#6b7386;font-size:11.5px;line-height:1.8">
+© Bilibili / bilibili and related trademarks and logos are owned by Shanghai KuanYu Digital Technology Co., Ltd.<br>
+Historical screenshots, interface elements and brand graphics quoted on this page remain the copyright of their respective rights holders; this site is a non-commercial technical archaeology compilation, for research and archival purposes only. If anything infringes, please contact us and it will be removed.
+</span><br>
+<a href="/en/">Back to main site</a></footer>
+
+<section>
+<h2 id="sec-6">6. Tool: av ↔ BV conversion</h2>
+<p>A BV ID is not a random string: it takes the av ID, applies an offset and an XOR, re-encodes it against a 58-character alphabet, then places the characters into fixed positions of the <code>BV1??4?1?7??</code> template.</p>
+<div class="item" id="bv-tool">
+  <h3>Converter</h3>
+  <p style="margin-bottom:10px">
+    <input id="bv-in" placeholder="Enter av123456 or BV1xxxxxxxxx" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #232a36;background:#0e1218;color:#e9ecf2;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:13.5px">
+  </p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap">
+    <button onclick="bvRun()" style="padding:9px 16px;border-radius:9px;border:0;background:linear-gradient(135deg,#fb7299,#00a1d6);color:#fff;font-weight:600;cursor:pointer">Convert</button>
+    <span id="bv-out" style="font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;color:#7dd3fc;align-self:center"></span>
+  </p>
+  <pre style="margin-top:12px">Algorithm essentials (public community implementation):
+  table  = "fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF"  (58 chars)
+  positions = [11, 10, 3, 8, 4, 6]  // indexes of the 6 significant chars within the 12-char BV string
+  av→BV  : x = (av ^ 177451812) + 8728348608, then fill the positions in base 58
+  BV→av  : read the positions → decode base 58 → (x - 8728348608) ^ 177451812</pre>
+</div>
+<script>
+var TB=[...'fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF'];
+var TR={};TB.forEach((c,i)=>TR[c]=i);
+var PS=[11,10,3,8,4,6], XOR=177451812, ADD=8728348608;
+function av2bv(av){var x=(av^XOR)+ADD,r=['B','V','1',' ',' ','4',' ','1',' ','7',' ',' '];
+ for(var i=0;i<6;i++){r[PS[i]]=TB[Math.floor(x/Math.pow(58,i))%58];}return r.join('');}
+function bv2av(bv){var x=0;for(var i=0;i<6;i++){x+=TR[bv[PS[i]]]*Math.pow(58,i);}return (x-ADD)^XOR;}
+function bvRun(){
+ var v=document.getElementById('bv-in').value.trim(), o=document.getElementById('bv-out');
+ if(!v){o.textContent='Please enter an av or BV ID';return;}
+ var m=v.match(/(\d+)/);
+ if(/^bv/i.test(v)){var n=bv2av(v.replace(/\s/g,''));o.textContent='av'+n;}
+ else if(m){o.textContent=av2bv(parseInt(m[1],10));}
+ else{o.textContent='Invalid format';}
+}
+</script>
+</section>
+
+<section>
+<h2 id="sec-7">7. Page archives (Wayback Machine)</h2>
+<p>The most reliable primary material for archaeology is archived snapshots. The links below jump straight to the Internet Archive's capture lists:</p>
+<div class="item">
+<ul style="color:#a4adbd;font-size:13.5px;margin:0;padding-left:18px">
+<li>Main site homepage: <a href="https://web.archive.org/web/20130101000000*/bilibili.tv" target="_blank" rel="noopener">early bilibili.tv snapshots</a> · <a href="https://web.archive.org/web/20150101000000*/bilibili.com" target="_blank" rel="noopener">bilibili.com around 2015</a></li>
+<li>Mobile: <a href="https://web.archive.org/web/20160101000000*/m.bilibili.com" target="_blank" rel="noopener">the m.bilibili.com mobile site</a></li>
+<li>Video pages: <a href="https://web.archive.org/web/20140101000000*/bilibili.tv/video/av" target="_blank" rel="noopener">av-ID video pages (old version)</a></li>
+<li>404 / error pages: <a href="https://web.archive.org/web/20170101000000*/bilibili.com/404" target="_blank" rel="noopener">historical captures of /404</a></li>
+</ul>
+<span class="src">How to use: filter the list by year; each snapshot archives its CSS/JS too, so you can inspect that era's styling implementation directly.</span>
+</div>
+</section>
+
+<section>
+<h2 id="sec-8">8. On-site archive preview</h2>
+<p class="sub">The screenshots below are pages from around 2015–2016, taken from third-party archives saved by users back then. They are <b>not official archives</b> and are shown for technical archaeology only.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-3.jpg" target="_blank"><img src="/images/archive/arc-3.jpg" alt="2015 homepage" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>2015 · Homepage</b><br>You can still see the "BiliBili MMD Contest 2015" banner, the rainbow navigation and the online list on the right.<br><span class="src">Source: third-party archive (Doutula)</span></p>
+  </div>
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-1.jpg" target="_blank"><img src="/images/archive/arc-1.jpg" alt="2016 homepage" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>2016 · Homepage</b><br>The top switched to the "bilibili Spring" hero image; the nav gained "Articles / Plaza / Live / Little Black Room", and a fixed side navigation sits on the right.<br><span class="src">Source: third-party archive (Zhihu column)</span></p>
+  </div>
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-2.jpg" target="_blank"><img src="/images/archive/arc-2.jpg" alt="Archive B" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>Same period · portrait archive</b><br>An archive in mobile / promo-image form, kept here to compare the information density of the mobile layout of the time.<br><span class="src">Source: third-party archive (360 Images)</span></p>
+  </div>
+</div>
+<div class="quote" style="margin-top:16px">Copyright: the screenshots above remain the copyright of Bilibili and of their original authors; they are shown here only to compare technical evolution and will be removed immediately if a rights holder objects.</div>
+</section>
+
+<section>
+<h2 id="sec-9">9. 2020–2025 tech timeline</h2>
+<p class="sub">The changes over these five years were no longer "colours and sections" but <b>delivery, protocols and form</b>. Recorded by year below; entries without a source are community consensus / observed behaviour.</p>
+
+<div class="item">
+<h3>2020 · BV IDs arrive</h3>
+<p>From March, video IDs migrated from <code>av</code> to <code>BV</code>, and old links kept working through conversion (see the tool in section 6). Around the same year, WebP covers and adaptive bitrate came into wide use.</p>
+<a href="/images/archive/era-2020.jpg" target="_blank"><img src="/images/archive/era-2020.jpg" alt="Homepage around 2020 (third-party archive, source csdnimg.cn)" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">Image: homepage around 2020 (third-party archive, source csdnimg.cn)</span>
+</div>
+
+<div class="item">
+<h3>2021 · Player and danmaku</h3>
+<p>DASH became the default delivery form (separate audio and video, segmented); 1080P+ / HDR went to their own quality IDs; danmaku moved from a single XML to protobuf segments (six minutes each), with density control and keyword blocking added.</p>
+<a href="/images/archive/era-login.jpg" target="_blank"><img src="/images/archive/era-login.jpg" alt="2021 login page" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">Image: login page around 2021 — password/SMS entry + QR code + WeChat login (third-party archive, source bunian.cn)</span>
+<p>That was also the year PCDN (a P2P + CDN hybrid) began to be heavily used at peak hours; the "uploads eat your bandwidth" controversy starts here.</p>
+</div>
+
+<div class="item">
+<h3>2022 · The homepage becomes a three-column feed</h3>
+<p>The PC homepage went from "category entries + rankings" to <b>recommendation feed first</b>: fixed navigation on the left, an infinite feed in the middle, trending / dynamics on the right. The first screen almost stops serving as "navigation" and becomes an algorithm entry point.</p>
+<a href="/images/archive/era-2022.jpg" target="_blank"><img src="/images/archive/era-2022.jpg" alt="Homepage around 2022, with 'Documentaries / Knowledge / News / Fashion' already in the nav (source xpwin7.com)" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">Image: homepage around 2022, with "Documentaries / Knowledge / News / Fashion" already in the nav (source xpwin7.com)</span>
+    <div class="diag"><div class="hd">2022 · Three-column recommendation feed</div><div class="row"><div class="sid">Left nav</div><div class="b" style="flex:3">Infinite recommendation feed</div><div class="b" style="flex:1">Trending</div></div></div>
+</div>
+
+<div class="item">
+<h3>2023 · Portrait mode and Story</h3>
+<p>Mobile added full-screen portrait playback (swipe up to switch), and the API layer gained a set of portrait recommendation parameters; the PC site gained a "portrait" filter at the same time. It was Bilibili's first compromise from a "landscape content library" toward a "short-video form".</p>
+</div>
+
+<div class="item">
+<h3>2024 · Risk control and signing upgrade</h3>
+<p>The web API gradually moved from <code>appkey+sign</code> to <code>w_rid + wts</code> (computed in front-end JS: sort parameters + salt + md5), layered with device fingerprints such as <code>buvid3</code>. The breakage cycle for third-party clients shrank from "months" to "weeks".</p>
+</div>
+
+<div class="item">
+<h3>2025 · AI and cross-platform consistency</h3>
+<p>AI summaries account for a growing share of search results and recommendations; clients began sharing a single gRPC gateway, with PC / mobile / car units using the same API and differing only in the rendering layer.</p>
+<p>What that means for archaeology: <b>the observable "page differences" are shrinking, and the differences have moved down into the API and risk control</b> — which also means the era of "screenshot archaeology" is basically over.</p>
+</div>
+<div class="item"><h3>2026 · The present (latest)</h3>
+<a href="/images/archive/era-2026-top.jpg" target="_blank"><img src="/images/archive/era-2026-top.jpg" alt="2026 homepage" style="width:100%;max-width:760px;border-radius:10px;display:block;margin:8px 0"></a>
+<p>At the page level things are highly homogenised: the same components, the same recommendation slots, and <b>the visible differences have largely disappeared</b>; risk control and signing live entirely in front-end JS and device fingerprints, and AI summaries have entered search and recommendations.</p>
+    <div class="diag"><div class="hd">2026 · Homogenised + overlays</div><div class="row"><div class="b" style="flex:3">Recommendation feed (componentised)</div><div class="b" style="flex:1">Trending</div></div><div style="padding:4px 8px 6px;color:#fb7299">＋ login overlay / portrait entry / AI summary</div></div>
+    <span class="src">Image: the homepage captured live on this site in 2026-11 (logged-out state, with the login overlay at the top); note: the 2026 part is current observation, without official documentation to back it.</span></div>
+
+
+<div class="quote">In 2015 we looked at colour schemes; in 2025 we look at signature parameters. Same site, but the object of archaeology has moved down a layer.</div>
+</section>
+
+<section>
+<h2 id="sec-10">10. 2009–2020 web UI time slices</h2>
+<p class="sub">15 Bilibili web screenshots archived by users, with the year inferred from interface elements. Shown in full, uncropped; click to view at full size.</p>
+<div class="tl20">
+  <div class="tl-item">
+    <div class="tl-year">2009</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>mikufans.cn era (Bilibili's predecessor)</b><span>Archive 01</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-01.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-01.jpg" alt="2009 mikufans.cn era (Bilibili's predecessor)" width="690" height="497" decoding="sync">
+      </a>
+      <p class="tl-note">The browser title bar reads mikufans — anime / MAD / music</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Autumn 2010</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>bilibili Douga</b><span>Archive 02</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-02.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-02.jpg" alt="Autumn 2010 bilibili Douga" width="1029" height="842" decoding="sync">
+      </a>
+      <p class="tl-note">An "Autumn" hero image; the site is still called bilibili Douga, 2,600+ online</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2010-12</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Open registration announcement</b><span>Archive 03</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-03.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-03.jpg" alt="2010-12 open registration announcement" width="1010" height="835" decoding="sync">
+      </a>
+      <p class="tl-note">Announcement bar [12-22] registration is open, while the homepage is still occupied by a shop wiki ad</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2011-05</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>BETA5 · bilibili.us</b><span>Archive 04</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-04.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-04.jpg" alt="2011-05 BETA5 · bilibili.us" width="1009" height="1793" decoding="sync">
+      </a>
+      <p class="tl-note">Announcement [05-02] BETA5 major update, still on the bilibili.us domain</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2011</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Invitation registration</b><span>Archive 05</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-05.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-05.jpg" alt="2011 invitation registration" width="993" height="710" decoding="sync">
+      </a>
+      <p class="tl-note">Announcement [06-07] about registration invitations, "Winter" theme</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">c. 2013</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Categories take shape</b><span>Archive 06</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-06.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-06.jpg" alt="c. 2013 categories take shape" width="998" height="935" decoding="sync">
+      </a>
+      <p class="tl-note">Nav now shows "Science &amp; Technology", 85,000 online</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Summer 2014</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Million Arthur</b><span>Archive 07</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-07.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-07.jpg" alt="Summer 2014 Million Arthur" width="978" height="783" decoding="sync">
+      </a>
+      <p class="tl-note">A "Summer" hero image plus a mobile-game co-promotion ad, 198,000 online</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Autumn 2015</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Films &amp; TV / anime</b><span>Archive 08</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-08.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-08.jpg" alt="Autumn 2015 films &amp; TV / anime" width="1192" height="755" decoding="sync">
+      </a>
+      <p class="tl-note">Orange "Autumn" theme; films &amp; TV, anime series and radio added</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2016</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Art Community goes live</b><span>Archive 09</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-09.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-09.jpg" alt="2016 Art Community goes live" width="1192" height="753" decoding="sync">
+      </a>
+      <p class="tl-note">The nav gained "Art Community NEW"</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">c. 2017</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Anime / Films / TV series</b><span>Archive 10</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-10.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-10.jpg" alt="c. 2017 anime / films / TV series" width="1192" height="773" decoding="sync">
+      </a>
+      <p class="tl-note">Categories changed to anime, films and TV series; the search box moved to the right</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">c. 2018</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Japanese Games NEW</b><span>Archive 11</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-11.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-11.jpg" alt="c. 2018 Japanese Games NEW" width="1192" height="786" decoding="sync">
+      </a>
+      <p class="tl-note">Nav shows "Japanese Games NEW", and an upload button was added at the top</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2018</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>BML STAR PHASE</b><span>Archive 12</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-12.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-12.jpg" alt="2018 BML STAR PHASE" width="1192" height="746" decoding="sync">
+      </a>
+      <p class="tl-note">A BML support hero image; nav gains "Merch / BML"</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Early 2020</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>10th anniversary · New Year Gala</b><span>Archive 13</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-13.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-13.jpg" alt="Early 2020 10th anniversary · New Year Gala" width="994" height="868" decoding="sync">
+      </a>
+      <p class="tl-note">A "bilibili 10 years" hero image + New Year Gala NEW</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">c. 2019</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Member Shop / BW / Dance Battle</b><span>Archive 14</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-14.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-14.jpg" alt="c. 2019 Member Shop / BW / Dance Battle" width="1192" height="506" decoding="sync">
+      </a>
+      <p class="tl-note">Nav shows Member Shop, BW, Dance Battle and World Cup — full commercialisation</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2019</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Cinema / Articles / Little Black Room</b><span>Archive 15</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-15.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-15.jpg" alt="2019 Cinema / Articles / Little Black Room" width="1192" height="744" decoding="sync">
+      </a>
+      <p class="tl-note">Nav includes Cinema, Articles, Plaza, Live and Little Black Room, plus a "Download App" entry</p>
+    </div>
+  </div>
+</div>
+
+  <div class="credit">
+    <b>Images and sources</b>
+    <p>The 15 historical page screenshots in this section come from the Bilibili opus article
+    <a href="https://www.bilibili.com/opus/271116434720770584" target="_blank" rel="noopener">"Bilibili UI: Ten Years of Change, 2009-2019"</a>,
+    <b>with thanks to uploader unpaid for providing the images</b>.</p>
+    <p>The page background is a photo of Bilibili's Shanghai headquarters building, source: Hongxing News (copyright held by the original author, used here only as an atmospheric backdrop).</p>
+    <p>All the above content remains the copyright of Bilibili and the original authors; this site shows it only to compare technical evolution and will take it down immediately if a rights holder objects.</p>
+  </div>
+  <style>
+  .credit{margin-top:16px;border:1px solid #232a36;border-radius:12px;padding:14px 16px;background:rgba(16,18,24,.72)}
+  .credit b{color:#c3c9d6;font-size:13px}
+  .credit p{margin:6px 0 0;font-size:12.5px;color:#8b93a5;line-height:1.7}
+  .credit a{color:#22d3ee}
+  </style>
+
+</section>
+
+<style>
+.tl20{position:relative;margin-top:18px;padding-left:26px;border-left:1px solid #232a36}
+.tl20 .tl-item{position:relative;padding:0 0 34px}
+.tl20 .tl-item::before{content:"";position:absolute;left:-31px;top:6px;width:9px;height:9px;border-radius:50%;background:#2a3342;border:2px solid #3a4658}
+.tl20 .tl-item:hover::before{background:#22d3ee;border-color:#67e8f9;box-shadow:0 0 10px #22d3ee88}
+.tl20 .tl-year{font-family:Consolas,monospace;font-size:15px;color:#5eead4;letter-spacing:.5px;margin-bottom:6px}
+.tl20 .tl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tl20 .tl-head b{font-size:16px;color:#e9ecf2}
+.tl20 .tl-head span{font-size:11.5px;color:#6b7386;font-family:Consolas,monospace}
+.tl20 .tl-shot{display:block;border:1px solid #232a36;border-radius:12px;overflow:hidden;background:#0e1218;max-width:880px}
+.tl20 .tl-shot img{width:100%;height:auto;display:block}
+.tl20 .tl-note{margin:8px 0 0;font-size:13px;color:#8b93a5}
+@media(max-width:760px){.tl20{padding-left:18px}.tl20 .tl-item::before{left:-25px}.tl20 .tl-year{font-size:14px}}
+</style>
+
+</div>
+<style id="bili-lightbox">
+  figure.shot, .shot-wrap{position:relative}
+  img.shot, .gallery img{cursor:zoom-in;transition:transform .2s ease, box-shadow .2s ease;border-radius:12px}
+  img.shot:hover, .gallery img:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(0,0,0,.85)}
+  #lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    background:rgba(6,7,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:92vw;max-height:88vh;border-radius:14px;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.5)}
+  #lb .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#c9d1e0}
+  #lb .close{position:absolute;top:18px;right:22px;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;font-size:20px;color:#fff;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px)}
+</style>
+  <div id="lb" role="dialog" aria-label="View large image">
+  <div class="close">×</div>
+  <img alt="">
+  <div class="cap"></div>
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('lb'), big = lb.querySelector('img'), cap = lb.querySelector('.cap');
+  function open(src, text){
+    big.src = src; cap.textContent = text || ''; lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  document.querySelectorAll('img').forEach(function(img){
+    if (img.closest('#lb')) return;
+    if (!/\/images\/archive\//.test(img.getAttribute('src') || '')) return;
+    img.style.cursor = 'zoom-in';
+    var fig = img.closest('figure') || img.parentElement;
+    var capText = fig ? (fig.querySelector('figcaption') || {}).textContent : '';
+    img.addEventListener('click', function(e){ e.preventDefault(); open(img.src, (capText||'').trim()); });
+  });
+})();
+</script>
+<script id="lg-nav">
+(function(){
+  if (!('startViewTransition' in document)) {
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
+      if (a.dataset.nofade) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity 1s ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function(){ location.href = href; }, 1000);
+    });
+  }
+  // 悬停预取，跳转更快
+  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
+    a.addEventListener('mouseenter', function(){
+      if (a.dataset.prefetched) return;
+      a.dataset.prefetched = '1';
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    }, {once:true});
+  });
+})();
+</script>
+
+<script id="lg-spy">
+(function(){
+  var toc = document.getElementById('lg-toc'), btn = document.getElementById('lg-toc-btn');
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var h = document.getElementById(a.getAttribute('href').slice(1));
+      if (!h) return;
+      window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+      toc.classList.remove('show');
+    });
+  });
+  if (btn) btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
+  var t = false;
+  function spy(){
+    t = false;
+    var y = window.scrollY + 130, cur = 0;
+    heads.forEach(function(h, i){ if (h && h.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', function(){ if(!t){ t = true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+})();
+</script>
+</body></html>

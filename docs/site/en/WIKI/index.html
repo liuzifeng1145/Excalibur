@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pan-WIKI Hub · liuzifeng.top</title>
+<meta name="description" content="A personal pan-wiki hub: the Deadlock Archive (research on Magical Girl Witch Trials), the Bilibili Archaeology Archive, and the Alice Schach and the Magic Orchestra Wiki. Open public editing, attribution required.">
+<link rel="stylesheet" href="/alice/wiki.css?v=7">
+<style>
+.hero{padding:26px 0 10px}
+.hero h1{font-size:36px}
+.hero .lead{font-size:15px;max-width:760px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 4px}
+.stats div{font-size:12.5px;color:#8f99ab}
+.stats b{display:block;font-size:20px;color:#eef1f7;font-weight:700;letter-spacing:.5px}
+.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:18px 0}
+.sec{display:block;padding:16px 18px;border:1px solid #232a36;border-radius:14px;text-decoration:none;
+  background:linear-gradient(180deg,rgba(192,132,252,.07),rgba(192,132,252,.02));
+  transition:border-color .2s ease,transform .2s ease}
+.sec:hover{border-color:rgba(192,132,252,.5);transform:translateY(-2px)}
+.sec .k{font-size:11px;letter-spacing:2px;color:#7f8899}
+.sec .t{font-size:17px;color:#f2f5fa;font-weight:700;margin:6px 0 4px}
+.sec .d{font-size:13px;color:#a4adbd;line-height:1.7}
+.sec .bar{display:block;width:34px;height:3px;border-radius:2px;margin:10px 0 0}
+.sec.m .bar{background:linear-gradient(90deg,#f59e0b,#ec4899)}
+.sec.b .bar{background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.sec.a .bar{background:linear-gradient(90deg,#c084fc,#22d3ee)}
+.rev{display:flex;gap:10px;padding:9px 12px;border:1px solid #232a36;border-radius:10px;margin:6px 0;font-size:12.8px}
+.rev .r{color:#c084fc;font-family:ui-monospace,Consolas,monospace}
+.rev .a{color:#eef1f7}
+.rev .d{color:#7f8899;margin-left:auto;white-space:nowrap}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.cta a{padding:9px 16px;border-radius:11px;border:1px solid rgba(192,132,252,.5);
+  background:linear-gradient(180deg,rgba(192,132,252,.22),rgba(192,132,252,.06));color:#f2f5fa;font-size:13.5px;text-decoration:none}
+.cta a.ghost{border-color:#2a3140;background:rgba(255,255,255,.04);color:#c3cad9}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage",
+ "name":"Pan-WIKI Hub","url":"https://www.liuzifeng.top/en/WIKI/",
+ "description":"A personal pan-wiki: the Deadlock Archive, the Bilibili Archaeology Archive, and the Alice Schach and the Magic Orchestra Wiki.",
+ "isPartOf":{"@type":"WebSite","name":"liuzifeng.top","url":"https://www.liuzifeng.top/"},
+ "hasPart":[
+  {"@type":"WebPage","name":"Deadlock Archive","url":"https://www.liuzifeng.top/en/manosaba/"},
+  {"@type":"WebPage","name":"Bilibili Archaeology Archive","url":"https://www.liuzifeng.top/en/bili/"},
+  {"@type":"WebPage","name":"Alice Schach and the Magic Orchestra Wiki","url":"https://www.liuzifeng.top/en/alice/"}
+ ]}
+</script>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="Pan-WIKI Hub · liuzifeng.top">
+<meta property="og:description" content="A personal pan-wiki hub: the Deadlock Archive (research on Magical Girl Witch Trials), the Bilibili Archaeology Archive, and the Alice Schach and the Magic Orchestra Wiki. Open public editing, attribution required.">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<meta property="og:url" content="https://www.liuzifeng.top/en/WIKI/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/en/WIKI/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/WIKI/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/WIKI/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/WIKI/">
+</head>
+<body >
+<div class="topbar">
+  <img class="wikilogo" src="/images/app-icon.png" alt="">
+  <div><b>Pan-WIKI</b> <span class="sb-tag">LIUZIFENG.TOP</span></div>
+  <nav><a href="/en/">Main site</a><a href="/en/alice/">Orchestra Wiki</a><a href="/en/revisions/">Revision history</a><a href="/en/stats/">Live stats</a><a href="/en/edit/">Visual editor</a></nav>
+</div>
+
+<div class="wiki-layout" style="grid-template-columns:minmax(0,1fr)">
+  <main id="content">
+    <section class="hero">
+      <div class="crumb"><a href="/en/">Main site</a> › <span>Pan-WIKI</span></div>
+      <h1>Pan-WIKI Hub</h1>
+      <div class="jp">Pan-WIKI Hub · Reference archives / research / archaeology</div>
+      <p class="lead">This hub gathers every reference-style section of the site: game research, platform archaeology, music-circle entries.
+      All entries are open to public editing — but <b>a name and a source are mandatory</b>, or the submission is declined.</p>
+      <div class="stats">
+        <div><b>3</b> sections</div>
+        <div><b>8</b> entry pages</div>
+        <div><b id="rev-count">—</b> revision records</div>
+        <div><b>0</b> anonymous submissions</div>
+      </div>
+    </section>
+
+    <h2 id="sections">Sections</h2>
+    <div class="sections">
+      <a class="sec m" href="/en/manosaba/">
+        <div class="k">ARCHIVE · RESEARCH</div>
+        <div class="t">Magical Girl Witch Trials · Deadlock Archive</div>
+        <div class="d">Thirteen prisoners, thirteen sins, a trial no one wins. Five evidence tiers (confirmed / partly confirmed / open / debunked), behind a full-spoiler gate.</div>
+        <span class="bar"></span>
+      </a>
+      <a class="sec b" href="/en/bili/">
+        <div class="k">ARCHIVE · ARCHAEOLOGY</div>
+        <div class="t">Bilibili · Archaeology Archive</div>
+        <div class="d">From mikufans.cn to the tenth anniversary: error-page archaeology, API changes, danmaku protocol, player architecture — 15 web snapshots verified year by year.</div>
+        <span class="bar"></span>
+      </a>
+      <a class="sec a" href="/en/alice/">
+        <div class="k">WIKI · MUSIC CIRCLE</div>
+        <div class="t">Alice Schach and the Magic Orchestra</div>
+        <div class="d">アリスシャッハと魔法の楽団: band history, members, album timeline, and five song entries including Maze No.9 and Apocalypse.</div>
+        <span class="bar"></span>
+      </a>
+    </div>
+
+    <h2 id="revs">Recent revisions</h2>
+    <div id="revs-list"><div class="rev"><span class="a" style="color:#6b7386">Loading…</span></div></div>
+
+    <h2 id="edit">Public editing</h2>
+    <p>Anyone can propose additions or corrections to any entry. <b>A name and a source are a hard requirement</b>: without a signature, a source, or the licence checkbox, the proposal cannot be submitted.</p>
+    <div class="cta">
+      <a href="/en/edit/">✎ Open the visual editor</a>
+      <a class="ghost" href="/en/revisions/">View revision history</a>
+      <a class="ghost" href="/en/alice/edit/">Orchestra Wiki editor</a>
+    </div>
+    <p class="note">Submissions go to <a href="https://edit-api.liuzifeng.top">edit-api.liuzifeng.top</a> (Cloudflare Worker + KV), are reviewed by the maintainer, then written into the revision history with the contributor's name kept on the page.</p>
+
+    <footer>A personal archive, unofficial. Entry text is provided under CC BY-NC-SA 4.0; the names, artwork and audio of each work remain with their respective rights holders.</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  fetch('/alice/revisions/index.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var revs = (d.revisions || []).slice().sort(function(a, b){ return (b.date + b.rev).localeCompare(a.date + a.rev); });
+      document.getElementById('rev-count').textContent = revs.length;
+      var titles = {};
+      (d.pages || []).forEach(function(p){ titles[p.path] = p.title; });
+      document.getElementById('revs-list').innerHTML = revs.slice(0, 8).map(function(r){
+        return '<div class="rev"><span class="r">' + r.rev + '</span>'
+             + '<span class="a">' + (titles[r.page] || r.page) + '</span>'
+             + '<span style="color:#8f99ab">' + (r.note || '') + '</span>'
+             + '<span class="d">' + r.date + ' · ' + r.author + '</span></div>';
+      }).join('') || '<div class="rev"><span class="a" style="color:#6b7386">No revisions yet</span></div>';
+    })
+    .catch(function(){
+      document.getElementById('revs-list').innerHTML = '<div class="rev"><span class="a" style="color:#f87171">Failed to load revision data</span></div>';
+    });
+})();
+</script>
+</body></html>

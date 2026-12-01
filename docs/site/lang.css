@@ -1,0 +1,28 @@
+.lang-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9997;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(16, 18, 24, .82);
+  color: #d7dbe4;
+  font: 600 12px/1 "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: .04em;
+  text-decoration: none;
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.lang-switch:hover { border-color: rgba(34, 211, 238, .55); color: #22d3ee; transform: translateY(-1px); }
+.lang-switch:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+.lang-switch::before { content: "中"; font-size: 10px; color: #8b5cf6; }
+.lang-switch[data-lang="en"]::before { content: "EN"; color: #22d3ee; font-size: 9px; }
+
+@media (max-width: 720px) {
+  .lang-switch { left: 10px; bottom: 10px; padding: 6px 11px; }
+}

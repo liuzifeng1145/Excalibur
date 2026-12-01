@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · Excαlibur</title>
+<style>
+:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--a:#8b5cf6;--b:#22d3ee}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.78}
+a{color:var(--b);text-decoration:none;border-bottom:1px dotted #22d3ee55}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b212c}
+.logo{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid #2a3040}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--t2);flex-wrap:wrap}
+h1{font-size:32px;margin:32px 0 6px;background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t2);font-size:14px;margin:0 0 4px}
+.rule{font-size:12.5px;color:var(--t3);margin:0 0 20px}
+h2{font-size:18px;margin:34px 0 4px;color:#c3c9d6}
+h2 span{font-size:12px;color:var(--t3);font-weight:400;margin-left:8px}
+.tl{position:relative;margin:14px 0 0;padding-left:22px;border-left:1px solid #232a36}
+.ev{position:relative;padding:0 0 22px}
+.ev::before{content:"";position:absolute;left:-28px;top:8px;width:9px;height:9px;border-radius:50%;background:#2a3342;border:2px solid #3a4658}
+.ev.new::before{background:var(--a);border-color:#a78bfa;box-shadow:0 0 10px #8b5cf688}
+.ev .v{font-size:13px;color:var(--b);letter-spacing:.4px}
+.ev .d{font-size:12px;color:var(--t3);margin-left:8px;font-variant-numeric:tabular-nums}
+.ev ul{margin:6px 0 0;padding-left:18px;color:var(--t2);font-size:13.5px}
+.ev li{margin:3px 0}
+.ev li b{color:#d6dbe6;font-weight:600}
+.ev .tagx{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;margin-right:6px;font-weight:600}
+.t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+.t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+.t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+/* 删除：Windows 错误提示红 #C42B1C */
+.t-del{background:#3a1110;color:#ff7a6e;border:1px solid #c42b1c}
+.plat{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-right:8px;font-weight:600;letter-spacing:.3px;vertical-align:1px}
+.p-win{background:#0b1f3a;color:#93c5fd;border:1px solid #1d4ed8}
+.p-and{background:#0b2a1a;color:#86efac;border:1px solid #15803d}
+.p-web{background:#2a1030;color:#f0abfc;border:1px solid #a21caf}
+footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
+.legend{font-size:12px;color:var(--t3);margin:10px 0 0}
+@media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
+</style><style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="sys">
+  :root{--acc:#A78BFA;--acc2:#8B5CF6}
+  a{color:var(--acc)}
+  h1{background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub b,.k,.ev .v{color:#A78BFA}
+  ::selection{background:#A78BFA44}
+</style>
+
+<style id="grp-style">
+  .ev li.grp{margin:8px 0 2px;list-style:none;padding-left:0}
+  .ev li.grp .grp-t{font-size:11px;font-weight:700;letter-spacing:1.2px;padding:1px 8px;border-radius:999px}
+  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+  .ev li{padding-left:2px}
+</style>
+
+<style id="hier">
+  /* 大标题 h1 → 一级子标题 h2 → 二级子标题 h3.ev-h → 正文 */
+  h2{font-size:20px;margin:38px 0 2px;color:#dbe1ec;letter-spacing:.3px}
+  h2 span{font-size:12px;color:#6b7386;font-weight:400;margin-left:8px;letter-spacing:1.5px}
+  .ev-h{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:15.5px;font-weight:600;color:#e9ecf2;letter-spacing:.2px}
+  .ev-h .plat{margin-right:0}
+  .ev-h .ev-t{font-weight:600;color:#c9d0dd}
+  .ev-h .ev-d{margin-left:auto;font-size:12px;font-weight:400;color:#6b7386;font-variant-numeric:tabular-nums}
+  .ev li.grp{margin:12px 0 4px;list-style:none;padding-left:0}
+  .ev li.grp .grp-t{font-size:10.5px;font-weight:700;letter-spacing:1.8px;padding:2px 9px;border-radius:5px}
+  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
+  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
+  .ev ul{margin:2px 0 0;padding-left:16px}
+  .ev li{font-size:13.5px;line-height:1.78;color:#a4adbd;margin:4px 0}
+  .ev{padding-bottom:26px}
+  .ev::before{top:7px}
+</style>
+
+<style id="zte-hier">
+  /* 全站（本页）统一中兴正圆，层级用字号区分 */
+  body, h1, h2, .ev-h, .ev li, .sub, .rule, .legend, nav, footer, .plat{
+    font-family:"ZTE ZhengYuan","HarmonyOS Sans SC",system-ui,sans-serif !important;
+  }
+  h1{font-size:34px;letter-spacing:.5px}
+  h2{font-size:21px;letter-spacing:.5px;margin:40px 0 6px}
+  .ev-h{font-size:17px;letter-spacing:.4px;margin:0 0 6px}
+  .ev-h .ev-t{font-size:17px}
+  .ev-h .ev-d{font-size:12.5px}
+  .ev li{font-size:14px;line-height:1.8;margin:5px 0}
+  .sub{font-size:14px}
+  .rule,.legend{font-size:12px}
+  .plat{font-size:11px;letter-spacing:.5px}
+</style>
+
+<style id="zte-face">
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+
+<style id="bold-hier">
+  /* 标题/年份/日期/徽章/分类标签一律加粗；正文不加粗 */
+  h1,h2,.ev-h,.ev-h .ev-t,.ev-h .ev-d,.plat,.tagx,.sub b,.logo-txt{font-weight:700 !important}
+  h1{font-weight:900 !important;letter-spacing:.6px}
+  h2{font-weight:800 !important;letter-spacing:.8px}
+  .ev li,.ev li b,.rule,.legend,.sub,footer{font-weight:400 !important}
+  .ev li b{font-weight:500 !important}
+  .tagx{font-weight:700 !important;letter-spacing:.4px}
+</style>
+
+
+
+
+
+
+
+<style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+<style id="cl-bg">
+  /* 更新记录：Hue 主背景（直接画在 body 上，确保可见），暗化叠在图上一层 */
+  html, body{ background-color:#0b0d12 !important }
+  body{
+    background-image:
+      linear-gradient(180deg, rgba(9,10,14,.58) 0%, rgba(9,10,14,.74) 42%, rgba(9,10,14,.88) 100%),
+      url('/images/hue-bg.jpg') !important;
+    background-attachment: fixed, fixed !important;
+    background-size: cover, cover !important;
+    background-position: center center, center 10% !important;
+    background-repeat: no-repeat !important;
+    color:#e9ecf2;
+  }
+  header, .wrap{ position:relative; z-index:1 }
+</style>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="Changelog · Excαlibur">
+<meta property="og:description" content="Indie developer / tech enthusiast / Bilibili creator · Excαlibur and archival projects.">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<meta property="og:url" content="https://www.liuzifeng.top/en/changelog/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/changelog/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/changelog/">
+</head><body >
+<div class="wrap"><header>
+<img class="logo" src="/images/app-icon.png" alt="Excαlibur">
+<div><b>Changelog</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">CHANGELOG</div></div>
+<nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/en/alice/">Band Archive</a><a href="/en/bili/">Bilibili Archaeology</a><a href="/en/manosaba/">Deadlock Archive</a></nav>
+</header>
+
+<h1>Changelog</h1>
+<p class="sub">Desktop, Android, and Web releases merged into a single timeline, newest first.</p>
+<p class="rule">Version rule: keep only “major.minor”, with no patch number (1.2, not 1.2.0). Purple dot = latest.<br>Classification: <b>every entry carries exactly one tag</b> — New (new features/content), Changed (modifications/adjustments/replacements), or Fixed (bug fixes); within a date, entries are ordered New → Changed → Fixed, and the same applies to small releases.</p>
+<p class="legend"><span class="plat p-win">Windows</span><span class="plat p-and">Android</span><span class="plat p-web">Web</span></p>
+
+<h2>Timeline <span>2026</span></h2>
+<div class="tl">
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GTA VI mode auto-retirement</span><span class="ev-d">2026-12-01</span></h3>
+    <ul>
+      <li><span class="tagx t-chg">Changed</span><b>The temporary GTA VI mode</b> was retired automatically at 12-01 00:00 (UTC+8); the homepage background is back to the default Hue theme and the GTA6 cover is no longer loaded</li>
+      <li><span class="tagx t-chg">Changed</span>The countdown card, desaturated, moved into the <b>“Retro” section</b> at the bottom of the page; the GTA6 cover is kept and the caption now reads <b>“Unlocked 2026-11-18 · New Zealand launch”</b></li>
+      <li><span class="tagx t-chg">Changed</span>Background music switched back from “Love Is A Long Road” to <b>Mili’s “Excαlibur”</b>; the BGM pill shows “Playing” again and can be clicked to toggle</li>
+      <li><span class="tagx t-fix">Fixed</span>The retirement branch used to hide the BGM pill; it now explicitly restores the default track and keeps the pill visible and clickable, including on pages refreshed at the moment of retirement</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Stats on official analytics</span><span class="ev-d">2026-11-30</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>The countdown card for 配信少女ノ裏垢迷宮 gained a <b>dedicated background image</b> (fades in with the card from 12-01 00:00; add <code>?hano=1</code> to preview)</li>
+      <li><span class="tagx t-new">New</span>The <b>“Retro” layer</b> went live: expired countdown cards are no longer deleted but desaturated and moved into the “Retro” section at the bottom of the page; covers are kept while backgrounds and BGM are restored (first batch: GTA VI archived at 2026-12-01 00:00)</li>
+      <li><span class="tagx t-chg">Changed</span>The stats page switched its data source to <b>Cloudflare official traffic analytics</b> (GraphQL) with a <b>primary/backup token pair</b> (automatic failover to the backup, and the response reports which token was used); self-hosted beacons are paused and KV reads/writes drop to zero</li>
+      <li><span class="tagx t-chg">Changed</span>Added two KPIs, <b>Total requests (14 days)</b> and <b>Requests today</b>, shown alongside PV; the date axis ends at today and accumulates automatically each day</li>
+      <li><span class="tagx t-chg">Changed</span>The “Top pages” and “Countries / regions” tables now use live official data (history is only a fallback when live data is missing) and refresh with the API every 5 minutes</li>
+      <li><span class="tagx t-chg">Changed</span>The stats page BGM player’s pause transition was shortened from 2 seconds to <b>1.5 seconds</b> (volume fade and state transition stay in sync)</li>
+      <li><span class="tagx t-del">Removed</span>The Deadlock Archive dropped the <b>“Children in the Ashes”</b> clarification entry (it is not a track from this game; the content moved to the band archive)</li>
+      <li><span class="tagx t-fix">Fixed</span>The blue bars in the stats page “Share” column were wiped out by the gradient-text rule; the share bars in both tables are visible again</li>
+      <li><span class="tagx t-fix">Fixed</span>A hard-coded cache in the stats API kept <b>today’s data from showing</b>; it now uses 5-minute bucketed caching, and <code>?fresh=1</code> forces a bypass</li>
+      <li><span class="tagx t-fix">Fixed</span>The 14-day axis used to end at the last historical day, dropping today’s row; it now ends at today, with missing days filled with 0</li>
+      <li><span class="tagx t-fix">Fixed</span>Older stats used a daily <code>list</code> over KV, triggering “daily KV list limit exceeded” alerts; list is no longer called at all and stats do not depend on KV</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Traffic stats and coverage map</span><span class="ev-d">2026-11-29</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span><b>A live traffic stats page</b> (<a href="/en/stats/">/stats/</a>): four KPIs — today, 14 days, daily average, and countries — plus a 14-day bar chart, top pages, and country distribution, <b>auto-refreshing every 10 minutes</b></li>
+      <li><span class="tagx t-new">New</span>A self-hosted beacon script, <code>/pv.js</code>: at most one hit per page per browser per hour, reported via <code>sendBeacon</code> and silent on failure; already wired into all 14 site pages</li>
+      <li><span class="tagx t-new">New</span><b>A global coverage map</b>: live visit bubbles over the <b>China standard map GS(2016)2948</b> (supervised by the Ministry of Natural Resources), with the approval number and legend retained; coordinates are calibrated by inverse mapping from map anchors (120°E central meridian, 0.19%/° and 0.482%/°)</li>
+      <li><span class="tagx t-new">New</span>November Cloudflare history was imported into the stats page (<code>/stats/history.json</code>): 89,553 requests / 11,330 PV / 6,137 UV / 56 countries and regions, with blank days backfilled automatically</li>
+      <li><span class="tagx t-new">New</span>A coordinate calibration tool (<a href="/en/stats/cal/">/stats/cal/</a>): click countries on the map to output percentage-coordinate JSON for later fine-tuning</li>
+      <li><span class="tagx t-new">New</span><b>A BGM player on the stats page</b> (only <a href="/en/stats/">/stats/</a>): the bottom pill shows the track name and embedded lyrics — “RADICAL DREAMERS ～盗めない宝石～” by みとせのりこ (Chrono Cross ED) — with play/pause and volume</li>
+      <li><span class="tagx t-new">New</span>The stats page background is now the Chrono Cross cover art under a darkening layer for readability; the bottom pill and the expanded panel use translucent frosted glass</li>
+      <li><span class="tagx t-chg">Changed</span>The coverage map <b>dropped all text labels</b> (names appear on hover) so text is not cramped on a small map; <b>China, Hong Kong, Macao, and Taiwan are merged into one statistical unit</b> labelled <code>China (incl. Hong Kong, Macao &amp; Taiwan)</code></li>
+      <li><span class="tagx t-chg">Changed</span>Countries and regions uniformly use <b>official English names</b> (United States / Türkiye / Viet Nam / Republic of Korea / Czechia, etc.), consistently across map and tables</li>
+      <li><span class="tagx t-chg">Changed</span>The United States is shown as <b>two points, mainland + Alaska</b>; other bubbles sit at each country’s centroid</li>
+      <li><span class="tagx t-chg">Changed</span>Stats page refresh went from 60 seconds to <b>10 minutes</b>, with API caching extended accordingly to cut KV usage</li>
+      <li><span class="tagx t-chg">Changed</span>A “Live stats” entry was added to navigation (all 14 site pages)</li>
+      <li><span class="tagx t-chg">Changed</span>The stats page palette is unified around <code>#0049a7</code> / <code>#7adefc</code> / <code>#b6e8f5</code>, and text uses the same three-colour gradient (that page only)</li>
+      <li><span class="tagx t-chg">Changed</span>The stats page font switched to <b>ZTE ZhengYuan</b> (weights 400 / 500 / 700), and the heading grew to 42px</li>
+      <li><span class="tagx t-chg">Changed</span>The player lost its progress bar and note icon, keeping only play/pause and volume (with text labels); pause now fades volume and state over 2 seconds to avoid abruptness</li>
+      <li><span class="tagx t-chg">Changed</span>14-day views and top pages now use Cloudflare history as the main axis with live beacons filling gaps, so they no longer drop to 0 when the KV quota runs out</li>
+      <li><span class="tagx t-chg">Changed</span>Top pages were backfilled with historical data (counted by path, filtering out static assets and scanner noise)</li>
+      <li><span class="tagx t-fix">Fixed</span>Worker stats moved to <b>single-key aggregation</b> (<code>STATS</code>): beacons went from 2 reads + 2 writes to 1 read + 1 write, and <code>/stats</code> went from dozens of reads (“daily list + get each”) to 1 read plus a 10-minute cache, fixing the rapid exhaustion of the free quota</li>
+      <li><span class="tagx t-fix">Fixed</span>Player button text was invisible after being clipped by the gradient style; buttons and inputs now have solid colours restored</li>
+      <li><span class="tagx t-fix">Fixed</span>Map overlay positions were wrong: empirical guesswork was replaced by inverse mapping from map anchors; also fixed page-encoding corruption caused by a mistaken PowerShell edit</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-28</span></h3>
+    <ul>      <li><span class="tagx t-new">New</span>Added <b>an umbrella WIKI home page</b> (<a href="/en/WIKI/">/WIKI/</a>): aggregates the Deadlock Archive, Bilibili archaeology, and band wiki sections, with section cards, recent revisions, and a public-editing entry; /wiki/ 301s to /WIKI/</li>
+      <li><span class="tagx t-new">New</span>The archive moved to a WIKI model: the Moegirlpedia entry “Alice Schach and the Magic Orchestra” plus five song entries — Maze No.9 / A Little Servant / Apocalypse / ピュグマリオンの呪文 / ワンダーシャッフェンの法則 — with a three-column layout, JS-templated infobox, sortable difficulty table, and references</li>
+      <li><span class="tagx t-new">New</span>Public editing opened: a visual block editor (<a href="/en/edit/">/edit/</a>) — load a page, edit text in place, add, remove, and reorder blocks, with <b>mandatory attribution / contact / source / CC BY-NC-SA licence</b>; submissions missing any of these are blocked</li>
+      <li><span class="tagx t-new">New</span>A Cloudflare Worker proposal API (<code>edit-api.liuzifeng.top</code> + KV): proposals persisted, per-IP rate limiting, attribution and source validation, and approved edits written to the revision log</li>
+      <li><span class="tagx t-new">New</span><a href="/en/revisions/">A revision history page</a>: filter by entry; shows revision number, date, attribution, contact, source, and change notes</li>
+      <li><span class="tagx t-new">New</span>Site SEO: <code>/sitemap.xml</code> (14 URLs), <code>/robots.txt</code> (blocking the editor and proposal API), and JSON-LD structured data on the umbrella WIKI page; plus a submission guide in <code>docs/SEO-CHECKLIST.md</code></li>
+      <li><span class="tagx t-new">New</span>The homepage projects section gained an “Umbrella WIKI” card (purple/cyan gradient, 3 sections · 8 entries · attribution-based editing)</li>
+<li><span class="tagx t-new">New</span>Homepage countdown card for 配信少女ノ裏垢迷宮: releasing 2027-01-29 (JST); this card is <strong>kept permanently</strong> in a fixed position</li>
+<li><span class="tagx t-new">New</span>The Deadlock Archive added the release-date announcement (2026-11-27, “Acacia Broadcasting Station #14”), marked “Confirmed”</li>
+<li><span class="tagx t-new">New</span>Retro layer: expired countdown cards are no longer deleted but desaturated and moved into the “Retro” section at the bottom, with configuration (background/BGM) restored as usual</li>
+<li><span class="tagx t-new">New</span>The Bilibili archaeology footer now carries a copyright notice: © bilibili, trademarks and logos owned by Shanghai Kuanyu Digital Technology Co., Ltd., with non-commercial-use and takedown notes</li>
+<li><span class="tagx t-chg">Changed</span>The countdown area grew from three cards to four (GTA VI / birthday / 裏垢迷宮 / BILI)</li>
+<li><span class="tagx t-chg">Changed</span>All countdown digits now use ZTE ZhengYuan</li>
+<li><span class="tagx t-chg">Changed</span>This page changed from three per-platform blocks to a single timeline in reverse-date order</li>
+<li><span class="tagx t-chg">Changed</span>The Deadlock Archive footer now credits © Acacia / Re,AER / CircleLineGames / G-MODE / GOOD SMILE COMPANY, with developer + publisher details for the three titles</li>
+<li><span class="tagx t-chg">Changed</span>The Deadlock Archive removed the “Pending” section, merging its entries into “Confirmed” (half-confirmed tags retained); navigation no longer links to it</li></ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-24</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Homepage GTA VI countdown: keyed to the New Zealand launch (11-18 19:00 UTC+8)</li>
+<li><span class="tagx t-new">New</span>Automatic unlock transition: background cross-fade 1.4s, card cover fade-in 1.2s, copy fade-out/in</li>
+<li><span class="tagx t-new">New</span>During the unlock period the BGM plays “Love Is A Long Road” with line-synced LRC lyrics; auto-retired at 12-01 00:00</li>
+<li><span class="tagx t-new">New</span>Downloads now link directly to Gitee releases (1.2 / 1.1 / 1.0), with Lanzou Cloud kept as a backup</li>
+<li><span class="tagx t-new">New</span>The Moegirlpedia plugin reached its “stable” release v1.0.0, with an entry on the homepage</li>
+<li><span class="tagx t-chg">Changed</span>Deadlock Archive: the delays for “因習村” and “裏垢迷宮” were upgraded to “Confirmed” (Acacia official announcement, 2026-11-23)</li>
+<li><span class="tagx t-fix">Fixed</span>Fixed layout breakage from nested links in the Moegirlpedia card; the deploy script now uses wrangler 4.86 for Node 20 compatibility</li></ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Android home-screen widgets (2×1 / 4×2 adaptive; shows “Tap to reconnect” when disconnected)</li>
+<li><span class="tagx t-new">New</span>Custom backgrounds: changeable from both the PC console and mobile, with a translucent overlay</li>
+<li><span class="tagx t-new">New</span>15-second health check at startup: restarts automatically if the relay is not listening, and only notifies on failure</li>
+<li><span class="tagx t-chg">Changed</span>Free disk space is checked before install (&lt;200 MB aborts); version numbers are unified as 1.2</li>
+<li><span class="tagx t-fix">Fixed</span>Installer buttons clipped (worse at high DPI), crashes on overwrite installs, silent exit in single-instance mode, and truncated autostart scripts</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2</span><span class="ev-d">2026-11-08 · versionCode 21</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Home-screen widgets, custom backgrounds, and the About page now shows version 1.2</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-08</span></h3>
+    <ul><li><span class="tagx t-new">New</span>“Bilibili tech archaeology” page: error-page archaeology (including fault triage), API changes, player and distribution, and the danmaku protocol</li>
+<li><span class="tagx t-new">New</span>av ↔ BV converter (pure front-end JS, verified with av170001 ↔ BV17x411w7KC)</li>
+<li><span class="tagx t-new">New</span>An on-site archive gallery: the 2015 / 2016 / 2020 / 2021 login pages and the 2022 / 2026 homepages, each with its source</li>
+<li><span class="tagx t-chg">Changed</span>A 2020–2026 tech timeline + layout diagrams (clearly labelled as not screenshots); <code>/hackios</code> retired to a 404</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.1</span><span class="ev-d">2026-11-07</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Fan curves and direct NVML writes, media controls, a five-language UI, and QR-code pairing</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.2.0</span><span class="ev-d">2026-11-07 · versionCode 20</span></h3>
+    <ul><li><span class="tagx t-new">New</span>First build with widgets and background support</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">1.1.0</span><span class="ev-d">2026-11-07</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Release build with the full feature set</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-07</span></h3>
+    <ul><li><span class="tagx t-new">New</span>The Deadlock Archive was fully rewritten with five evidence states (Confirmed / Half-confirmed / Pending / Doubtful / Debunked)</li>
+<li><span class="tagx t-new">New</span>Localized archive content: the 13 prisoners table, official voice cast, cross-title voice-actor matrix, the Great Witch Yuki Tsukishiro, and witch factors</li>
+<li><span class="tagx t-new">New</span>Spoiler masks, a New Spring Festival 2027 countdown, and the BGM “gDie Divil JIO”</li>
+<li><span class="tagx t-chg">Changed</span>The official site background switched to Mili’s “Hue” cover; BGM “Excαlibur”</li>
+<li><span class="tagx t-chg">Changed</span>The personal homepage split into “Projects / Countdowns”: GTA VI, birthday (within 100 days), and the Bilibili channel creation date</li>
+<li><span class="tagx t-chg">Changed</span>Site icons unified to the app icon; migration to Cloudflare Pages with a custom 404</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site launch</span><span class="ev-d">2026-11-06 and earlier</span></h3>
+    <ul><li><span class="tagx t-new">New</span>First versions of the official site, personal homepage, and Deadlock Archive; five-language content, subscriptions, and update checks</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">1.0</span><span class="ev-d">2026-10-25</span></h3>
+    <ul><li><span class="tagx t-new">New</span>First usable release: merged WMI / PDH / NVML sources, direct LAN connection, and a web console</li></ul>
+  </div>
+
+  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">0.x dev</span><span class="ev-d">2026-10-25</span></h3>
+    <ul><li><span class="tagx t-new">New</span>Early development build (17.7 MB, no widgets / backgrounds)</li></ul>
+  </div>
+
+</div>
+
+<h2>Known issues</h2>
+<div class="tl" style="border-left-color:transparent;padding-left:0">
+  <div class="ev" style="padding-left:0">
+    <ul style="margin:0;padding-left:18px">
+      <li><span class="tagx t-iss">Issue</span>The embedded console is unavailable when WebView2 is not installed (a prompt appears; use a browser instead)</li>
+      <li><span class="tagx t-iss">Issue</span>The Netlify cold standby will sync after the quota resets on 2026-12-06</li>
+      <li><span class="tagx t-iss">Issue</span>Screenshots for 2023–2025 are still missing from the archive</li>
+    </ul>
+  </div>
+</div>
+
+<footer>Excαlibur · Changelog · <a href="/en/">Back to the main site</a><br>
+<span style="color:#4b5563">Full text in the repository at docs/CHANGELOG.md</span></footer>
+</div><script id="lg-nav">
+(function(){
+  if (!('startViewTransition' in document)) {
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
+      if (a.dataset.nofade) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity 1s ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function(){ location.href = href; }, 1000);
+    });
+  }
+  // 悬停预取，跳转更快
+  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
+    a.addEventListener('mouseenter', function(){
+      if (a.dataset.prefetched) return;
+      a.dataset.prefetched = '1';
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    }, {once:true});
+  });
+})();
+</script>
+<script id="lg-toc-js">
+(function(){
+  if (document.getElementById('lg-toc')) return;
+  var hs = Array.prototype.slice.call(document.querySelectorAll('main h2, .wrap h2, section h2, article h2'))
+    .filter(function(h){ return h.textContent.trim().length > 1; });
+  if (hs.length < 3) return;
+
+  var toc = document.createElement('nav');
+  toc.id = 'lg-toc';
+  toc.innerHTML = '<div class="rail"></div><div class="t">Contents</div>';
+  var links = [];
+  hs.forEach(function(h, i){
+    if (!h.id) h.id = 'sec-' + (i + 1);
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = h.textContent.trim().replace(/\s+/g, ' ');
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var top = h.getBoundingClientRect().top + window.scrollY - 24;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + h.id);
+    });
+    toc.appendChild(a);
+    links.push({ a: a, h: h });
+  });
+  document.body.appendChild(toc);
+
+  var btn = document.createElement('div');
+  btn.id = 'lg-toc-btn'; btn.textContent = '≡';
+  btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
+  document.body.appendChild(btn);
+
+  var ticking = false;
+  function spy(){
+    ticking = false;
+    var y = window.scrollY + 120, cur = 0;
+    links.forEach(function(it, i){ if (it.h.offsetTop <= y) cur = i; });
+    links.forEach(function(it, i){ it.a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+})();
+</script>
+</body></html>
