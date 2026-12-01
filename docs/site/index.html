@@ -181,7 +181,7 @@
   #retro .retro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
   /* 回顾层：只弱化文字与描边，卡片背景图本身保持原色 */
   .work.done{opacity:1;filter:none;border-color:rgba(255,46,136,.35) !important}
-  .work.done > *:not(.card-gta-art):not(.card-hano-art){opacity:.92;filter:saturate(.92)}
+  .work.done > *:not(.card-gta-art):not(.card-hano-art):not(.card-insai-art){opacity:.92;filter:saturate(.92)}
   .work.done .num{font-size:15px;color:#9ca3af !important;text-shadow:none}
   /* 裏垢迷宮卡片背景（2026-12-01 启用） */
   .card-hano-art{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
@@ -342,6 +342,14 @@
       <a href="/manosaba/" target="_blank">死局档案 ↗</a></p>
       <div class="num" id="hano" style="margin-top:12px;font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px;color:#a78bfa">--</div>
     </div>
+    <div class="work insai" id="card-insai" style="cursor:default;position:relative;overflow:hidden">
+      <div class="card-insai-art" aria-hidden="true"></div>
+      <div class="k" style="color:#f9a8d4;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans',system-ui,sans-serif">COUNTDOWN · 电子游戏 / Video Games</div>
+      <h3>魔法少女的因习村</h3>
+      <p><b>2027-04-27 00:00</b>（UTC+8）· Steam 版；Switch 版待定。<br>
+      <a href="https://store.steampowered.com/app/4717850/" target="_blank" rel="noopener">Steam 商店页 ↗</a></p>
+      <div class="num" id="insai" style="margin-top:12px;font-family:'ZTE ZhengYuan',Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px">--</div>
+    </div>
     <div class="work bili-card" style="cursor:default">
       <div class="k" style="color:#fb7299">SINCE · BILIBILI</div>
       <h3>本人哔哩哔哩频道创立时间</h3>
@@ -356,7 +364,7 @@
     <div class="k">FUTURE · ROADMAP</div>
     <div class="road-list">
       <div class="road-row"><b>Excαlibur 1.3</b><span>安装器收尾（解包临时目录 / 目录不可写回退）· WebView2 检测 · OTA 手机端检查更新 · 已知债清理</span></div>
-      <div class="road-row"><b>GASW</b><span>新定位产品（Ga1ahad and Scientific Witchery）：类智能家居的电脑侧调度 —— 能力 / 场景 / 自动化 / 多机总线。开发期不发布，做完一次性发正式版</span></div>
+      <div class="road-row"><b>GASW</b><span>由 Excαlibur 2.0 的「类智能家居电脑侧调度」设想独立出的新软件：复用底层与功能基线，重写为能力 / 场景 / 自动化 / 多机总线。开发期不发布，做完一次性发正式版</span></div>
       <div class="road-row"><b>命名策略</b><span>后续产品悉数取自 Mili 曲名，每个定位对应一首曲子</span></div>
       <div class="road-row"><b>远期</b><span>折叠屏适配、鸿蒙版：依赖设备到位，不排期</span></div>
     </div>
@@ -403,7 +411,7 @@ function spoilerConfirm(e) {
 
 <script>
 (function(){
-  /* 裏垢迷宮卡片背景：2026-12-01 00:00 起启用（图 insai-hero-reserved.jpg 为因习村预约，未启用） */
+  /* 裏垢迷宮卡片背景：2026-12-01 00:00 起启用（因习村卡片见 #card-insai） */
   var HANO_ART_AT = new Date('2026-12-01T00:00:00+08:00').getTime();
   var hanoOn = /[?&]hano=1/.test(location.search);
   function applyHano(){
@@ -696,6 +704,16 @@ function spoilerConfirm(e) {
   .work.hano > .hano-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#a78bfa,#8b5cf6 55%,#22d3ee)}
   .work.hano:hover{border-color:#4c3a78}
   .work.hano a{color:#a78bfa}
+  .work.insai{position:relative;overflow:hidden;border:1px solid rgba(244,114,182,.38);background:#0d0810}
+  .work.insai .card-insai-art{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(12,5,16,.18),rgba(12,5,16,.80) 68%,rgba(12,5,16,.92)),url('/images/insai-hero.jpg?v=1') center 30%/cover no-repeat}
+  .work.insai > *:not(.card-insai-art){position:relative;z-index:1}
+  .work.insai .k{color:#f9a8d4}
+  .work.insai h3{color:#fff7fb;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .work.insai p{color:#f3d9e6}
+  .work.insai a{color:#f9a8d4}
+  .work.insai .num{color:#f9a8d4;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+  .work.insai:hover{border-color:#f472b6}
 </style>
 <script>
 (function(){
@@ -705,6 +723,24 @@ function spoilerConfirm(e) {
   function tick(){
     var d = target - Date.now();
     if (d <= 0) { el.textContent = '已发售 · 秘密账号见'; el.style.fontSize='16px'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('insai');
+  if (!el) return;
+  var target = new Date('2027-04-27T00:00:00+08:00').getTime();   // Steam date; displayed in UTC+8
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '已发售 · 因习村见'; el.style.fontSize='16px'; return; }
     var day = Math.floor(d / 86400000);
     var hh = Math.floor(d % 86400000 / 3600000);
     var mm = Math.floor(d % 3600000 / 60000);

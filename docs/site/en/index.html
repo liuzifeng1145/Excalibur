@@ -342,6 +342,14 @@
       <a href="/en/manosaba/" target="_blank">Deadlock Archive ↗</a></p>
       <div class="num" id="hano" style="margin-top:12px;font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px;color:#a78bfa">--</div>
     </div>
+    <div class="work insai" id="card-insai" style="cursor:default;position:relative;overflow:hidden">
+      <div class="card-insai-art" aria-hidden="true"></div>
+      <div class="k" style="color:#f9a8d4;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans',system-ui,sans-serif">COUNTDOWN · VIDEO GAMES</div>
+      <h3>Magical Girl Taboo Village</h3>
+      <p>Steam release <b>2027-04-27 00:00</b> (UTC+8); the Switch version is TBA.<br>
+      <a href="https://store.steampowered.com/app/4717850/" target="_blank" rel="noopener">Steam store page ↗</a></p>
+      <div class="num" id="insai" style="margin-top:12px;font-family:'ZTE ZhengYuan',Consolas,monospace;font-weight:700;font-size:22px;letter-spacing:1px">-- days --:--:--</div>
+    </div>
     <div class="work bili-card" style="cursor:default">
       <div class="k" style="color:#fb7299">SINCE · BILIBILI</div>
       <h3>My Bilibili channel, since</h3>
@@ -356,7 +364,7 @@
     <div class="k">FUTURE · ROADMAP</div>
     <div class="road-list">
       <div class="road-row"><b>Excαlibur 1.3</b><span>Installer wrap-up (temp extraction dir / fallback when the directory isn't writable) · WebView2 detection · OTA update checks from the phone · tech-debt cleanup</span></div>
-      <div class="road-row"><b>GASW</b><span>A new product line (Ga1ahad and Scientific Witchery): smart-home-like orchestration on the PC side — capabilities / scenes / automation / multi-machine bus. Not released during development; the stable build ships all at once when it is finished</span></div>
+      <div class="road-row"><b>GASW</b><span>An independent product that grew out of the Excαlibur 2.0 “smart-home-style PC orchestration” idea: shared foundations and feature baseline, rewritten around capabilities / scenes / automation / a multi-machine bus. Not released during development; the stable build ships all at once when it is finished</span></div>
       <div class="road-row"><b>Naming policy</b><span>All future products take their names from Mili songs — one song per product line</span></div>
       <div class="road-row"><b>Long term</b><span>Foldable-screen support and the HarmonyOS version: both depend on hardware arriving; not scheduled</span></div>
     </div>
@@ -696,6 +704,16 @@ function spoilerConfirm(e) {
   .work.hano > .hano-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#a78bfa,#8b5cf6 55%,#22d3ee)}
   .work.hano:hover{border-color:#4c3a78}
   .work.hano a{color:#a78bfa}
+  .work.insai{position:relative;overflow:hidden;border:1px solid rgba(244,114,182,.38);background:#0d0810}
+  .work.insai .card-insai-art{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(12,5,16,.18),rgba(12,5,16,.80) 68%,rgba(12,5,16,.92)),url('/images/insai-hero.jpg?v=1') center 30%/cover no-repeat}
+  .work.insai > *:not(.card-insai-art){position:relative;z-index:1}
+  .work.insai .k{color:#f9a8d4}
+  .work.insai h3{color:#fff7fb;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+  .work.insai p{color:#f3d9e6}
+  .work.insai a{color:#f9a8d4}
+  .work.insai .num{color:#f9a8d4;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+  .work.insai:hover{border-color:#f472b6}
 </style>
 <script>
 (function(){
@@ -705,6 +723,24 @@ function spoilerConfirm(e) {
   function tick(){
     var d = target - Date.now();
     if (d <= 0) { el.textContent = 'Released · see the secret account'; el.style.fontSize='16px'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' days ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('insai');
+  if (!el) return;
+  var target = new Date('2027-04-27T00:00:00+08:00').getTime();   // Steam date; displayed in UTC+8
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = 'Released · see you in Taboo Village'; el.style.fontSize='16px'; return; }
     var day = Math.floor(d / 86400000);
     var hh = Math.floor(d % 86400000 / 3600000);
     var mm = Math.floor(d % 3600000 / 60000);
