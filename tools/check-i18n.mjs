@@ -9,6 +9,7 @@ const EN = join(site, 'en');
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (name === 'en') continue;
+    if (name === 'Ga1ahad-and-Scientific-Witchery') continue; // separate GASW product site, own zh/en pair
     const p = join(dir, name);
     if (statSync(p).isDirectory()) walk(p, out);
     else if (name.endsWith('.html')) out.push(p);

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -44,6 +44,17 @@
   .work .tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-size:11px;border:1px solid var(--stroke);border-radius:999px;padding:2px 9px;color:var(--text3)}
   .work.accent{border-color:#3b2a6a}
+  .work.gasw{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(220px,.85fr);gap:22px;align-items:center;
+    border:1px solid #3d4a3c;background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(231,194,122,.10) 55%,rgba(12,18,16,.55));padding:22px 24px}
+  .work.gasw:hover{border-color:#5b7a63}
+  .work.gasw .k{color:#e7c27a}
+  .work.gasw h3{font-size:26px;line-height:1.15}
+  .work.gasw h3 em{display:block;font-size:13.5px;font-style:normal;color:#a7d9c8;margin-top:6px;letter-spacing:1px}
+  .work.gasw p{max-width:560px;color:#c3cfc8}
+  .work.gasw .gasw-art{border-radius:14px;overflow:hidden;border:1px solid rgba(231,194,122,.28);width:100%;max-height:220px;aspect-ratio:1/1;justify-self:end}
+  .work.gasw .gasw-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .work.gasw a{color:#e7c27a;font-size:13px;display:inline-block;margin-top:12px;margin-right:14px}
+  @media(max-width:800px){.work.gasw{grid-template-columns:1fr;padding:18px}.work.gasw .gasw-art{order:-1;max-height:190px;aspect-ratio:16/9;justify-self:stretch}.work.gasw h3{font-size:22px}}
   .work.ash{border-color:#4a3a18}
   .bar{position:absolute;left:0;top:0;bottom:0;width:3px}
   .bar.v{background:linear-gradient(180deg,var(--a),var(--b))}
@@ -206,7 +217,7 @@
 
   /* 统一倒计时卡片尺寸 */
   #countdown .works, .works{grid-auto-rows:1fr}
-  .works > .work{min-height:238px;display:flex;flex-direction:column;box-sizing:border-box}
+  .works > .work:not(.gasw){min-height:238px;display:flex;flex-direction:column;box-sizing:border-box}
   .works > .work h3{min-height:26px}
   .works > .work > .num,
   .works > .work > #gta6,
@@ -274,6 +285,17 @@
 
   <h2>Works</h2>
   <div class="works">
+    <div class="work gasw">
+      <div>
+        <div class="k">APPS · GASW</div>
+        <h3>Ga1ahad and Scientific Witchery<em>Galahad No.1 and Scientific Witchery</em></h3>
+        <p>Not another monitoring panel. Treat the PC as a room in a smart home: capabilities are devices, scenes are buttons, automations are rules. 0.1dev in development.</p>
+        <div class="tags"><span class="tag">0.1dev</span><span class="tag">Windows</span><span class="tag">Android</span><span class="tag">MIT</span></div>
+        <a href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/" target="_blank" rel="noopener">Official site →</a>
+        <a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/tag/v0.1dev" target="_blank" rel="noopener">0.1dev release ↗</a>
+      </div>
+      <div class="gasw-art"><img src="/images/gasw-ga1ahad.jpg" alt="Ga1ahad and Scientific Witchery"></div>
+    </div>
     <div class="work accent" style="position:relative">
       <span class="bar v"></span>
       <div class="k">APPS · Excαlibur</div>
