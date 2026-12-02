@@ -183,6 +183,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>Capability registry: <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> are usable; volume, DND and process launch are marked as 1.0 targets</li>
+      <li><span class="tagx t-new">New</span>Online update checks use the <b>Gitee release feed</b>; a newer build can be downloaded and its installer launched</li>
       <li><span class="tagx t-new">New</span>Discovery and invoke APIs <code>GET /api/capabilities</code> / <code>POST /api/capabilities/invoke</code>, plus the <code>--capabilities</code> CLI and recent-call audit</li>
       <li><span class="tagx t-chg">Changed</span>Relay moved back to <code>relay.liuzifeng.top</code>; two agents sharing one config could write the local address back, and TLS 1.2 was added</li>
       <li><span class="tagx t-chg">Changed</span>Network throughput now auto-selects the adapter: a newly inserted, connected adapter takes priority; idle fallback is traffic / default gateway / fastest link; multi-NIC machines no longer show the wrong adapter or 0 B/s</li>
@@ -193,6 +194,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
   <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>A Capabilities tab on the device page, synced with the PC registry over WebSocket <code>capabilities</code> / <code>invoke</code> frames</li>
+      <li><span class="tagx t-new">New</span>Settings “Check for updates” uses the <b>Gitee release feed</b> and opens the Gitee APK download</li>
       <li><span class="tagx t-chg">Changed</span>The original Now Playing card moved into the Capabilities tab and keeps SMTC play / pause / previous / next</li>
       <li><span class="tagx t-chg">Changed</span>The registry is fetched automatically after connecting; a 4-second timeout shows an error and retry instead of loading forever</li>
       <li><span class="tagx t-chg">Changed</span>The network card shows the auto-selected adapter; a newly connected adapter is labelled “New adapter · name”</li>
