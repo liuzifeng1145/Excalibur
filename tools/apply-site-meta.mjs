@@ -27,24 +27,24 @@ for (const file of walk(root)) {
   const desc = descMatch ? descMatch[1].trim() : DEFAULT_DESC;
 
   if (!/rel=["']icon["']/i.test(html)) {
-    const block = `\n<link rel="icon" href="/favicon.ico" sizes="any">\n` +
-      `<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png">\n` +
-      `<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n` +
-      `<link rel="manifest" href="/site.webmanifest">\n` +
+    const block = `\n<link rel="icon" href="/favicon.ico?v=2" sizes="any">\n` +
+      `<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png?v=2">\n` +
+      `<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">\n` +
+      `<link rel="manifest" href="/site.webmanifest?v=2">\n` +
       `<meta name="theme-color" content="#0b0d12">\n` +
       `<meta property="og:type" content="website">\n` +
       `<meta property="og:site_name" content="我宣布个事叫我mc玩家">\n` +
       `<meta property="og:title" content="${title.replaceAll('"', '&quot;')}">\n` +
       `<meta property="og:description" content="${desc.replaceAll('"', '&quot;')}">\n` +
-      `<meta property="og:image" content="${SITE}/images/site-og.jpg">\n` +
+      `<meta property="og:image" content="${SITE}/images/site-og.jpg?v=2">\n` +
       `<meta property="og:url" content="${SITE}${urlPath}">\n` +
       `<meta name="twitter:card" content="summary_large_image">\n` +
-      `<meta name="twitter:image" content="${SITE}/images/site-og.jpg">\n`;
+      `<meta name="twitter:image" content="${SITE}/images/site-og.jpg?v=2">\n`;
     html = html.replace(/<\/head>/i, block + '</head>');
   }
 
   // The personal-site avatar should use the site mark, not the Excαlibur app icon.
-  html = html.replaceAll('src="/images/app-icon.png" alt="icon"', 'src="/images/site-icon.png" alt="mc"');
+  html = html.replaceAll('src="/images/app-icon.png" alt="icon"', 'src="/images/site-icon.png?v=2" alt="mc"');
 
   if (html !== before) { writeFileSync(file, html, 'utf8'); n++; }
 }

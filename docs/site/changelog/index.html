@@ -185,6 +185,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-new">新增</span>能力注册表：<code>media.transport</code>、<code>fan.manual</code>、<code>fan.auto</code>、<code>device.rename</code> 可用；音量、免打扰、启动进程标记为 1.0 目标</li>
       <li><span class="tagx t-new">新增</span>能力发现与调用接口 <code>GET /api/capabilities</code>、<code>POST /api/capabilities/invoke</code>，以及 <code>--capabilities</code> CLI 与最近调用审计</li>
       <li><span class="tagx t-chg">变更</span>中继地址迁回官方 <code>relay.liuzifeng.top</code>；修复双 Agent 共用配置互相写回本地地址，补 TLS 1.2</li>
+      <li><span class="tagx t-chg">变更</span>网络吞吐改为按网口自动选择：优先最活跃接口，空闲时回落到默认网关 / 最高链路，多网口不再显示错误接口或 0 B/s</li>
       <li><span class="tagx t-fix">修复</span>远程访问生成凭据报 401 / 请求失败：统一单实例、迁移旧配置并重新登录</li>
     </ul>
   </div>
@@ -193,7 +194,17 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     <ul>
       <li><span class="tagx t-new">新增</span>设备详情新增「能力」页：通过 WebSocket <code>capabilities</code> / <code>invoke</code> 与电脑同步注册表</li>
       <li><span class="tagx t-chg">变更</span>原「正在播放」媒体卡移入能力页，继续走 SMTC 播放 / 暂停 / 上一首 / 下一首</li>
+      <li><span class="tagx t-chg">变更</span>连接建立后自动拉取能力注册表；4 秒无响应显示错误与重试，不再一直「加载中」</li>
+      <li><span class="tagx t-fix">修复</span>公网 relay 丢弃 <code>capabilities</code> 帧导致能力页空白；relay 已支持能力发现与调用转发</li>
       <li><span class="tagx t-fix">修复</span>旧版把能力请求当普通 command 发送导致列表为空；Agent 保留 command 兼容，新 APK 直接发能力帧</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">GASW 版本号策略定稿</span><span class="ev-d">2026-12-02</span></h3>
+    <ul>
+      <li><span class="tagx t-chg">变更</span><b>0.5 作为第一个正式版</b>，不再把 1.0 当作首次正式发布</li>
+      <li><span class="tagx t-chg">变更</span><b>1.0 是真正的大版本</b>：手机 ↔ 电脑双向互通，电脑可以查询手机的数据</li>
+      <li><span class="tagx t-new">新增</span>0.1 重新编号为起点；0.2 能力注册表、0.3 场景、0.4 自动化，路线图与 README 同步</li>
     </ul>
   </div>
 

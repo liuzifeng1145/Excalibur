@@ -185,6 +185,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-new">New</span>Capability registry: <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> are usable; volume, DND and process launch are marked as 1.0 targets</li>
       <li><span class="tagx t-new">New</span>Discovery and invoke APIs <code>GET /api/capabilities</code> / <code>POST /api/capabilities/invoke</code>, plus the <code>--capabilities</code> CLI and recent-call audit</li>
       <li><span class="tagx t-chg">Changed</span>Relay moved back to <code>relay.liuzifeng.top</code>; two agents sharing one config could write the local address back, and TLS 1.2 was added</li>
+      <li><span class="tagx t-chg">Changed</span>Network throughput now auto-selects the adapter: the busiest interface first, falling back to the default gateway / fastest link when idle; multi-NIC machines no longer show the wrong adapter or 0 B/s</li>
       <li><span class="tagx t-fix">Fixed</span>Remote-access credential generation failed with 401 / request errors: single instance, config migration and a clean sign-in</li>
     </ul>
   </div>
@@ -193,7 +194,17 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     <ul>
       <li><span class="tagx t-new">New</span>A Capabilities tab on the device page, synced with the PC registry over WebSocket <code>capabilities</code> / <code>invoke</code> frames</li>
       <li><span class="tagx t-chg">Changed</span>The original Now Playing card moved into the Capabilities tab and keeps SMTC play / pause / previous / next</li>
+      <li><span class="tagx t-chg">Changed</span>The registry is fetched automatically after connecting; a 4-second timeout shows an error and retry instead of loading forever</li>
+      <li><span class="tagx t-fix">Fixed</span>The public relay dropped <code>capabilities</code> frames, leaving the tab blank; the relay now forwards capability discovery and invoke</li>
       <li><span class="tagx t-fix">Fixed</span>Older builds sent capability requests as ordinary commands, leaving the list empty; the agent keeps command compatibility while the new APK sends capability frames</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW version strategy finalized</span><span class="ev-d">2026-12-02</span></h3>
+    <ul>
+      <li><span class="tagx t-chg">Changed</span><b>0.5 is the first official release</b>, not 1.0</li>
+      <li><span class="tagx t-chg">Changed</span><b>1.0 is the true major version</b>: phone ↔ PC two-way data, so the PC can query the phone</li>
+      <li><span class="tagx t-new">New</span>0.1 renumbered as the starting point; 0.2 capability registry, 0.3 scenes, 0.4 automation are reflected in the roadmap and README</li>
     </ul>
   </div>
 
