@@ -180,7 +180,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>Timeline <span>2026</span></h2>
 <div class="tl">
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>Capability registry: <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> are usable; volume, DND and process launch are marked as 1.0 targets</li>
       <li><span class="tagx t-new">New</span>Online update checks use the <b>Gitee release feed</b>; a newer build can be downloaded and its installer launched</li>
@@ -191,7 +191,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>A Capabilities tab on the device page, synced with the PC registry over WebSocket <code>capabilities</code> / <code>invoke</code> frames</li>
       <li><span class="tagx t-new">New</span>Settings “Check for updates” uses the <b>Gitee release feed</b> and opens the Gitee APK download</li>
@@ -200,6 +200,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">Changed</span>The network card shows the auto-selected adapter; a newly connected adapter is labelled “New adapter · name”</li>
       <li><span class="tagx t-fix">Fixed</span>The public relay dropped <code>capabilities</code> frames, leaving the tab blank; the relay now forwards capability discovery and invoke</li>
       <li><span class="tagx t-fix">Fixed</span>Older builds sent capability requests as ordinary commands, leaving the list empty; the agent keeps command compatibility while the new APK sends capability frames</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2dev · persisted capability audit</span><span class="ev-d">2026-12-02</span></h3>
+    <ul>
+      <li><span class="tagx t-new">New</span>Capability invocations are written to <code>%LOCALAPPDATA%\GASW\capability-audit.json</code>; the last 200 survive a restart</li>
+      <li><span class="tagx t-new">New</span><code>GET /api/capabilities/audit</code> exports the last 50 entries plus a total for scenes and automations</li>
+      <li><span class="tagx t-new">New</span>Failed invocations (unknown capability, bad params, not implemented) are audited too</li>
+      <li><span class="tagx t-new">New</span>Storage hotplug detection: fixed/removable volumes emit add/remove events, with recent events shown on the phone overview</li>
     </ul>
   </div>
 
@@ -214,13 +223,13 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW site and works entry</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
-      <li><span class="tagx t-new">New</span>The works section gained a large <b>APPS · GASW</b> card for Ga1ahad and Scientific Witchery, linking to the official site and the 0.1dev release</li>
+      <li><span class="tagx t-new">New</span>The works section gained a large <b>APPS · GASW</b> card for Ga1ahad and Scientific Witchery, linking to the official site and the 0.1 release</li>
       <li><span class="tagx t-new">New</span>The GASW site preview is live at <code>/Ga1ahad-and-Scientific-Witchery/</code> in Chinese and English; downloads use the Gitee release and the page notes the dev stage</li>
       <li><span class="tagx t-chg">Changed</span><b>Excαlibur 1.x was removed from the roadmap</b>: it is no longer a future plan; only GASW, the naming policy and the long-term items remain, while past releases and changelog entries are kept</li>
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>GASW's first independent rework: own brand / package id / install directory / uninstall entry; installer and APK both build from source</li>
       <li><span class="tagx t-new">New</span>Windows console, tray, independent visuals and onboarding; no music in onboarding or the installer payload</li>
@@ -228,7 +237,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
     <ul>
       <li><span class="tagx t-new">New</span>Android package <code>top.liuzifeng.gasw</code>, GASW label, icon and theme</li>
       <li><span class="tagx t-chg">Changed</span>Inherits the home-screen widget, custom background, relay and QR pairing; debug signed, no update channel</li>

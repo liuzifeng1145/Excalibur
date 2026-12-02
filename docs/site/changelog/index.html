@@ -180,7 +180,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <h2>时间线 <span>2026</span></h2>
 <div class="tl">
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
       <li><span class="tagx t-new">新增</span>能力注册表：<code>media.transport</code>、<code>fan.manual</code>、<code>fan.auto</code>、<code>device.rename</code> 可用；音量、免打扰、启动进程标记为 1.0 目标</li>
       <li><span class="tagx t-new">新增</span>在线更新检查走 <b>Gitee Release</b>：发现新版本后可直接下载并启动安装器</li>
@@ -191,7 +191,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
     <ul>
       <li><span class="tagx t-new">新增</span>设备详情新增「能力」页：通过 WebSocket <code>capabilities</code> / <code>invoke</code> 与电脑同步注册表</li>
       <li><span class="tagx t-new">新增</span>设置页「检查更新」接 <b>Gitee Release</b> 源，发现新 APK 后跳转 Gitee 下载</li>
@@ -200,6 +200,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">变更</span>网络卡显示自动选择的网口；新网口接入时显示「新接入优先 · 网口名」</li>
       <li><span class="tagx t-fix">修复</span>公网 relay 丢弃 <code>capabilities</code> 帧导致能力页空白；relay 已支持能力发现与调用转发</li>
       <li><span class="tagx t-fix">修复</span>旧版把能力请求当普通 command 发送导致列表为空；Agent 保留 command 兼容，新 APK 直接发能力帧</li>
+    </ul>
+  </div>
+
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">GASW 0.2dev · 能力审计持久化</span><span class="ev-d">2026-12-02</span></h3>
+    <ul>
+      <li><span class="tagx t-new">新增</span>能力调用审计写入 <code>%LOCALAPPDATA%\GASW\capability-audit.json</code>，磁盘保留最近 200 条，重启不丢</li>
+      <li><span class="tagx t-new">新增</span><code>GET /api/capabilities/audit</code>：导出最近 50 条与总数，供场景 / 自动化追溯</li>
+      <li><span class="tagx t-new">新增</span>失败调用（未知能力、参数错误、未实现）也进入审计，便于排查</li>
+      <li><span class="tagx t-new">新增</span>存储设备热插拔检测：固定盘 / 可移动卷接入或移除记录事件，手机端概览显示最近事件</li>
     </ul>
   </div>
 
@@ -214,13 +223,13 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 
   <div class="ev new"><h3 class="ev-h"><span class="plat p-web">网页版</span><span class="ev-t">GASW 官网与作品入口</span><span class="ev-d">2026-12-02</span></h3>
     <ul>
-      <li><span class="tagx t-new">新增</span>首页作品区加入 <b>APPS · GASW</b> 大卡：Ga1ahad and Scientific Witchery（加拉哈德1号与科学性巫术），链接官网与 0.1dev Release</li>
+      <li><span class="tagx t-new">新增</span>首页作品区加入 <b>APPS · GASW</b> 大卡：Ga1ahad and Scientific Witchery（加拉哈德1号与科学性巫术），链接官网与 0.1 Release</li>
       <li><span class="tagx t-new">新增</span>GASW 官网预览上线 <code>/Ga1ahad-and-Scientific-Witchery/</code>，中英双语；下载走 Gitee Release，页面注明仍处于 dev 阶段</li>
       <li><span class="tagx t-chg">变更</span>未来更新计划<b>移除 Excαlibur 1.x</b>：1.x 已不属于未来计划，后续只保留 GASW、命名策略与远期项；历史版本与更新记录保留</li>
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
     <ul>
       <li><span class="tagx t-new">新增</span>GASW 首个独立重改版：独立品牌 / 包标识 / 安装目录 / 卸载项，安装器与 APK 均可从源码构建</li>
       <li><span class="tagx t-new">新增</span>Windows 控制台、托盘、独立视觉与新手引导；引导与安装包不含音乐</li>
@@ -228,7 +237,7 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
     </ul>
   </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1dev</span><span class="ev-d">2026-12-01</span></h3>
+  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
     <ul>
       <li><span class="tagx t-new">新增</span>Android 独立包 <code>top.liuzifeng.gasw</code>、GASW 标签、图标与主题</li>
       <li><span class="tagx t-chg">变更</span>继承桌面小组件、自定义背景、中继与扫码配对；使用 debug 签名，不带自动更新通道</li>
