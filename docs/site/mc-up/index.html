@@ -94,9 +94,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #bgmMeta span{display:block;font-size:10px;color:#7f90a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bgmMeta em{display:block;font-size:9.5px;color:#5d7087;font-style:normal;margin-top:1px}
 @media(max-width:640px){#bgm{left:10px;right:auto;bottom:10px;max-width:calc(100vw - 20px)}#bgmMeta b{font-size:10.5px}}
+#page-transition{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(900px 500px at 50% 42%,#14251a 0%,#070d09 55%,#05080a 100%);opacity:1;visibility:visible;pointer-events:none;transition:opacity .62s ease,visibility .62s ease}
+#page-transition.hide{opacity:0;visibility:hidden}
+#page-transition .pt-block{width:64px;height:64px;background:url('/images/mc-grass-block.webp') center/contain no-repeat;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45));transform:translateY(0);animation:pt-float 1.4s ease-in-out infinite alternate}
+#page-transition .pt-title{font:700 15px/1.4 'HarmonyOS Sans SC','Microsoft YaHei',sans-serif;letter-spacing:.16em;color:#eaf3dc}
+#page-transition .pt-sub{font:11px/1.3 'HarmonyOS Sans SC','Microsoft YaHei',sans-serif;letter-spacing:.12em;color:#8fa679}
+#page-transition .pt-line{width:92px;height:2px;margin-top:4px;background:linear-gradient(90deg,transparent,#8fbd72,transparent);animation:pt-line 1s ease-in-out infinite alternate}
+@keyframes pt-float{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@keyframes pt-line{from{opacity:.35;width:52px}to{opacity:1;width:112px}}
 </style>
 </head>
 <body>
+<div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP 联合投稿关系图</h1>
@@ -1384,6 +1393,22 @@ renderDec();
   var meta = document.querySelector("#bgmMeta em");
   if (!audio || !btn) return;
   audio.volume = 0.45;
+  audio.preload = "auto";
+  var unlockBound = false;
+  function unlockBgm(){
+    if (!audio.paused) return;
+    audio.play().then(function(){ sync(true); }).catch(function(){});
+  }
+  function armUnlock(){
+    if (unlockBound) return;
+    unlockBound = true;
+    document.addEventListener("pointerdown", function(e){ if (e.target.closest && e.target.closest("#bgm")) return; unlockBgm(); }, { once: true, passive: true });
+    document.addEventListener("keydown", unlockBgm, { once: true });
+  }
+  function tryAutoplayBgm(){
+    if (!audio.paused) return;
+    audio.play().then(function(){ sync(true); }).catch(function(){ armUnlock(); });
+  }
   function sync(playing){
     btn.textContent = playing ? "❚❚" : "▶";
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
@@ -1400,6 +1425,33 @@ renderDec();
   audio.addEventListener("play", function(){ sync(true); });
   audio.addEventListener("pause", function(){ sync(false); });
   audio.addEventListener("ended", function(){ sync(false); });
+  tryAutoplayBgm();
+})();
+(function pageEnterTransition(){
+  var layer = document.getElementById("page-transition");
+  if (!layer) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function leave(url){
+    if (reduce) { location.href = url; return; }
+    layer.classList.remove("hide");
+    setTimeout(function(){ location.href = url; }, 520);
+  }
+  window.addEventListener("pageshow", function(){
+    requestAnimationFrame(function(){
+      setTimeout(function(){ layer.classList.add("hide"); }, 520);
+    });
+  });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a");
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || a.target === "_blank" || /^(?:[a-z]+:)?\/\//i.test(href)) return;
+    if (href === location.pathname + location.search) return;
+    if (/^\/(en\/)?changelog\//.test(href) || /^\/(en\/)?$/.test(href)) {
+      e.preventDefault();
+      leave(href);
+    }
+  });
 })();
 boot();
 window.__v2 = function(){
