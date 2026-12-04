@@ -138,11 +138,12 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
 @media (max-width:640px){.mcup-lang{right:10px;top:66px;bottom:auto;height:28px;min-width:38px;font-size:10px}}
 </style>
   <link rel="stylesheet" href="/site-transition.css?v=3">
+<style>@media (prefers-reduced-motion: no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:2s!important}}</style>
 </head>
 <body>
 <div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <a class="mcup-lang" href="/mc-up/en/" title="Switch to English">EN</a>
-<div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
+<div id="page-transition" class="hide" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP 联合投稿关系图</h1>
@@ -1579,6 +1580,10 @@ window.__v2 = function(){
 (function(){
   var layer=document.getElementById("page-transition");
   if(!layer) return;
+  var sameSite = false;
+  try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
+  if (sameSite) return;
+  layer.classList.remove("hide");
   var hide=function(){ layer.classList.add("hide"); };
   setTimeout(hide, 700);
   document.addEventListener("pointerdown", function(e){
