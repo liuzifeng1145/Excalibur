@@ -146,7 +146,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   .toolbar{position:static}
 }
 </style>
-  <link rel="stylesheet" href="/site-transition.css">
+  <link rel="stylesheet" href="/site-transition.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -179,12 +179,12 @@ footer.site-foot nav a:hover{color:var(--gold)}
   <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">5 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
-  <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">全站 · 统一页面切换动画</span><span class="latest">最新</span></div>
+  <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">全站 · 无缝页面过渡</span><span class="latest">最新</span></div>
   <ul>
-      <li><span class="tagx t-new">新增</span>全站页面统一使用 <code>/site-transition.css</code> 与 <code>/site-transition.js</code> 的淡出 / 淡入遮罩</li>
-      <li><span class="tagx t-chg">变更</span>内部导航统一过渡；外部链接、下载与页内锚点不拦截</li>
-      <li><span class="tagx t-chg">变更</span>移除 MC UP 单独的草地遮罩，桌面与手机使用同一套动画</li>
-      <li><span class="tagx t-fix">修复</span>适配 <code>prefers-reduced-motion</code>，前进 / 后退时清除遮罩</li>
+      <li><span class="tagx t-new">新增</span>全站改用浏览器原生跨文档 View Transition：新旧页面直接交叉淡入淡出，不再经过全屏深色遮罩</li>
+      <li><span class="tagx t-chg">变更</span>同源导航由浏览器原生处理，不再拦截点击</li>
+      <li><span class="tagx t-chg">变更</span>不支持 View Transition 的浏览器回退为正常即时跳转，不再闪黑</li>
+      <li><span class="tagx t-fix">修复</span>适配 <code>prefers-reduced-motion</code>，过渡时长 280ms</li>
     </ul>
 </article>
 <article class="entry goodnews" data-platform="web">
@@ -583,6 +583,6 @@ footer.site-foot nav a:hover{color:var(--gold)}
   }
 })();
 </script>
-  <script src="/site-transition.js" defer></script>
+  <script src="/site-transition.js?v=2" defer></script>
 </body>
 </html>
