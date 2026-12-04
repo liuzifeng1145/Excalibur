@@ -1589,10 +1589,7 @@ window.__v2 = function(){
   var nativeVT=!!(window.CSS && CSS.supports && CSS.supports("view-transition-name: root"));
   var hidden=false;
   function hide(){ if(hidden) return; hidden=true; layer.classList.add("hide"); }
-  function finishTransition(){
-    /* Keep the grass block visible through the crossfade, then reveal the page. */
-    setTimeout(hide, 450);
-  }
+  function finishTransition(){ setTimeout(hide, 450); }
   function waitForTransition(){
     var vt=window.__mcViewTransition;
     if(vt && vt.finished){ vt.finished.then(finishTransition).catch(finishTransition); return; }
@@ -1609,18 +1606,10 @@ window.__v2 = function(){
   window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
   if(!sameSite || !nativeVT){ setTimeout(hide, 700); return; }
   waitForTransition();
-})();;
-  }
-  document.addEventListener("pointerdown", function(e){
-    if(e.target.closest && e.target.closest("a")) hide();
-  }, true);
-  window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
-  var nativeVT = !!(window.CSS && CSS.supports && CSS.supports("view-transition-name: root"));
-  if(!sameSite || !nativeVT){ showGrass(); return; }
-  waitForTransition();
-})();;;
+})();
 </script>
 <script src="/site-transition.js?v=3" defer></script>
+
 </body>
 </html>
 
