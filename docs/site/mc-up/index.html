@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MC UP 联合投稿关系图 · Bilibili Minecraft 基岩版创作者</title>
-<meta name="description" content="Bilibili Minecraft 基岩版创作者联合投稿关系图。数据与可视化来源：@铁板代月 / dreams6767867/bili。">
+<title>MC UP 联合投稿关系图 · Bilibili Minecraft 创作者</title>
+<meta name="description" content="Bilibili Minecraft 创作者联合投稿关系图，数据范围 2020–2026。数据与可视化来源：@铁板代月 / dreams6767867/bili。">
 <style>
 :root{
   --bg:#05070d; --panel:rgba(10,14,24,.86); --line:#1d2635; --txt:#dfe7f2; --dim:#76849a;
@@ -109,15 +109,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP 联合投稿关系图</h1>
-  <div class="sub">Bilibili Minecraft 基岩版创作者 · 联合投稿星系</div>
+  <div class="sub">Bilibili Minecraft 创作者 · 2020–2026 联合投稿关系图</div>
   <div class="stat" id="stat">加载星图…</div>
-  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>版本：Java / 基岩（基岩含网易版）</div>
-  <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">数据截至 2026-12-04 · 新增 15 条联合投稿</span><br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/">← 返回主站</a></div>
+  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作 / 无合作 · 数据 2020–2026</div>
+  <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 新增 15 条联合投稿</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/">← 返回主站</a></div>
 </div>
 <div id="eras">
   <button data-era="all" class="on">全部</button>
-  <button data-era="pe" title="Java 版">Java</button>
-  <button data-era="br" title="基岩版（含网易版）">基岩</button>
+  <button data-era="cop" title="有联合投稿关系">合作</button>
+  <button data-era="solo" title="没有联合投稿关系">无合作</button>
 </div>
 <div id="modes">
   <button data-mode="settle" class="on" title="聚落星系：社区星云">聚落</button>
@@ -196,18 +196,31 @@ function hsl(h,s,l,a){ return "hsla(" + h + "," + s + "%," + l + "%," + (a==null
 /* ---------- 星图场景 ---------- */
 var scene = null;
 function loadGroups(era){
-  /* Bundled layout keeps the December node append aligned. */
-  var m = window.COMM_LAYOUTS && window.COMM_LAYOUTS[era];
+  /* All layouts are indexed by the full node list; filters remap below. */
+  var m = window.COMM_LAYOUTS && window.COMM_LAYOUTS.all;
   return Promise.resolve(m && m.group ? m.group : null);
 }
 function buildScene(groups){
   var all = window.GRAPH.nodes;
-  var vn = all.filter(function(n){ return ERA === "all" || n[ERA]; });
+  var allIndex = {};
+  all.forEach(function(n,i){ allIndex[String(n.id)] = i; });
+  var rawLinks = window.GRAPH.links;
+  var allDeg = {};
+  rawLinks.forEach(function(l){
+    var a = String(l.source), b = String(l.target);
+    allDeg[a] = (allDeg[a] || 0) + 1;
+    allDeg[b] = (allDeg[b] || 0) + 1;
+  });
+  var vn = all.filter(function(n){
+    var d = allDeg[String(n.id)] || 0;
+    if (ERA === "cop") return d > 0;
+    if (ERA === "solo") return d === 0;
+    return true;
+  });
   var ids = vn.map(function(n){ return String(n.id); });
   var idx = {}; ids.forEach(function(id,i){ idx[id]=i; });
   var links = [];
-  window.GRAPH.links.forEach(function(l){
-    if (ERA !== "all" && !l[ERA]) return;
+  if (ERA !== "solo") rawLinks.forEach(function(l){
     var a = idx[String(l.source)], b = idx[String(l.target)];
     if (a === undefined || b === undefined || a === b) return;
     links.push({ a:a, b:b, j:l.j });
@@ -217,7 +230,10 @@ function buildScene(groups){
   var nodes = vn.map(function(n,i){
     return { id: String(n.id), name: n.name || String(n.id), face: faceUrl(n.face), deg: deg[i], galaxyIndex: -1, memberIndex: -1 };
   });
-  var groupArr = groups;
+  var groupArr = null;
+  if (groups && groups.length === all.length) {
+    groupArr = vn.map(function(n){ return groups[allIndex[String(n.id)]] || 0; });
+  }
   if (!groupArr || groupArr.length !== nodes.length) {
     groupArr = new Array(nodes.length).fill(0);
   }
