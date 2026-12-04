@@ -110,6 +110,28 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 body.stardust #space{filter:brightness(.58) saturate(.90)}
 body.stardust #hud{background:rgba(5,9,12,.42);border:1px solid rgba(120,160,180,.22);border-radius:12px;padding:10px 12px;backdrop-filter:blur(5px)}
 body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+@media (max-width:640px){
+  #hud{left:12px;right:12px;top:12px}
+  #hud h1{font-size:15px;line-height:1.25;padding-right:128px}
+  #hud .sub{font-size:10px;line-height:1.5}
+  #hud .stat{margin-top:6px;font-size:11px;line-height:1.5}
+  #hud .hint{margin-top:5px;font-size:9.5px;line-height:1.6}
+  #hud .credit{max-width:none;max-height:188px;overflow:auto;margin-top:9px;padding:8px 9px;border-radius:9px;font-size:9.5px;line-height:1.65;-webkit-overflow-scrolling:touch}
+  #eras{left:10px;right:10px;transform:none;width:auto;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;gap:4px;border-radius:11px;justify-content:center}
+  #eras button{flex:1 1 auto;font-size:10px;padding:6px 7px;white-space:nowrap}
+  #yearSel{flex:1 1 100%;font-size:10px;padding:6px;text-align:center}
+  #modes{display:none}
+  #rail{left:10px;bottom:calc(88px + env(safe-area-inset-bottom,0px));gap:6px}
+  .rbtn{width:34px;height:34px;font-size:13px}
+  #bgm{top:10px;right:10px;bottom:auto;left:auto;max-width:145px;padding:6px;gap:6px;border-radius:10px}
+  #bgmToggle{width:30px;height:30px;flex-basis:30px}
+  #bgmMeta b{font-size:9px}
+  #bgmMeta span{font-size:8.5px}
+  #bgmMeta em{font-size:8px}
+  #status{bottom:90px}
+  #palette{padding-top:8vh}
+  #card{left:10px;right:10px;bottom:96px;top:auto;width:auto}
+}
 </style>
 </head>
 <body>
