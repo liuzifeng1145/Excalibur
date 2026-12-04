@@ -1,201 +1,182 @@
-﻿<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Changelog · Excαlibur</title>
-<style>
-:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--a:#8b5cf6;--b:#22d3ee}
-body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.78}
-a{color:var(--b);text-decoration:none;border-bottom:1px dotted #22d3ee55}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-header{padding:20px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b212c}
-.logo{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid #2a3040}
-nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--t2);flex-wrap:wrap}
-h1{font-size:32px;margin:32px 0 6px;background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--t2);font-size:14px;margin:0 0 4px}
-.rule{font-size:12.5px;color:var(--t3);margin:0 0 20px}
-h2{font-size:18px;margin:34px 0 4px;color:#c3c9d6}
-h2 span{font-size:12px;color:var(--t3);font-weight:400;margin-left:8px}
-.tl{position:relative;margin:14px 0 0;padding-left:22px;border-left:1px solid #232a36}
-.ev{position:relative;padding:0 0 22px}
-.ev::before{content:"";position:absolute;left:-28px;top:8px;width:9px;height:9px;border-radius:50%;background:#2a3342;border:2px solid #3a4658}
-.ev.new::before{background:var(--a);border-color:#a78bfa;box-shadow:0 0 10px #8b5cf688}
-.ev .v{font-size:13px;color:var(--b);letter-spacing:.4px}
-.ev .d{font-size:12px;color:var(--t3);margin-left:8px;font-variant-numeric:tabular-nums}
-.ev ul{margin:6px 0 0;padding-left:18px;color:var(--t2);font-size:13.5px}
-.ev li{margin:3px 0}
-.ev li b{color:#d6dbe6;font-weight:600}
-.ev .tagx{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;margin-right:6px;font-weight:600}
-.t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
-.t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
-.t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
-/* 删除：Windows 错误提示红 #C42B1C */
-.t-del{background:#3a1110;color:#ff7a6e;border:1px solid #c42b1c}
-.plat{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin-right:8px;font-weight:600;letter-spacing:.3px;vertical-align:1px}
-.p-win{background:#0b1f3a;color:#93c5fd;border:1px solid #1d4ed8}
-.p-and{background:#0b2a1a;color:#86efac;border:1px solid #15803d}
-.p-web{background:#2a1030;color:#f0abfc;border:1px solid #a21caf}
-.p-exc{background:#1b1730;color:#c4b5fd;border:1px solid #7c3aed}
-.p-gasw{background:#0b2a24;color:#5eead4;border:1px solid #0f766e}
-footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
-.legend{font-size:12px;color:var(--t3);margin:10px 0 0}
-@media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
-</style><style id="harmony-font">
-@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-</style>
-<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
-
-<style id="sys">
-  :root{--acc:#A78BFA;--acc2:#8B5CF6}
-  a{color:var(--acc)}
-  h1{background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#A78BFA);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub b,.k,.ev .v{color:#A78BFA}
-  ::selection{background:#A78BFA44}
-</style>
-
-<style id="grp-style">
-  .ev li.grp{margin:8px 0 2px;list-style:none;padding-left:0}
-  .ev li.grp .grp-t{font-size:11px;font-weight:700;letter-spacing:1.2px;padding:1px 8px;border-radius:999px}
-  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
-  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
-  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
-  .ev li{padding-left:2px}
-</style>
-
-<style id="hier">
-  /* 大标题 h1 → 一级子标题 h2 → 二级子标题 h3.ev-h → 正文 */
-  h2{font-size:20px;margin:38px 0 2px;color:#dbe1ec;letter-spacing:.3px}
-  h2 span{font-size:12px;color:#6b7386;font-weight:400;margin-left:8px;letter-spacing:1.5px}
-  .ev-h{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:15.5px;font-weight:600;color:#e9ecf2;letter-spacing:.2px}
-  .ev-h .plat{margin-right:0}
-  .ev-h .ev-t{font-weight:600;color:#c9d0dd}
-  .ev-h .ev-d{margin-left:auto;font-size:12px;font-weight:400;color:#6b7386;font-variant-numeric:tabular-nums}
-  .ev li.grp{margin:12px 0 4px;list-style:none;padding-left:0}
-  .ev li.grp .grp-t{font-size:10.5px;font-weight:700;letter-spacing:1.8px;padding:2px 9px;border-radius:5px}
-  .g-t-new{background:#1e1b3a;color:#c4b5fd;border:1px solid #4c1d95}
-  .g-t-chg{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
-  .g-t-fix{background:#0c2a2a;color:#5eead4;border:1px solid #0f766e}
-  .ev ul{margin:2px 0 0;padding-left:16px}
-  .ev li{font-size:13.5px;line-height:1.78;color:#a4adbd;margin:4px 0}
-  .ev{padding-bottom:26px}
-  .ev::before{top:7px}
-</style>
-
-<style id="zte-hier">
-  /* 全站（本页）统一中兴正圆，层级用字号区分 */
-  body, h1, h2, .ev-h, .ev li, .sub, .rule, .legend, nav, footer, .plat{
-    font-family:"ZTE ZhengYuan","HarmonyOS Sans SC",system-ui,sans-serif !important;
-  }
-  h1{font-size:34px;letter-spacing:.5px}
-  h2{font-size:21px;letter-spacing:.5px;margin:40px 0 6px}
-  .ev-h{font-size:17px;letter-spacing:.4px;margin:0 0 6px}
-  .ev-h .ev-t{font-size:17px}
-  .ev-h .ev-d{font-size:12.5px}
-  .ev li{font-size:14px;line-height:1.8;margin:5px 0}
-  .sub{font-size:14px}
-  .rule,.legend{font-size:12px}
-  .plat{font-size:11px;letter-spacing:.5px}
-</style>
-
-<style id="zte-face">
-@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-</style>
-
-<style id="bold-hier">
-  /* 标题/年份/日期/徽章/分类标签一律加粗；正文不加粗 */
-  h1,h2,.ev-h,.ev-h .ev-t,.ev-h .ev-d,.plat,.tagx,.sub b,.logo-txt{font-weight:700 !important}
-  h1{font-weight:900 !important;letter-spacing:.6px}
-  h2{font-weight:800 !important;letter-spacing:.8px}
-  .ev li,.ev li b,.rule,.legend,.sub,footer{font-weight:400 !important}
-  .ev li b{font-weight:500 !important}
-  .tagx{font-weight:700 !important;letter-spacing:.4px}
-</style>
-
-
-
-
-
-
-
-<style id="page-bg">html.lg{--g-bg-img:url('/images/hue-bg.jpg')}</style>
-<style id="page-transition">
-  @view-transition{ navigation:auto }
-  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
-  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
-  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
-  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
-  @media (prefers-reduced-motion: reduce){
-    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
-  }
-</style>
-<style id="cl-bg">
-  /* 更新记录：Hue 主背景（直接画在 body 上，确保可见），暗化叠在图上一层 */
-  html, body{ background-color:#0b0d12 !important }
-  body{
-    background-image:
-      linear-gradient(180deg, rgba(9,10,14,.58) 0%, rgba(9,10,14,.74) 42%, rgba(9,10,14,.88) 100%),
-      url('/images/hue-bg.jpg') !important;
-    background-attachment: fixed, fixed !important;
-    background-size: cover, cover !important;
-    background-position: center center, center 10% !important;
-    background-repeat: no-repeat !important;
-    color:#e9ecf2;
-  }
-  header, .wrap{ position:relative; z-index:1 }
-</style>
-
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
-<link rel="manifest" href="/site.webmanifest?v=2">
-<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Excαlibur and GASW — Windows, Android and web — in one timeline, newest first.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="我宣布个事叫我mc玩家">
 <meta property="og:title" content="Changelog · Excαlibur">
-<meta property="og:description" content="Indie developer / tech enthusiast / Bilibili creator · Excαlibur and archival projects.">
-<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<meta property="og:description" content="Excαlibur and GASW — Windows, Android and web — in one timeline, newest first.">
 <meta property="og:url" content="https://www.liuzifeng.top/en/changelog/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<link rel="canonical" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="icon" href="/images/app-icon.png">
 <link rel="stylesheet" href="/lang.css">
 <script src="/lang.js" defer></script>
-<link rel="canonical" href="https://www.liuzifeng.top/en/changelog/">
-<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/changelog/">
-<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/changelog/">
-<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/changelog/">
-</head><body >
-<div class="wrap"><header>
-<img class="logo" src="/images/app-icon.png" alt="Excαlibur">
-<div><b>Changelog</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">CHANGELOG</div></div>
-<nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/Ga1ahad-and-Scientific-Witchery/">GASW</a><a href="/en/alice/">Band Archive</a><a href="/en/bili/">Bilibili Archaeology</a><a href="/en/manosaba/">Deadlock Archive</a></nav>
-</header>
+<style>
+:root{
+  --bg:#070b12; --panel:rgba(15,23,36,.78); --panel-2:rgba(18,28,43,.92);
+  --line:rgba(148,163,184,.16); --line-2:rgba(148,163,184,.28);
+  --text:#e9eef7; --dim:#93a2b8; --faint:#6d7d93;
+  --gold:#e7c27a; --gold-2:#f5dfad; --emerald:#5eead4;
+  --win:#67e8f9; --and:#6ee7b7; --web:#c4b5fd; --exc:#f0abfc; --gasw:#e7c27a;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; color:var(--text); background:
+    radial-gradient(900px 500px at 85% -10%, rgba(94,234,212,.10), transparent 60%),
+    radial-gradient(760px 460px at 4% 8%, rgba(167,139,250,.12), transparent 62%),
+    linear-gradient(180deg,#080d15 0%,#070b12 45%,#05080d 100%);
+  font-family:"HarmonyOS Sans SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+header.site-head{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:22px 0 18px;border-bottom:1px solid var(--line);position:relative;z-index:2;
+}
+header.site-head .logo{width:40px;height:40px;border-radius:12px;display:block}
+header.site-head .brand b{display:block;font-size:15px;letter-spacing:.6px}
+header.site-head .brand span{display:block;font-size:10px;color:var(--faint);letter-spacing:.24em}
+header.site-head nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site-head nav a{font-size:12.5px;color:var(--dim);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+header.site-head nav a:hover{color:var(--gold);border-color:var(--gold)}
+.hero{padding:58px 0 34px;max-width:850px}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--gold);margin:0 0 12px}
+h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(42px,7vw,78px);line-height:.98;margin:0 0 18px;font-weight:400;letter-spacing:-.02em}
+.hero p{color:var(--dim);font-size:15px;max-width:720px;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:11.5px;color:var(--dim);background:rgba(15,23,36,.55)}
+.chip b{color:var(--text);font-variant-numeric:tabular-nums}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald)}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;margin:8px 0 6px;background:rgba(7,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toolbar-label{font-size:11px;letter-spacing:.16em;color:var(--faint);margin-right:3px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;padding:6px 11px;font:inherit;font-size:11.5px;cursor:pointer}
+.filters button:hover{color:var(--text);border-color:var(--line-2)}
+.filters button.on{background:var(--gold);color:#101410;border-color:var(--gold);font-weight:700}
+.layout{display:grid;grid-template-columns:82px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 10px}
+.rail{position:relative;align-self:stretch}
+.rail:before{content:"";position:absolute;left:25px;top:4px;bottom:16px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(148,163,184,.10) 18%,rgba(148,163,184,.10))}
+.rail .stop{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 18px 0;min-height:44px}
+.rail .stop .dot{position:absolute;left:18px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);box-shadow:0 0 0 5px var(--bg)}
+.rail .stop.first .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 18px rgba(231,194,122,.55)}
+.rail .stop b{margin-left:42px;font-size:12px;letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail .stop span{margin-left:42px;font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.stream{min-width:0}
+.day{margin:0 0 30px}
+.day-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;min-height:30px}
+.day-head h2{margin:0;font-size:20px;font-weight:650;letter-spacing:.01em}
+.day-head .year{font-size:11px;color:var(--faint);letter-spacing:.12em}
+.day-head .count{margin-left:auto;font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.day-head .dot{display:none;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(231,194,122,.6)}
+.entries{display:flex;flex-direction:column;gap:12px}
+.entry{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 17px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 12px 40px rgba(0,0,0,.14);overflow:hidden}
+.entry:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--platform,var(--web));opacity:.9}
+.entry:hover{border-color:var(--line-2)}
+.entry-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.plat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+.plat:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.plat.web{color:#d8ccff;background:rgba(196,181,253,.12);border:1px solid rgba(196,181,253,.24)}
+.plat.win{color:#a5f3fc;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.22)}
+.plat.and{color:#a7f3d0;background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.22)}
+.plat.exc{color:#f5d0fe;background:rgba(240,171,252,.10);border:1px solid rgba(240,171,252,.22)}
+.plat.gasw{color:#f5dfad;background:rgba(231,194,122,.10);border:1px solid rgba(231,194,122,.24)}
+.entry-title{font-size:15.5px;font-weight:650;color:#eef3fb;letter-spacing:.01em}
+.latest{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#07110d;background:var(--emerald);text-transform:uppercase}
+.entry ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.entry li{position:relative;padding-left:17px;color:#c3cfdf;font-size:13px;line-height:1.75}
+.entry li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.entry code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;color:var(--gold-2);background:rgba(231,194,122,.08);border:1px solid rgba(231,194,122,.12);border-radius:5px;padding:1px 5px}
+.tagx{display:inline-flex;align-items:center;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;letter-spacing:.02em;margin-right:6px;vertical-align:.08em}
+.t-new{color:#a7f3d0;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.18)}
+.t-chg{color:#fde68a;background:rgba(253,230,138,.10);border:1px solid rgba(253,230,138,.16)}
+.t-fix{color:#fecaca;background:rgba(252,165,165,.10);border:1px solid rgba(252,165,165,.16)}
+.t-iss{color:#c4b5fd;background:rgba(196,181,253,.10);border:1px solid rgba(196,181,253,.18)}
+.known{margin:18px 0 70px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:rgba(15,23,36,.46)}
+.known h2{margin:0 0 12px;font-size:16px}
+.known ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.known li{font-size:12.5px;color:var(--dim);padding-left:16px;position:relative}
+.known li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--violet)}
+.empty{display:none;border:1px dashed var(--line-2);border-radius:var(--radius);padding:28px;text-align:center;color:var(--faint);margin-bottom:30px}
+footer.site-foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer.site-foot nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+footer.site-foot nav a{color:var(--dim);text-decoration:none}
+footer.site-foot nav a:hover{color:var(--gold)}
+@media(max-width:760px){
+  .wrap{width:min(100% - 24px,1160px)}
+  header.site-head{padding-top:16px}
+  header.site-head nav{width:100%;margin-left:0;gap:12px}
+  .hero{padding:38px 0 24px}
+  h1{font-size:44px}
+  .layout{grid-template-columns:1fr;gap:0;padding-top:18px}
+  .rail{display:none}
+  .day-head .dot{display:block}
+  .day-head .year{margin-left:0}
+  .entry{padding:15px 16px 14px}
+  .entry-title{font-size:14.5px}
+  .toolbar{position:static}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <img class="logo" src="/images/app-icon.png" alt="Excαlibur">
+    <div class="brand"><b>Changelog</b><span>EXCALIBUR · GASW</span></div>
+    <nav><a href="/en/">Main site</a><a href="/en/excalibur/">Excαlibur</a><a href="/Ga1ahad-and-Scientific-Witchery/">GASW</a><a href="/en/WIKI/">WIKI</a><a href="/en/stats/">Live stats</a></nav>
+  </header>
 
-<h1>Changelog</h1>
-<p class="sub">Excαlibur and GASW releases for Windows, Android and the Web, merged into a single timeline, newest first.</p>
-<p class="rule">Versions are split by product line: <b>Excαlibur 1.x</b> (hardware monitoring, archived) and <b>GASW 0.x</b> (PC-side orchestration, 0.2 official); every title carries the product name + version. Keep only “major.minor”, with no patch number (1.2, not 1.2.0). Purple dot = latest.<br>Classification: <b>every entry carries exactly one tag</b> — New (new features/content), Changed (modifications/adjustments/replacements), or Fixed (bug fixes); within a date, entries are ordered New → Changed → Fixed, and the same applies to small releases.</p>
-<p class="legend"><span class="plat p-exc">Excαlibur 1.x</span><span class="plat p-gasw">GASW 0.x</span> · <span class="plat p-win">Windows</span><span class="plat p-and">Android</span><span class="plat p-web">Web</span></p>
+  <section class="hero">
+    <p class="kicker">CHANGELOG / 2026</p>
+    <h1>Changelog</h1>
+    <p>Excαlibur and GASW — Windows, Android and web — in one timeline, newest first.</p>
+    <div class="hero-meta">
+      <span class="chip"><i class="dot"></i><b>29</b> updates</span>
+      <span class="chip">Latest <b>2026-12-04</b></span>
+      <span class="chip">2026-10-25 → 2026-12-04</span>
+    </div>
+  </section>
 
-<h2>Timeline <span>2026</span></h2>
-<div class="tl">
+  <div class="toolbar">
+    <span class="toolbar-label">Filter</span>
+    <div class="filters"><button data-filter="all" class="on">All</button><button data-filter="web">Web</button><button data-filter="win">Windows</button><button data-filter="and">Android</button></div>
+  </div>
 
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · changelog entry restored</span><span class="ev-d">2026-12-04</span></h3>
-    <ul>
+  <div class="layout">
+    <aside class="rail" aria-hidden="true"><div class="stop first"><i class="dot"></i><b>12.04</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.03</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.02</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.01</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.30</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.29</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.28</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.24</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.08</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.07</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.06</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>10.25</b><span>2026</span></div></aside>
+    <main class="stream">
+      <section class="day" data-day="2026-12-04">
+  <div class="day-head"><i class="dot"></i><h2>December 4</h2><span class="year">2026</span><span class="count">2 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · changelog entry restored</span><span class="latest">Latest</span></div>
+  <ul>
       <li><span class="tagx t-fix">Fixed</span>Restored the changelog page and its main-site nav/footer entry, including updates from 2–4 December</li>
       <li><span class="tagx t-fix">Fixed</span>APK now uses the direct Gitee link with a forced <code>.apk</code> filename, no more <code>.apk.zip</code></li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · phone capability relay fix</span><span class="ev-d">2026-12-04</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · phone capability relay fix</span></div>
+  <ul>
       <li><span class="tagx t-fix">Fixed</span><code>agent did not reply</code> on the phone capability page: the relay hub now forwards <code>capabilities</code> / <code>invoke</code> and the agent replies correctly</li>
       <li><span class="tagx t-chg">Changed</span>Capability relay routing now supports both viewer requests and agent replies, eliminating the timeout</li>
     </ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 official release</span><span class="ev-d">2026-12-03</span></h3>
-    <ul>
+</section>
+<section class="day" data-day="2026-12-03">
+  <div class="day-head"><i class="dot"></i><h2>December 3</h2><span class="year">2026</span><span class="count">3 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 official release</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>The phone “Capabilities” surface is now a standalone screen, opened from the device header</li>
       <li><span class="tagx t-new">New</span>Master volume <code>volume.set</code> via Windows Core Audio, adjustable on desktop and phone</li>
       <li><span class="tagx t-new">New</span>Generic hotplug events for network adapters, storage volumes and USB PnP devices</li>
@@ -203,12 +184,31 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">Changed</span>Android 0.2 / versionCode 4; installer rebrand and complete locale resources</li>
       <li><span class="tagx t-fix">Fixed</span>Public relay 530: production relay on 8790 behind the named cloudflared tunnel, autostart restored</li>
     </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · master volume and 90 °C GPU alert</span></div>
+  <ul>
+      <li><span class="tagx t-new">New</span><code>volume.set</code> uses Windows Core Audio; master volume is adjustable from the Windows and Android capability pages</li>
+      <li><span class="tagx t-chg">Changed</span>GPU alerts use core temperature instead of hotspot and only fire above <b>90 °C</b></li>
+      <li><span class="tagx t-chg">Changed</span>Completed locale resource keys for Simplified/Traditional Chinese (TW/HK), English and Japanese; new capability, theme and hotplug copy is localized</li>
+      <li><span class="tagx t-fix">Fixed</span>Public relay 530: production relay now runs on 8790 behind the named cloudflared tunnel with autostart restored</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · installer remake</span></div>
+  <ul>
+      <li><span class="tagx t-chg">Changed</span>The installer now uses GASW branding: deep green / antique gold / ivory, the unified hexagonal mark and a HarmonyOS Sans G</li>
+      <li><span class="tagx t-chg">Changed</span>Gold install button, gold-to-emerald progress bar, brand-coloured links/rules, and the “capability · scene · automation” subtitle</li>
+    </ul>
+</article>
   </div>
-
-
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</section>
+<section class="day" data-day="2026-12-02">
+  <div class="day-head"><i class="dot"></i><h2>December 2</h2><span class="year">2026</span><span class="count">7 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>Capability registry: <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> are usable; volume, DND and process launch are marked as 1.0 targets</li>
       <li><span class="tagx t-new">New</span>Online update checks use the <b>Gitee release feed</b>; a newer build can be downloaded and its installer launched</li>
       <li><span class="tagx t-new">New</span>Discovery and invoke APIs <code>GET /api/capabilities</code> / <code>POST /api/capabilities/invoke</code>, plus the <code>--capabilities</code> CLI and recent-call audit</li>
@@ -216,10 +216,10 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">Changed</span>Network throughput now auto-selects the adapter: a newly inserted, connected adapter takes priority; idle fallback is traffic / default gateway / fastest link; multi-NIC machines no longer show the wrong adapter or 0 B/s</li>
       <li><span class="tagx t-fix">Fixed</span>Remote-access credential generation failed with 401 / request errors: single instance, config migration and a clean sign-in</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-02 · versionCode 1</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>A Capabilities tab on the device page, synced with the PC registry over WebSocket <code>capabilities</code> / <code>invoke</code> frames</li>
       <li><span class="tagx t-new">New</span>Settings “Check for updates” uses the <b>Gitee release feed</b> and opens the Gitee APK download</li>
       <li><span class="tagx t-chg">Changed</span>The original Now Playing card moved into the Capabilities tab and keeps SMTC play / pause / previous / next</li>
@@ -228,82 +228,71 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-fix">Fixed</span>The public relay dropped <code>capabilities</code> frames, leaving the tab blank; the relay now forwards capability discovery and invoke</li>
       <li><span class="tagx t-fix">Fixed</span>Older builds sent capability requests as ordinary commands, leaving the list empty; the agent keeps command compatibility while the new APK sends capability frames</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · master volume and 90 °C GPU alert</span><span class="ev-d">2026-12-03</span></h3>
-    <ul>
-      <li><span class="tagx t-new">New</span><code>volume.set</code> uses Windows Core Audio; master volume is adjustable from the Windows and Android capability pages</li>
-      <li><span class="tagx t-chg">Changed</span>GPU alerts use core temperature instead of hotspot and only fire above <b>90 °C</b></li>
-      <li><span class="tagx t-chg">Changed</span>Completed locale resource keys for Simplified/Traditional Chinese (TW/HK), English and Japanese; new capability, theme and hotplug copy is localized</li>
-      <li><span class="tagx t-fix">Fixed</span>Public relay 530: production relay now runs on 8790 behind the named cloudflared tunnel with autostart restored</li>
-    </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · installer remake</span><span class="ev-d">2026-12-03</span></h3>
-    <ul>
-      <li><span class="tagx t-chg">Changed</span>The installer now uses GASW branding: deep green / antique gold / ivory, the unified hexagonal mark and a HarmonyOS Sans G</li>
-      <li><span class="tagx t-chg">Changed</span>Gold install button, gold-to-emerald progress bar, brand-coloured links/rules, and the “capability · scene · automation” subtitle</li>
-    </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · unified mark and HarmonyOS Sans</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · unified mark and HarmonyOS Sans</span></div>
+  <ul>
       <li><span class="tagx t-chg">Changed</span>One GASW hexagonal α mark everywhere: site, Windows console, installer/tray icon, Android adaptive icon and the Gitee banner</li>
       <li><span class="tagx t-chg">Changed</span>The G in the mark is now outlined in HarmonyOS Sans; the site’s original typography is unchanged</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · GASW / OLED themes</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · GASW / OLED themes</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span><b>GASW brand theme</b> added and made the default: deep green / antique gold / ivory</li>
       <li><span class="tagx t-new">New</span><b>OLED black</b> theme: true #000 backgrounds on the Windows console and Android receiver, with near-black cards</li>
       <li><span class="tagx t-chg">Changed</span>Windows options are GASW / OLED / Light / System; Android mirrors them</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.2 · persisted capability audit</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · persisted capability audit</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>Capability invocations are written to <code>%LOCALAPPDATA%\GASW\capability-audit.json</code>; the last 200 survive a restart</li>
       <li><span class="tagx t-new">New</span><code>GET /api/capabilities/audit</code> exports the last 50 entries plus a total for scenes and automations</li>
       <li><span class="tagx t-new">New</span>Failed invocations (unknown capability, bad params, not implemented) are audited too</li>
       <li><span class="tagx t-new">New</span>Generic device hotplug: network adapters, storage volumes and USB PnP devices emit add/remove events, with recent events shown on the phone overview</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW 0.1 official release · 0.2 development begins</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.1 official release · 0.2 development begins</span></div>
+  <ul>
       <li><span class="tagx t-chg">Changed</span>The <code>dev</code> suffix is gone: <b>0.1 is the first official release (baseline)</b>; installer and APK filenames now use 0.1</li>
       <li><span class="tagx t-chg">Changed</span>Source version is now <b>0.2</b> for the capability-registry work; 0.5 is the feature-complete release</li>
       <li><span class="tagx t-chg">Changed</span><b>1.0 is the true major version</b>: phone ↔ PC two-way data, so the PC can query the phone</li>
       <li><span class="tagx t-new">New</span>Online update checks use the <b>Gitee release feed</b></li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GASW site and works entry</span><span class="ev-d">2026-12-02</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW site and works entry</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>The works section gained a large <b>APPS · GASW</b> card for Ga1ahad and Scientific Witchery, linking to the official site and the 0.1 release</li>
       <li><span class="tagx t-new">New</span>The GASW site preview is live at <code>/Ga1ahad-and-Scientific-Witchery/</code> in Chinese and English; downloads use the Gitee release and the page notes the dev stage</li>
       <li><span class="tagx t-chg">Changed</span><b>Excαlibur 1.x was removed from the roadmap</b>: it is no longer a future plan; only GASW, the naming policy and the long-term items remain, while past releases and changelog entries are kept</li>
     </ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
-    <ul>
+</section>
+<section class="day" data-day="2026-12-01">
+  <div class="day-head"><i class="dot"></i><h2>December 1</h2><span class="year">2026</span><span class="count">3 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>GASW's first independent rework: own brand / package id / install directory / uninstall entry; installer and APK both build from source</li>
       <li><span class="tagx t-new">New</span>Windows console, tray, independent visuals and onboarding; no music in onboarding or the installer payload</li>
       <li><span class="tagx t-chg">Changed</span>Inherits Excαlibur 1.2 sensors, relay, pairing, fan curve and media control as the rewrite baseline</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">GASW 0.1</span><span class="ev-d">2026-12-01</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>Android package <code>top.liuzifeng.gasw</code>, GASW label, icon and theme</li>
       <li><span class="tagx t-chg">Changed</span>Inherits the home-screen widget, custom background, relay and QR pairing; debug signed, no update channel</li>
     </ul>
-  </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">GTA VI mode auto-retirement</span><span class="ev-d">2026-12-01</span></h3>
-    <ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GTA VI mode auto-retirement</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>Countdown card for <b>Magical Girl Taboo Village</b>: the Steam release is dated <b>2027-04-27</b>, with the official key art as the card background (<code>/images/insai-hero.jpg</code>)</li>
       <li><span class="tagx t-chg">Changed</span><b>Excαlibur 1.3 is cancelled</b>: 1.x enters frozen maintenance (security and critical fixes only), and all development resources move to GASW</li>
       <li><span class="tagx t-chg">Changed</span><b>The temporary GTA VI mode</b> was retired automatically at 12-01 00:00 (UTC+8); the homepage background is back to the default Hue theme and the GTA6 cover is no longer loaded</li>
@@ -311,10 +300,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-chg">Changed</span>Background music switched back from “Love Is A Long Road” to <b>Mili’s “Excαlibur”</b>; the BGM pill shows “Playing” again and can be clicked to toggle</li>
       <li><span class="tagx t-fix">Fixed</span>The retirement branch used to hide the BGM pill; it now explicitly restores the default track and keeps the pill visible and clickable, including on pages refreshed at the moment of retirement</li>
     </ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Stats on official analytics</span><span class="ev-d">2026-11-30</span></h3>
-    <ul>
+</section>
+<section class="day" data-day="2026-11-30">
+  <div class="day-head"><i class="dot"></i><h2>November 30</h2><span class="year">2026</span><span class="count">1 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Stats on official analytics</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span>The countdown card for 配信少女ノ裏垢迷宮 gained a <b>dedicated background image</b> (fades in with the card from 12-01 00:00; add <code>?hano=1</code> to preview)</li>
       <li><span class="tagx t-new">New</span>The <b>“Retro” layer</b> went live: expired countdown cards are no longer deleted but desaturated and moved into the “Retro” section at the bottom of the page; covers are kept while backgrounds and BGM are restored (first batch: GTA VI archived at 2026-12-01 00:00)</li>
       <li><span class="tagx t-chg">Changed</span>The stats page switched its data source to <b>Cloudflare official traffic analytics</b> (GraphQL) with a <b>primary/backup token pair</b> (automatic failover to the backup, and the response reports which token was used); self-hosted beacons are paused and KV reads/writes drop to zero</li>
@@ -327,10 +321,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-fix">Fixed</span>The 14-day axis used to end at the last historical day, dropping today’s row; it now ends at today, with missing days filled with 0</li>
       <li><span class="tagx t-fix">Fixed</span>Older stats used a daily <code>list</code> over KV, triggering “daily KV list limit exceeded” alerts; list is no longer called at all and stats do not depend on KV</li>
     </ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Traffic stats and coverage map</span><span class="ev-d">2026-11-29</span></h3>
-    <ul>
+</section>
+<section class="day" data-day="2026-11-29">
+  <div class="day-head"><i class="dot"></i><h2>November 29</h2><span class="year">2026</span><span class="count">1 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Traffic stats and coverage map</span></div>
+  <ul>
       <li><span class="tagx t-new">New</span><b>A live traffic stats page</b> (<a href="/en/stats/">/stats/</a>): four KPIs — today, 14 days, daily average, and countries — plus a 14-day bar chart, top pages, and country distribution, <b>auto-refreshing every 10 minutes</b></li>
       <li><span class="tagx t-new">New</span>A self-hosted beacon script, <code>/pv.js</code>: at most one hit per page per browser per hour, reported via <code>sendBeacon</code> and silent on failure; already wired into all 14 site pages</li>
       <li><span class="tagx t-new">New</span><b>A global coverage map</b>: live visit bubbles over the <b>China standard map GS(2016)2948</b> (supervised by the Ministry of Natural Resources of the People's Republic of China), with the approval number and legend retained; coordinates are calibrated by inverse mapping from map anchors (120°E central meridian, 0.19%/° and 0.482%/°)</li>
@@ -352,10 +351,15 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
       <li><span class="tagx t-fix">Fixed</span>Player button text was invisible after being clipped by the gradient style; buttons and inputs now have solid colours restored</li>
       <li><span class="tagx t-fix">Fixed</span>Map overlay positions were wrong: empirical guesswork was replaced by inverse mapping from map anchors; also fixed page-encoding corruption caused by a mistaken PowerShell edit</li>
     </ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-28</span></h3>
-    <ul>      <li><span class="tagx t-new">New</span>Added <b>an umbrella WIKI home page</b> (<a href="/en/WIKI/">/WIKI/</a>): aggregates the Deadlock Archive, Bilibili archaeology, and band wiki sections, with section cards, recent revisions, and a public-editing entry; /wiki/ 301s to /WIKI/</li>
+</section>
+<section class="day" data-day="2026-11-28">
+  <div class="day-head"><i class="dot"></i><h2>November 28</h2><span class="year">2026</span><span class="count">1 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Site update</span></div>
+  <ul>      <li><span class="tagx t-new">New</span>Added <b>an umbrella WIKI home page</b> (<a href="/en/WIKI/">/WIKI/</a>): aggregates the Deadlock Archive, Bilibili archaeology, and band wiki sections, with section cards, recent revisions, and a public-editing entry; /wiki/ 301s to /WIKI/</li>
       <li><span class="tagx t-new">New</span>The archive moved to a WIKI model: the Moegirlpedia entry “Alice Schach and the Magic Orchestra” plus five song entries — Maze No.9 / A Little Servant / Apocalypse / ピュグマリオンの呪文 / ワンダーシャッフェンの法則 — with a three-column layout, JS-templated infobox, sortable difficulty table, and references</li>
       <li><span class="tagx t-new">New</span>Public editing opened: a visual block editor (<a href="/en/edit/">/edit/</a>) — load a page, edit text in place, add, remove, and reorder blocks, with <b>mandatory attribution / contact / source / CC BY-NC-SA licence</b>; submissions missing any of these are blocked</li>
       <li><span class="tagx t-new">New</span>A Cloudflare Worker proposal API (<code>edit-api.liuzifeng.top</code> + KV): proposals persisted, per-IP rate limiting, attribution and source validation, and approved edits written to the revision log</li>
@@ -371,151 +375,138 @@ footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-siz
 <li><span class="tagx t-chg">Changed</span>This page changed from three per-platform blocks to a single timeline in reverse-date order</li>
 <li><span class="tagx t-chg">Changed</span>The Deadlock Archive footer now credits © Acacia / Re,AER / CircleLineGames / G-MODE / GOOD SMILE COMPANY, with developer + publisher details for the three titles</li>
 <li><span class="tagx t-chg">Changed</span>The Deadlock Archive removed the “Pending” section, merging its entries into “Confirmed” (half-confirmed tags retained); navigation no longer links to it</li></ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-24</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Homepage GTA VI countdown: keyed to the New Zealand launch (11-18 19:00 UTC+8)</li>
+</section>
+<section class="day" data-day="2026-11-24">
+  <div class="day-head"><i class="dot"></i><h2>November 24</h2><span class="year">2026</span><span class="count">1 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Site update</span></div>
+  <ul><li><span class="tagx t-new">New</span>Homepage GTA VI countdown: keyed to the New Zealand launch (11-18 19:00 UTC+8)</li>
 <li><span class="tagx t-new">New</span>Automatic unlock transition: background cross-fade 1.4s, card cover fade-in 1.2s, copy fade-out/in</li>
 <li><span class="tagx t-new">New</span>During the unlock period the BGM plays “Love Is A Long Road” with line-synced LRC lyrics; auto-retired at 12-01 00:00</li>
 <li><span class="tagx t-new">New</span>Downloads now link directly to Gitee releases (1.2 / 1.1 / 1.0), with Lanzou Cloud kept as a backup</li>
 <li><span class="tagx t-new">New</span>The Moegirlpedia plugin reached its “stable” release v1.0.0, with an entry on the homepage</li>
 <li><span class="tagx t-chg">Changed</span>Deadlock Archive: the delays for “因習村” and “裏垢迷宮” were upgraded to “Confirmed” (Acacia official announcement, 2026-11-23)</li>
 <li><span class="tagx t-fix">Fixed</span>Fixed layout breakage from nested links in the Moegirlpedia card; the deploy script now uses wrangler 4.86 for Node 20 compatibility</li></ul>
+</article>
   </div>
-
-  <div class="ev new"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.2</span><span class="ev-d">2026-11-08</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Android home-screen widgets (2×1 / 4×2 adaptive; shows “Tap to reconnect” when disconnected)</li>
+</section>
+<section class="day" data-day="2026-11-08">
+  <div class="day-head"><i class="dot"></i><h2>November 8</h2><span class="year">2026</span><span class="count">3 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.2</span></div>
+  <ul><li><span class="tagx t-new">New</span>Android home-screen widgets (2×1 / 4×2 adaptive; shows “Tap to reconnect” when disconnected)</li>
 <li><span class="tagx t-new">New</span>Custom backgrounds: changeable from both the PC console and mobile, with a translucent overlay</li>
 <li><span class="tagx t-new">New</span>15-second health check at startup: restarts automatically if the relay is not listening, and only notifies on failure</li>
 <li><span class="tagx t-chg">Changed</span>Free disk space is checked before install (&lt;200 MB aborts); version numbers are unified as 1.2</li>
 <li><span class="tagx t-fix">Fixed</span>Installer buttons clipped (worse at high DPI), crashes on overwrite installs, silent exit in single-instance mode, and truncated autostart scripts</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.2</span><span class="ev-d">2026-11-08 · versionCode 21</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Home-screen widgets, custom backgrounds, and the About page now shows version 1.2</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-08</span></h3>
-    <ul><li><span class="tagx t-new">New</span>“Bilibili tech archaeology” page: error-page archaeology (including fault triage), API changes, player and distribution, and the danmaku protocol</li>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.2</span></div>
+  <ul><li><span class="tagx t-new">New</span>Home-screen widgets, custom backgrounds, and the About page now shows version 1.2</li></ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Site update</span></div>
+  <ul><li><span class="tagx t-new">New</span>“Bilibili tech archaeology” page: error-page archaeology (including fault triage), API changes, player and distribution, and the danmaku protocol</li>
 <li><span class="tagx t-new">New</span>av ↔ BV converter (pure front-end JS, verified with av170001 ↔ BV17x411w7KC)</li>
 <li><span class="tagx t-new">New</span>An on-site archive gallery: the 2015 / 2016 / 2020 / 2021 login pages and the 2022 / 2026 homepages, each with its source</li>
 <li><span class="tagx t-chg">Changed</span>A 2020–2026 tech timeline + layout diagrams (clearly labelled as not screenshots); <code>/hackios</code> retired to a 404</li></ul>
+</article>
   </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.1</span><span class="ev-d">2026-11-07</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Fan curves and direct NVML writes, media controls, a five-language UI, and QR-code pairing</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.2.0</span><span class="ev-d">2026-11-07 · versionCode 20</span></h3>
-    <ul><li><span class="tagx t-new">New</span>First build with widgets and background support</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 1.1.0</span><span class="ev-d">2026-11-07</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Release build with the full feature set</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site update</span><span class="ev-d">2026-11-07</span></h3>
-    <ul><li><span class="tagx t-new">New</span>The Deadlock Archive was fully rewritten with five evidence states (Confirmed / Half-confirmed / Pending / Doubtful / Debunked)</li>
+</section>
+<section class="day" data-day="2026-11-07">
+  <div class="day-head"><i class="dot"></i><h2>November 7</h2><span class="year">2026</span><span class="count">4 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.1</span></div>
+  <ul><li><span class="tagx t-new">New</span>Fan curves and direct NVML writes, media controls, a five-language UI, and QR-code pairing</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.2.0</span></div>
+  <ul><li><span class="tagx t-new">New</span>First build with widgets and background support</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.1.0</span></div>
+  <ul><li><span class="tagx t-new">New</span>Release build with the full feature set</li></ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Site update</span></div>
+  <ul><li><span class="tagx t-new">New</span>The Deadlock Archive was fully rewritten with five evidence states (Confirmed / Half-confirmed / Pending / Doubtful / Debunked)</li>
 <li><span class="tagx t-new">New</span>Localized archive content: the 13 prisoners table, official voice cast, cross-title voice-actor matrix, the Great Witch Yuki Tsukishiro, and witch factors</li>
 <li><span class="tagx t-new">New</span>Spoiler masks, a New Spring Festival 2027 countdown, and the BGM “gDie Divil JIO”</li>
 <li><span class="tagx t-chg">Changed</span>The official site background switched to Mili’s “Hue” cover; BGM “Excαlibur”</li>
 <li><span class="tagx t-chg">Changed</span>The personal homepage split into “Projects / Countdowns”: GTA VI, birthday (within 100 days), and the Bilibili channel creation date</li>
 <li><span class="tagx t-chg">Changed</span>Site icons unified to the app icon; migration to Cloudflare Pages with a custom 404</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" data-day="2026-11-06">
+  <div class="day-head"><i class="dot"></i><h2>November 6</h2><span class="year">2026</span><span class="count">1 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Site launch</span></div>
+  <ul><li><span class="tagx t-new">New</span>First versions of the official site, personal homepage, and Deadlock Archive; five-language content, subscriptions, and update checks</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" data-day="2026-10-25">
+  <div class="day-head"><i class="dot"></i><h2>October 25</h2><span class="year">2026</span><span class="count">2 updates</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.0</span></div>
+  <ul><li><span class="tagx t-new">New</span>First usable release: merged WMI / PDH / NVML sources, direct LAN connection, and a web console</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 0.x dev</span></div>
+  <ul><li><span class="tagx t-new">New</span>Early development build (17.7 MB, no widgets / backgrounds)</li></ul>
+</article>
+  </div>
+</section>
+
+      <div class="empty" id="empty">—</div>
+    </main>
   </div>
 
-  <div class="ev"><h3 class="ev-h"><span class="plat p-web">Web</span><span class="ev-t">Site launch</span><span class="ev-d">2026-11-06 and earlier</span></h3>
-    <ul><li><span class="tagx t-new">New</span>First versions of the official site, personal homepage, and Deadlock Archive; five-language content, subscriptions, and update checks</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-win">Windows</span><span class="ev-t">Excαlibur 1.0</span><span class="ev-d">2026-10-25</span></h3>
-    <ul><li><span class="tagx t-new">New</span>First usable release: merged WMI / PDH / NVML sources, direct LAN connection, and a web console</li></ul>
-  </div>
-
-  <div class="ev"><h3 class="ev-h"><span class="plat p-and">Android</span><span class="ev-t">Excαlibur 0.x dev</span><span class="ev-d">2026-10-25</span></h3>
-    <ul><li><span class="tagx t-new">New</span>Early development build (17.7 MB, no widgets / backgrounds)</li></ul>
-  </div>
-
-</div>
-
-<h2>Known issues</h2>
-<div class="tl" style="border-left-color:transparent;padding-left:0">
-  <div class="ev" style="padding-left:0">
-    <ul style="margin:0;padding-left:18px">
-      <li><span class="tagx t-iss">Issue</span>The embedded console is unavailable when WebView2 is not installed (a prompt appears; use a browser instead)</li>
-      <li><span class="tagx t-iss">Issue</span>The Netlify cold standby will sync after the quota resets on 2026-12-06</li>
-      <li><span class="tagx t-iss">Issue</span>Screenshots for 2023–2025 are still missing from the archive</li>
+  <section class="known">
+    <h2>Known issues</h2>
+    <ul>
+      <li><span class="tagx t-iss">Issue</span>The embedded console requires WebView2; otherwise open it in a browser.</li>
+      <li><span class="tagx t-iss">Issue</span>Netlify cold backup will sync after the 2026-12-06 quota reset.</li>
+      <li><span class="tagx t-iss">Issue</span>Archive screenshots for 2023–2025 are still missing.</li>
     </ul>
-  </div>
+  </section>
+
+  <footer class="site-foot">
+    <span>Excαlibur · Changelog · All work by the author</span>
+    <nav><a href="/en/">Main site</a><a href="/en/changelog/">Changelog</a><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/issues" target="_blank" rel="noopener">Issues</a></nav>
+  </footer>
 </div>
 
-<footer>Excαlibur · Changelog · <a href="/en/">Back to the main site</a><br>
-<span style="color:#4b5563">Full text in the repository at docs/CHANGELOG.md</span></footer>
-</div><script id="lg-nav">
-(function(){
-  if (!('startViewTransition' in document)) {
-    document.addEventListener('click', function(e){
-      var a = e.target.closest && e.target.closest('a');
-      if (!a) return;
-      var href = a.getAttribute('href') || '';
-      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
-      if (a.dataset.nofade) return;
-      e.preventDefault();
-      document.documentElement.style.transition = 'opacity 1s ease';
-      document.documentElement.style.opacity = '0';
-      setTimeout(function(){ location.href = href; }, 1000);
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('.filters button')];
+  const entries = [...document.querySelectorAll('.entry')];
+  const days = [...document.querySelectorAll('.day')];
+  const empty = document.getElementById('empty');
+  const apply = (filter) => {
+    let visible = 0;
+    entries.forEach((el) => {
+      const ok = filter === 'all' || el.dataset.platform === filter;
+      el.style.display = ok ? '' : 'none';
+      if (ok) visible++;
     });
-  }
-  // 悬停预取，跳转更快
-  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
-    a.addEventListener('mouseenter', function(){
-      if (a.dataset.prefetched) return;
-      a.dataset.prefetched = '1';
-      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
-    }, {once:true});
-  });
+    days.forEach((day) => {
+      const any = [...day.querySelectorAll('.entry')].some((el) => el.style.display !== 'none');
+      day.style.display = any ? '' : 'none';
+    });
+    if (empty) empty.style.display = visible ? 'none' : 'block';
+    buttons.forEach((b) => b.classList.toggle('on', b.dataset.filter === filter));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
 })();
 </script>
-<script id="lg-toc-js">
-(function(){
-  if (document.getElementById('lg-toc')) return;
-  var hs = Array.prototype.slice.call(document.querySelectorAll('main h2, .wrap h2, section h2, article h2'))
-    .filter(function(h){ return h.textContent.trim().length > 1; });
-  if (hs.length < 3) return;
-
-  var toc = document.createElement('nav');
-  toc.id = 'lg-toc';
-  toc.innerHTML = '<div class="rail"></div><div class="t">Contents</div>';
-  var links = [];
-  hs.forEach(function(h, i){
-    if (!h.id) h.id = 'sec-' + (i + 1);
-    var a = document.createElement('a');
-    a.href = '#' + h.id;
-    a.textContent = h.textContent.trim().replace(/\s+/g, ' ');
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      var top = h.getBoundingClientRect().top + window.scrollY - 24;
-      window.scrollTo({ top: top, behavior: 'smooth' });
-      history.replaceState(null, '', '#' + h.id);
-    });
-    toc.appendChild(a);
-    links.push({ a: a, h: h });
-  });
-  document.body.appendChild(toc);
-
-  var btn = document.createElement('div');
-  btn.id = 'lg-toc-btn'; btn.textContent = '≡';
-  btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
-  document.body.appendChild(btn);
-
-  var ticking = false;
-  function spy(){
-    ticking = false;
-    var y = window.scrollY + 120, cur = 0;
-    links.forEach(function(it, i){ if (it.h.offsetTop <= y) cur = i; });
-    links.forEach(function(it, i){ it.a.classList.toggle('on', i === cur); });
-  }
-  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
-  spy();
-})();
-</script>
-</body></html>
+</body>
+</html>
