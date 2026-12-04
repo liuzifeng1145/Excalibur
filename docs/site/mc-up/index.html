@@ -145,9 +145,33 @@ window.addEventListener("pagereveal",function(e){window.__mcViewTransition=e.vie
 </script>
 </head>
 <body>
-<div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <a class="mcup-lang" href="/mc-up/en/" title="Switch to English">EN</a>
 <div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
+<script>
+(function(){
+  var layer=document.getElementById("page-transition");
+  if(!layer) return;
+  var hidden=false;
+  function hide(){ if(hidden) return; hidden=true; layer.classList.add("hide"); }
+  function revealPage(){ setTimeout(hide, 450); }
+  function waitForTransition(){
+    var vt=window.__mcViewTransition;
+    if(vt && vt.finished){ vt.finished.then(revealPage).catch(revealPage); return; }
+    var tries=0;
+    (function poll(){
+      vt=window.__mcViewTransition;
+      if(vt && vt.finished){ vt.finished.then(revealPage).catch(revealPage); return; }
+      if(++tries<20) setTimeout(poll, 50); else setTimeout(hide, 700);
+    })();
+  }
+  document.addEventListener("pointerdown", function(e){
+    if(e.target.closest && e.target.closest("a")) hide();
+  }, true);
+  window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
+  setTimeout(hide, 3200);
+  waitForTransition();
+})();
+</script>
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP 联合投稿关系图</h1>
@@ -1580,35 +1604,8 @@ window.__v2 = function(){
 };
 })();
 </script>
-  <script>
-(function(){
-  var layer=document.getElementById("page-transition");
-  if(!layer) return;
-  var sameSite=false;
-  try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
-  var nativeVT=!!(window.CSS && CSS.supports && CSS.supports("view-transition-name: root"));
-  var hidden=false;
-  function hide(){ if(hidden) return; hidden=true; layer.classList.add("hide"); }
-  function finishTransition(){ setTimeout(hide, 450); }
-  function waitForTransition(){
-    var vt=window.__mcViewTransition;
-    if(vt && vt.finished){ vt.finished.then(finishTransition).catch(finishTransition); return; }
-    var tries=0;
-    (function poll(){
-      vt=window.__mcViewTransition;
-      if(vt && vt.finished){ vt.finished.then(finishTransition).catch(finishTransition); return; }
-      if(++tries<20) setTimeout(poll, 50); else setTimeout(hide, 700);
-    })();
-  }
-  document.addEventListener("pointerdown", function(e){
-    if(e.target.closest && e.target.closest("a")) hide();
-  }, true);
-  window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
-  if(!sameSite || !nativeVT){ setTimeout(hide, 700); return; }
-  waitForTransition();
-})();
-</script>
-<script src="/site-transition.js?v=3" defer></script>
+  <script src="/site-transition.js?v=3" defer></script>
+
 
 </body>
 </html>
