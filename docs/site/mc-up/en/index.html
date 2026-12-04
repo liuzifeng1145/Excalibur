@@ -1575,7 +1575,19 @@ window.__v2 = function(){
 };
 })();
 </script>
-  <script src="/site-transition.js?v=2" defer></script>
+  <script>
+(function(){
+  var layer=document.getElementById("page-transition");
+  if(!layer) return;
+  var hide=function(){ layer.classList.add("hide"); };
+  setTimeout(hide, 700);
+  document.addEventListener("pointerdown", function(e){
+    if(e.target.closest && e.target.closest("a")) hide();
+  }, true);
+  window.addEventListener("pageshow", hide);
+})();
+</script>
+<script src="/site-transition.js?v=3" defer></script>
 </body>
 </html>
 
