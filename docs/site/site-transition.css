@@ -3,7 +3,7 @@
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: .28s;
+  animation-duration: 1s;
   animation-timing-function: cubic-bezier(.2, 0, 0, 1);
   animation-fill-mode: both;
 }
