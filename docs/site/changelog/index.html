@@ -80,6 +80,8 @@ h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(42px,
 .entry{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 17px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 12px 40px rgba(0,0,0,.14);overflow:hidden}
 .entry:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--platform,var(--web));opacity:.9}
 .entry:hover{border-color:var(--line-2)}
+.entry.goodnews{border-color:rgba(231,194,122,.5);box-shadow:0 12px 40px rgba(0,0,0,.14),0 0 26px rgba(231,194,122,.10)}
+.entry.goodnews:before{background:linear-gradient(180deg,#f6d98f,#b78235)}
 .entry-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .plat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
 .plat:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
@@ -153,10 +155,16 @@ footer.site-foot nav a:hover{color:var(--gold)}
     <aside class="rail" aria-hidden="true"><div class="stop first"><i class="dot"></i><b>12.04</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.03</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.02</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.01</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.30</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.29</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.28</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.24</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.08</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.07</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.06</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>10.25</b><span>2026</span></div></aside>
     <main class="stream">
       <section class="day" data-day="2026-12-04">
-  <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">3 条更新</span></div>
+  <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">4 条更新</span></div>
   <div class="entries">
+<article class="entry goodnews" data-platform="web">
+  <div class="entry-top"><span class="plat web">喜报</span><span class="entry-title">域名 liuzifeng.top 已续费至 2028-10-25</span><span class="latest">最新</span></div>
+  <ul>
+      <li><span class="tagx t-new">喜报</span>主站域名 <code>liuzifeng.top</code> 已续费至 <b>2028-10-25</b>，主站与所有子页面继续稳定在线</li>
+    </ul>
+</article>
 <article class="entry" data-platform="web">
-  <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">MC UP · 手机端适配与时间分类</span><span class="latest">最新</span></div>
+  <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">MC UP · 手机端适配与时间分类</span></div>
   <ul>
       <li><span class="tagx t-new">新增</span>手机窄屏 UI：HUD 与来源卡收口、底部年份选择/合作筛选重排、BGM 移到右上角，避免控件互相遮挡</li>
       <li><span class="tagx t-chg">变更</span>关系图支持按 <b>2020–2026</b> 年份筛选，联投列表按年份分组并显示条数</li>

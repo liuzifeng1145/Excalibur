@@ -80,6 +80,8 @@ h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(42px,
 .entry{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 17px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 12px 40px rgba(0,0,0,.14);overflow:hidden}
 .entry:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--platform,var(--web));opacity:.9}
 .entry:hover{border-color:var(--line-2)}
+.entry.goodnews{border-color:rgba(231,194,122,.5);box-shadow:0 12px 40px rgba(0,0,0,.14),0 0 26px rgba(231,194,122,.10)}
+.entry.goodnews:before{background:linear-gradient(180deg,#f6d98f,#b78235)}
 .entry-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .plat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
 .plat:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
@@ -153,10 +155,16 @@ footer.site-foot nav a:hover{color:var(--gold)}
     <aside class="rail" aria-hidden="true"><div class="stop first"><i class="dot"></i><b>12.04</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.03</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.02</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.01</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.30</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.29</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.28</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.24</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.08</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.07</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.06</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>10.25</b><span>2026</span></div></aside>
     <main class="stream">
       <section class="day" data-day="2026-12-04">
-  <div class="day-head"><i class="dot"></i><h2>December 4</h2><span class="year">2026</span><span class="count">3 updates</span></div>
+  <div class="day-head"><i class="dot"></i><h2>December 4</h2><span class="year">2026</span><span class="count">4 updates</span></div>
   <div class="entries">
+<article class="entry goodnews" data-platform="web">
+  <div class="entry-top"><span class="plat web">Good news</span><span class="entry-title">liuzifeng.top renewed through 2028-10-25</span><span class="latest">Latest</span></div>
+  <ul>
+      <li><span class="tagx t-new">Good news</span>The main domain <code>liuzifeng.top</code> is renewed through <b>2028-10-25</b>; the site and all subpages stay online</li>
+    </ul>
+</article>
 <article class="entry" data-platform="web">
-  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">MC UP · mobile layout and timeline filters</span><span class="latest">Latest</span></div>
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">MC UP · mobile layout and timeline filters</span></div>
   <ul>
       <li><span class="tagx t-new">New</span>Mobile UI: compact HUD/credit panel, reflowed year and cooperation filters, BGM moved to the top-right to avoid overlaps</li>
       <li><span class="tagx t-chg">Changed</span>Graph supports year filters from <b>2020–2026</b>; the union list is grouped by year with counts</li>
