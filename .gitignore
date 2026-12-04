@@ -57,3 +57,5 @@ netlify-token.txt
 cloudflare-token.txt
 
 release/
+
+docs/site/.wrangler/
