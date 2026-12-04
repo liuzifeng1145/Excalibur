@@ -134,7 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="tip"></div>
 <div id="status"></div>
 <div id="toast"></div>
-<audio id="bgmAudio" loop preload="metadata" src="audio/sweden-remix.mp3"></audio>
+<audio id="bgmAudio" autoplay muted loop preload="auto" src="audio/sweden-remix.mp3"></audio>
 <div id="bgm" aria-label="页面背景音乐">
   <button id="bgmToggle" type="button" aria-label="播放背景音乐" aria-pressed="false">▶</button>
   <div id="bgmMeta">
@@ -1396,8 +1396,9 @@ renderDec();
   audio.preload = "auto";
   var unlockBound = false;
   function unlockBgm(){
-    if (!audio.paused) return;
-    audio.play().then(function(){ sync(true); }).catch(function(){});
+    if (audio.muted) { audio.muted = false; audio.volume = 0.45; }
+    if (audio.paused) audio.play().then(function(){ sync(true); }).catch(function(){});
+    else sync(true);
   }
   function armUnlock(){
     if (unlockBound) return;
@@ -1406,16 +1407,30 @@ renderDec();
     document.addEventListener("keydown", unlockBgm, { once: true });
   }
   function tryAutoplayBgm(){
-    if (!audio.paused) return;
-    audio.play().then(function(){ sync(true); }).catch(function(){ armUnlock(); });
+    /* Keep a one-shot unlock listener so the first click anywhere enables sound,
+       even when the browser starts the loop muted. */
+    armUnlock();
+    if (!audio.paused) { sync(true); return; }
+    audio.play().then(function(){ sync(true); }).catch(function(){
+      /* Sound autoplay was blocked: start muted immediately, then unmute on the
+         first interaction so the page still opens with BGM already running. */
+      audio.muted = true;
+      audio.play().then(function(){ sync(true); armUnlock(); }).catch(function(){ armUnlock(); });
+    });
   }
   function sync(playing){
     btn.textContent = playing ? "❚❚" : "▶";
     btn.setAttribute("aria-pressed", playing ? "true" : "false");
     btn.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
-    if (meta) meta.textContent = playing ? "BGM · 播放中" : "BGM · 点击播放";
+    if (meta) meta.textContent = (playing && audio.muted) ? "BGM · 点击开启声音" : playing ? "BGM · 播放中" : "BGM · 点击播放";
   }
   btn.addEventListener("click", function(){
+    if (audio.muted) {
+      audio.muted = false; audio.volume = 0.45;
+      if (audio.paused) audio.play().then(function(){ sync(true); }).catch(function(){ sync(false); });
+      else sync(true);
+      return;
+    }
     if (audio.paused) {
       audio.play().then(function(){ sync(true); }).catch(function(){ sync(false); });
     } else {
