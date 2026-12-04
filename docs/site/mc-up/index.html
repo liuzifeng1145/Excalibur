@@ -1423,28 +1423,66 @@ renderDec();
   var btn = document.getElementById("bgmToggle");
   var meta = document.querySelector("#bgmMeta em");
   if (!audio || !btn) return;
-  audio.volume = 0.45;
-  audio.preload = "auto";
+  var TARGET_VOL = 0.45;
+  var FADE_MS = 1000;
+  var fadeTimer = null;
   var unlockBound = false;
+
+  function fadeTo(target, done){
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    var from = audio.volume;
+    var delta = target - from;
+    if (Math.abs(delta) < 0.001) {
+      audio.volume = target;
+      if (done) done();
+      return;
+    }
+    var t0 = performance.now();
+    fadeTimer = setInterval(function(){
+      var k = Math.min(1, (performance.now() - t0) / FADE_MS);
+      audio.volume = Math.max(0, Math.min(1, from + delta * k));
+      if (k >= 1) {
+        clearInterval(fadeTimer); fadeTimer = null;
+        audio.volume = target;
+        if (done) done();
+      }
+    }, 30);
+  }
+
+  function playWithFade(){
+    audio.muted = false;
+    audio.volume = 0;
+    audio.play().then(function(){ sync(true); fadeTo(TARGET_VOL); }).catch(function(){ sync(false); });
+  }
+  function pauseWithFade(){
+    if (audio.paused) return;
+    fadeTo(0, function(){ audio.pause(); audio.volume = TARGET_VOL; });
+  }
   function unlockBgm(){
-    if (audio.muted) { audio.muted = false; audio.volume = 0.45; }
-    if (audio.paused) audio.play().then(function(){ sync(true); }).catch(function(){});
-    else sync(true);
+    audio.muted = false;
+    if (audio.paused) {
+      audio.volume = 0;
+      audio.play().then(function(){ sync(true); fadeTo(TARGET_VOL); }).catch(function(){ sync(false); });
+    } else {
+      sync(true);
+      fadeTo(TARGET_VOL);
+    }
   }
   function armUnlock(){
     if (unlockBound) return;
     unlockBound = true;
-    document.addEventListener("pointerdown", function(e){ if (e.target.closest && e.target.closest("#bgm")) return; unlockBgm(); }, { once: true, passive: true });
+    document.addEventListener("pointerdown", function(e){
+      if (e.target.closest && e.target.closest("#bgm")) return;
+      unlockBgm();
+    }, { once: true, passive: true });
     document.addEventListener("keydown", unlockBgm, { once: true });
   }
   function tryAutoplayBgm(){
-    /* Keep a one-shot unlock listener so the first click anywhere enables sound,
-       even when the browser starts the loop muted. */
     armUnlock();
-    if (!audio.paused) { sync(true); return; }
-    audio.play().then(function(){ sync(true); }).catch(function(){
-      /* Sound autoplay was blocked: start muted immediately, then unmute on the
-         first interaction so the page still opens with BGM already running. */
+    if (!audio.paused) { sync(true); if (!audio.muted) fadeTo(TARGET_VOL); return; }
+    audio.volume = 0;
+    audio.play().then(function(){ sync(true); fadeTo(TARGET_VOL); }).catch(function(){
+      /* Browsers block audible autoplay: start muted, then fade in on first interaction. */
       audio.muted = true;
       audio.play().then(function(){ sync(true); armUnlock(); }).catch(function(){ armUnlock(); });
     });
@@ -1457,16 +1495,13 @@ renderDec();
   }
   btn.addEventListener("click", function(){
     if (audio.muted) {
-      audio.muted = false; audio.volume = 0.45;
-      if (audio.paused) audio.play().then(function(){ sync(true); }).catch(function(){ sync(false); });
-      else sync(true);
+      audio.muted = false;
+      if (audio.paused) playWithFade();
+      else { audio.volume = 0; fadeTo(TARGET_VOL); sync(true); }
       return;
     }
-    if (audio.paused) {
-      audio.play().then(function(){ sync(true); }).catch(function(){ sync(false); });
-    } else {
-      audio.pause();
-    }
+    if (audio.paused) playWithFade();
+    else pauseWithFade();
   });
   audio.addEventListener("play", function(){ sync(true); });
   audio.addEventListener("pause", function(){ sync(false); });
