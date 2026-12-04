@@ -102,6 +102,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #page-transition .pt-line{width:92px;height:2px;margin-top:4px;background:linear-gradient(90deg,transparent,#8fbd72,transparent);animation:pt-line 1s ease-in-out infinite alternate}
 @keyframes pt-float{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
 @keyframes pt-line{from{opacity:.35;width:52px}to{opacity:1;width:112px}}
+body.stardust #space{filter:brightness(.58) saturate(.90)}
+body.stardust #hud{background:rgba(5,9,12,.42);border:1px solid rgba(120,160,180,.22);border-radius:12px;padding:10px 12px;backdrop-filter:blur(5px)}
+body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-shadow:0 1px 8px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -111,13 +114,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   <h1>MC UP 联合投稿关系图</h1>
   <div class="sub">Bilibili Minecraft 创作者 · 2020–2026 联合投稿关系图</div>
   <div class="stat" id="stat">加载星图…</div>
-  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作 / 无合作 · 数据 2020–2026</div>
+  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作（聚落成员）/ 无合作（星尘）· 数据 2020–2026</div>
   <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 新增 15 条联合投稿</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/">← 返回主站</a></div>
 </div>
 <div id="eras">
   <button data-era="all" class="on">全部</button>
-  <button data-era="cop" title="有联合投稿关系">合作</button>
-  <button data-era="solo" title="没有联合投稿关系">无合作</button>
+  <button data-era="cop" title="有联合投稿关系 · 聚落成员">合作（聚落成员）</button>
+  <button data-era="solo" title="没有联合投稿关系 · 星尘">无合作（星尘）</button>
 </div>
 <div id="modes">
   <button data-mode="settle" class="on" title="聚落星系：社区星云">聚落</button>
@@ -153,9 +156,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   <div id="paletteList"></div>
 </div></div>
 
-<script src="data.js?v=20261204b"></script>
-<script src="dec-data.js?v=20261204b"></script>
-<script src="comm_layouts.js?v=20261204b"></script>
+<script src="data.js?v=20261204c"></script>
+<script src="dec-data.js?v=20261204c"></script>
+<script src="comm_layouts.js?v=20261204c"></script>
 <script>
 (function(){
 "use strict";
@@ -242,10 +245,14 @@ function buildScene(groups){
   /* 真实社区（排除孤立节点桶） */
   var byGroup = {};
   var iso = [];
-  for (var k=0;k<nodes.length;k++){
-    var g = groupArr[k];
-    if (g === isoBucket && deg[k] === 0) { iso.push(k); continue; }
-    (byGroup[g] = byGroup[g] || []).push(k);
+  if (ERA === "solo") {
+    for (var s=0;s<nodes.length;s++) iso.push(s);
+  } else {
+    for (var k=0;k<nodes.length;k++){
+      var g = groupArr[k];
+      if (g === isoBucket && deg[k] === 0) { iso.push(k); continue; }
+      (byGroup[g] = byGroup[g] || []).push(k);
+    }
   }
   var galaxies = [];
   var gid = 0;
@@ -267,7 +274,11 @@ function buildScene(groups){
             incident: nodes.map(function(){ return []; }), sel:-1, focus:-1, path:null,
             t:0, stars:null };
   links.forEach(function(e,i){ scene.incident[e.a].push(i); scene.incident[e.b].push(i); });
+  document.body.classList.toggle("stardust", ERA === "solo");
+  var modesBar = document.getElementById("modes");
+  if (modesBar) modesBar.style.display = ERA === "solo" ? "none" : "";
   layoutGalaxies();
+  if (ERA === "solo") scene.universeR = 5200;
   buildDust();
   scene.isoPos = {};
   iso.forEach(function(ni, di){ scene.isoPos[ni] = di; });
@@ -278,8 +289,12 @@ function buildScene(groups){
 }
 function updateStat(){
   if (!scene) return;
-  var modeLabel = MODE === "planet" ? " 个行星星系 · " : " 个聚落星系 · ";
-  statEl.textContent = scene.nodes.length + " 位创作者 · " + scene.galaxies.length + modeLabel + scene.links.length + " 条合作";
+  if (ERA === "solo") {
+    statEl.textContent = scene.nodes.length + " 位创作者 · 星尘 · 0 条合作";
+  } else {
+    var modeLabel = MODE === "planet" ? " 个行星星系 · " : " 个聚落星系 · ";
+    statEl.textContent = scene.nodes.length + " 位创作者 · " + scene.galaxies.length + modeLabel + scene.links.length + " 条合作";
+  }
 }
 function faceUrl(f){
   if(!f) return "";
@@ -1462,16 +1477,15 @@ renderDec();
   var layer = document.getElementById("page-transition");
   if (!layer) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealed = false;
+  function revealTransition(){ if (revealed) return; revealed = true; setTimeout(function(){ layer.classList.add("hide"); }, 520); }
+  if (document.readyState === "complete") revealTransition(); else window.addEventListener("load", revealTransition);
   function leave(url){
     if (reduce) { location.href = url; return; }
     layer.classList.remove("hide");
     setTimeout(function(){ location.href = url; }, 520);
   }
-  window.addEventListener("pageshow", function(){
-    requestAnimationFrame(function(){
-      setTimeout(function(){ layer.classList.add("hide"); }, 520);
-    });
-  });
+  window.addEventListener("pageshow", function(){ requestAnimationFrame(revealTransition); });
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a");
     if (!a) return;
