@@ -139,11 +139,15 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
 </style>
   <link rel="stylesheet" href="/site-transition.css?v=3">
 <style>@media (prefers-reduced-motion: no-preference){::view-transition-old(root),::view-transition-new(root){animation-duration:2s!important}}</style>
+<script>
+window.__mcViewTransition=null;
+window.addEventListener("pagereveal",function(e){window.__mcViewTransition=e.viewTransition||null;});
+</script>
 </head>
 <body>
 <div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <a class="mcup-lang" href="/mc-up/" title="切换到中文">中文</a>
-<div id="page-transition" class="hide" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
+<div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP Collaboration Graph</h1>
@@ -1582,31 +1586,39 @@ window.__v2 = function(){
   if(!layer) return;
   var sameSite=false;
   try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
-  var shown=false;
-  function hide(){ layer.classList.add("hide"); }
-  function showGrass(){
-    layer.classList.remove("hide");
-    setTimeout(hide, 900);
+  var nativeVT=!!(window.CSS && CSS.supports && CSS.supports("view-transition-name: root"));
+  var hidden=false;
+  function hide(){ if(hidden) return; hidden=true; layer.classList.add("hide"); }
+  function finishTransition(){
+    /* Keep the grass block visible through the crossfade, then reveal the page. */
+    setTimeout(hide, 450);
   }
-  function afterTransition(){
-    if(shown) return;
-    shown=true;
-    setTimeout(showGrass, 80);
+  function waitForTransition(){
+    var vt=window.__mcViewTransition;
+    if(vt && vt.finished){ vt.finished.then(finishTransition).catch(finishTransition); return; }
+    var tries=0;
+    (function poll(){
+      vt=window.__mcViewTransition;
+      if(vt && vt.finished){ vt.finished.then(finishTransition).catch(finishTransition); return; }
+      if(++tries<20) setTimeout(poll, 50); else setTimeout(hide, 700);
+    })();
   }
   document.addEventListener("pointerdown", function(e){
     if(e.target.closest && e.target.closest("a")) hide();
   }, true);
   window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
-  if(!sameSite){ showGrass(); return; }
-  window.addEventListener("pagereveal", function(e){
-    if(e.viewTransition && e.viewTransition.finished){
-      e.viewTransition.finished.then(afterTransition).catch(afterTransition);
-    } else {
-      afterTransition();
-    }
-  }, {once:true});
-  setTimeout(afterTransition, 2100);
+  if(!sameSite || !nativeVT){ setTimeout(hide, 700); return; }
+  waitForTransition();
 })();;
+  }
+  document.addEventListener("pointerdown", function(e){
+    if(e.target.closest && e.target.closest("a")) hide();
+  }, true);
+  window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
+  var nativeVT = !!(window.CSS && CSS.supports && CSS.supports("view-transition-name: root"));
+  if(!sameSite || !nativeVT){ showGrass(); return; }
+  waitForTransition();
+})();;;
 </script>
 <script src="/site-transition.js?v=3" defer></script>
 </body>
