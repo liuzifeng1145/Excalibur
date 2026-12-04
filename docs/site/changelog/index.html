@@ -183,7 +183,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   <ul>
       <li><span class="tagx t-new">新增</span>全站改用浏览器原生跨文档 View Transition：新旧页面直接交叉淡入淡出，导航时不再经过全屏深色遮罩</li>
       <li><span class="tagx t-chg">变更</span>同源导航由浏览器原生处理，不再拦截点击</li>
-      <li><span class="tagx t-new">新增</span>MC UP 恢复原草方块入场标识，约 0.7s 后淡出，不阻塞站内无缝跳转</li>
+      <li><span class="tagx t-new">新增</span>MC UP 保留草方块入场：直接访问先显示；站内进入则在 2s 过渡结束后显示草方块，再淡出进入页面</li>
       <li><span class="tagx t-chg">变更</span>不支持 View Transition 的浏览器回退为正常即时跳转，不再闪黑</li>
       <li><span class="tagx t-fix">修复</span>适配 <code>prefers-reduced-motion</code>，站内交叉淡入 1s；进入 MC UP 使用 2s</li>
     </ul>

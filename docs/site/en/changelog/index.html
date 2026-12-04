@@ -183,7 +183,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   <ul>
       <li><span class="tagx t-new">New</span>All pages now use the native cross-document View Transition API: old and new pages cross-fade directly, without a full-screen dark interstitial on navigation</li>
       <li><span class="tagx t-chg">Changed</span>The browser handles same-origin navigation natively; no click interception is needed</li>
-      <li><span class="tagx t-new">New</span>MC UP restores its grass-block entrance mark; it fades out after ~0.7s and does not block seamless navigation</li>
+      <li><span class="tagx t-new">New</span>MC UP keeps its grass-block entrance: direct visits show it immediately; same-site entry waits for the 2s transition, then shows the grass mark before revealing the page</li>
       <li><span class="tagx t-chg">Changed</span>Unsupported browsers fall back to instant navigation instead of a dark flash</li>
       <li><span class="tagx t-fix">Fixed</span>Respects <code>prefers-reduced-motion</code>; site-wide crossfade is 1 s; entering MC UP uses 2 s</li>
     </ul>

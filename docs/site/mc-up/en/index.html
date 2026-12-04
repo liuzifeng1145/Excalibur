@@ -1580,17 +1580,33 @@ window.__v2 = function(){
 (function(){
   var layer=document.getElementById("page-transition");
   if(!layer) return;
-  var sameSite = false;
+  var sameSite=false;
   try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch(e) {}
-  if (sameSite) return;
-  layer.classList.remove("hide");
-  var hide=function(){ layer.classList.add("hide"); };
-  setTimeout(hide, 700);
+  var shown=false;
+  function hide(){ layer.classList.add("hide"); }
+  function showGrass(){
+    layer.classList.remove("hide");
+    setTimeout(hide, 900);
+  }
+  function afterTransition(){
+    if(shown) return;
+    shown=true;
+    setTimeout(showGrass, 80);
+  }
   document.addEventListener("pointerdown", function(e){
     if(e.target.closest && e.target.closest("a")) hide();
   }, true);
-  window.addEventListener("pageshow", hide);
-})();
+  window.addEventListener("pageshow", function(e){ if(e.persisted) hide(); });
+  if(!sameSite){ showGrass(); return; }
+  window.addEventListener("pagereveal", function(e){
+    if(e.viewTransition && e.viewTransition.finished){
+      e.viewTransition.finished.then(afterTransition).catch(afterTransition);
+    } else {
+      afterTransition();
+    }
+  }, {once:true});
+  setTimeout(afterTransition, 2100);
+})();;
 </script>
 <script src="/site-transition.js?v=3" defer></script>
 </body>
