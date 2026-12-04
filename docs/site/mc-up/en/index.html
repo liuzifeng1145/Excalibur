@@ -29,6 +29,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 #eras button{border:0;background:transparent;color:var(--dim);font:inherit;padding:6px 14px;border-radius:8px;cursor:pointer}
 #eras button.on{background:rgba(87,214,196,.14);color:var(--teal)}
+#eras{flex-wrap:wrap;max-width:calc(100vw - 20px);justify-content:center}
+#yearSel{border:1px solid var(--line);background:rgba(8,12,20,.9);color:var(--teal);font:inherit;font-size:11px;padding:5px 8px;border-radius:8px;outline:none;cursor:pointer}
 #eras button:hover:not(.on){color:var(--txt)}
 #modes{position:fixed;left:50%;transform:translateX(-50%);bottom:62px;z-index:6;display:flex;gap:4px;
   padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
@@ -83,6 +85,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #decPanel .dv a:hover{color:var(--teal)}
 #decPanel .dv .ds{font-size:10.5px;color:#8291a7;line-height:1.6;margin-top:4px}
 #decPanel .dv .ds b{color:#b7c6d8;font-weight:500}
+#decPanel .dy{display:flex;align-items:center;gap:8px;margin:14px 0 2px;padding:0 0 7px;border-bottom:1px solid rgba(94,234,212,.22);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+#decPanel .dy span{margin-left:auto;color:var(--dim);font-weight:400;letter-spacing:0}
+#decPanel .dl > .dy:first-child{margin-top:2px}
 #decPanel .df{padding:10px 15px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:10px;line-height:1.7}
 #decPanel .df a{color:var(--teal)}
 @media(max-width:640px){#decPanel{left:10px;right:10px;top:10px;bottom:10px;width:auto}}
@@ -115,10 +120,15 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   <h1>MC UP Collaboration Graph</h1>
   <div class="sub">Bilibili Minecraft creators · 2020–2026 collaboration graph</div>
   <div class="stat" id="stat">Loading star map…</div>
-  <div class="hint">Scroll to zoom · Drag to pan · Double-click a settlement · ⌕ Search · ◎ Reset view<br>Cooperation (settlement members) / Solo (stardust) · 2020–2026</div>
-  <div class="credit" data-credit>Data &amp; visualization: <a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">Bilibili @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">Data 2020-01-01 → 2026-12-04 · 174 union posts · 950 links</span><br>Added top creators: 籽岷, 大橙橙橙子, 奇怪君, 我的世界木鱼, 悠然小天 and more<br>BGM: <b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>Feedback / data corrections: <a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">Feedback form ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>Original “Genesis Star Map” · <a class="back" href="/mc-up/">中文</a> · <a class="back" href="/en/">← Main site</a></div>
+  <div class="hint">Scroll to zoom · Drag to pan · Double-click a settlement · ⌕ Search · ◎ Reset view<br>Cooperation (settlement members) / Solo (stardust) · filter by year · 2020–2026</div>
+  <div class="credit" data-credit>Data &amp; visualization: <a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">Bilibili @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">Data 2020-01-01 → 2026-12-04 · 175 union posts · 960 links</span><br>Added top creators: 籽岷, 大橙橙橙子, 奇怪君, 我的世界木鱼, 悠然小天 and more<br>BGM: <b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>Feedback / data corrections: <a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">Feedback form ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>Original “Genesis Star Map” · <a class="back" href="/mc-up/">中文</a> · <a class="back" href="/en/">← Main site</a></div>
 </div>
 <div id="eras">
+  <select id="yearSel" title="Filter by year">
+    <option value="all">All years</option>
+    <option>2026</option><option>2025</option><option>2024</option>
+    <option>2023</option><option>2022</option><option>2021</option><option>2020</option>
+  </select>
   <button data-era="all" class="on">All</button>
   <button data-era="cop" title="Has union submissions · settlement members">Cooperation (settlements)</button>
   <button data-era="solo" title="No union submissions · stardust">Solo (stardust)</button>
@@ -157,9 +167,9 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   <div id="paletteList"></div>
 </div></div>
 
-<script src="/mc-up/data.js?v=20261204e"></script>
-<script src="/mc-up/dec-data.js?v=20261204e"></script>
-<script src="/mc-up/comm_layouts.js?v=20261204e"></script>
+<script src="/mc-up/data.js?v=20261204f"></script>
+<script src="/mc-up/dec-data.js?v=20261204f"></script>
+<script src="/mc-up/comm_layouts.js?v=20261204f"></script>
 <script>
 (function(){
 "use strict";
@@ -175,6 +185,7 @@ var paletteInput = document.getElementById("paletteInput");
 var paletteList = document.getElementById("paletteList");
 
 var ERA = "all";
+var YEAR = "all";
 var MODE = "settle";
 var W = 1, H = 1, DPR = Math.min(window.devicePixelRatio || 1, 2);
 var view = { x: 0, y: 0, s: 1, ready: false };
@@ -209,8 +220,11 @@ function buildScene(groups){
   var allIndex = {};
   all.forEach(function(n,i){ allIndex[String(n.id)] = i; });
   var rawLinks = window.GRAPH.links;
+  var yearLinks = rawLinks.filter(function(l){
+    return YEAR === "all" || (l.years && l.years.indexOf(Number(YEAR)) >= 0);
+  });
   var allDeg = {};
-  rawLinks.forEach(function(l){
+  yearLinks.forEach(function(l){
     var a = String(l.source), b = String(l.target);
     allDeg[a] = (allDeg[a] || 0) + 1;
     allDeg[b] = (allDeg[b] || 0) + 1;
@@ -224,7 +238,7 @@ function buildScene(groups){
   var ids = vn.map(function(n){ return String(n.id); });
   var idx = {}; ids.forEach(function(id,i){ idx[id]=i; });
   var links = [];
-  if (ERA !== "solo") rawLinks.forEach(function(l){
+  if (ERA !== "solo") yearLinks.forEach(function(l){
     var a = idx[String(l.source)], b = idx[String(l.target)];
     if (a === undefined || b === undefined || a === b) return;
     links.push({ a:a, b:b, j:l.j });
@@ -291,10 +305,10 @@ function buildScene(groups){
 function updateStat(){
   if (!scene) return;
   if (ERA === "solo") {
-    statEl.textContent = scene.nodes.length + " creators · stardust · 0 collaborations";
+    statEl.textContent = scene.nodes.length + " creators · stardust · 0 collaborations" + (YEAR === "all" ? "" : " · " + YEAR);
   } else {
     var modeLabel = MODE === "planet" ? " planet systems · " : " settlement galaxies · ";
-    statEl.textContent = scene.nodes.length + " creators · " + scene.galaxies.length + modeLabel + scene.links.length + " collaborations";
+    statEl.textContent = scene.nodes.length + " creators · " + scene.galaxies.length + modeLabel + scene.links.length + " collaborations" + (YEAR === "all" ? "" : " · " + YEAR);
   }
 }
 function faceUrl(f){
@@ -1397,22 +1411,37 @@ document.getElementById("eras").addEventListener("click", function(ev){
   card.style.display = "none"; statusEl.style.display = "none";
   loadGroups(ERA).then(function(g){ buildScene(g); });
 });
+document.getElementById("yearSel").addEventListener("change", function(){
+  YEAR = this.value;
+  loadGroups(ERA).then(function(g){ buildScene(g); });
+});
 function renderDec(){
   var data = window.DEC_DATA;
   if (!data) return;
   var list = document.getElementById("decList");
   var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
+  var groups = {};
   data.videos.forEach(function(v){
-    var d = new Date(v.pubdate * 1000);
-    var div = document.createElement("div");
-    div.className = "dv";
-    var esc = function(x){ return String(x || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-    var title = esc(v.title);
-    var staff = (v.staff || []).map(function(s){ return '<b>' + esc(s.name) + '</b>'; }).join(" · ");
-    div.innerHTML = '<div class="dt">' + d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
-      '</div><a href="https://www.bilibili.com/video/' + encodeURIComponent(v.bvid) + '" target="_blank" rel="noopener">' + title +
-      '</a><div class="ds">' + staff + '</div>';
-    list.appendChild(div);
+    var y = new Date(v.pubdate * 1000).getUTCFullYear();
+    (groups[y] = groups[y] || []).push(v);
+  });
+  Object.keys(groups).sort(function(a,b){ return b - a; }).forEach(function(year){
+    var head = document.createElement("div");
+    head.className = "dy";
+    head.innerHTML = year + '<span>' + groups[year].length + ' posts</span>';
+    list.appendChild(head);
+    groups[year].forEach(function(v){
+      var d = new Date(v.pubdate * 1000);
+      var div = document.createElement("div");
+      div.className = "dv";
+      var esc = function(x){ return String(x || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+      var title = esc(v.title);
+      var staff = (v.staff || []).map(function(s){ return '<b>' + esc(s.name) + '</b>'; }).join(" · ");
+      div.innerHTML = '<div class="dt">' + d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
+        '</div><a href="https://www.bilibili.com/video/' + encodeURIComponent(v.bvid) + '" target="_blank" rel="noopener">' + title +
+        '</a><div class="ds">' + staff + '</div>';
+      list.appendChild(div);
+    });
   });
   var panel = document.getElementById("decPanel");
   document.getElementById("decBtn").addEventListener("click", function(){ panel.classList.toggle("open"); });

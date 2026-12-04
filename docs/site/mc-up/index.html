@@ -29,6 +29,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
   padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 #eras button{border:0;background:transparent;color:var(--dim);font:inherit;padding:6px 14px;border-radius:8px;cursor:pointer}
 #eras button.on{background:rgba(87,214,196,.14);color:var(--teal)}
+#eras{flex-wrap:wrap;max-width:calc(100vw - 20px);justify-content:center}
+#yearSel{border:1px solid var(--line);background:rgba(8,12,20,.9);color:var(--teal);font:inherit;font-size:11px;padding:5px 8px;border-radius:8px;outline:none;cursor:pointer}
 #eras button:hover:not(.on){color:var(--txt)}
 #modes{position:fixed;left:50%;transform:translateX(-50%);bottom:62px;z-index:6;display:flex;gap:4px;
   padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
@@ -83,6 +85,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #decPanel .dv a:hover{color:var(--teal)}
 #decPanel .dv .ds{font-size:10.5px;color:#8291a7;line-height:1.6;margin-top:4px}
 #decPanel .dv .ds b{color:#b7c6d8;font-weight:500}
+#decPanel .dy{display:flex;align-items:center;gap:8px;margin:14px 0 2px;padding:0 0 7px;border-bottom:1px solid rgba(94,234,212,.22);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal)}
+#decPanel .dy span{margin-left:auto;color:var(--dim);font-weight:400;letter-spacing:0}
+#decPanel .dl > .dy:first-child{margin-top:2px}
 #decPanel .df{padding:10px 15px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:10px;line-height:1.7}
 #decPanel .df a{color:var(--teal)}
 @media(max-width:640px){#decPanel{left:10px;right:10px;top:10px;bottom:10px;width:auto}}
@@ -115,10 +120,15 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   <h1>MC UP 联合投稿关系图</h1>
   <div class="sub">Bilibili Minecraft 创作者 · 2020–2026 联合投稿关系图</div>
   <div class="stat" id="stat">加载星图…</div>
-  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作（聚落成员）/ 无合作（星尘）· 数据 2020–2026</div>
-  <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 联合投稿 174 条 · 950 条关系</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/mc-up/en/">English</a> · <a class="back" href="/">← 返回主站</a></div>
+  <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作（聚落成员）/ 无合作（星尘）· 可按年份筛选 · 数据 2020–2026</div>
+  <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 联合投稿 175 条 · 960 条关系</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/mc-up/en/">English</a> · <a class="back" href="/">← 返回主站</a></div>
 </div>
 <div id="eras">
+  <select id="yearSel" title="按年份筛选">
+    <option value="all">全部年份</option>
+    <option>2026</option><option>2025</option><option>2024</option>
+    <option>2023</option><option>2022</option><option>2021</option><option>2020</option>
+  </select>
   <button data-era="all" class="on">全部</button>
   <button data-era="cop" title="有联合投稿关系 · 聚落成员">合作（聚落成员）</button>
   <button data-era="solo" title="没有联合投稿关系 · 星尘">无合作（星尘）</button>
@@ -131,7 +141,7 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   <button class="rbtn" id="btnSearch" title="搜索创作者">⌕</button>
   <button class="rbtn" id="btnPause" title="暂停/继续星系运动">❚❚</button>
   <button class="rbtn" id="btnReset" title="回到全景">◎</button>
-  <button class="rbtn" id="decBtn" title="2026 年 12 月联合投稿" style="font-size:10px">联投</button>
+  <button class="rbtn" id="decBtn" title="2020–2026 联合投稿" style="font-size:10px">联投</button>
   <a class="rbtn" href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener" title="信息反馈问卷">问卷</a>
 </div>
 <div id="card"></div>
@@ -157,9 +167,9 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   <div id="paletteList"></div>
 </div></div>
 
-<script src="data.js?v=20261204e"></script>
-<script src="dec-data.js?v=20261204e"></script>
-<script src="comm_layouts.js?v=20261204e"></script>
+<script src="data.js?v=20261204f"></script>
+<script src="dec-data.js?v=20261204f"></script>
+<script src="comm_layouts.js?v=20261204f"></script>
 <script>
 (function(){
 "use strict";
@@ -175,6 +185,7 @@ var paletteInput = document.getElementById("paletteInput");
 var paletteList = document.getElementById("paletteList");
 
 var ERA = "all";
+var YEAR = "all";
 var MODE = "settle";
 var W = 1, H = 1, DPR = Math.min(window.devicePixelRatio || 1, 2);
 var view = { x: 0, y: 0, s: 1, ready: false };
@@ -209,8 +220,11 @@ function buildScene(groups){
   var allIndex = {};
   all.forEach(function(n,i){ allIndex[String(n.id)] = i; });
   var rawLinks = window.GRAPH.links;
+  var yearLinks = rawLinks.filter(function(l){
+    return YEAR === "all" || (l.years && l.years.indexOf(Number(YEAR)) >= 0);
+  });
   var allDeg = {};
-  rawLinks.forEach(function(l){
+  yearLinks.forEach(function(l){
     var a = String(l.source), b = String(l.target);
     allDeg[a] = (allDeg[a] || 0) + 1;
     allDeg[b] = (allDeg[b] || 0) + 1;
@@ -224,7 +238,7 @@ function buildScene(groups){
   var ids = vn.map(function(n){ return String(n.id); });
   var idx = {}; ids.forEach(function(id,i){ idx[id]=i; });
   var links = [];
-  if (ERA !== "solo") rawLinks.forEach(function(l){
+  if (ERA !== "solo") yearLinks.forEach(function(l){
     var a = idx[String(l.source)], b = idx[String(l.target)];
     if (a === undefined || b === undefined || a === b) return;
     links.push({ a:a, b:b, j:l.j });
@@ -291,10 +305,10 @@ function buildScene(groups){
 function updateStat(){
   if (!scene) return;
   if (ERA === "solo") {
-    statEl.textContent = scene.nodes.length + " 位创作者 · 星尘 · 0 条合作";
+    statEl.textContent = scene.nodes.length + " 位创作者 · 星尘 · 0 条合作" + (YEAR === "all" ? "" : " · " + YEAR);
   } else {
     var modeLabel = MODE === "planet" ? " 个行星星系 · " : " 个聚落星系 · ";
-    statEl.textContent = scene.nodes.length + " 位创作者 · " + scene.galaxies.length + modeLabel + scene.links.length + " 条合作";
+    statEl.textContent = scene.nodes.length + " 位创作者 · " + scene.galaxies.length + modeLabel + scene.links.length + " 条合作" + (YEAR === "all" ? "" : " · " + YEAR);
   }
 }
 function faceUrl(f){
@@ -1397,22 +1411,37 @@ document.getElementById("eras").addEventListener("click", function(ev){
   card.style.display = "none"; statusEl.style.display = "none";
   loadGroups(ERA).then(function(g){ buildScene(g); });
 });
+document.getElementById("yearSel").addEventListener("change", function(){
+  YEAR = this.value;
+  loadGroups(ERA).then(function(g){ buildScene(g); });
+});
 function renderDec(){
   var data = window.DEC_DATA;
   if (!data) return;
   var list = document.getElementById("decList");
   var pad = function(n){ return n < 10 ? "0" + n : "" + n; };
+  var groups = {};
   data.videos.forEach(function(v){
-    var d = new Date(v.pubdate * 1000);
-    var div = document.createElement("div");
-    div.className = "dv";
-    var esc = function(x){ return String(x || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-    var title = esc(v.title);
-    var staff = (v.staff || []).map(function(s){ return '<b>' + esc(s.name) + '</b>'; }).join(" · ");
-    div.innerHTML = '<div class="dt">' + d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
-      '</div><a href="https://www.bilibili.com/video/' + encodeURIComponent(v.bvid) + '" target="_blank" rel="noopener">' + title +
-      '</a><div class="ds">' + staff + '</div>';
-    list.appendChild(div);
+    var y = new Date(v.pubdate * 1000).getUTCFullYear();
+    (groups[y] = groups[y] || []).push(v);
+  });
+  Object.keys(groups).sort(function(a,b){ return b - a; }).forEach(function(year){
+    var head = document.createElement("div");
+    head.className = "dy";
+    head.innerHTML = year + '<span>' + groups[year].length + ' 条</span>';
+    list.appendChild(head);
+    groups[year].forEach(function(v){
+      var d = new Date(v.pubdate * 1000);
+      var div = document.createElement("div");
+      div.className = "dv";
+      var esc = function(x){ return String(x || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+      var title = esc(v.title);
+      var staff = (v.staff || []).map(function(s){ return '<b>' + esc(s.name) + '</b>'; }).join(" · ");
+      div.innerHTML = '<div class="dt">' + d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
+        '</div><a href="https://www.bilibili.com/video/' + encodeURIComponent(v.bvid) + '" target="_blank" rel="noopener">' + title +
+        '</a><div class="ds">' + staff + '</div>';
+      list.appendChild(div);
+    });
   });
   var panel = document.getElementById("decPanel");
   document.getElementById("decBtn").addEventListener("click", function(){ panel.classList.toggle("open"); });
