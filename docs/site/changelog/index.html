@@ -146,6 +146,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   .toolbar{position:static}
 }
 </style>
+  <link rel="stylesheet" href="/site-transition.css">
 </head>
 <body>
 <div class="wrap">
@@ -160,7 +161,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
     <h1>更新日志</h1>
     <p>Excαlibur 与 GASW 的 Windows / Android / 网页版合并为一条时间线，最新在上。</p>
     <div class="hero-meta">
-      <span class="chip"><i class="dot"></i><b>29</b> 条更新</span>
+      <span class="chip"><i class="dot"></i><b>32</b> 条更新</span>
       <span class="chip">最新 <b>2026-12-04</b></span>
       <span class="chip">2026-10-25 → 2026-12-04</span>
     </div>
@@ -175,10 +176,19 @@ footer.site-foot nav a:hover{color:var(--gold)}
     <aside class="rail" aria-label="日期导航"><a class="stop first" href="#day-2026-12-04" data-day="2026-12-04" title="2026-12-04"><i class="dot"></i><b>12.04</b><span>2026</span></a><a class="stop" href="#day-2026-12-03" data-day="2026-12-03" title="2026-12-03"><i class="dot"></i><b>12.03</b><span>2026</span></a><a class="stop" href="#day-2026-12-02" data-day="2026-12-02" title="2026-12-02"><i class="dot"></i><b>12.02</b><span>2026</span></a><a class="stop" href="#day-2026-12-01" data-day="2026-12-01" title="2026-12-01"><i class="dot"></i><b>12.01</b><span>2026</span></a><a class="stop" href="#day-2026-11-30" data-day="2026-11-30" title="2026-11-30"><i class="dot"></i><b>11.30</b><span>2026</span></a><a class="stop" href="#day-2026-11-29" data-day="2026-11-29" title="2026-11-29"><i class="dot"></i><b>11.29</b><span>2026</span></a><a class="stop" href="#day-2026-11-28" data-day="2026-11-28" title="2026-11-28"><i class="dot"></i><b>11.28</b><span>2026</span></a><a class="stop" href="#day-2026-11-24" data-day="2026-11-24" title="2026-11-24"><i class="dot"></i><b>11.24</b><span>2026</span></a><a class="stop" href="#day-2026-11-08" data-day="2026-11-08" title="2026-11-08"><i class="dot"></i><b>11.08</b><span>2026</span></a><a class="stop" href="#day-2026-11-07" data-day="2026-11-07" title="2026-11-07"><i class="dot"></i><b>11.07</b><span>2026</span></a><a class="stop" href="#day-2026-11-06" data-day="2026-11-06" title="2026-11-06"><i class="dot"></i><b>11.06</b><span>2026</span></a><a class="stop" href="#day-2026-10-25" data-day="2026-10-25" title="2026-10-25"><i class="dot"></i><b>10.25</b><span>2026</span></a></aside>
     <main class="stream">
       <section class="day" id="day-2026-12-04" data-day="2026-12-04">
-  <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">4 条更新</span></div>
+  <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">5 条更新</span></div>
   <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">全站 · 统一页面切换动画</span><span class="latest">最新</span></div>
+  <ul>
+      <li><span class="tagx t-new">新增</span>全站页面统一使用 <code>/site-transition.css</code> 与 <code>/site-transition.js</code> 的淡出 / 淡入遮罩</li>
+      <li><span class="tagx t-chg">变更</span>内部导航统一过渡；外部链接、下载与页内锚点不拦截</li>
+      <li><span class="tagx t-chg">变更</span>移除 MC UP 单独的草地遮罩，桌面与手机使用同一套动画</li>
+      <li><span class="tagx t-fix">修复</span>适配 <code>prefers-reduced-motion</code>，前进 / 后退时清除遮罩</li>
+    </ul>
+</article>
 <article class="entry goodnews" data-platform="web">
-  <div class="entry-top"><span class="plat web">喜报</span><span class="entry-title">域名 liuzifeng.top 已续费至 2028-10-25</span><span class="latest">最新</span></div>
+  <div class="entry-top"><span class="plat web">喜报</span><span class="entry-title">域名 liuzifeng.top 已续费至 2028-10-25</span></div>
   <ul>
       <li><span class="tagx t-new">喜报</span>主站域名 <code>liuzifeng.top</code> 已续费至 <b>2028-10-25</b>，主站与所有子页面继续稳定在线</li>
     </ul>
@@ -572,5 +582,6 @@ footer.site-foot nav a:hover{color:var(--gold)}
   }
 })();
 </script>
+  <script src="/site-transition.js" defer></script>
 </body>
 </html>

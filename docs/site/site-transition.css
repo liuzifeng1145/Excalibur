@@ -1,0 +1,21 @@
+/* Unified site page transition */
+#site-transition{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(900px 520px at 50% 42%, #111b27 0%, #070b12 58%, #04070b 100%);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .3s ease, visibility .3s ease;
+}
+#site-transition.on{opacity:1;visibility:visible;pointer-events:auto}
+#site-transition .st-mark{
+  width:48px;height:48px;border:1px solid rgba(231,194,122,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#e7c27a;font:600 19px/1 Georgia,"Times New Roman",serif;
+  box-shadow:0 0 34px rgba(231,194,122,.16), inset 0 0 22px rgba(231,194,122,.08);
+  opacity:.9;transform:translateY(2px);animation:st-breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes st-breathe{from{opacity:.55;transform:translateY(3px) scale(.97)}to{opacity:1;transform:translateY(-1px) scale(1)}}
+@media (prefers-reduced-motion: reduce){
+  #site-transition{transition:none}
+  #site-transition .st-mark{animation:none}
+}

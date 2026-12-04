@@ -137,10 +137,10 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
 .mcup-lang:hover{border-color:var(--teal);color:#fff}
 @media (max-width:640px){.mcup-lang{right:10px;top:66px;bottom:auto;height:28px;min-width:38px;font-size:10px}}
 </style>
+  <link rel="stylesheet" href="/site-transition.css">
 </head>
 <body>
-<script>setTimeout(function(){var el=document.getElementById("page-transition");if(el)el.classList.add("hide")},1200)</script>
-<div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
+<div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <a class="mcup-lang" href="/mc-up/" title="切换到中文">中文</a>
 <canvas id="space"></canvas>
 <div id="hud">
@@ -1565,31 +1565,6 @@ renderDec();
   audio.addEventListener("ended", function(){ sync(false); });
   tryAutoplayBgm();
 })();
-(function pageEnterTransition(){
-  var layer = document.getElementById("page-transition");
-  if (!layer) return;
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var revealed = false;
-  function revealTransition(){ if (revealed) return; revealed = true; setTimeout(function(){ layer.classList.add("hide"); }, 520); }
-  if (document.readyState === "complete") revealTransition(); else window.addEventListener("load", revealTransition);
-  function leave(url){
-    if (reduce) { location.href = url; return; }
-    layer.classList.remove("hide");
-    setTimeout(function(){ location.href = url; }, 520);
-  }
-  window.addEventListener("pageshow", function(){ requestAnimationFrame(revealTransition); });
-  document.addEventListener("click", function(e){
-    var a = e.target.closest && e.target.closest("a");
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
-    if (!href || href.charAt(0) === "#" || a.target === "_blank" || /^(?:[a-z]+:)?\/\//i.test(href)) return;
-    if (href === location.pathname + location.search) return;
-    if (/^\/(en\/)?changelog\//.test(href) || /^\/(en\/)?$/.test(href)) {
-      e.preventDefault();
-      leave(href);
-    }
-  });
-})();
 boot();
 window.__v2 = function(){
   var g = scene && scene.galaxies[0];
@@ -1599,6 +1574,7 @@ window.__v2 = function(){
 };
 })();
 </script>
+  <script src="/site-transition.js" defer></script>
 </body>
 </html>
 
