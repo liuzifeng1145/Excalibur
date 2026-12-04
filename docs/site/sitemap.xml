@@ -270,4 +270,5 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/stats/cal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/stats/cal/"/>
   </url>
+  <url><loc>https://www.liuzifeng.top/mc-up/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
