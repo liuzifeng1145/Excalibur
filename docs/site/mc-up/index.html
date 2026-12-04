@@ -68,7 +68,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #hud .credit{margin-top:12px;max-width:330px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(10,14,24,.72);color:var(--dim);font-size:11px;line-height:1.7;pointer-events:auto}
 #hud .credit a{color:var(--teal);text-decoration:none}
 #hud .credit a:hover{text-decoration:underline}
-#hud .credit .fresh{color:var(--amber)}
+#hud .credit .fresh{display:inline-block;color:#ffd166;background:rgba(231,194,122,.16);border:1px solid rgba(231,194,122,.28);border-radius:5px;padding:1px 5px;margin:2px 0;line-height:1.6}
+#hud .credit .src-label{color:#e7c27a;font-weight:600}
 #hud .credit .back{color:var(--dim)}
 #decBtn{font-size:10px;letter-spacing:.04em}
 #decPanel{position:fixed;right:16px;top:16px;bottom:16px;width:340px;max-width:calc(100vw - 32px);z-index:8;display:none;flex-direction:column;background:rgba(8,12,20,.96);border:1px solid #26334a;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.55);overflow:hidden;backdrop-filter:blur(12px)}
@@ -132,18 +133,22 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
   #palette{padding-top:8vh}
   #card{left:10px;right:10px;bottom:96px;top:auto;width:auto}
 }
+.mcup-lang{position:fixed;right:16px;bottom:82px;z-index:7;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;padding:0 10px;border:1px solid #2b3a4f;border-radius:999px;background:rgba(8,12,20,.88);color:var(--teal);font:600 11px/1 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.08em;text-decoration:none;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.mcup-lang:hover{border-color:var(--teal);color:#fff}
+@media (max-width:640px){.mcup-lang{right:10px;top:66px;bottom:auto;height:28px;min-width:38px;font-size:10px}}
 </style>
 </head>
 <body>
 <script>setTimeout(function(){var el=document.getElementById("page-transition");if(el)el.classList.add("hide")},1200)</script>
 <div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP 联合投稿关系图</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
+<a class="mcup-lang" href="/mc-up/en/" title="Switch to English">EN</a>
 <canvas id="space"></canvas>
 <div id="hud">
   <h1>MC UP 联合投稿关系图</h1>
   <div class="sub">Bilibili Minecraft 创作者 · 2020–2026 联合投稿关系图</div>
   <div class="stat" id="stat">加载星图…</div>
   <div class="hint">滚轮缩放 · 拖动平移 · 双击聚落放大 · ⌕ 搜索 · ◎ 回全景<br>分类：合作（聚落成员）/ 无合作（星尘）· 可按年份筛选 · 数据 2020–2026</div>
-  <div class="credit" data-credit>数据与可视化来源：<a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月</a> · <a href="https://github.com/dreams6767867/bili" target="_blank" rel="noopener">dreams6767867/bili ↗</a><br>站长 B站：<a href="https://space.bilibili.com/1039201913/" target="_blank" rel="noopener">B站 @我宣布个事叫我mc玩家 ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 联合投稿 179 条 · 1004 条关系</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/mc-up/en/">English</a> · <a class="back" href="/">← 返回主站</a></div>
+  <div class="credit" data-credit><span class="src-label">代码源仓库：</span><a href="https://github.com/dreams6767867/bili.git" target="_blank" rel="noopener">dreams6767867/bili.git ↗</a><br><span class="src-label">原作者项目介绍：</span><a href="https://www.bilibili.com/opus/1266104119224958984" target="_blank" rel="noopener">B站项目介绍 ↗</a><br><span class="src-label">原作者：</span><a href="https://space.bilibili.com/5556523" target="_blank" rel="noopener">B站 @铁板代月 ↗</a><br><span class="src-label">站长 B站：</span><a href="https://space.bilibili.com/1039201913/" target="_blank" rel="noopener">B站 @我宣布个事叫我mc玩家 ↗</a><br><span class="fresh">数据范围 2020-01-01 → 2026-12-04 · 联合投稿 179 条 · 1004 条关系</span><br>补充头部 UP：籽岷、大橙橙橙子、奇怪君、我的世界木鱼、悠然小天等<br>BGM：<b>Sweden (Caution &amp; Crisis Remix)</b> · Caution &amp; Crisis / C418<br>页面反馈 / 数据纠错：<a href="https://wj.qq.com/s2/28942845/e76m/" target="_blank" rel="noopener">信息反馈问卷 ↗</a> · <a href="https://github.com/dreams6767867/bili/issues" target="_blank" rel="noopener">GitHub Issues ↗</a><br>原项目「创世星图」· <a class="back" href="/mc-up/en/">English</a> · <a class="back" href="/">← 返回主站</a></div>
 </div>
 <div id="eras">
   <select id="yearSel" title="按年份筛选">
