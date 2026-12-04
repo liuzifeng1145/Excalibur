@@ -73,28 +73,27 @@
     .work h3{font-size:16px}
   }
 
-  /* Minecraft grass-block card for the MC UP graph */
+  /* Minecraft key-art card for the MC UP graph */
   .work.mcup{
-    border:2px solid #78a85c !important;
+    border:2px solid #4f7f3f !important;
     background:
-      radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),transparent 55%),
-      linear-gradient(180deg,#edf7dd 0%,#cfe9ad 56%,#e5d5b9 56%,#d3bf9d 100%) !important;
-    color:#26351c;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.20) !important;
-    padding-right:104px;
+      linear-gradient(90deg,rgba(7,16,9,.90) 0%,rgba(7,16,9,.68) 48%,rgba(7,16,9,.16) 100%),
+      linear-gradient(180deg,rgba(7,16,9,.20),rgba(7,16,9,.40)),
+      url('/images/mc-key-art.jpg') center 52% / cover no-repeat !important;
+    color:#f2f5e4;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 12px 34px rgba(0,0,0,.32) !important;
+    padding-right:20px;
+    min-height:238px;
   }
-  .work.mcup:hover{border-color:#9cc77d !important;transform:translateY(-2px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 12px 32px rgba(0,0,0,.22) !important}
-  .work.mcup .k{color:#3d5a2c;font-weight:800;letter-spacing:.15em}
-  .work.mcup h3{color:#1d3013;text-shadow:0 1px 0 rgba(255,255,255,.45);font-weight:750}
-  .work.mcup p{color:#3a4a2c}
-  .work.mcup .tag{background:#6d9e51 !important;color:#f8f7e8 !important;border-color:#4d7839 !important}
-  .work.mcup a{color:#4b321d;font-weight:750;text-decoration:none}
-  .work.mcup a:hover{color:#17250e}
-  .work.mcup .mcup-block{
-    position:absolute;right:14px;top:14px;width:76px;height:76px;object-fit:contain;
-    filter:drop-shadow(0 5px 8px rgba(42,35,20,.28));pointer-events:none;
-  }
-  @media(max-width:800px){.work.mcup{padding-right:18px}.work.mcup .mcup-block{width:48px;height:48px;right:12px;top:12px;opacity:.9}}
+  .work.mcup:hover{border-color:#82b86a !important;transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 16px 40px rgba(0,0,0,.38) !important}
+  .work.mcup .k{color:#b9e08d;font-weight:800;letter-spacing:.15em;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .work.mcup h3{color:#fff9dc;text-shadow:0 2px 14px rgba(0,0,0,.72);font-weight:750}
+  .work.mcup p{color:#e2ead8;text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:330px}
+  .work.mcup .tag{background:rgba(45,83,35,.82) !important;color:#f4f7e7 !important;border-color:rgba(164,210,126,.55) !important;backdrop-filter:blur(4px)}
+  .work.mcup a{color:#f0d98b;font-weight:750;text-decoration:none;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .work.mcup a:hover{color:#fff4bd}
+  .work.mcup .mcup-credit{position:absolute;right:12px;bottom:10px;font-size:8.5px;color:rgba(240,245,228,.58);letter-spacing:.02em;pointer-events:none}
+  @media(max-width:800px){.work.mcup{padding-right:16px;min-height:238px}}
 </style>
 <style id="harmony-font">
 @font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -323,11 +322,11 @@
       <div class="gasw-art"><img src="/images/gasw-ga1ahad.jpg" alt="Ga1ahad and Scientific Witchery"></div>
     </div>
         <div class="work mcup">
-      <img class="mcup-block" src="/images/mc-grass-block.webp" alt="">
       <div class="k">WEB · Minecraft UP</div>
       <h3>MC UP 联合投稿关系图</h3>
       <p>基于 B 站公开联合投稿数据，把 Minecraft 基岩版创作者画成星系。数据截至 2026-12-04，保留原项目与作者来源。</p>
       <div class="tags"><span class="tag">可视化</span><span class="tag">Bilibili</span></div>
+      <div class="mcup-credit">Minecraft key art © Mojang / Microsoft</div>
       <a href="/mc-up/">打开关系图 →</a>
     </div>
 
