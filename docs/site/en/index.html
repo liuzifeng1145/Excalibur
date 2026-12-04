@@ -75,33 +75,26 @@
 
   /* Minecraft grass-block card for the MC UP graph */
   .work.mcup{
-    border:2px solid #5d9c4a;
+    border:2px solid #78a85c;
     background:
-      linear-gradient(180deg,rgba(255,255,255,.12),transparent 44%),
-      repeating-linear-gradient(90deg,rgba(0,0,0,.055) 0 10px,transparent 10px 20px),
-      linear-gradient(180deg,#7cbd6b 0 72%,#866043 72% 100%);
-    color:#15210f;
-    box-shadow:inset 0 -3px 0 #6b4a32,inset 0 0 0 2px rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.22);
-    padding-right:92px;
+      radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.55),transparent 55%),
+      linear-gradient(180deg,#edf7dd 0%,#cfe9ad 56%,#e5d5b9 56%,#d3bf9d 100%);
+    color:#26351c;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.20);
+    padding-right:104px;
   }
-  .work.mcup:hover{border-color:#8fbd72;transform:translateY(-2px)}
-  .work.mcup .k{color:#24371b;font-weight:700;letter-spacing:.16em}
-  .work.mcup h3{color:#12200d;text-shadow:1px 1px 0 rgba(255,255,255,.18);font-weight:700}
-  .work.mcup p{color:#203018}
-  .work.mcup .tag{background:#5e9c4a;color:#f4f1d0;border-color:#3f6f33}
-  .work.mcup a{color:#3e2b1a;font-weight:700;text-decoration:none}
-  .work.mcup a:hover{color:#15210f}
-  .work.mcup:after{
-    content:"";position:absolute;right:18px;top:18px;width:54px;height:54px;
-    border:3px solid #5d9c4a;border-radius:2px;
-    background:
-      linear-gradient(180deg,rgba(255,255,255,.16),transparent 34%),
-      repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 4px,transparent 4px 8px),
-      linear-gradient(180deg,#7cbd6b 0 36%,#866043 36% 100%);
-    box-shadow:inset -4px -4px 0 rgba(0,0,0,.12),4px 4px 0 rgba(0,0,0,.16);
-    image-rendering:pixelated;
+  .work.mcup:hover{border-color:#9cc77d;transform:translateY(-2px)}
+  .work.mcup .k{color:#3d5a2c;font-weight:800;letter-spacing:.15em}
+  .work.mcup h3{color:#1d3013;text-shadow:0 1px 0 rgba(255,255,255,.45);font-weight:750}
+  .work.mcup p{color:#3a4a2c}
+  .work.mcup .tag{background:#6d9e51;color:#f8f7e8;border-color:#4d7839}
+  .work.mcup a{color:#4b321d;font-weight:750;text-decoration:none}
+  .work.mcup a:hover{color:#17250e}
+  .work.mcup .mcup-block{
+    position:absolute;right:14px;top:14px;width:76px;height:76px;object-fit:contain;
+    filter:drop-shadow(0 5px 8px rgba(42,35,20,.28));pointer-events:none;
   }
-  @media(max-width:800px){.work.mcup{padding-right:18px}.work.mcup:after{width:42px;height:42px;right:14px;top:14px}}
+  @media(max-width:800px){.work.mcup{padding-right:18px}.work.mcup .mcup-block{width:48px;height:48px;right:12px;top:12px;opacity:.9}}
 </style>
 <style id="harmony-font">
 @font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -330,6 +323,7 @@
       <div class="gasw-art"><img src="/images/gasw-ga1ahad.jpg" alt="Ga1ahad and Scientific Witchery"></div>
     </div>
         <div class="work mcup">
+      <img class="mcup-block" src="/images/mc-grass-block.webp" alt="">
       <div class="k">WEB · Minecraft UP</div>
       <h3>MC UP collaboration graph</h3>
       <p>Bilibili public collaboration submissions turned into a creator galaxy for Minecraft Bedrock creators. Data through 2026-12-04, with original project and author credit.</p>
