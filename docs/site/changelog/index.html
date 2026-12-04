@@ -62,7 +62,27 @@ h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(42px,
 .filters button:hover{color:var(--text);border-color:var(--line-2)}
 .filters button.on{background:var(--gold);color:#101410;border-color:var(--gold);font-weight:700}
 .layout{display:grid;grid-template-columns:82px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 10px}
-.rail{position:relative;align-self:stretch}
+.rail{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .stop{cursor:pointer;text-decoration:none;border-radius:10px;transition:background .18s ease,color .18s ease}
+.rail .stop:hover{background:rgba(231,194,122,.06)}
+.rail .stop:hover b{color:var(--text)}
+.rail .stop.active{background:rgba(231,194,122,.09)}
+.rail .stop.active .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 18px rgba(231,194,122,.55)}
+.rail .stop.active b{color:var(--gold)}
+.day{scroll-margin-top:86px}
+@media(max-width:760px){
+  .rail{display:flex;position:sticky;top:0;z-index:4;align-self:auto;max-height:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding:8px 0;margin:0 0 6px;background:rgba(7,11,18,.92);backdrop-filter:blur(12px);scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail:before{display:none}
+  .rail .stop{flex:0 0 auto;flex-direction:row;align-items:center;gap:3px;min-height:0;padding:5px 9px;border:1px solid var(--line);background:rgba(15,23,36,.7)}
+  .rail .stop .dot{display:none}
+  .rail .stop b{margin:0;font-size:10.5px}
+  .rail .stop span{margin:0;font-size:9px}
+  .rail .stop.active{background:var(--gold);border-color:var(--gold)}
+  .rail .stop.active b,.rail .stop.active span{color:#101410}
+}
+
 .rail:before{content:"";position:absolute;left:25px;top:4px;bottom:16px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(148,163,184,.10) 18%,rgba(148,163,184,.10))}
 .rail .stop{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 18px 0;min-height:44px}
 .rail .stop .dot{position:absolute;left:18px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);box-shadow:0 0 0 5px var(--bg)}
@@ -118,7 +138,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   .hero{padding:38px 0 24px}
   h1{font-size:44px}
   .layout{grid-template-columns:1fr;gap:0;padding-top:18px}
-  .rail{display:none}
+  .rail{display:flex}
   .day-head .dot{display:block}
   .day-head .year{margin-left:0}
   .entry{padding:15px 16px 14px}
@@ -152,9 +172,9 @@ footer.site-foot nav a:hover{color:var(--gold)}
   </div>
 
   <div class="layout">
-    <aside class="rail" aria-hidden="true"><div class="stop first"><i class="dot"></i><b>12.04</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.03</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.02</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>12.01</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.30</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.29</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.28</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.24</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.08</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.07</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>11.06</b><span>2026</span></div><div class="stop"><i class="dot"></i><b>10.25</b><span>2026</span></div></aside>
+    <aside class="rail" aria-label="日期导航"><a class="stop first" href="#day-2026-12-04" data-day="2026-12-04" title="2026-12-04"><i class="dot"></i><b>12.04</b><span>2026</span></a><a class="stop" href="#day-2026-12-03" data-day="2026-12-03" title="2026-12-03"><i class="dot"></i><b>12.03</b><span>2026</span></a><a class="stop" href="#day-2026-12-02" data-day="2026-12-02" title="2026-12-02"><i class="dot"></i><b>12.02</b><span>2026</span></a><a class="stop" href="#day-2026-12-01" data-day="2026-12-01" title="2026-12-01"><i class="dot"></i><b>12.01</b><span>2026</span></a><a class="stop" href="#day-2026-11-30" data-day="2026-11-30" title="2026-11-30"><i class="dot"></i><b>11.30</b><span>2026</span></a><a class="stop" href="#day-2026-11-29" data-day="2026-11-29" title="2026-11-29"><i class="dot"></i><b>11.29</b><span>2026</span></a><a class="stop" href="#day-2026-11-28" data-day="2026-11-28" title="2026-11-28"><i class="dot"></i><b>11.28</b><span>2026</span></a><a class="stop" href="#day-2026-11-24" data-day="2026-11-24" title="2026-11-24"><i class="dot"></i><b>11.24</b><span>2026</span></a><a class="stop" href="#day-2026-11-08" data-day="2026-11-08" title="2026-11-08"><i class="dot"></i><b>11.08</b><span>2026</span></a><a class="stop" href="#day-2026-11-07" data-day="2026-11-07" title="2026-11-07"><i class="dot"></i><b>11.07</b><span>2026</span></a><a class="stop" href="#day-2026-11-06" data-day="2026-11-06" title="2026-11-06"><i class="dot"></i><b>11.06</b><span>2026</span></a><a class="stop" href="#day-2026-10-25" data-day="2026-10-25" title="2026-10-25"><i class="dot"></i><b>10.25</b><span>2026</span></a></aside>
     <main class="stream">
-      <section class="day" data-day="2026-12-04">
+      <section class="day" id="day-2026-12-04" data-day="2026-12-04">
   <div class="day-head"><i class="dot"></i><h2>12 月 4 日</h2><span class="year">2026</span><span class="count">4 条更新</span></div>
   <div class="entries">
 <article class="entry goodnews" data-platform="web">
@@ -188,7 +208,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-12-03">
+<section class="day" id="day-2026-12-03" data-day="2026-12-03">
   <div class="day-head"><i class="dot"></i><h2>12 月 3 日</h2><span class="year">2026</span><span class="count">3 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -220,7 +240,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-12-02">
+<section class="day" id="day-2026-12-02" data-day="2026-12-02">
   <div class="day-head"><i class="dot"></i><h2>12 月 2 日</h2><span class="year">2026</span><span class="count">7 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="win">
@@ -289,7 +309,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-12-01">
+<section class="day" id="day-2026-12-01" data-day="2026-12-01">
   <div class="day-head"><i class="dot"></i><h2>12 月 1 日</h2><span class="year">2026</span><span class="count">3 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="win">
@@ -320,7 +340,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-30">
+<section class="day" id="day-2026-11-30" data-day="2026-11-30">
   <div class="day-head"><i class="dot"></i><h2>11 月 30 日</h2><span class="year">2026</span><span class="count">1 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -341,7 +361,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-29">
+<section class="day" id="day-2026-11-29" data-day="2026-11-29">
   <div class="day-head"><i class="dot"></i><h2>11 月 29 日</h2><span class="year">2026</span><span class="count">1 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -371,7 +391,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-28">
+<section class="day" id="day-2026-11-28" data-day="2026-11-28">
   <div class="day-head"><i class="dot"></i><h2>11 月 28 日</h2><span class="year">2026</span><span class="count">1 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -395,7 +415,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-24">
+<section class="day" id="day-2026-11-24" data-day="2026-11-24">
   <div class="day-head"><i class="dot"></i><h2>11 月 24 日</h2><span class="year">2026</span><span class="count">1 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -410,7 +430,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-08">
+<section class="day" id="day-2026-11-08" data-day="2026-11-08">
   <div class="day-head"><i class="dot"></i><h2>11 月 8 日</h2><span class="year">2026</span><span class="count">3 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="win">
@@ -434,7 +454,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-07">
+<section class="day" id="day-2026-11-07" data-day="2026-11-07">
   <div class="day-head"><i class="dot"></i><h2>11 月 7 日</h2><span class="year">2026</span><span class="count">4 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="win">
@@ -460,7 +480,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-11-06">
+<section class="day" id="day-2026-11-06" data-day="2026-11-06">
   <div class="day-head"><i class="dot"></i><h2>11 月 6 日</h2><span class="year">2026</span><span class="count">1 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
@@ -469,7 +489,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
 </article>
   </div>
 </section>
-<section class="day" data-day="2026-10-25">
+<section class="day" id="day-2026-10-25" data-day="2026-10-25">
   <div class="day-head"><i class="dot"></i><h2>10 月 25 日</h2><span class="year">2026</span><span class="count">2 条更新</span></div>
   <div class="entries">
 <article class="entry" data-platform="win">
@@ -523,6 +543,33 @@ footer.site-foot nav a:hover{color:var(--gold)}
     buttons.forEach((b) => b.classList.toggle('on', b.dataset.filter === filter));
   };
   buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+})();
+</script>
+
+<script>
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const links = [...rail.querySelectorAll('a.stop')];
+  const activate = (id) => links.forEach((a) => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current'); });
+  links.forEach((a) => a.addEventListener('click', (ev) => {
+    const id = (a.getAttribute('href') || '').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + id);
+    activate(id);
+  }));
+  const sections = links.map((a) => document.getElementById((a.getAttribute('href') || '').slice(1))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) activate(visible[0].target.id);
+    }, { rootMargin: '-18% 0px -66% 0px', threshold: 0 });
+    sections.forEach((s) => io.observe(s));
+  }
 })();
 </script>
 </body>
