@@ -2,3 +2,7 @@
 /wiki/ /WIKI/ 301
 /wiki /WIKI/ 301
 /alice/wiki/ /alice/ 301
+/revisions/ /changelog/ 301
+/revisions /changelog/ 301
+/en/revisions/ /en/changelog/ 301
+/en/revisions /en/changelog/ 301
