@@ -93,11 +93,15 @@ async function zoneStats(token, days) {
   const qDaily = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
     httpRequests1dGroups(limit:${days},filter:{date_geq:$f,date_leq:$t}){
       dimensions{date} sum{pageViews requests} }}}}`;
+  // Page-level breakdowns must use the same unit as PV: HTML document responses
+  // with status 200 (verified: HTML-200 sum vs pageViews differs by <1%; 301/404
+  // HTML and asset/API requests are excluded). Without these filters the counts
+  // are *all* requests and popular pages looked like total-request counts.
   const qPath = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
-    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t},orderBy:[count_DESC]){
+    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t,edgeResponseContentTypeName:"html",edgeResponseStatus:200},orderBy:[count_DESC]){
       count dimensions{clientRequestPath} }}}}`;
   const qCountry = `query($z:String!,$f:Date,$t:Date){viewer{zones(filter:{zoneTag:$z}){
-    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t},orderBy:[count_DESC]){
+    httpRequestsAdaptiveGroups(limit:60,filter:{date_geq:$f,date_leq:$t,edgeResponseContentTypeName:"html",edgeResponseStatus:200},orderBy:[count_DESC]){
       count dimensions{clientCountryName} }}}}`;
 
   const v = { z: ZONE_ID, f: F, t: to };

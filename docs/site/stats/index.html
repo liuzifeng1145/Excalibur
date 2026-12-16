@@ -118,6 +118,7 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
   <span id="ts">正在读取…</span>
   <span>· 每 10 分钟自动刷新</span>
   <span>· 数据来源：Cloudflare 官方流量分析（失败时回退到本站打点）</span>
+  <span>· 口径：总请求 = 全部资源/接口请求；PV = HTML 页面浏览</span>
 </div>
 
 <div class="kpi">
@@ -134,9 +135,11 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 
 <h2>热门页面（14 天累计）</h2>
 <div class="card"><div id="pages" class="empty">加载中…</div></div>
+<p class="note" id="pagesNote" style="display:none"></p>
 
 <h2>来源国家 / 地区（最近 7 天）</h2>
 <div class="card"><div id="countries" class="empty">加载中…</div></div>
+<p class="note" id="countriesNote" style="display:none"></p>
 
 
 <h2 id="hist">累计统计 · 2026-11-01 起 <span style="font-size:12px;color:#6b7386">Cloudflare 官方数据，含当天，每日更新</span></h2>
@@ -218,14 +221,14 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     return out;
   }
 
-  function table(obj, label){
+  function table(obj, label, unit){
     obj = mergeCNTable(obj);
     var rows = Object.keys(obj).map(function(k){ return [NAME_EN[k] || k, obj[k]]; })
       .sort(function(a, b){ return b[1] - a[1]; });
     if (!rows.length) return '<div class="empty">暂无数据（打点从本次上线开始累计）</div>';
     var total = rows.reduce(function(s, r){ return s + r[1]; }, 0);
     var max = rows[0][1];
-    return '<table><tr><th>' + label + '</th><th style="text-align:right">次数</th><th>占比</th><th style="text-align:right">百分比</th></tr>' +
+    return '<table><tr><th>' + label + '</th><th style="text-align:right">' + (unit || '次数') + '</th><th>占比</th><th style="text-align:right">百分比</th></tr>' +
       rows.slice(0, 12).map(function(r){
         return '<tr><td>' + r[0] + '</td><td class="num">' + fmt(r[1]) + '</td>' +
           '<td><div class="bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div></td>' +
@@ -307,8 +310,24 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     } else {
       Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = HIST.pages[k]; });
     }
-    document.getElementById('pages').innerHTML = table(pg, '页面');
-    document.getElementById('countries').innerHTML = table(cc, '国家/地区');
+    // Breakdowns must be in the same unit as PV (HTML page views). Until the Worker
+    // query with edgeResponseContentTypeName:"html" is deployed, pages/countries still
+    // come from request counts; label them honestly and explain the difference.
+    var pgSum = Object.keys(pg).reduce(function(s, k){ return s + pg[k]; }, 0);
+    var ccSum = Object.keys(cc).reduce(function(s, k){ return s + cc[k]; }, 0);
+    var pgMismatch = total > 0 && pgSum > total * 1.15;
+    var ccMismatch = total > 0 && ccSum > total * 1.15;
+    document.getElementById('pages').innerHTML = table(pg, '页面', pgMismatch ? '请求次数' : '页面浏览');
+    document.getElementById('countries').innerHTML = table(cc, '国家/地区', ccMismatch ? '请求次数' : '访问次数');
+    var pn = document.getElementById('pagesNote'), cn = document.getElementById('countriesNote');
+    if (pn) {
+      if (pgMismatch) { pn.style.display = ''; pn.textContent = '口径说明：当前热门页面按 Cloudflare 请求次数统计（该路径下全部请求，含重定向/非 HTML 响应）；上方的「页面浏览 PV」只统计 HTML 页面加载，两者不同。PV 口径的页面排行需部署新版 Worker（查询已加 HTML 过滤）后生效。'; }
+      else { pn.style.display = 'none'; pn.textContent = ''; }
+    }
+    if (cn) {
+      if (ccMismatch) { cn.style.display = ''; cn.textContent = '口径说明：当前国家/地区次数按请求次数统计；PV 口径需部署新版 Worker 后生效。'; }
+      else { cn.style.display = 'none'; cn.textContent = ''; }
+    }
     window.__wmGeo = cc;
     if (window.__wmRender) window.__wmRender(cc);
 
