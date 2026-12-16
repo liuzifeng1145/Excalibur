@@ -181,7 +181,8 @@ footer.site-foot nav a:hover{color:var(--gold)}
 <article class="entry" data-platform="web">
   <div class="entry-top"><span class="plat web">网页版</span><span class="entry-title">GASW 0.5 开发启动 · PC 双 UI 与透明主题</span><span class="latest">最新</span></div>
   <ul>
-                  <li><span class="tagx t-new">新增</span>WinUI 3 MSIX 打包启动修复并出最终商店候选包：EntryPoint 改为 $targetentrypoint$、关闭 DeploymentManager 自动初始化、MSIX 自动切 framework-dependent；本机安装 + 启动验证通过（27.44 MB，Publisher 待替换为 Partner Center 身份后提审）</li>
+                        <li><span class="tagx t-chg">变更</span>0.5 最终打包：WinUI Store 候选包改为 .NET 自包含（59.63 MB，含 coreclr/hostfxr，安装+启动实测通过）；PC 安装器 83.04 MB、Android 29.73 MB；Identity/Publisher 仍需替换为 Partner Center 身份后提审</li>
+<li><span class="tagx t-new">新增</span>WinUI 3 MSIX 打包启动修复并出最终商店候选包：EntryPoint 改为 $targetentrypoint$、关闭 DeploymentManager 自动初始化、MSIX 自动切 framework-dependent；本机安装 + 启动验证通过（27.44 MB，Publisher 待替换为 Partner Center 身份后提审）</li>
 <li><span class="tagx t-new">新增</span>历史页重做并与 Web 完全同步：1h / 6h / 24h；硬件占用率（CPU / GPU 负载 + 内存占用率，颜色+文字图例+备注）；CPU / GPU 温度独立曲线叠加；网络吞吐独立成栏；外部设备监测（只显示当前接入的外部存储 / USB / 蓝牙 / 手柄）；5 秒刷新、Y 轴刻度、时间轴、面积渐变、温度/网络自动量程</li>
       <li><span class="tagx t-new">新增</span>Agent / Relay 历史与设备数据升级：tempCpu / tempGpu 分离、memPct、externalDevices（仅当前接入）；Relay 历史环同步，Relay 测试 95/95 通过</li>
       <li><span class="tagx t-new">新增</span>三端本地化：Web 控制台 433 条 + 71 条动态规则，EN 画面非数据中文 0 条；Android 五语言各 317 键、硬编码中文 493→0、繁中台/港简体残留 0；WinUI 270 条 × 5 语言 + 63 条 Agent 文案，EN/JA 无中文应用文本；WinUI 语言切换即时生效</li>
