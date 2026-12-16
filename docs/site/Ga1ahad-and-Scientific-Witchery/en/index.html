@@ -428,40 +428,42 @@
       <div class="section-head reveal">
         <p class="section-label">07 / DOWNLOAD</p>
         <h2>0.5<br><em>feature-complete release</em></h2>
-        <p class="section-lede">0.5 is the feature-complete release. Windows offers two editions: WebView2 standard (recommended for Windows 10, compatibility first) and WinUI 3 native (recommended for Windows 11, not yet available in the Store); Android gets the 0.5 APK. From 0.5 the software name is the full name Ga1ahad and Scientific Witchery.</p>
+        <p class="section-lede">0.5 is the feature-complete release. Windows offers three download entry points: WebView2 standard EXE (recommended for Windows 10, compatibility first), WinUI 3 native direct EXE (recommended for Windows 11; Microsoft Store in review, coming soon) and the Android 0.5 APK. From 0.5 the software name is the full name Ga1ahad and Scientific Witchery.</p>
       </div>
       <div class="download-grid">
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WebView2 standard</h3></div>
           <p class="dl-file">GASW-Setup-0.5.exe</p>
           <div class="dl-meta"><span>83.04 MB</span><span>Windows 10 / 11 x64</span><span>Recommended for Windows 10</span></div>
-          <p class="dl-hash">SHA-256<br>CAA5CE70 B5ED3F68 D049CA65 BDFADAFA 1040B54D BAB69EBB 9571C59F BB9C7245</p>
-          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/latest/GASW-Setup-0.5.exe"><svg><use href="#i-download"/></svg>Download EXE</a>
+          <p class="dl-hash">SHA-256<br>23670A41 1EA9AF5A D6EEB777 C7DCF24D F85E1792 37EED54E 6C29E090 41FAE03F</p>
+          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-Setup-0.5.exe"><svg><use href="#i-download"/></svg>Download EXE</a>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 native</h3></div>
-          <p class="dl-file">Microsoft Store · MSIX</p>
-          <div class="dl-meta"><span>Recommended for Windows 11</span><span>Coming soon</span></div>
-          <p class="dl-hash">In Store review; download opens after release. On Windows 10 use the WebView2 standard edition.</p>
-          <span class="btn btn-primary" aria-disabled="true" style="opacity:.55;cursor:not-allowed;pointer-events:none">Coming soon</span>
+          <p class="dl-file">GASW-WinUI3-Setup-0.5.exe</p>
+          <div class="dl-meta"><span>88.2 MB</span><span>Recommended for Windows 11</span><span>Direct EXE</span></div>
+          <p class="dl-hash">SHA-256<br>F29A5F4F A99E6A51 81A1C15E E9782F80 C70FE86A 70F9C3AC BD8EEB1A 13C7C61F</p>
+          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe"><svg><use href="#i-download"/></svg>Download EXE</a>
+          <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · Coming soon</span>
+          <p style="margin-top:10px;color:var(--dim);font-size:12px">Direct WinUI 3 installer; uses an existing Agent, or downloads the standard installer (about 83 MB) when none is present. Microsoft Store / MSIX is still in review and marked Coming soon.</p>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
           <p class="dl-file">GASW-android-0.5.apk</p>
           <div class="dl-meta"><span>29.73 MB</span><span>Android 8.0+</span><span>Debug signed</span></div>
-          <p class="dl-hash">SHA-256<br>30048290 ECBCED8D DDDC1206 5248DAAD 75B6D325 C52E0272 0C948274 D84A6256</p>
-          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/latest/GASW-android-0.5.apk" download="GASW-android-0.5.apk" type="application/vnd.android.package-archive" data-direct-download><svg><use href="#i-download"/></svg>Download APK</a>
+          <p class="dl-hash">SHA-256<br>62DAB7A0 EC590DC0 4570BB2B AB8ED2C5 36A48959 253E76D5 BB2B5184 EC311154</p>
+          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-android-0.5.apk" download="GASW-android-0.5.apk" type="application/vnd.android.package-archive" data-direct-download><svg><use href="#i-download"/></svg>Download APK</a>
         </article>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
         <p class="section-label">SYSTEM SUPPORT</p>
         <h3 style="font-size:22px;margin:6px 0 10px">Windows version guide</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
-          <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 native edition recommended (coming soon); the WebView2 standard edition also works.</div>
+          <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 native edition recommended (direct EXE available; Microsoft Store in review); the WebView2 standard edition also works.</div>
           <div><b style="color:var(--fg)">Windows 10</b><br>WebView2 standard edition recommended (available now).</div>
           <div><b style="color:var(--fg)">Windows 7 compatibility edition</b><br>Not part of 0.5; planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</div>
         </div>
-        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 targets newer systems and is best on Windows 11; the Store build is not officially released yet and is marked “Coming soon”.</p>
+        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 targets newer systems and is best on Windows 11; the direct EXE is available, while the Microsoft Store build is in review and marked “Coming soon”.</p>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
         <p class="section-label">CHANGELOG</p>
@@ -472,7 +474,8 @@
           <li>History curves keep the 0.3/0.4 smooth style (Catmull-Rom + area gradient + fixed 0–100 Y axis); new: independent CPU/GPU temperatures, memory usage in the load chart, separate network throughput, external device monitor (connected only).</li>
           <li>Full-name branding: app, installer, tray, service display name, Web console, Android, WinUI and the site now use Ga1ahad and Scientific Witchery; technical identifiers unchanged.</li>
           <li>Five languages across three clients: Android 317 keys × 5, Web 433 messages + 71 rules, WinUI 270 entries + 63 Agent strings; no Chinese app text in EN/JA, zero simplified leftovers in Traditional Chinese.</li>
-          <li>WinUI 3 native: real Store product identity, .NET self-contained MSIX, local install/launch verified; submitted for Microsoft Store review, marked “Coming soon” until released.</li>
+          <li>WinUI 3 native direct EXE available: GASW-WinUI3-Setup-0.5.exe (about 88 MB) installs the WinUI 3 native UI, using an existing Agent or downloading the standard installer when none is present. Microsoft Store / MSIX stays in review and is marked “Coming soon”.</li>
+          <li>Capability registry reliability fix: the Agent pushes the registry as soon as the relay link is live, the relay caches and answers phone requests immediately, relay ticks are throttled to 1 s, and Android retries while keeping the last known registry — no more “no response” on the phone.</li>
           <li>The Windows 7 compatibility edition is not part of 0.5; it is planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</li>
                   <li>Android appearance UI mode: the old “XP” slot is now “WinUI 3”, enabled as a real second UI mode on Android only; selecting WinUI 3 immediately switches to a complete WinUI 3-style UI (Fluent surfaces, WinUI accent, NavigationView navigation, reworked cards/controls) instead of being a colour theme; Standard UI keeps the current look.</li>
         </ul>
@@ -510,7 +513,7 @@
           <li>Windows upgrade keeps config, device binding and logs.</li>
         </ul>
       </div>
-            <p class="dl-note reveal"><b>0.5 is the current version (feature-complete); 1.0 is the phone ↔ PC two-way major release.</b> Windows 11: WinUI 3 native recommended (coming soon); Windows 10: WebView2 standard recommended; Windows 7 compatibility edition planned for 1.0. The Windows installer is unsigned, so SmartScreen may warn; Android keeps the debug signature and upgrades in place.</p>
+            <p class="dl-note reveal"><b>0.5 is the current version (feature-complete); 1.0 is the phone ↔ PC two-way major release.</b> Windows 11: WinUI 3 native recommended (direct EXE available, Microsoft Store in review); Windows 10: WebView2 standard recommended; Windows 7 compatibility edition planned for 1.0. The Windows installer is unsigned, so SmartScreen may warn; Android keeps the debug signature and upgrades in place.</p>
     </div>
   </section>
 </main>
