@@ -1,50 +1,84 @@
-# Excalibur · Ga1ahad and Scientific Witchery official site
+<div align="center">
+
+<img src="docs/images/social-preview.en.png" width="100%" alt="Excαlibur">
+
+# Excαlibur
+
+**Cross-platform hardware telemetry · built with DeepSeek Harness**
+
+[![Release](https://img.shields.io/badge/Release-v1.2-8B5CF6?style=flat-square)](https://github.com/liuzifeng1145/Excalibur/releases/tag/v1.2)
+[![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white)](#download)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](#download)
+[![Language](https://img.shields.io/badge/languages-5-22D3EE?style=flat-square)](#languages)
+[![AI](https://img.shields.io/badge/AI%20code-100%25-F59E0B?style=flat-square)](#about)
+[![License](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](LICENSE)
+
+**See every heartbeat of your machine.**
 
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
-> Source and deployment scripts for [www.liuzifeng.top](https://www.liuzifeng.top/): the Ga1ahad and Scientific Witchery product page, changelog, WIKI, derivative pages (alice / manosaba / excalibur / mc-up and more), and the live traffic statistics page.
->
-> The legacy Excαlibur hardware-monitor 1.1 README is preserved as [README-EXCALIBUR-1.1.md](README-EXCALIBUR-1.1.md); the current main software is [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery).
+[Download](#download) · [Features](#features) · [Screenshots](#screenshots) · [Languages](#languages) · [About](#about)
 
-## Site contents
+</div>
 
-- Home: `/` (Chinese), `/en/` (English), `/ja/` (Japanese)
-- GASW product page: `/Ga1ahad-and-Scientific-Witchery/`, `/en/`, `/ja/`
-- Changelog: `/changelog/`, `/en/changelog/`, `/ja/changelog/`
-- Derivative pages: `alice/` (band and works), `manosaba/`, `excalibur/`, `mc-up/`, `bili/`, `edit/`, `stats/`, `WIKI/`, `audio/` (some pages have English/Japanese versions)
-- Source: `docs/site/` (static pages and assets); `cloudflare/contrib-worker.js` (proposal submission / live statistics Worker)
+> Named after [Mili](https://space.bilibili.com/en/23340150)'s “Excαlibur”.
+> The **α is the Greek letter Alpha (U+03B1)**, not the letter a; quote the command-line path (`"%LOCALAPPDATA%\Programs\Excαlibur"`).
+> Site: <https://www.liuzifeng.top/excalibur/> · Site source / website README: [README-SITE.en.md](README-SITE.en.md).
 
-## Live statistics semantics
+---
 
-`/stats/` reads `edit-api.liuzifeng.top/stats` (`cloudflare/contrib-worker.js`):
+## Screenshots
 
-- **Total requests**: Cloudflare `requests` (HTML, assets, APIs — all requests)
-- **Page views (PV)**: Cloudflare `pageViews` (HTML page loads)
-- **Popular pages / countries**: only requests with `edgeResponseContentTypeName = "html"` and `edgeResponseStatus = 200`, matching PV (verified within <1%)
-- If the page/country totals are far above PV, the stats page labels them “request counts” and shows an explanation; once the new Worker is live it switches back to “page views / visits” automatically
+![Main UI · Overview](docs/images/desktop-overview.en.png)
 
-## Build and deploy
+> Chinese / Japanese screenshots: [README.md](README.md) / [README.ja.md](README.ja.md). Social preview images: `docs/images/social-preview.png` (default), `.en.png`, `.ja.png`.
 
-```powershell
-# Static site lives in docs/site — edit in place
-# Deploy to Cloudflare Pages (site.liuzifeng.top / www.liuzifeng.top)
-powershell -ExecutionPolicy Bypass -File tools\deploy-cf.ps1
+## Download
 
-# Deploy the statistics/proposal Worker (needs a token with Workers Scripts:Edit; see cloudflare/wrangler.toml)
-cd cloudflare
-wrangler deploy
-```
+Windows 10/11 and Android 8.0+. The Windows installer bundles its runtime — no Node install needed.
 
-- Site files: `docs/site/`; deploy script: `tools/deploy-cf.ps1`; Worker: `cloudflare/contrib-worker.js`
-- Uses the local `.tools` toolchain (wrangler under `%TEMP%\wr11`); Cloudflare credentials are never committed
+| Platform | File | Size | Gitee | GitHub |
+| --- | --- | --- | --- | --- |
+| Windows 10/11 | `Excalibur-Setup-1.2.exe` | 94.53 MiB | [Download](https://gitee.com/liuzifeng114514/Excalibur/releases/download/v1.2/Excalibur-Setup-1.2.exe) | [Download](https://github.com/liuzifeng1145/Excalibur/releases/download/v1.2/Excalibur-Setup-1.2.exe) |
+| Windows portable | `Excalibur-Portable-1.2.zip` | 78.35 MiB | [Download](https://gitee.com/liuzifeng114514/Excalibur/releases/download/v1.2/Excalibur-Portable-1.2.zip) | [Download](https://github.com/liuzifeng1145/Excalibur/releases/download/v1.2/Excalibur-Portable-1.2.zip) |
+| Android 8.0+ | `Excalibur-android-1.2.apk` | 22.72 MiB | [Download](https://gitee.com/liuzifeng114514/Excalibur/releases/download/v1.2/Excalibur-android-1.2.apk) | [Download](https://github.com/liuzifeng1145/Excalibur/releases/download/v1.2/Excalibur-android-1.2.apk) |
+| Android history | `Excalibur-android-history.zip` | 60.62 MiB | [Download](https://gitee.com/liuzifeng114514/Excalibur/releases/download/v1.2/Excalibur-android-history.zip) | [Download](https://github.com/liuzifeng1145/Excalibur/releases/download/v1.2/Excalibur-android-history.zip) |
+| Old versions | v1.0 / v1.1 | — | [v1.0](https://gitee.com/liuzifeng114514/Excalibur/releases/tag/v1.0) · [v1.1](https://gitee.com/liuzifeng114514/Excalibur/releases/tag/v1.1) | [v1.0](https://github.com/liuzifeng1145/Excalibur/releases/tag/v1.0) · [v1.1](https://github.com/liuzifeng1145/Excalibur/releases/tag/v1.1) |
 
-## Links
+- Hashes and full notes: [v1.2 Release](https://github.com/liuzifeng1145/Excalibur/releases/tag/v1.2) · [Gitee v1.2](https://gitee.com/liuzifeng114514/Excalibur/releases/tag/v1.2)
+- The Windows installer requires administrator rights; unsigned builds may trigger SmartScreen
+- v1.1 shipped Android only (same code base as 1.2); legacy notes: [README-EXCALIBUR-1.1.md](README-EXCALIBUR-1.1.md)
 
-- GASW repository (Gitee): <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
-- GASW repository (GitHub): <https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery>
-- GASW releases & downloads: <https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/>
-- Privacy: [docs/PRIVACY.md](docs/PRIVACY.md)
+## Features
+
+- **One window, whole machine**: CPU / GPU / RAM / disk / network / fans / power / processes, layered readings instead of a wall of numbers
+- **Truth-first data**: native parsing of AIDA64 / HWiNFO shared memory; automatic fallback to the built-in engine (WMI / PDH / NVML)
+- **History curves**: CPU / GPU / RAM / temperature / network over time; no fabricated samples, no zero-filling
+- **Processes & gaming**: sort by CPU / memory; recognize game frame rates (RTSS / source data)
+- **Fan curves & media control**: NVML direct fan curve (optional Afterburner fallback); read Windows now-playing and control play / pause / next from the phone
+- **Remote access**: LAN direct, pairing code, device ID + password — works over 4G/5G
+- **Self-hosted relay & tunnel**: bundled relay + Cloudflare tunnel runtime; online right after install and self-healing after reboot
+- **Android receiver**: native app; pair with the desktop and monitor remotely
+- **AI code 100%**: built from scratch with DeepSeek Harness and verified on real hardware
+
+## Languages
+
+**5 interface languages**: Simplified Chinese, Traditional Chinese (Taiwan / Hong Kong), English, Japanese — with localized screenshots (Chinese / English / Japanese); desktop, Android and installer share the same language switch.
+
+## About
+
+This started from a late-night idea that I then took seriously: build a monitor in the spirit of iOS “Usage” — accurate data, a calm interface, not a dashboard mash-up. The name comes from Mili's “Excαlibur”.
+
+**AI code 100%**, implemented from scratch by DeepSeek Harness and verified on real hardware.
+
+Tribute to Mili's “Excαlibur”. Sensor ecosystem: AIDA64 (FinalWire) · HWiNFO64 (Martin Malík) · Tunnel: Cloudflare Tunnel.
+
+## Repository & site
+
+- Site source / website info: [README-SITE.en.md](README-SITE.en.md) · Site <https://www.liuzifeng.top/excalibur/>
+- New main product (Windows / Android): [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)
+- See the repository pages for Issues / Discussions / Releases
 
 ## Licence
 
-MIT License — see [LICENSE](LICENSE). Legacy Excαlibur content and third-party licences are in [README-EXCALIBUR-1.1.md](README-EXCALIBUR-1.1.md) and [THIRD-PARTY.md](THIRD-PARTY.md).
+MIT License — see [LICENSE](LICENSE).
