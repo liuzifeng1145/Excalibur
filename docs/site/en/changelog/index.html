@@ -176,10 +176,23 @@ footer.site-foot nav a:hover{color:var(--gold)}
     <aside class="rail" aria-label="Date navigation"><a class="stop first" href="#day-2026-12-16" data-day="2026-12-16" title="2026-12-16"><i class="dot"></i><b>12.16</b><span>2026</span></a><a class="stop" href="#day-2026-12-15" data-day="2026-12-15" title="2026-12-15"><i class="dot"></i><b>12.15</b><span>2026</span></a><a class="stop" href="#day-2026-12-14" data-day="2026-12-14" title="2026-12-14"><i class="dot"></i><b>12.14</b><span>2026</span></a><a class="stop" href="#day-2026-12-13" data-day="2026-12-13" title="2026-12-13"><i class="dot"></i><b>12.13</b><span>2026</span></a><a class="stop" href="#day-2026-12-08" data-day="2026-12-08" title="2026-12-08"><i class="dot"></i><b>12.08</b><span>2026</span></a><a class="stop" href="#day-2026-12-04" data-day="2026-12-04" title="2026-12-04"><i class="dot"></i><b>12.04</b><span>2026</span></a><a class="stop" href="#day-2026-12-03" data-day="2026-12-03" title="2026-12-03"><i class="dot"></i><b>12.03</b><span>2026</span></a><a class="stop" href="#day-2026-12-02" data-day="2026-12-02" title="2026-12-02"><i class="dot"></i><b>12.02</b><span>2026</span></a><a class="stop" href="#day-2026-12-01" data-day="2026-12-01" title="2026-12-01"><i class="dot"></i><b>12.01</b><span>2026</span></a><a class="stop" href="#day-2026-11-30" data-day="2026-11-30" title="2026-11-30"><i class="dot"></i><b>11.30</b><span>2026</span></a><a class="stop" href="#day-2026-11-29" data-day="2026-11-29" title="2026-11-29"><i class="dot"></i><b>11.29</b><span>2026</span></a><a class="stop" href="#day-2026-11-28" data-day="2026-11-28" title="2026-11-28"><i class="dot"></i><b>11.28</b><span>2026</span></a><a class="stop" href="#day-2026-11-24" data-day="2026-11-24" title="2026-11-24"><i class="dot"></i><b>11.24</b><span>2026</span></a><a class="stop" href="#day-2026-11-08" data-day="2026-11-08" title="2026-11-08"><i class="dot"></i><b>11.08</b><span>2026</span></a><a class="stop" href="#day-2026-11-07" data-day="2026-11-07" title="2026-11-07"><i class="dot"></i><b>11.07</b><span>2026</span></a><a class="stop" href="#day-2026-11-06" data-day="2026-11-06" title="2026-11-06"><i class="dot"></i><b>11.06</b><span>2026</span></a><a class="stop" href="#day-2026-10-25" data-day="2026-10-25" title="2026-10-25"><i class="dot"></i><b>10.25</b><span>2026</span></a></aside>
     <main class="stream">
       <section class="day" id="day-2026-12-16" data-day="2026-12-16">
-  <div class="day-head"><i class="dot"></i><h2>December 16</h2><span class="year">2026</span><span class="count">1 update</span></div>
+  <div class="day-head"><i class="dot"></i><h2>December 16</h2><span class="year">2026</span><span class="count">2 updates</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
-  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.5 development starts · Dual PC UI and transparent theme</span><span class="latest">Latest</span></div>
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Ga1ahad and Scientific Witchery 0.5 · Feature-complete release</span><span class="latest">Latest</span></div>
+  <ul>
+    <li><span class="tagx t-new">New</span>History finalised: “Last 30 minutes” default, plus 1h / 6h / 24h / Since boot; X axis uses the relative scale of the selected range (-30m / -20m / -10m / Now), never wall-clock time or uptime ticks.</li>
+    <li><span class="tagx t-fix">Fixed</span>Windows follow uptime: 24h is capped to “Since boot” when uptime is shorter; history persists to disk across Agent restarts; fake 0% memory samples at startup removed; 5-second sampling, 721 points at a full hour.</li>
+    <li><span class="tagx t-chg">Changed</span>History curves restored to the original 0.3/0.4 smooth style (Catmull-Rom + area gradient + fixed 0–100 Y axis); new: independent CPU/GPU temperatures, memory usage in the load chart, separate network throughput, external device monitor (connected only).</li>
+    <li><span class="tagx t-chg">Changed</span>From 0.5 the software name is the full name Ga1ahad and Scientific Witchery everywhere (app, installer, tray, service display name, Web, Android, WinUI, site); technical identifiers unchanged.</li>
+    <li><span class="tagx t-new">New</span>Five-language localization across all three clients: Android 317 keys × 5, Web 433 messages + 71 rules, WinUI 270 entries + 63 Agent strings; no Chinese app text in EN/JA, zero simplified leftovers in Traditional Chinese.</li>
+    <li><span class="tagx t-new">New</span>WinUI 3 native uses the real Store product identity and a .NET self-contained MSIX, verified install/launch on this machine; submitted for Microsoft Store review and marked “Coming soon” in Downloads until released.</li>
+    <li><span class="tagx t-new">New</span>Downloads now offer two Windows choices: Windows 11 → WinUI 3 native (coming soon), Windows 10 → WebView2 standard; the Windows 7 compatibility edition is not in 0.5 and is planned for 1.0 (WebView2, compatibility verified in a VM later).</li>
+    <li><span class="tagx t-new">New</span>Android 0.5 full-name APK (five languages, 317 keys) ships with this release.</li>
+  </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.5 development starts · Dual PC UI and transparent theme</span></div>
   <ul>
                         <li><span class="tagx t-chg">Changed</span>0.5 final packaging: WinUI Store candidate now bundles the .NET runtime (59.63 MB, coreclr/hostfxr included, install + launch verified); PC installer 83.04 MB; Android 29.73 MB; Identity/Publisher still must be replaced with the Partner Center identity before submission</li>
 <li><span class="tagx t-new">New</span>WinUI 3 MSIX launch fixed and Store candidate built: EntryPoint set to $targetentrypoint$, DeploymentManager auto-initialize disabled, MSIX builds framework-dependent; verified install + launch on this machine (27.44 MB, Publisher still must be replaced with the Partner Center identity before submission)</li>
@@ -201,7 +214,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
   </div>
 </section>
 <section class="day" id="day-2026-12-15" data-day="2026-12-15">
-  <div class="day-head"><i class="dot"></i><h2>December 15</h2><span class="year">2026</span><span class="count">1 update</span></div>
+  <div class="day-head"><i class="dot"></i><h2>December 15</h2><span class="year">2026</span><span class="count">2 updates</span></div>
   <div class="entries">
 <article class="entry" data-platform="web">
   <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">MC UP graph data update · 204 union posts</span></div>

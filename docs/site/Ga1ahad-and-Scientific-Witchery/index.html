@@ -428,15 +428,22 @@
       <div class="section-head reveal">
         <p class="section-label">07 / 下载</p>
         <h2>0.5<br><em>功能完整版</em></h2>
-        <p class="section-lede">0.5 是功能完整版：历史页重做（硬件占用率 / CPU·GPU 独立温度 / 独立网络 / 外部设备监测）、Web·Android·WinUI 五语言完整本地化、WinUI 3 原生客户端与自定义外观；自 0.5 起软件名称使用全名 Ga1ahad and Scientific Witchery。1.0 是手机 ↔ 电脑双向互通的大版本。</p>
+        <p class="section-lede">0.5 是功能完整版。Windows 提供两种方案：WebView2 标准版（推荐 Windows 10，兼容性优先）与 WinUI 3 原生版（推荐 Windows 11，商店暂未开放）；Android 提供 0.5 APK。自 0.5 起软件名称使用全名 Ga1ahad and Scientific Witchery。</p>
       </div>
       <div class="download-grid">
         <article class="dl-card reveal">
-          <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows 安装器</h3></div>
+          <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WebView2 标准版</h3></div>
           <p class="dl-file">GASW-Setup.exe</p>
-          <div class="dl-meta"><span>83.04 MB</span><span>Windows 10 / 11 x64</span><span>未签名</span></div>
+          <div class="dl-meta"><span>83.04 MB</span><span>Windows 10 / 11 x64</span><span>推荐 Windows 10</span></div>
           <p class="dl-hash">SHA-256<br>70D6E940 F942EE8A 3BB0B56B C008ECC8 25057184 C68901D8 AE46D5DF 811292FC</p>
           <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/latest/GASW-Setup.exe"><svg><use href="#i-download"/></svg>下载 EXE</a>
+        </article>
+        <article class="dl-card reveal">
+          <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 原生版</h3></div>
+          <p class="dl-file">Microsoft Store · MSIX</p>
+          <div class="dl-meta"><span>推荐 Windows 11</span><span>暂未开放</span></div>
+          <p class="dl-hash">商店审核中，正式上架后开放下载；Windows 10 请使用 WebView2 标准版。</p>
+          <span class="btn btn-primary" aria-disabled="true" style="opacity:.55;cursor:not-allowed;pointer-events:none">暂未开放</span>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
@@ -447,13 +454,26 @@
         </article>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">系统支持</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">Windows 版本建议</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
+          <div><b style="color:var(--fg)">Windows 11</b><br>推荐 WinUI 3 原生版（暂未开放）；WebView2 标准版同样可用。</div>
+          <div><b style="color:var(--fg)">Windows 10</b><br>推荐 WebView2 标准版（本次开放下载）。</div>
+          <div><b style="color:var(--fg)">Windows 7 兼容版</b><br>不纳入 0.5 更新计划；计划随 1.0 推出，采用 WebView2 方案，后续在虚拟机验证兼容性。</div>
+        </div>
+        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 面向新系统，Windows 11 体验最佳；当前商店版本尚未正式发布，标记为「暂未开放」。</p>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
         <p class="section-label">更新日志</p>
         <h3 style="font-size:22px;margin:6px 0 10px">0.5 · 功能完整版</h3>
         <ul style="line-height:1.9;color:var(--dim);font-size:14px">
-          <li>历史页 Web 与 WinUI 完全同步：1h / 6h / 24h，硬件占用率（CPU/GPU + 内存占用率）、CPU/GPU 独立温度、独立网络吞吐、外部设备监测；5 秒刷新。</li>
-          <li>三端五语言本地化：Android 317 键 × 5、Web 433 条 + 71 规则、WinUI 270 条 + 63 条 Agent 文案；EN/JA 无中文应用文本，繁中简体残留 0。</li>
-          <li>WinUI 3 原生客户端 0.5 完整功能版：Mica/Acrylic、自定义背景图、强调色色号、背景图专用不透明度；MSIX 打包启动修复。</li>
-          <li>自 0.5 起软件名称使用全名 Ga1ahad and Scientific Witchery（技术标识保留）。</li>
+          <li>历史页定稿：默认「最近 30 分钟」，另有 1 小时 / 6 小时 / 24 小时 / 开机以来；X 轴使用所选范围的相对尺度（-30m / -20m / -10m / 现在），不显示现实钟点。</li>
+          <li>时间窗口按开机时长裁剪：24 小时超过开机时长时自动显示「开机以来」；历史落盘到磁盘，Agent 重启不再丢失；修复启动瞬间内存 0% 假样本，5 秒采样，满 1 小时即 721 点。</li>
+          <li>历史曲线沿用 0.3/0.4 的平滑样式（Catmull-Rom + 面积渐变 + 固定 0–100 纵轴）；新增 CPU / GPU 独立温度、内存占用率并入负载栏、独立网络吞吐、外部设备监测（仅当前接入）。</li>
+          <li>全名品牌：应用名、安装器、托盘、服务显示名、Web 控制台、Android、WinUI 与官网统一为 Ga1ahad and Scientific Witchery；技术标识保留。</li>
+          <li>三端五语言：Android 317 键 × 5、Web 433 条 + 71 规则、WinUI 270 条 + 63 条 Agent 文案；EN/JA 无中文应用文本，繁中简体残留 0。</li>
+          <li>WinUI 3 原生版：真实 Store 产品身份、.NET 自包含 MSIX、本机安装启动验证通过；已提交 Microsoft Store 审核，上架前标记「暂未开放」。</li>
+          <li>Windows 7 兼容版不纳入 0.5 更新计划，计划随 1.0 推出（采用 WebView2 方案，后续在虚拟机验证兼容性）。</li>
         </ul>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
@@ -489,7 +509,7 @@
           <li>Windows 覆盖升级保留配置、设备绑定和日志。</li>
         </ul>
       </div>
-      <p class="dl-note reveal"><b>0.5 是当前版本（功能完整版）；1.0 是手机 ↔ 电脑双向互通的大版本。</b> Windows 安装器未签名，SmartScreen 可能提示；Android 与 0.2 使用同一 debug 签名，可以覆盖升级。在线更新检查走 Gitee Release。</p>
+            <p class="dl-note reveal"><b>0.5 是当前版本（功能完整版）；1.0 是手机 ↔ 电脑双向互通的大版本。</b> Windows 11 推荐 WinUI 3 原生版（暂未开放），Windows 10 推荐 WebView2 标准版；Windows 7 兼容版随 1.0 计划。Windows 安装器未签名，SmartScreen 可能提示；Android 继续使用 debug 签名，可覆盖升级。</p>
     </div>
   </section>
 </main>
