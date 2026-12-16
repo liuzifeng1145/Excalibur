@@ -442,10 +442,10 @@
           <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 native</h3></div>
           <p class="dl-file">GASW-WinUI3-Setup-0.5.exe</p>
           <div class="dl-meta"><span>88.2 MB</span><span>Recommended for Windows 11</span><span>Direct EXE</span></div>
-          <p class="dl-hash">SHA-256<br>F29A5F4F A99E6A51 81A1C15E E9782F80 C70FE86A 70F9C3AC BD8EEB1A 13C7C61F</p>
+          <p class="dl-hash">SHA-256<br>24393C3F D190E918 E172B6EB E489EF6A A051037C CA41A7A7 55E2C6C6 AEF04F56</p>
           <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe"><svg><use href="#i-download"/></svg>Download EXE</a>
           <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · Coming soon</span>
-          <p style="margin-top:10px;color:var(--dim);font-size:12px">Direct WinUI 3 installer; uses an existing Agent, or downloads the standard installer (about 83 MB) when none is present. Microsoft Store / MSIX is still in review and marked Coming soon.</p>
+          <p style="margin-top:10px;color:var(--dim);font-size:12px">Standalone: does not install the WebView2 edition; when no Agent is present it downloads the runtime (about 55 MB); shares the Agent and %LOCALAPPDATA%\GASW data; uninstalling removes only WinUI3 and keeps the Agent, data and WebView2 edition.</p>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
@@ -474,7 +474,7 @@
           <li>History curves keep the 0.3/0.4 smooth style (Catmull-Rom + area gradient + fixed 0–100 Y axis); new: independent CPU/GPU temperatures, memory usage in the load chart, separate network throughput, external device monitor (connected only).</li>
           <li>Full-name branding: app, installer, tray, service display name, Web console, Android, WinUI and the site now use Ga1ahad and Scientific Witchery; technical identifiers unchanged.</li>
           <li>Five languages across three clients: Android 317 keys × 5, Web 433 messages + 71 rules, WinUI 270 entries + 63 Agent strings; no Chinese app text in EN/JA, zero simplified leftovers in Traditional Chinese.</li>
-          <li>WinUI 3 native direct EXE available: GASW-WinUI3-Setup-0.5.exe (about 88 MB) installs the WinUI 3 native UI, using an existing Agent or downloading the standard installer when none is present. Microsoft Store / MSIX stays in review and is marked “Coming soon”.</li>
+          <li>WinUI 3 native standalone installer: GASW-WinUI3-Setup-0.5.exe (about 88 MB) with its own WinUI 3 Fluent installer UI; does not install the WebView2 edition; downloads the Agent runtime (about 55 MB) only when none is present; separate directory and uninstaller that removes only WinUI3 while keeping Agent / data / WebView2 edition; both editions share the Agent and data. Microsoft Store / MSIX stays in review and is marked “Coming soon”.</li>
           <li>Capability registry reliability fix: the Agent pushes the registry as soon as the relay link is live, the relay caches and answers phone requests immediately, relay ticks are throttled to 1 s, and Android retries while keeping the last known registry — no more “no response” on the phone.</li>
           <li>The Windows 7 compatibility edition is not part of 0.5; it is planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</li>
                   <li>Android appearance UI mode: the old “XP” slot is now “WinUI 3”, enabled as a real second UI mode on Android only; selecting WinUI 3 immediately switches to a complete WinUI 3-style UI (Fluent surfaces, WinUI accent, NavigationView navigation, reworked cards/controls) instead of being a colour theme; Standard UI keeps the current look.</li>
