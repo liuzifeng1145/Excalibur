@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ga1ahad and Scientific Witchery｜デスクトップ・オーケストレーション</title>
+<meta name="description" content="Ga1ahad and Scientific Witchery は、スマートホームの文法を借りて、ケイパビリティ・シーン・オートメーションを一台のマシンにまとめるデスクトップ・オーケストレーターです。">
+<meta name="theme-color" content="#070910">
+<link rel="canonical" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/en/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/ja/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
+<link rel="icon" href="../assets/img/mark.svg?v=3" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ga1ahad and Scientific Witchery">
+<meta property="og:title" content="Ga1ahad and Scientific Witchery">
+<meta property="og:description" content="PC を部屋として扱う：ケイパビリティ、シーン、オートメーション。Ga1ahad and Scientific Witchery 0.5 機能完成版。">
+<meta property="og:url" content="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/ja/">
+<meta property="og:image" content="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/assets/img/ga1ahad-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/site.css?v=4">
+  <link rel="stylesheet" href="/site-transition.css?v=3">
+  <link rel="stylesheet" href="/lang.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+  <symbol id="i-media" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm10-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 9v6h4l5 4V5L8 9H4Zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v11H3zM8 20h8m-4-4v4"/></symbol>
+  <symbol id="i-fan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 12c-1-4 1-7 3-7s4 2 2.5 4.5S13 12 12 12Zm0 0c4-1 7 1 7 3s-2 4-4.5 2.5S12 13 12 12Zm0 0c1 4-1 7-3 7s-4-2-2.5-4.5S11 12 12 12Z"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7m4.5 10a2 2 0 0 0 3 0M3 3l18 18"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 3v4m4-4v4m-4 10v4m4-4v4M3 10h4m-4 4h4m10-4h4m-4 4h4"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 9h9.6a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H7.2a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Zm-2.4 1.2a1.1 1.1 0 0 1 1.1 1.1v4a1.1 1.1 0 1 1-2.2 0v-4A1.1 1.1 0 0 1 4.8 10.2Zm14.4 0a1.1 1.1 0 0 1 1.1 1.1v4a1.1 1.1 0 1 1-2.2 0v-4a1.1 1.1 0 0 1 1.1-1.1ZM7.4 7.5l-1-1.8a.4.4 0 0 1 .7-.4l1 1.8a6.4 6.4 0 0 1 5.8 0l1-1.8a.4.4 0 1 1 .7.4l-1 1.8A5.6 5.6 0 0 1 18 12H6a5.6 5.6 0 0 1 1.4-4.5ZM9.2 9.6a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Zm5.6 0a.6.6 0 1 0 0-1.2.6.6 0 0 0 0 1.2Z"/></symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Ga1ahad and Scientific Witchery ホーム">
+      <img src="../assets/img/mark.svg?v=3" alt="">
+      <span class="brand-text" style="font-size:14px;letter-spacing:.01em">Ga1ahad and Scientific Witchery<small>DESKTOP ORCHESTRATION</small></span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <a class="nav-home" href="/ja/">メインサイト</a>
+      <a href="#premise">構想</a>
+      <a href="#capabilities" class="nav-extra">ケイパビリティ</a>
+      <a href="#scenes" class="nav-extra">シーン</a>
+      <a href="#lyrics" class="nav-extra">歌詞</a>
+      <a href="#roadmap" class="nav-extra">ロードマップ</a>
+      <a href="#download">ダウンロード</a>
+      <div class="lang-switch-group" aria-label="Language"><a class="lang-switch" href="../" lang="zh-CN">中文</a><a class="lang-switch" href="../en/" lang="en">EN</a><a class="lang-switch is-active" href="./" lang="ja">日本語</a></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal"><span class="status-dot"></span> 0.5 正式版</p>
+        <h1 class="reveal">Ga1ahad<em>and Scientific Witchery</em></h1>
+        <p class="hero-cn reveal">ガラハッド1号と科学性魔術</p>
+        <p class="hero-lede reveal">スマートホームの文法を借りて、ひとつのマシンに向ける。ケイパビリティはデバイス、シーンはボタン、オートメーションはルール。脳は依然として PC にあり、スマートフォンはただのリモコンにすぎない。</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#download"><svg><use href="#i-download"/></svg>ダウンロード</a>
+          <a class="btn" href="#premise">構想を読む<svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="hero-meta reveal">
+          <span>WINDOWS 10 / 11</span><i></i><span>ANDROID 8.0+</span><i></i><span>MIT</span><i></i><span>v0.5</span>
+        </div>
+      </div>
+      <figure class="cover-card reveal">
+        <div class="cover-frame"><img src="../assets/img/ga1ahad-cover.jpg" alt="「Ga1ahad and Scientific Witchery」のカバーアート：鎧をまとった騎士と白髪の魔女" width="640" height="640"></div>
+        <figcaption class="cover-caption"><b>Mili</b> · Ga1ahad and Scientific Witchery<br>Miracle Milk (2016) · カバーアート：藤森倉（Ao Fujimori）</figcaption>
+      </figure>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ケイパビリティ · シーン · オートメーション · マルチルーム · デスクトップ・オーケストレーション · MIT · 0.2</span>
+      <span>ケイパビリティ · シーン · オートメーション · マルチルーム · デスクトップ・オーケストレーション · MIT · 0.2</span>
+    </div>
+  </div>
+
+  <section class="section" id="origin">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">00 / 原点</p>
+        <h2>始まりは<br><em>Excαlibur 2.0</em></h2>
+        <p class="section-lede">最初のアイデアは、Excαlibur をハードウェア観測の先へ、PC 向けのスマートホーム流オーケストレーション層へと進めることでした。しかし作業内容は十分に別物になっていたため、もはや 2.0 ではなく、独立したプロダクト <strong>GASW</strong> です。</p>
+      </div>
+      <div class="premise-grid">
+        <article class="premise reveal">
+          <p class="num">STEP 01</p>
+          <h3>まずコピー</h3>
+          <p>Excαlibur 1.2 を機能のベースラインにする。監視、リレー、ペアリング、Android アプリはすべて踏襲。</p>
+        </article>
+        <article class="premise reveal">
+          <p class="num">STEP 02</p>
+          <h3>次に書き直す</h3>
+          <p>コピーをケイパビリティ → シーン → オートメーションへ再編成。土台とアイデアは共有しつつ、プロダクトは独立。</p>
+        </article>
+        <article class="premise reveal">
+          <p class="num">STEP 03</p>
+          <h3>完成してから公開</h3>
+          <p>公開アルファもベータもなし。本当に完成したときに、一度だけ完全なリリースを出す。</p>
+        </article>
+      </div>
+      <p class="callout reveal"><span>◆</span><span><b>受け継いだ独立性</b>：Excαlibur の続編でも、名前を変えた 2.0 でもない。プロダクトの独自性、バージョニング、リリースのペースは完全に独立しています。</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="premise">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">01 / 構想</p>
+        <h2>監視画面を、<br><em>もう一つ増やさない</em></h2>
+        <p class="section-lede">1.x は<strong>観測</strong>の物語でした。CPU、GPU、ファン、ディスクの鼓動を読み取る。Ga1ahad and Scientific Witchery が変えるのはその組織化です。ゲージを一つ増やすのではなく、PC をスマートホームの<strong>部屋</strong>として扱います。</p>
+      </div>
+      <div class="premise-grid">
+        <article class="premise reveal">
+          <p class="num">LAYER 01</p>
+          <h3>観測は依然として土台</h3>
+          <p>センサー、ハードウェア計測、履歴はそのまま残り、オーケストレーターの知覚層になります。観測がなければ、シーンはただの盲目的な動きです。</p>
+        </article>
+        <article class="premise reveal">
+          <p class="num">LAYER 02</p>
+          <h3>アクションをケイパビリティにする</h3>
+          <p>メディア、音量、ディスプレイ、ファン、集中、プロセス——各ケイパビリティは名前、パラメーター、状態、権限を持ちます。単独で呼び出せ、組み合わせて使えます。</p>
+        </article>
+        <article class="premise reveal">
+          <p class="num">LAYER 03</p>
+          <h3>シーンとオートメーションで編む</h3>
+          <p>シーンはケイパビリティのスナップショット、オートメーションは「トリガー → シーン」。時間、プロセス、負荷、スマートフォンが LAN に戻ることもトリガーになります。</p>
+        </article>
+      </div>
+      <p class="callout reveal"><span>◆</span><span>対象範囲：<b>IoT ハードウェアには触れません</b>。ライトストリップ、プラグ、センサーは扱いません。オーケストレーションする対象は常にこの PC です。借りるのは抽象化の文法だけです。</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">02 / ケイパビリティ</p>
+        <h2>PC にあるものすべてに、<br><em>名前が与えられる</em></h2>
+        <p class="section-lede">ケイパビリティは Ga1ahad and Scientific Witchery の最小単位です。発見可能で、記述可能で、権限を持ち、元に戻せます。以下は最初に取り込むもの。「出荷済み」の項目は Excαlibur 1.x ですでに動作しています。</p>
+      </div>
+      <div class="cards">
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-media"/></svg></div>
+          <h3>メディア再生</h3>
+          <p class="en">MEDIA</p>
+          <p>Windows で再生中の内容を読み取り、再生 / 一時停止 / 次へを操作します。シーンで「集中プレイリストを再生」できます。</p>
+          <span class="cap-state">出荷済み 1.x · SMTC</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-volume"/></svg></div>
+          <h3>音量</h3>
+          <p class="en">VOLUME</p>
+          <p>マスター音量とミュートがケイパビリティ表に加わり、フェードイン / アウトでシーン切替時の音切れを防ぎます。</p>
+          <span class="cap-state">計画中</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-screen"/></svg></div>
+          <h3>ディスプレイとスリープ</h3>
+          <p class="en">DISPLAY</p>
+          <p>明るさ、画面消灯、スリープポリシー。ナイトシーンはパネルを暗くし、スリープを先送りできます。</p>
+          <span class="cap-state">計画中</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-fan"/></svg></div>
+          <h3>ファンとパフォーマンス</h3>
+          <p class="en">THERMALS</p>
+          <p>ファンカーブ、電力プロファイル、温度しきい値。ゲームでパフォーマンス、集中で静音に切り替えます。</p>
+          <span class="cap-state">出荷済み 1.x · NVML</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-bell"/></svg></div>
+          <h3>集中 / 通知オフ</h3>
+          <p class="en">FOCUS</p>
+          <p>通知の抑制と集中状態。メディアやファンと組み合わせて、ひとつの「集中」シーンに。</p>
+          <span class="cap-state">計画中</span>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon"><svg><use href="#i-cpu"/></svg></div>
+          <h3>プロセスとスタートアップ</h3>
+          <p class="en">PROCESSES</p>
+          <p>プロセスを名前またはパスで照合し、起動・停止・監視します。ゲームのトリガーはプロセスの出現を待ち受けられます。</p>
+          <span class="cap-state">計画中</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scenes">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">03 / シーン</p>
+        <h2>ひとつのトリガーで、<br><em>一連の動作を</em></h2>
+        <p class="section-lede">シーンは保存済み設定の山ではなく、ケイパビリティのスナップショットです。入るときに適用され、出るときにロールバックされます。以下は設計例で、ケイパビリティ・レジストリとともに実装されます。</p>
+      </div>
+      <div class="scene-grid">
+        <article class="scene reveal">
+          <p class="scene-tag">SCENE 01 · 例</p>
+          <h3>集中</h3>
+          <p>雑音を切り、集中を保つ。</p>
+          <ul>
+            <li>通知オフをオン</li>
+            <li>集中プレイリストを再生</li>
+            <li>ファンカーブを静音に</li>
+            <li>通知とポップアップを抑制</li>
+          </ul>
+          <p class="scene-note">トリガー：手動 / スケジュール / スマートフォンが LAN に参加</p>
+        </article>
+        <article class="scene reveal">
+          <p class="scene-tag">SCENE 02 · 例</p>
+          <h3>ゲーム</h3>
+          <p>マシンをパフォーマンスに譲り、割り込みは外に置く。</p>
+          <ul>
+            <li>パフォーマンスカーブ + ファン回転数アップ</li>
+            <li>通知オフをオン</li>
+            <li>指定プロセスの通知をミュート</li>
+            <li>FPS と温度を記録</li>
+          </ul>
+          <p class="scene-note">トリガー：ゲームプロセスの起動 / 終了</p>
+        </article>
+        <article class="scene reveal">
+          <p class="scene-tag">SCENE 03 · 例</p>
+          <h3>夜</h3>
+          <p>部屋を静かにし、マシンを休ませる。</p>
+          <ul>
+            <li>音量を下げる / フェード</li>
+            <li>ディスプレイを暗くする</li>
+            <li>ファンカーブを最小に</li>
+            <li>自動スリープを先送りする</li>
+          </ul>
+          <p class="scene-note">トリガー：時間帯 / 最後の通知の後</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lyrics">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">04 / 歌詞</p>
+        <h2>マシンが<br><em>詠唱を始めるとき</em></h2>
+        <p class="section-lede">歌詞は BGM に合わせて一行ずつ進みます。<strong>任意の行をクリック</strong>するとその位置へジャンプ。歌詞、音楽、カバーアートの権利は Mili とその権利者に帰属します。</p>
+      </div>
+      <div class="lyrics-panel reveal">
+        <div class="lyrics-scroll" id="lyricsScroll" tabindex="0" aria-label="歌詞：音楽に同期。行をクリックでシーク">
+          <ol class="lyrics-list" id="lyricsList">
+            <!-- LYRICS:START -->
+            <li class="lyric-line" data-t="17.33"><span class="lyric-text">The magical potion of reanimation</span><span class="lyric-tr">生き返らせる魔法の薬</span></li>
+            <li class="lyric-line" data-t="20.36"><span class="lyric-text">Bittersweet cranberry flavored euphoria</span><span class="lyric-tr">ほろ苦いクランベリー味の恍惚</span></li>
+            <li class="lyric-line" data-t="23.35"><span class="lyric-text">Rise from bed my darling</span><span class="lyric-tr">ベッドから起きて、愛しい人</span></li>
+            <li class="lyric-line" data-t="26.04"><span class="lyric-text">So I can see you again</span><span class="lyric-tr">もう一度あなたに会うために</span></li>
+            <li class="lyric-line" data-t="27.74"><span class="lyric-text">So I can kill you again</span><span class="lyric-tr">もう一度あなたを殺すために</span></li>
+            <li class="lyric-line" data-t="29.18"><span class="lyric-text">My brains accelerate</span><span class="lyric-tr">私の脳は加速する</span></li>
+            <li class="lyric-line" data-t="31.78"><span class="lyric-text">And I'll</span><span class="lyric-tr">そして</span></li>
+            <li class="lyric-line" data-t="32.52"><span class="lyric-text">Reassemble you again</span><span class="lyric-tr">もう一度あなたを組み立て直す</span></li>
+            <li class="lyric-line is-gap" data-t="35.41" aria-hidden="true"></li>
+            <li class="lyric-line" data-t="40.60"><span class="lyric-text">The witches can't be loved</span><span class="lyric-tr">魔女は愛されることがない</span></li>
+            <li class="lyric-line" data-t="44.59"><span class="lyric-text">So bravely I fought</span><span class="lyric-tr">だから私は勇敢に戦った</span></li>
+            <li class="lyric-line" data-t="47.57"><span class="lyric-text">They fell and failed</span><span class="lyric-tr">彼らは倒れ、失敗した</span></li>
+            <li class="lyric-line" data-t="50.46"><span class="lyric-text">My lady doesn't wilt</span><span class="lyric-tr">私の貴婦人は枯れない</span></li>
+            <li class="lyric-line" data-t="52.35"><span class="lyric-text">Lata lulila lulula lilula ta</span><span class="lyric-tr">ラタ・ルリラ・ルルラ・リルラ・タ</span></li>
+            <li class="lyric-line" data-t="55.29"><span class="lyric-text">Lata lulila lulula lulalila</span><span class="lyric-tr">ラタ・ルリラ・ルルラ・ルラリラ</span></li>
+            <li class="lyric-line" data-t="57.83"><span class="lyric-text">Lata lulila lulula lilula ta</span><span class="lyric-tr">ラタ・ルリラ・ルルラ・リルラ・タ</span></li>
+            <li class="lyric-line" data-t="61.22"><span class="lyric-text">Lata lulila lulula lulalila</span><span class="lyric-tr">ラタ・ルリラ・ルルラ・ルラリラ</span></li>
+            <li class="lyric-line" data-t="63.90"><span class="lyric-text">Poisoned sandwich tea party starts now</span><span class="lyric-tr">毒入りサンドイッチのティーパーティーが始まる</span></li>
+            <li class="lyric-line" data-t="69.66"><span class="lyric-text">Eat up</span><span class="lyric-tr">さあ食べて</span></li>
+            <li class="lyric-line" data-t="70.76"><span class="lyric-text">If you're lucky you won't rot</span><span class="lyric-tr">運が良ければ腐らずに済む</span></li>
+            <li class="lyric-line" data-t="72.65"><span class="lyric-text">Eat up</span><span class="lyric-tr">さあ食べて</span></li>
+            <li class="lyric-line" data-t="73.70"><span class="lyric-text">It's your turn</span><span class="lyric-tr">次はあなたの番</span></li>
+            <li class="lyric-line" data-t="74.39"><span class="lyric-text">Eat till you drop</span><span class="lyric-tr">倒れるまで食べて</span></li>
+            <li class="lyric-line" data-t="75.49"><span class="lyric-text">Eat up</span><span class="lyric-tr">さあ食べて</span></li>
+            <li class="lyric-line" data-t="76.73"><span class="lyric-text">Maybe this time you'll be caught</span><span class="lyric-tr">今度は引っかかるかもしれない</span></li>
+            <li class="lyric-line" data-t="78.78"><span class="lyric-text">Eat up</span><span class="lyric-tr">さあ食べて</span></li>
+            <li class="lyric-line" data-t="79.63"><span class="lyric-text">Fill your stomach till it pops</span><span class="lyric-tr">お腹が弾けるまで満たして</span></li>
+            <li class="lyric-line" data-t="81.27"><span class="lyric-text">Eat up</span><span class="lyric-tr">さあ食べて</span></li>
+            <li class="lyric-line" data-t="82.41"><span class="lyric-text">Eat it all just eat it all</span><span class="lyric-tr">全部食べて、とにかく全部</span></li>
+            <li class="lyric-line" data-t="84.28"><span class="lyric-text">Cause there's no poison after all</span><span class="lyric-tr">だって結局、毒なんてない</span></li>
+            <li class="lyric-line is-gap" data-t="87.31" aria-hidden="true"></li>
+            <li class="lyric-line" data-t="90.10"><span class="lyric-text">I've cleared mountains and dungeons</span><span class="lyric-tr">山も地下牢も攻略してきた</span></li>
+            <li class="lyric-line" data-t="95.78"><span class="lyric-text">Iron maiden</span><span class="lyric-tr">アイアンメイデン</span></li>
+            <li class="lyric-line" data-t="99.67"><span class="lyric-text">My lady has spoken</span><span class="lyric-tr">私の貴婦人が告げた</span></li>
+            <li class="lyric-line" data-t="103.71"><span class="lyric-text">&quot;Ga1ahad, you will shall never collapse&quot;</span><span class="lyric-tr">「ガラハッド、あなたは決して倒れてはならない」</span></li>
+            <li class="lyric-line" data-t="107.19"><span class="lyric-text">So I charged up my lasers</span><span class="lyric-tr">だから私はレーザーを充填した</span></li>
+            <li class="lyric-line" data-t="113.07"><span class="lyric-text">Talilal lulila</span><span class="lyric-tr">タリラル・ルリラ</span></li>
+            <li class="lyric-line" data-t="115.16"><span class="lyric-text">That makes your bones stronger than steel</span><span class="lyric-tr">それは骨を鋼より強くする魔法</span></li>
+            <li class="lyric-line" data-t="118.20"><span class="lyric-text">Talilal lulila</span><span class="lyric-tr">タリラル・ルリラ</span></li>
+            <li class="lyric-line" data-t="120.29"><span class="lyric-text">That backs up your thoughts to the cloud</span><span class="lyric-tr">それは思いをクラウドにバックアップする魔法</span></li>
+            <li class="lyric-line" data-t="123.18"><span class="lyric-text">Truth or false</span><span class="lyric-tr">真か偽か</span></li>
+            <li class="lyric-line" data-t="124.18"><span class="lyric-text">It's the logic that dictates it all</span><span class="lyric-tr">すべてを決めるのは論理</span></li>
+            <li class="lyric-line" data-t="126.36"><span class="lyric-text">Rising edge ticks the clock</span><span class="lyric-tr">立ち上がりエッジがクロックを刻む</span></li>
+            <li class="lyric-line" data-t="128.05"><span class="lyric-text">Stimulates your flip flop</span><span class="lyric-tr">フリップフロップを刺激する</span></li>
+            <li class="lyric-line" data-t="129.34"><span class="lyric-text">Generate</span><span class="lyric-tr">生成</span></li>
+            <li class="lyric-line" data-t="130.04"><span class="lyric-text">Oscillate</span><span class="lyric-tr">発振</span></li>
+            <li class="lyric-line" data-t="130.79"><span class="lyric-text">Let your blood fill the gates</span><span class="lyric-tr">血をゲートに満たせ</span></li>
+            <li class="lyric-line" data-t="132.23"><span class="lyric-text">Multiplex</span><span class="lyric-tr">多重化</span></li>
+            <li class="lyric-line" data-t="132.94"><span class="lyric-text">Process registration</span><span class="lyric-tr">プロセス登録</span></li>
+            <li class="lyric-line" data-t="134.73"><span class="lyric-text">Wipe off your pus</span><span class="lyric-tr">膿を拭い去れ</span></li>
+            <li class="lyric-line" data-t="136.72"><span class="lyric-text">Grind down your vitamins</span><span class="lyric-tr">ビタミンをすり潰して</span></li>
+            <li class="lyric-line" data-t="138.91"><span class="lyric-text">The end justifies the means</span><span class="lyric-tr">目的は手段を正当化する</span></li>
+            <li class="lyric-line" data-t="140.60"><span class="lyric-text">Open the book</span><span class="lyric-tr">本を開いて</span></li>
+            <li class="lyric-line" data-t="141.89"><span class="lyric-text">Turn to page 617 - Scientific Witchery</span><span class="lyric-tr">617 ページ、科学性魔術の章</span></li>
+            <li class="lyric-line is-gap" data-t="146.83" aria-hidden="true"></li>
+            <li class="lyric-line" data-t="157.84"><span class="lyric-text">Someday</span><span class="lyric-tr">いつか</span></li>
+            <li class="lyric-line" data-t="158.94"><span class="lyric-text">I'll conquer the land and have you slain</span><span class="lyric-tr">大地を征服し、あなたを討つ</span></li>
+            <li class="lyric-line" data-t="160.43"><span class="lyric-text">Blast away</span><span class="lyric-tr">撃ち抜いて</span></li>
+            <li class="lyric-line" data-t="161.09"><span class="lyric-text">Don't be like Lancelot</span><span class="lyric-tr">ランスロットのようにはならないで</span></li>
+            <li class="lyric-line" data-t="163.44"><span class="lyric-text">You are the new upgrade</span><span class="lyric-tr">あなたは新しいアップグレード</span></li>
+            <li class="lyric-line" data-t="164.88"><span class="lyric-text">I appreciate your thoughts</span><span class="lyric-tr">その気持ちはありがたいけれど</span></li>
+            <li class="lyric-line" data-t="165.38"><span class="lyric-text">But you've given me too much to tolerate</span><span class="lyric-tr">あなたの愛は重すぎる</span></li>
+            <li class="lyric-line" data-t="166.73"><span class="lyric-text">I've done so much for you</span><span class="lyric-tr">あなたのためにこんなにしたのに</span></li>
+            <li class="lyric-line" data-t="168.07"><span class="lyric-text">But you treat me this way</span><span class="lyric-tr">なぜこんな扱いをするの</span></li>
+            <li class="lyric-line" data-t="169.46"><span class="lyric-text">No forgiveness for this endless love</span><span class="lyric-tr">終わらない愛に許しはない</span></li>
+            <li class="lyric-line" data-t="172.81"><span class="lyric-text">My goddess never looked at me</span><span class="lyric-tr">私の女神は一度もこちらを見なかった</span></li>
+            <li class="lyric-line" data-t="175.64"><span class="lyric-text">Finally our wounds closed （Our wounds closed）</span><span class="lyric-tr">ついに私たちの傷は閉じた（閉じた）</span></li>
+            <li class="lyric-line" data-t="181.34"><span class="lyric-text">Turned into</span><span class="lyric-tr">変わっていく</span></li>
+            <li class="lyric-line" data-t="183.96"><span class="lyric-text">Purple scabs</span><span class="lyric-tr">紫のかさぶた</span></li>
+            <li class="lyric-line" data-t="185.90"><span class="lyric-text">Kiss me tenderly gently violently</span><span class="lyric-tr">やさしく、そっと、激しく口づけて</span></li>
+            <li class="lyric-line" data-t="198.36"><span class="lyric-text">There's no undo and there's no repeat</span><span class="lyric-tr">取り消しも繰り返しもない</span></li>
+            <li class="lyric-line" data-t="202.50"><span class="lyric-text">Can't go back to how we used to be</span><span class="lyric-tr">昔の私たちには戻れない</span></li>
+            <li class="lyric-line" data-t="206.86"><span class="lyric-text">There's no restart but only proceed</span><span class="lyric-tr">再起動はなく、ただ進むだけ</span></li>
+            <li class="lyric-line" data-t="211.14"><span class="lyric-text">Take up from where we've left off and see</span><span class="lyric-tr">続きから始めて、先を見よう</span></li>
+            <!-- LYRICS:END -->
+          </ol>
+        </div>
+        <aside class="lyrics-side">
+          <p class="lyrics-now-label">再生中</p>
+          <p class="lyrics-now" id="lyricsNow">BGM ボタンを押すと、歌詞が追従します</p>
+          <dl class="lyrics-credits">
+            <div><dt>作詞</dt><dd>momocashew</dd></div>
+            <div><dt>作曲 / 編曲</dt><dd>Yamato Kasai</dd></div>
+            <div><dt>アルバム</dt><dd>Miracle Milk · 2016</dd></div>
+            <div><dt>長さ</dt><dd>3:41</dd></div>
+          </dl>
+          <p class="lyrics-hint">クリックでシーク · タイムスタンプ同期 · 原詞は Mili「Ga1ahad and Scientific Witchery」</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">05 / アーキテクチャ</p>
+        <h2>脳は PC に残り、<br><em>スマートフォンはリモコン</em></h2>
+        <p class="section-lede">1.x と同じ三段構成。PC が感知して実行し、リレーがバスとして機能し、スマートフォンがボードとリモコンになります。複数の PC は複数の部屋であり、ひとつの入口からオーケストレーションされます。</p>
+      </div>
+      <div class="arch">
+        <div class="arch-box reveal">
+          <p class="k">部屋 / PC</p>
+          <h3>Ga1ahad and Scientific Witchery Agent</h3>
+          <p>センサー + ケイパビリティ実行器 + ローカルルール。データと判断はできるだけマシン内に残します。</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">⟶</div>
+        <div class="arch-box reveal">
+          <p class="k">バス / リレー</p>
+          <h3>リレー</h3>
+          <p>アカウント、デバイスバインディング、履歴、転送。ネットワークを越えるトンネルで、LAN 上ではほとんど見えません。</p>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">⟶</div>
+        <div class="arch-box reveal">
+          <p class="k">リモート</p>
+          <h3>スマートフォン / Web</h3>
+          <p>ボード、リモコン、シーンボタン。他のシステム向けの API は後から公開できます。</p>
+        </div>
+      </div>
+      <p class="arch-foot reveal"><span>◇ ローカル優先、オフラインでも動作</span><span>◇ リレーは任意、クラウド強制なし</span><span>◇ 複数 PC = 複数の部屋</span><span>◇ MIT / セルフホスト</span></p>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">06 / ロードマップ</p>
+        <h2>作り直しから<br><em>オーケストレーターへ</em></h2>
+        <p class="section-lede">0.5 は公開済みです。機能完成版として、履歴ページの確定（既定 30 分 / 相対時間軸 / ディスク保存）、3 クライアント × 5 言語、WinUI 3 ネイティブ版（Microsoft Store 審査中）、Android の WinUI 3 UI モードを備えています。<b>1.0 はスマートフォン ↔ PC の双方向データ大規模版</b>で、Excαlibur の 1.x のペースは踏襲しません。</p>
+      </div>
+      <div class="roadmap">
+        <div class="road-step reveal">
+          <span class="ver">0.1</span>
+          <div><h3>独立したアイデンティティと、ビルド可能な作り直し</h3><p>新しいブランド、パッケージ ID、独立したインストーラーと APK。オンボーディングから音楽を削除。監視、リレー、ペアリングを継承。</p></div>
+          <span class="road-state done">完了</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">0.2</span>
+          <div><h3>ケイパビリティ・レジストリ</h3><p>共通の記述、パラメーター、権限、呼び出し面。メディア、ファン、リネームは呼び出し可能になり、スマートフォンは自動参加。ネットワークスループットのハードウェア検出と汎用デバイス・ホットプラグ（ストレージボリューム、ネットワークアダプター、USB PnP デバイスの追加 / 削除イベント）も追加。</p></div>
+          <span class="road-state done">完了</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">0.3</span>
+          <div><h3>クイック起動、バックグラウンド起動、リレー</h3><p>ユーザー定義のクイック起動、トレイ常駐のバックグラウンド起動、SMTC のメディア制御、ケイパビリティ入口、Cloudflare の named tunnel リレー。</p></div>
+          <span class="road-state done">完了</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">0.4</span>
+          <div><h3>フォント制限の解除と 0.4 リリース</h3><p>コンソールのフォント制限を解除、クイック起動の永続化、Android 0.4、60 秒プロモーション。</p></div>
+          <span class="road-state done">完了</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">0.5</span>
+          <div><h3>機能完成版</h3><p>0.5 から Windows は二つのエディションと二つの UI スキームを提供：UI A 公式サイト標準版（WebView2 コンソール、メインのダウンロード）と UI B Microsoft Store 版（WinUI 3 ネイティブ UI / MSIX）。どちらも全機能を備え、同じ Agent・ケイパビリティ・リレーを共有し、Fluent/Mica の操作感の違いだけが異なり、置き換えずに併存します。スマートフォンの「ケイパビリティ」タブは「デバイス」と「設定」の間に固定。透過テーマと背景画像。ローカライズの大規模修正。ケイパビリティ / シーン / オートメーションのループ完結。</p></div>
+          <span class="road-state done">完了</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">1.0</span>
+          <div><h3>スマートフォン ↔ PC 双方向データ</h3><p>PC はスマートフォンのデータ（バッテリー、通知、メディア）を照会でき、スマートフォンは PC を照会できます。権限を取消可能な双方向のケイパビリティ / イベントバス。WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）。</p></div>
+          <span class="road-state">メジャー</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-label">07 / ダウンロード</p>
+        <h2>0.5<br><em>機能完成版</em></h2>
+        <p class="section-lede">0.5 は機能完成版です。Windows には三つのダウンロード入口があります：WebView2 標準版 EXE（Windows 10 推奨、互換性優先）、WinUI 3 ネイティブ完全オフラインパッケージ（Windows 11 推奨、GitHub ホスト、Microsoft Store 審査中・近日公開）、Android 0.5 APK。0.5 からソフトウェア名はフルネーム Ga1ahad and Scientific Witchery です。</p>
+      </div>
+      <div class="download-grid">
+        <article class="dl-card reveal">
+          <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WebView2 標準版</h3></div>
+          <p class="dl-file">GASW-Setup-0.5.exe</p>
+          <div class="dl-meta"><span>83.15 MB</span><span>Windows 10 / 11 x64</span><span>Windows 10 推奨</span></div>
+          <p class="dl-hash">SHA-256<br>23670A41 1EA9AF5A D6EEB777 C7DCF24D F85E1792 37EED54E 6C29E090 41FAE03F</p>
+          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-Setup-0.5.exe"><svg><use href="#i-download"/></svg>EXE をダウンロード</a>
+        </article>
+        <article class="dl-card reveal">
+          <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 ネイティブ版</h3></div>
+          <p class="dl-file">GASW-WinUI3-Setup-0.5-Offline.exe</p>
+          <div class="dl-meta"><span>143.1 MB</span><span>Windows 11 推奨</span><span>完全オフライン</span><span>管理者実行</span></div>
+          <p class="dl-hash">SHA-256<br>8BE8C600 78DAC922 87C75D9B 60201E16 CEB7DF15 86FAB78F A0BFD77F 61DC65EE</p>
+          <a class="btn btn-primary" href="https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5-Offline.exe"><svg><use href="#i-download"/></svg>EXE をダウンロード（GitHub）</a>
+          <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · 近日公開</span>
+          <p style="margin-top:10px;color:var(--dim);font-size:12px">GitHub ホスト（WinUI 3 ネイティブ版のメインのダウンロード）：Agent ランタイム同梱、オフラインでインストール可能。独自の Fluent インストーラー UI、独自のディレクトリとアンインストーラー。WebView2 エディションはインストールしない。Agent と %LOCALAPPDATA%\GASW のデータを共有。アンインストール時は WinUI3 のみを削除し、Agent・データ・WebView2 エディションを残す。</p>
+          <p style="margin-top:8px;font-size:12px">Microsoft Store / MSIX 候補：114.59 MB、SHA-256 <span style="word-break:break-all">BA601C42 9FEF876B 3386DD36 AE83532D B503BF41 16CE1F0F B09DE4CB 781C6018</span>、Agent 同梱、初回実行時に自動展開、審査中（未公開）。</p>
+          <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee 軽量パッケージ 88.2 MB（本体は本土向けのバックアップ。Agent 未導入時は 55 MB のランタイムを自動ダウンロード）</a> · SHA-256 <span style="word-break:break-all">847FA436 61A99759 EB98E25B E8FC7792 0681046B BD17C635 28473CDF D976EE46</span></p>
+        </article>
+        <article class="dl-card reveal">
+          <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
+          <p class="dl-file">GASW-android-0.5.apk</p>
+          <div class="dl-meta"><span>29.73 MB</span><span>Android 8.0+</span><span>デバッグ署名</span></div>
+          <p class="dl-hash">SHA-256<br>1B7BCE0D A1CA8041 74FB3DDD 5FD37677 DAE8A235 7935FD91 8739B2B8 7290447F</p>
+          <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-android-0.5.apk" download="GASW-android-0.5.apk" type="application/vnd.android.package-archive" data-direct-download><svg><use href="#i-download"/></svg>APK をダウンロード</a>
+        </article>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">システムサポート</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">Windows バージョンガイド</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
+          <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 ネイティブ版を推奨（直接 EXE は公開済み、Microsoft Store は審査中）。WebView2 標準版も利用可能。</div>
+          <div><b style="color:var(--fg)">Windows 10</b><br>WebView2 標準版を推奨（公開済み）。</div>
+          <div><b style="color:var(--fg)">Windows 7 互換版</b><br>0.5 には含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</div>
+        </div>
+        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 は新しいシステム向けで、Windows 11 が最適です。直接 EXE は公開済み、Microsoft Store 版は審査中で「近日公開」と表示されています。</p>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">更新履歴</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">0.5 · 機能完成版</h3>
+        <ul style="line-height:1.9;color:var(--dim);font-size:14px">
+          <li>履歴ページを確定：「直近 30 分」が既定で、1 時間 / 6 時間 / 24 時間 / 起動以来を追加。X 軸は選択範囲の相対スケール（-30m / -20m / -10m / 現在）を使い、実時刻は表示しません。</li>
+          <li>時間窓は起動時間に合わせて制限：24 時間より起動時間が短い場合は「起動以来」に切り替え。履歴はディスクに保存され、Agent の再起動でも失われません。起動直後の 0% メモリの誤サンプルを削除。5 秒間隔のサンプリングで、1 時間で 721 点。</li>
+          <li>履歴カーブは 0.3/0.4 の滑らかなスタイル（Catmull-Rom + 面積グラデーション + 固定 0–100 の Y 軸）を維持。新たに CPU / GPU の独立温度、負荷グラフへのメモリ使用率統合、独立したネットワークスループット、外部デバイス監視（接続中のみ）を追加。</li>
+          <li>フルネームのブランド化：アプリ、インストーラー、トレイ、サービスの表示名、Web コンソール、Android、WinUI、サイトが Ga1ahad and Scientific Witchery に統一。技術的な識別子は変更なし。</li>
+          <li>3 クライアント × 5 言語：Android 317 キー × 5、Web 433 メッセージ + 71 ルール、WinUI 270 エントリ + 63 Agent 文字列。EN/JA に中国語のアプリ文言はなく、繁体字中国語に簡体字の残留もゼロ。</li>
+          <li>WinUI 3 ネイティブ版のメインのダウンロードを GitHub の完全オフラインパッケージ（GASW-WinUI3-Setup-0.5-Offline.exe、143.1 MB）に変更：Agent 同梱、オフラインで動作。Gitee は 88.2 MB の軽量パッケージ + 55 MB の Agent をオンデマンドでダウンロードする本土向けバックアップを維持。</li>
+          <li>WinUI 3 ネイティブ版の独立インストーラー：GASW-WinUI3-Setup-0.5.exe（約 88 MB）に独自の WinUI 3 Fluent インストーラー UI を搭載。WebView2 エディションはインストールせず、Agent ランタイム（約 55 MB）が存在しない場合のみダウンロード。独自のディレクトリとアンインストーラーで、WinUI3 のみを削除し Agent / データ / WebView2 エディションを残す。両エディションは Agent とデータを共有。Microsoft Store / MSIX は審査中で「近日公開」。</li>
+          <li>ケイパビリティ・レジストリの信頼性修正：Agent はリレー接続が確立するとケイパビリティ表を即時プッシュし、リレーはキャッシュしてスマートフォンの要求に即座に応答。リレーの tick を 1 秒に制限し、Android は最後の既知のレジストリを保持して再試行するため、スマートフォンで「応答なし」が起きなくなります。</li>
+          <li>Windows 7 互換版は 0.5 に含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</li>
+          <li>Android の外観 UI モード：従来の「XP」枠が「WinUI 3」になり、Android 専用の正式な第 2 UI モードとして有効化。WinUI 3 を選ぶと、色テーマではなく完全な WinUI 3 スタイル UI（Fluent サーフェス、WinUI アクセント、NavigationView ナビゲーション、作り直されたカード / コントロール）に即時切替。標準 UI は現行の見た目を維持。</li>
+          <li>WinUI 3 インストーラーの UI とアイコンを刷新し、接続方式を統一：LAN ペアリングは PIN またはリンク、リレーログインはペアコード、リモートはコード + PIN。</li>
+          <li>バックグラウンド自動起動：Agent とリレーはウィンドウを開かず非表示で起動します（トレイ）。WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）は 1.0 で予定。</li>
+          <li>日本語サイトを 2026-12-17 に公開。中国語・英語のサイトと合わせて三言語で提供。</li>
+          <li>Android の履歴を PC / Web と統一：相対 X 軸、1 時間 / 6 時間 / 24 時間 / 起動以来の範囲、ディスク保存に対応。</li>
+          <li>Microsoft Store / MSIX 候補：Agent を同梱し、初回実行時に自動展開（審査中、未公開）。</li>
+        </ul>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">更新履歴</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">0.4 · フォントと安定性</h3>
+        <ul style="line-height:1.9;color:var(--dim);font-size:14px">
+          <li>コンソールのフォント 12 MB 制限をフロントエンド、バックエンド、HTTP リクエストリーダーから撤廃。13 MB のフォントをアップロードできることを確認。</li>
+          <li>0.3.2 のクイック起動の永続化修正を含み、ショートカットが再起動後も残る。</li>
+          <li>Android 0.4：ケイパビリティ画面、クイック起動、メディア、全パラメーター、XP テーマ。</li>
+          <li>60 秒アニメーションプロモーション：7 シーン、キネティックキャプション、パーティクル、ライトスイープ、トランジション。</li>
+        </ul>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">更新履歴</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">0.3.2 · 安定性修正</h3>
+        <ul style="line-height:1.9;color:var(--dim);font-size:14px">
+          <li>Agent の再起動後にクイック起動が消える問題を修正。quickLaunch を config.json に永続化。</li>
+          <li>6 件のショートカットが再起動後も残ることを確認。</li>
+          <li>ショートカットは更新後にスマートフォンのケイパビリティ画面へ同期。</li>
+          <li>PC のリレーログインカードが再び即時表示。</li>
+        </ul>
+      </div>
+      <div class="changelog reveal" style="margin-top:26px">
+        <p class="section-label">更新履歴</p>
+        <h3 style="font-size:22px;margin:6px 0 10px">0.3 · クイック起動</h3>
+        <ul style="line-height:1.9;color:var(--dim);font-size:14px">
+          <li>クイック起動は完全にユーザー定義：組み込みのアプリ一覧なし。PC 上の任意のプログラムを追加 / 削除でき、スマートフォンのケイパビリティ画面に表示。</li>
+          <li>ケイパビリティの入口をホーム画面の右上へ移動。</li>
+          <li>PC のリレーログインカードを復旧。ローカルアカウントログインが再び表示。</li>
+          <li>メディア制御は Windows SMTC を使用して再生 / 一時停止、前へ、次へ。</li>
+          <li>バックグラウンド起動：自動起動はウィンドウを開かずトレイに常駐。</li>
+          <li>リレーは Cloudflare named tunnel のみを使用し、復旧用の watchdog を追加。</li>
+          <li>Windows のアップグレードで設定、デバイスバインディング、ログを保持。</li>
+        </ul>
+      </div>
+            <p class="dl-note reveal"><b>0.5 が現行バージョン（機能完成版）です。1.0 はスマートフォン ↔ PC 双方向のメジャーリリース。</b> Windows 11 は WinUI 3 ネイティブを推奨（直接 EXE は公開済み、Microsoft Store は審査中）、Windows 10 は WebView2 標準版を推奨、Windows 7 互換版は 1.0 で計画。Windows の両インストーラーは既定で管理者として実行され（UAC）、署名がないため SmartScreen が警告する場合があります。Android はデバッグ署名のまま、上書きアップグレード可能。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="../assets/img/mark.svg?v=3" alt="">
+        <div><b>Ga1ahad and Scientific Witchery</b><br><span style="color:var(--dim);font-size:10.5px;letter-spacing:.14em">DESKTOP ORCHESTRATION</span></div>
+      </div>
+      <div class="foot-links">
+        <a href="https://gitee.com/liuzifeng114514/" target="_blank" rel="noopener">作者 ↗</a>
+        <a href="https://projectmili.com/" target="_blank" rel="noopener">Mili 公式 ↗</a>
+        <a href="https://www.bilibili.com/video/BV15s41197V3/" target="_blank" rel="noopener">公式 PV（Bilibili）↗</a>
+        <a href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a href="../en/" hreflang="en" lang="en">EN</a>
+        <a href="./" hreflang="ja" lang="ja" aria-current="page" style="color:var(--gold-soft);font-weight:600">日本語</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p>Ga1ahad and Scientific Witchery は Excαlibur の独立したリワークフォークで、MIT ライセンスに基づきます。元の著作権とライセンス表記は LICENSE / NOTICE にあります。</p>
+      <p>名称は Mili の 2016 年アルバム『Miracle Milk』収録曲「Ga1ahad and Scientific Witchery」に由来します。カバーアートは藤森倉（Ao Fujimori）によるもの。音楽とアートワークの権利は Mili とその権利者に帰属します。本サイトは個人的なショーケースであり、音楽をソフトウェアに同梱しません。</p>
+      <p>© <span id="year">2026</span> Ga1ahad and Scientific Witchery contributors · 0.5 リリース済み。UI とプロトコルは今後も進化する可能性があります。</p>
+    </div>
+  </div>
+</footer>
+
+<button class="bgm" id="bgm" type="button" aria-pressed="false" aria-label="背景音楽：Mili「Ga1ahad and Scientific Witchery」">
+  <span class="bgm-icon"><svg><use href="#i-play"/></svg></span>
+  <span class="bgm-text">
+    <span class="bgm-title">Ga1ahad and Scientific Witchery</span>
+    <span class="bgm-sub" id="bgmSub">Mili · クリックで再生</span>
+  </span>
+  <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+<audio id="bgmAudio" loop preload="auto">
+  <source src="../assets/audio/ga1ahad.ogg" type="audio/ogg">
+  <source src="../assets/audio/ga1ahad.mp3" type="audio/mpeg">
+</audio>
+
+<script src="../assets/js/site.js?v=4"></script>
+  <script src="/site-transition.js?v=2" defer></script>
+</body>
+</html>
+
+
+
+
+

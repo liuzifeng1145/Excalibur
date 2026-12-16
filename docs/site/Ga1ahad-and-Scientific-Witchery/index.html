@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
 <link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/en/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/ja/">
 <link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
 <link rel="icon" href="assets/img/mark.svg?v=3" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/css/site.css?v=4">
   <link rel="stylesheet" href="/site-transition.css?v=3">
+  <link rel="stylesheet" href="/lang.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
@@ -54,7 +56,7 @@
       <a href="#lyrics" class="nav-extra">歌词</a>
       <a href="#roadmap" class="nav-extra">路线图</a>
       <a href="#download">下载</a>
-      <a class="lang-switch" href="en/" hreflang="en" lang="en">EN</a>
+      <div class="lang-switch-group" aria-label="Language"><a class="lang-switch is-active" href="./" lang="zh-CN">中文</a><a class="lang-switch" href="en/" lang="en">EN</a><a class="lang-switch" href="ja/" lang="ja">日本語</a></div>
     </nav>
   </div>
 </header>
@@ -416,7 +418,7 @@
         </div>
         <div class="road-step reveal">
           <span class="ver">1.0</span>
-          <div><h3>手机 ↔ 电脑双向互通</h3><p>电脑可以查询手机的数据（电量、通知、媒体等），手机也能查询电脑；双向能力与事件总线，权限可撤销。</p></div>
+          <div><h3>手机 ↔ 电脑双向互通</h3><p>电脑可以查询手机的数据（电量、通知、媒体等），手机也能查询电脑；双向能力与事件总线，权限可撤销。WinUI 3 应用后台常驻／自动启动（托盘）。</p></div>
           <span class="road-state">大版本</span>
         </div>
       </div>
@@ -442,17 +444,18 @@
           <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 原生版</h3></div>
           <p class="dl-file">GASW-WinUI3-Setup-0.5-Offline.exe</p>
           <div class="dl-meta"><span>143.1 MB</span><span>推荐 Windows 11</span><span>完整离线包</span><span>管理员运行</span></div>
-          <p class="dl-hash">SHA-256<br>88C3BC97 9F3C0786 2E670C3F 1857A153 42BD0A9C 63F09AC7 21D4F851 F3808C20</p>
+          <p class="dl-hash">SHA-256<br>8BE8C600 78DAC922 87C75D9B 60201E16 CEB7DF15 86FAB78F A0BFD77F 61DC65EE</p>
           <a class="btn btn-primary" href="https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5-Offline.exe"><svg><use href="#i-download"/></svg>下载 EXE（GitHub）</a>
           <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · 暂未开放</span>
           <p style="margin-top:10px;color:var(--dim);font-size:12px">GitHub 托管（WinUI 3 原生版主下载）：自带 Agent 运行组件，断网可装；独立 Fluent 安装界面、独立目录与卸载器；不安装 WebView2 标准版；共用 Agent 与 %LOCALAPPDATA%\GASW 数据；卸载只删 WinUI3，保留 Agent、数据与 WebView2 版。</p>
-          <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee 轻量包 88.2 MB（大陆备用；未装 Agent 时自动下载 55 MB 运行组件）</a></p>
+          <p style="margin-top:8px;font-size:12px">Microsoft Store / MSIX 候选：114.59 MB，SHA-256 <span style="word-break:break-all">BA601C42 9FEF876B 3386DD36 AE83532D B503BF41 16CE1F0F B09DE4CB 781C6018</span>，内置 Agent，首次运行时自动解压；审核中（暂未开放）。</p>
+          <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee 轻量包 88.2 MB（大陆备用；未装 Agent 时自动下载 55 MB 运行组件）</a> · SHA-256 <span style="word-break:break-all">847FA436 61A99759 EB98E25B E8FC7792 0681046B BD17C635 28473CDF D976EE46</span></p>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
           <p class="dl-file">GASW-android-0.5.apk</p>
           <div class="dl-meta"><span>29.73 MB</span><span>Android 8.0+</span><span>Debug 签名</span></div>
-          <p class="dl-hash">SHA-256<br>62DAB7A0 EC590DC0 4570BB2B AB8ED2C5 36A48959 253E76D5 BB2B5184 EC311154</p>
+          <p class="dl-hash">SHA-256<br>1B7BCE0D A1CA8041 74FB3DDD 5FD37677 DAE8A235 7935FD91 8739B2B8 7290447F</p>
           <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-android-0.5.apk" download="GASW-android-0.5.apk" type="application/vnd.android.package-archive" data-direct-download><svg><use href="#i-download"/></svg>下载 APK</a>
         </article>
       </div>
@@ -479,7 +482,12 @@
           <li>WinUI 3 原生版独立安装包上线：GASW-WinUI3-Setup-0.5.exe（约 88 MB），带自己的 WinUI 3 Fluent 安装界面；不安装 WebView2 标准版；未检测到 Agent 时自动下载运行组件（约 55 MB）；独立目录与独立卸载器，卸载只删 WinUI3、保留 Agent/数据/WebView2 版；两边共用 Agent 与数据。Microsoft Store / MSIX 仍审核中，标记「暂未开放」。</li>
           <li>能力注册表常态化修复：Agent 连接中继后主动推送能力表，中继缓存并立即响应手机请求；中继 tick 限流到 1 秒降低延迟；Android 自动重试并保留上次能力表，手机能力页不再出现「无响应」。</li>
           <li>Windows 7 兼容版不纳入 0.5 更新计划，计划随 1.0 推出（采用 WebView2 方案，后续在虚拟机验证兼容性）。</li>
-                  <li>true</li>
+          <li>Android 外观 UI 模式：旧的“XP”槽位改为“WinUI 3”，仅作为 Android 端真正的第二套 UI 模式启用；选择 WinUI 3 会立即切换到完整的 WinUI 3 风格界面（Fluent 表面、WinUI 强调色、NavigationView 导航、重做的卡片 / 控件），而不是颜色主题；标准 UI 保持现有外观。</li>
+          <li>WinUI 3 安装器界面与图标刷新，连接方案统一：局域网配对使用 PIN 或链接，中继登录使用配对码，远程访问使用远程码 + PIN。</li>
+          <li>后台自动启动：Agent 与中继以隐藏方式启动，不弹出窗口（托盘）；WinUI 3 应用后台常驻／自动启动（托盘）计划随 1.0。</li>
+          <li>日语官网于 2026-12-17 上线，与中文、英文官网并列。</li>
+          <li>Android 历史记录与 PC / Web 统一：相对 X 轴、1 小时 / 6 小时 / 24 小时 / 开机以来范围与历史落盘。</li>
+          <li>Microsoft Store / MSIX 候选：内置 Agent，首次运行时自动解压（审核中，暂未开放）。</li>
         </ul>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
@@ -531,7 +539,9 @@
         <a href="https://gitee.com/liuzifeng114514/" target="_blank" rel="noopener">作者主页 ↗</a>
         <a href="https://projectmili.com/" target="_blank" rel="noopener">Mili 官网 ↗</a>
         <a href="https://www.bilibili.com/video/BV15s41197V3/" target="_blank" rel="noopener">官方 PV（B 站）↗</a>
-        <a href="en/" hreflang="en" lang="en">English</a>
+        <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page" style="color:var(--gold-soft);font-weight:600">中文</a>
+        <a href="en/" hreflang="en" lang="en">EN</a>
+        <a href="ja/" hreflang="ja" lang="ja">日本語</a>
       </div>
     </div>
     <div class="foot-legal">

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ビジュアルエディター · サイト全体</title>
+<style>
+:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--acc:#c084fc;--acc2:#22d3ee}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);
+  font-family:"HarmonyOS Sans SC","HarmonyOS Sans","MiSans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.8}
+a{color:var(--acc2);text-decoration:none}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:10px 20px;background:rgba(10,11,16,.9);border-bottom:1px solid #1d2430}
+.topbar b{font-size:14px}
+.topbar .tag{font-size:11px;color:#7f8899;letter-spacing:1.6px}
+.topbar nav{margin-left:auto;display:flex;gap:12px;font-size:12.5px}
+.topbar nav a{color:#a4adbd}
+.layout{max-width:1180px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+h1{font-size:26px;margin:12px 0 4px}
+.sub{color:var(--t3);font-size:13px;margin:0 0 16px}
+.panel{border:1px solid #232a36;border-radius:14px;background:rgba(19,23,32,.6);padding:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar button{border:1px solid #2a3140;background:rgba(255,255,255,.05);color:#c3cad9;
+  padding:6px 11px;border-radius:9px;font-size:12.5px;font-family:inherit;cursor:pointer}
+.bar button:hover{background:rgba(192,132,252,.16);border-color:rgba(192,132,252,.45);color:#fff}
+.bar .sep{width:1px;height:20px;background:#2a3140;margin:0 4px}
+select,input,textarea{font-family:inherit;font-size:13.5px;color:#eef1f7;
+  background:rgba(255,255,255,.05);border:1px solid #2a3140;border-radius:10px;padding:8px 11px}
+select{cursor:pointer}
+#canvas{border:1px solid #232a36;border-radius:12px;padding:6px 4px;min-height:420px;background:rgba(10,12,18,.5)}
+.blk{position:relative;padding:8px 34px 8px 12px;border-radius:9px;margin:4px 0;outline:none;transition:background .15s}
+.blk:hover{background:rgba(255,255,255,.035)}
+.blk:focus{background:rgba(192,132,252,.10);box-shadow:inset 0 0 0 1px rgba(192,132,252,.45)}
+.blk.h2{font-size:19px;font-weight:700;color:#f2f5fa;margin-top:14px;border-left:3px solid var(--acc);border-radius:0 9px 9px 0;padding-left:12px}
+.blk.h3{font-size:15.5px;font-weight:600;color:#e2e7f0;margin-top:10px}
+.blk.p{font-size:14px;color:#c3cad9}
+.blk.card{background:rgba(192,132,252,.08);border:1px solid rgba(192,132,252,.3);font-size:13.8px;color:#c3cad9}
+.blk.li{font-size:14px;color:#c3cad9;list-style:disc;margin-left:22px}
+.blk .tools{position:absolute;right:4px;top:6px;display:none;gap:3px}
+.blk:hover .tools{display:flex}
+.blk .tools button{width:22px;height:22px;border-radius:6px;border:1px solid #2a3140;
+  background:rgba(20,24,32,.9);color:#9aa3b6;font-size:11px;cursor:pointer;line-height:1}
+.blk .tools button:hover{color:#fff;border-color:rgba(192,132,252,.5)}
+.blk[data-src]{border-left:2px solid rgba(34,211,238,.5)}
+.blk[data-src]::after{content:"Source " attr(data-src);position:absolute;left:12px;top:-8px;font-size:10px;
+  background:#0d2530;color:#7fe7f7;border:1px solid rgba(34,211,238,.4);border-radius:5px;padding:0 6px}
+.side .panel+.panel{margin-top:14px}
+.side h3{font-size:13px;color:#9aa3b6;margin:0 0 10px;letter-spacing:1px}
+.field{display:grid;gap:5px;margin-bottom:10px}
+.field label{font-size:12px;color:#9aa3b6}
+.field .req{color:#f472b6}
+.hint{font-size:11.5px;color:#6b7386}
+.err{color:#f87171;font-size:12.5px;min-height:16px}
+.ok{color:#34d399;font-size:12.5px}
+button.primary{width:100%;padding:11px;border-radius:12px;border:1px solid rgba(192,132,252,.6);
+  background:linear-gradient(180deg,rgba(192,132,252,.85),rgba(139,92,246,.55));color:#fff;
+  font-size:14px;font-family:inherit;cursor:pointer}
+button.ghost{width:100%;margin-top:8px;padding:9px;border-radius:11px;border:1px solid #2a3140;
+  background:rgba(255,255,255,.04);color:#c3cad9;font-size:13px;font-family:inherit;cursor:pointer}
+.agree{display:flex;gap:8px;font-size:12.3px;color:#b9c1d1;align-items:flex-start}
+.agree input{margin-top:3px}
+.changes{border:1px dashed #2a3140;border-radius:10px;padding:10px;font-size:12.3px;color:#9aa3b6;
+  max-height:220px;overflow:auto;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace}
+</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="ビジュアルエディター · サイト全体">
+<meta property="og:description" content="インディー開発者 / テクノロジー好き / Bilibili クリエイター · Excαlibur と各種アーカイブ。">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<meta property="og:url" content="https://www.liuzifeng.top/ja/edit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/ja/edit/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/edit/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/edit/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/ja/edit/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/edit/">
+  <link rel="stylesheet" href="/site-transition.css?v=3">
+</head>
+<body>
+<div class="topbar">
+  <img src="/images/app-icon.png" alt="" style="width:24px;height:24px;border-radius:7px">
+  <div><b>ビジュアルエディター</b> <span class="tag">VISUAL EDIT</span></div>
+  <nav><a href="/ja/">メインサイト</a><a href="/ja/alice/">バンド Wiki</a><a href="/ja/manosaba/">デッドロック・アーカイブ</a><a href="/ja/bili/">Bilibili 考古学</a><a href="/ja/stats/">リアルタイム統計</a><a href="/ja/changelog/">更新ログ</a></nav>
+</div>
+
+<div class="layout">
+  <main>
+    <h1>ビジュアルエディター</h1>
+    <p class="sub">記事を選ぶ → ページ上で直接テキストを編集し、段落を追加・削除する → 提案を書き出す。記名と出典は必須です。</p>
+
+    <div class="panel">
+      <div class="bar">
+        <select id="page">
+          <option value="/manosaba/">デッドロック・アーカイブ（/manosaba/）</option>
+          <option value="/bili/">Bilibili 考古学（/bili/）</option>
+          <option value="/alice/">バンド Wiki ホーム</option>
+          <option value="/alice/maze-no-9/">Maze No.9</option>
+          <option value="/alice/a-little-servant/">A Little Servant</option>
+          <option value="/alice/apocalypse/">Apocalypse</option>
+          <option value="/alice/pygmalion/">ピュグマリオンの呪文</option>
+          <option value="/alice/wonder-shaffen/">ワンダーシャッフェンの法則</option>
+        </select>
+        <button id="load">ページを読み込む</button>
+        <span class="sep"></span>
+        <button data-add="h2">+ セクション</button>
+        <button data-add="p">+ 段落</button>
+        <button data-add="li">+ リスト項目</button>
+        <button data-add="card">+ カード</button>
+        <span class="sep"></span>
+        <button id="mark-src">出典を付ける</button>
+        <button id="undo">元に戻す</button>
+      </div>
+      <div id="canvas" contenteditable="false"><p style="color:#6b7386;font-size:13px">上の記事を選び、「ページを読み込む」をクリックして編集を開始してください。</p></div>
+      <p class="hint" style="margin:8px 0 0">ヒント：テキストをクリックすると編集できます。ブロックにカーソルを合わせると右上に上下移動・削除のボタンが表示されます。「出典を付ける」で、現在のブロックの出典を提案に書き込めます。</p>
+    </div>
+  </main>
+
+  <aside class="side">
+    <div class="panel">
+      <h3>提案の詳細</h3>
+      <div class="field"><label>記名 <span class="req">*必須</span></label><input id="f-name" placeholder="ハンドル名または実名"></div>
+      <div class="field"><label>連絡先 <span class="req">*必須</span></label><input id="f-contact" placeholder="Gitee / X / bilibili / メール"></div>
+      <div class="field"><label>出典リンク <span class="req">*必須</span></label><input id="f-src" placeholder="https://…（必須）"></div>
+      <div class="field"><label>画像リンク（任意）</label><input id="f-img" placeholder="Gitee の添付にアップロードし、直リンクを貼り付けてください"></div>
+      <div class="agree" style="margin:10px 0">
+        <input type="checkbox" id="f-agree">
+        <span>この変更を、記名付きで <b>CC BY-NC-SA 4.0</b> のもと公開することに同意します。記名または出典のない提案は受け付けません。</span>
+      </div>
+      <div class="err" id="f-err"></div>
+      <button class="primary" id="submit">提案を作成（Gitee）</button>
+      <button class="ghost" id="copy">提案テキストをコピー</button>
+      <button class="ghost" id="reset">変更を破棄</button>
+      <div class="ok" id="f-ok"></div>
+    </div>
+    <div class="panel">
+      <h3>変更プレビュー</h3>
+      <div class="changes" id="changes">まだ変更はありません。</div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const CONTRIB_API = 'https://edit-api.liuzifeng.top';   /* 部署 Cloudflare Worker 后填入，例如 https://edit-api.liuzifeng.top */
+
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var canvas = $('canvas'), pageSel = $('page');
+  var original = [];        // 原始块快照
+  var dirty = false;
+
+  /* ── 载入页面并提取内容块 ── */
+  $('load').addEventListener('click', function(){
+    var url = pageSel.value;
+    canvas.innerHTML = '<p style="color:#6b7386;font-size:13px">読み込み中…</p>';
+    fetch(url, { cache: 'no-store' }).then(function(r){ return r.text(); }).then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var root = doc.querySelector('main') || doc.querySelector('.wrap') || doc.body;
+      // 移除噪声
+      root.querySelectorAll('aside,footer,nav,script,style,.refs,.lg-toc,.navbox').forEach(function(n){ n.remove(); });
+      var blocks = [];
+      root.querySelectorAll('h2,h3,p,li,div.card,div.note').forEach(function(n){
+        var tag = n.tagName.toLowerCase();
+        var cls = tag === 'div' ? (n.classList.contains('card') ? 'card' : 'p') : (tag === 'li' ? 'li' : tag);
+        if (tag === 'p' && n.closest('li')) return;
+        var text = n.innerHTML.trim();
+        if (!text) return;
+        blocks.push({ type: cls, html: text });
+      });
+      render(blocks);
+      original = blocks.map(function(b){ return b.type + '|' + b.html; });
+      dirty = false;
+      updateChanges();
+    }).catch(function(){
+      canvas.innerHTML = '<p style="color:#f87171">読み込みに失敗しました：' + url + '</p>';
+    });
+  });
+
+  function render(blocks){
+    canvas.innerHTML = '';
+    blocks.forEach(function(b){ canvas.appendChild(makeBlock(b.type, b.html)); });
+    if (!blocks.length) canvas.innerHTML = '<p style="color:#6b7386">このページには編集できるコンテンツがありません。</p>';
+  }
+
+  function makeBlock(type, html){
+    var d = document.createElement('div');
+    d.className = 'blk ' + type;
+    d.contentEditable = 'true';
+    d.innerHTML = html;
+    var tools = document.createElement('div');
+    tools.className = 'tools';
+    [['↑','up'],['↓','down'],['⧉','dup'],['✕','del']].forEach(function(p){
+      var b = document.createElement('button');
+      b.textContent = p[0]; b.dataset.act = p[1]; b.type = 'button';
+      tools.appendChild(b);
+    });
+    d.appendChild(tools);
+    d.addEventListener('input', function(){ dirty = true; updateChanges(); });
+    return d;
+  }
+
+  canvas.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    e.preventDefault();
+    var blk = btn.closest('.blk'), act = btn.dataset.act;
+    if (act === 'del') { blk.remove(); }
+    if (act === 'up' && blk.previousElementSibling) blk.parentNode.insertBefore(blk, blk.previousElementSibling);
+    if (act === 'down' && blk.nextElementSibling) blk.parentNode.insertBefore(blk.nextElementSibling, blk);
+    if (act === 'dup') blk.parentNode.insertBefore(makeBlock(blk.className.split(' ')[1], blk.innerHTML.replace(/<div class="tools">[\s\S]*?<\/div>/, '')), blk.nextSibling);
+    dirty = true; updateChanges();
+  });
+
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.dataset.add;
+      var empty = t === 'h2' ? '新しいセクションの見出し' : t === 'card' ? '<b>カードの見出し</b> 本文' : t === 'li' ? 'リスト項目' : '新しい段落';
+      var b = makeBlock(t, empty);
+      canvas.appendChild(b);
+      b.focus();
+      dirty = true; updateChanges();
+    });
+  });
+
+  /* 撤销（简易：整块回滚到载入状态） */
+  var history = [];
+  canvas.addEventListener('input', function(){ /* 交由 updateChanges 记录差异 */ });
+  $('undo').addEventListener('click', function(){
+    if (!history.length) return;
+    render(history.pop());
+    updateChanges();
+  });
+
+  /* 来源标记 */
+  $('mark-src').addEventListener('click', function(){
+    var active = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.blk') : null;
+    if (!active) { alert('先に出典を付けたい段落へカーソルを置いてください'); return; }
+    var src = $('f-src').value.trim();
+    if (!src) { alert('先に右側の「出典リンク」を入力してください'); return; }
+    active.dataset.src = src;
+    updateChanges();
+  });
+
+  /* 收集当前块 */
+  function collect(){
+    return [].slice.call(canvas.querySelectorAll('.blk')).map(function(b){
+      var clone = b.cloneNode(true);
+      clone.querySelectorAll('.tools').forEach(function(t){ t.remove(); });
+      return { type: b.className.split(' ')[1], html: clone.innerHTML.trim(), src: b.dataset.src || '' };
+    });
+  }
+
+  function updateChanges(){
+    var now = collect();
+    if (!original.length) { $('changes').textContent = 'まだページが読み込まれていません。'; return; }
+    var lines = [], changed = 0;
+    var max = Math.max(original.length, now.length);
+    for (var i = 0; i < max; i++){
+      var o = original[i] || '', n = now[i] ? (now[i].type + '|' + now[i].html) : '';
+      if (o !== n) {
+        changed++;
+        lines.push('#' + (i + 1) + '  ' + (o ? '変更前: ' + o.slice(0, 120) : '（追加）')
+                   + '\n     ' + (n ? '変更後: ' + n.slice(0, 160) : '（削除）'));
+      }
+    }
+    $('changes').textContent = changed ? ('計 ' + changed + ' 件の変更\n\n' + lines.join('\n\n')) : 'まだ変更はありません。';
+    return changed;
+  }
+
+  /* 生成提案 */
+  function buildProposal(){
+    var now = collect();
+    var blocks = now.map(function(b){
+      return '### [' + b.type + ']' + (b.src ? '  出典: ' + b.src : '') + '\n' + b.html;
+    }).join('\n\n');
+    return [
+      '**対象記事**: ' + pageSel.value,
+      '**記名**: ' + $('f-name').value.trim(),
+      '**連絡先**: ' + $('f-contact').value.trim(),
+      '**出典**: ' + $('f-src').value.trim(),
+      '',
+      '---',
+      '',
+      '## 変更プレビュー',
+      $('changes').textContent,
+      '',
+      '## 提出する全ブロック',
+      blocks,
+      '',
+      '---',
+      'この提案は、上記の記名を保持したうえで CC BY-NC-SA 4.0 のもと公開されます。'
+    ].join('\n');
+  }
+
+  function validate(){
+    if (!original.length) return '先に編集したいページを読み込んでください。';
+    if (!updateChanges()) return 'まだ変更がありません。';
+    if (!$('f-name').value.trim()) return '記名を入力してください。記名のない提案は受け付けません。';
+    if (!$('f-contact').value.trim()) return '連絡先を入力してください。';
+    if (!$('f-src').value.trim()) return '出典リンクを入力してください。';
+    if (!$('f-agree').checked) return 'ライセンスと記名の確認にチェックを入れてください。';
+    return '';
+  }
+
+  $('submit').addEventListener('click', function(){
+    var e = validate();
+    $('f-err').textContent = e; $('f-ok').textContent = '';
+    if (e) return;
+
+    var payload = {
+      page: pageSel.value,
+      author: $('f-name').value.trim(),
+      contact: $('f-contact').value.trim(),
+      source: $('f-src').value.trim(),
+      image: ($('f-img') && $('f-img').value.trim()) || '',
+      note: '',
+      blocks: collect(),
+      agree: $('f-agree').checked
+    };
+
+    if (CONTRIB_API) {
+      $('f-ok').textContent = '送信中…';
+      fetch(CONTRIB_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(r){ return r.json(); }).then(function(res){
+        if (res.ok) { $('f-ok').textContent = '送信しました。提案 ID は ' + res.id + '（審査待ち）です。'; }
+        else { $('f-err').textContent = res.error || '送信に失敗しました'; }
+      }).catch(function(){ $('f-err').textContent = 'API を利用できません。「提案テキストをコピー」をお使いください。'; });
+      return;
+    }
+
+    var title = '[提案] ' + pageSel.value + ' · ' + $('f-name').value.trim();
+    var url = 'https://gitee.com/liuzifeng114514/Excalibur/issues/new'
+      + '?issue[title]=' + encodeURIComponent(title)
+      + '&issue[description]=' + encodeURIComponent(buildProposal());
+    window.open(url, '_blank', 'noopener');
+    $('f-ok').textContent = 'Gitee の提案ページを開きました。';
+  });
+
+  $('copy').addEventListener('click', function(){
+    var e = validate();
+    $('f-err').textContent = e; $('f-ok').textContent = '';
+    if (e) return;
+    var text = buildProposal();
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ $('f-ok').textContent = '提案テキストをコピーしました。'; });
+    else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); $('f-ok').textContent = '提案テキストをコピーしました。';
+    }
+  });
+
+  $('reset').addEventListener('click', function(){
+    if (!confirm('現在の変更を破棄して読み込み直しますか？')) return;
+    $('load').click();
+  });
+
+  /* 预选目标页 */
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) { [].slice.call(pageSel.options).forEach(function(o){ if (o.value === q) pageSel.value = q; }); $('load').click(); }
+})();
+</script>
+  <script src="/site-transition.js?v=2" defer></script>
+</body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -143,9 +143,15 @@ body.stardust #hud .stat,body.stardust #hud .hint,body.stardust #hud .sub{text-s
 window.__mcViewTransition=null;
 window.addEventListener("pagereveal",function(e){window.__mcViewTransition=e.viewTransition||null;});
 </script>
+<style>
+.mcup-lang a{color:inherit;text-decoration:none;padding:0 5px;line-height:1}
+.mcup-lang a:hover{color:#fff}
+.mcup-lang a+a{border-left:1px solid #2b3a4f;padding-left:9px}
+.mcup-lang a[aria-current]{color:#fff}
+</style>
 </head>
 <body>
-<a class="mcup-lang" href="/mc-up/" title="切换到中文">中文</a>
+<nav class="mcup-lang" aria-label="Language"><a href="/mc-up/">中文</a><a href="/mc-up/en/">EN</a><a href="/ja/mc-up/" lang="ja">日本語</a></nav>
 <div id="page-transition" aria-hidden="true"><div class="pt-block"></div><div class="pt-title">MC UP Collaboration Graph</div><div class="pt-sub">BILIBILI · MINECRAFT CREATORS</div><div class="pt-line"></div></div>
 <script>
 (function(){

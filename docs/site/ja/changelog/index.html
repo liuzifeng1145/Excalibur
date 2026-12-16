@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>更新ログ · Excαlibur</title>
+<meta name="description" content="Excαlibur と GASW — Windows、Android、Web — を 1 本のタイムラインに。新しい順。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="更新ログ · Excαlibur">
+<meta property="og:description" content="Excαlibur と GASW — Windows、Android、Web — を 1 本のタイムラインに。新しい順。">
+<meta property="og:url" content="https://www.liuzifeng.top/ja/changelog/">
+<link rel="canonical" href="https://www.liuzifeng.top/ja/changelog/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/ja/changelog/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/changelog/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/changelog/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/ja/changelog/">
+<link rel="icon" href="/images/app-icon.png">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<style>
+:root{
+  --bg:#070b12; --panel:rgba(15,23,36,.78); --panel-2:rgba(18,28,43,.92);
+  --line:rgba(148,163,184,.16); --line-2:rgba(148,163,184,.28);
+  --text:#e9eef7; --dim:#93a2b8; --faint:#6d7d93;
+  --gold:#e7c27a; --gold-2:#f5dfad; --emerald:#5eead4;
+  --win:#67e8f9; --and:#6ee7b7; --web:#c4b5fd; --exc:#f0abfc; --gasw:#e7c27a;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; color:var(--text); background:
+    radial-gradient(900px 500px at 85% -10%, rgba(94,234,212,.10), transparent 60%),
+    radial-gradient(760px 460px at 4% 8%, rgba(167,139,250,.12), transparent 62%),
+    linear-gradient(180deg,#080d15 0%,#070b12 45%,#05080d 100%);
+  font-family:"HarmonyOS Sans SC","Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto}
+header.site-head{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:22px 0 18px;border-bottom:1px solid var(--line);position:relative;z-index:2;
+}
+header.site-head .logo{width:40px;height:40px;border-radius:12px;display:block}
+header.site-head .brand b{display:block;font-size:15px;letter-spacing:.6px}
+header.site-head .brand span{display:block;font-size:10px;color:var(--faint);letter-spacing:.24em}
+header.site-head nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+header.site-head nav a{font-size:12.5px;color:var(--dim);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+header.site-head nav a:hover{color:var(--gold);border-color:var(--gold)}
+.hero{padding:58px 0 34px;max-width:850px}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--gold);margin:0 0 12px}
+h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(42px,7vw,78px);line-height:.98;margin:0 0 18px;font-weight:400;letter-spacing:-.02em}
+.hero p{color:var(--dim);font-size:15px;max-width:720px;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:11.5px;color:var(--dim);background:rgba(15,23,36,.55)}
+.chip b{color:var(--text);font-variant-numeric:tabular-nums}
+.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 12px var(--emerald)}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;margin:8px 0 6px;background:rgba(7,11,18,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toolbar-label{font-size:11px;letter-spacing:.16em;color:var(--faint);margin-right:3px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;padding:6px 11px;font:inherit;font-size:11.5px;cursor:pointer}
+.filters button:hover{color:var(--text);border-color:var(--line-2)}
+.filters button.on{background:var(--gold);color:#101410;border-color:var(--gold);font-weight:700}
+.layout{display:grid;grid-template-columns:82px minmax(0,1fr);gap:26px;align-items:start;padding:26px 0 10px}
+.rail{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .stop{cursor:pointer;text-decoration:none;border-radius:10px;transition:background .18s ease,color .18s ease}
+.rail .stop:hover{background:rgba(231,194,122,.06)}
+.rail .stop:hover b{color:var(--text)}
+.rail .stop.active{background:rgba(231,194,122,.09)}
+.rail .stop.active .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 18px rgba(231,194,122,.55)}
+.rail .stop.active b{color:var(--gold)}
+.day{scroll-margin-top:86px}
+@media(max-width:760px){
+  .rail{display:flex;position:sticky;top:0;z-index:4;align-self:auto;max-height:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding:8px 0;margin:0 0 6px;background:rgba(7,11,18,.92);backdrop-filter:blur(12px);scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail:before{display:none}
+  .rail .stop{flex:0 0 auto;flex-direction:row;align-items:center;gap:3px;min-height:0;padding:5px 9px;border:1px solid var(--line);background:rgba(15,23,36,.7)}
+  .rail .stop .dot{display:none}
+  .rail .stop b{margin:0;font-size:10.5px}
+  .rail .stop span{margin:0;font-size:9px}
+  .rail .stop.active{background:var(--gold);border-color:var(--gold)}
+  .rail .stop.active b,.rail .stop.active span{color:#101410}
+}
+
+.rail:before{content:"";position:absolute;left:25px;top:4px;bottom:16px;width:1px;background:linear-gradient(180deg,var(--gold),rgba(148,163,184,.10) 18%,rgba(148,163,184,.10))}
+.rail .stop{position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:0 0 18px 0;min-height:44px}
+.rail .stop .dot{position:absolute;left:18px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);box-shadow:0 0 0 5px var(--bg)}
+.rail .stop.first .dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 18px rgba(231,194,122,.55)}
+.rail .stop b{margin-left:42px;font-size:12px;letter-spacing:.04em;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail .stop span{margin-left:42px;font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.stream{min-width:0}
+.day{margin:0 0 30px}
+.day-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;min-height:30px}
+.day-head h2{margin:0;font-size:20px;font-weight:650;letter-spacing:.01em}
+.day-head .year{font-size:11px;color:var(--faint);letter-spacing:.12em}
+.day-head .count{margin-left:auto;font-size:10.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+.day-head .dot{display:none;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px rgba(231,194,122,.6)}
+.entries{display:flex;flex-direction:column;gap:12px}
+.entry{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 17px;background:linear-gradient(180deg,var(--panel-2),var(--panel));box-shadow:0 12px 40px rgba(0,0,0,.14);overflow:hidden}
+.entry:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--platform,var(--web));opacity:.9}
+.entry:hover{border-color:var(--line-2)}
+.entry.goodnews{border-color:rgba(231,194,122,.5);box-shadow:0 12px 40px rgba(0,0,0,.14),0 0 26px rgba(231,194,122,.10)}
+.entry.goodnews:before{background:linear-gradient(180deg,#f6d98f,#b78235)}
+.entry-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.plat{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
+.plat:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.plat.web{color:#d8ccff;background:rgba(196,181,253,.12);border:1px solid rgba(196,181,253,.24)}
+.plat.win{color:#a5f3fc;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.22)}
+.plat.and{color:#a7f3d0;background:rgba(110,231,183,.10);border:1px solid rgba(110,231,183,.22)}
+.plat.exc{color:#f5d0fe;background:rgba(240,171,252,.10);border:1px solid rgba(240,171,252,.22)}
+.plat.gasw{color:#f5dfad;background:rgba(231,194,122,.10);border:1px solid rgba(231,194,122,.24)}
+.entry-title{font-size:15.5px;font-weight:650;color:#eef3fb;letter-spacing:.01em}
+.latest{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#07110d;background:var(--emerald);text-transform:uppercase}
+.entry ul{margin:9px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.entry li{position:relative;padding-left:17px;color:#c3cfdf;font-size:13px;line-height:1.75}
+.entry li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+.entry code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;color:var(--gold-2);background:rgba(231,194,122,.08);border:1px solid rgba(231,194,122,.12);border-radius:5px;padding:1px 5px}
+.tagx{display:inline-flex;align-items:center;border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;letter-spacing:.02em;margin-right:6px;vertical-align:.08em}
+.t-new{color:#a7f3d0;background:rgba(110,231,183,.12);border:1px solid rgba(110,231,183,.18)}
+.t-chg{color:#fde68a;background:rgba(253,230,138,.10);border:1px solid rgba(253,230,138,.16)}
+.t-fix{color:#fecaca;background:rgba(252,165,165,.10);border:1px solid rgba(252,165,165,.16)}
+.t-iss{color:#c4b5fd;background:rgba(196,181,253,.10);border:1px solid rgba(196,181,253,.18)}
+.known{margin:18px 0 70px;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;background:rgba(15,23,36,.46)}
+.known h2{margin:0 0 12px;font-size:16px}
+.known ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.known li{font-size:12.5px;color:var(--dim);padding-left:16px;position:relative}
+.known li:before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--violet)}
+.empty{display:none;border:1px dashed var(--line-2);border-radius:var(--radius);padding:28px;text-align:center;color:var(--faint);margin-bottom:30px}
+footer.site-foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--faint);font-size:11.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer.site-foot nav{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
+footer.site-foot nav a{color:var(--dim);text-decoration:none}
+footer.site-foot nav a:hover{color:var(--gold)}
+@media(max-width:760px){
+  .wrap{width:min(100% - 24px,1160px)}
+  header.site-head{padding-top:16px}
+  header.site-head nav{width:100%;margin-left:0;gap:12px}
+  .hero{padding:38px 0 24px}
+  h1{font-size:44px}
+  .layout{grid-template-columns:1fr;gap:0;padding-top:18px}
+  .rail{display:flex}
+  .day-head .dot{display:block}
+  .day-head .year{margin-left:0}
+  .entry{padding:15px 16px 14px}
+  .entry-title{font-size:14.5px}
+  .toolbar{position:static}
+}
+</style>
+  <link rel="stylesheet" href="/site-transition.css?v=3">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <img class="logo" src="/images/app-icon.png" alt="Excαlibur">
+    <div class="brand"><b>更新ログ</b><span>EXCALIBUR · GASW</span></div>
+    <nav><a href="/ja/">メインサイト</a><a href="/ja/excalibur/">Excαlibur</a><a href="/Ga1ahad-and-Scientific-Witchery/ja/">GASW</a><a href="/ja/WIKI/">WIKI</a><a href="/ja/stats/">リアルタイム統計</a></nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">更新ログ / 2026</p>
+    <h1>更新ログ</h1>
+    <p>Excαlibur と GASW — Windows、Android、Web — を 1 本のタイムラインに。新しい順。</p>
+    <div class="hero-meta">
+      <span class="chip"><i class="dot"></i><b>45</b> 件の更新</span>
+      <span class="chip">最新 <b>2026-12-17</b></span>
+      <span class="chip">2026-10-25 → 2026-12-17</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="toolbar-label">絞り込み</span>
+    <div class="filters"><button data-filter="all" class="on">すべて</button><button data-filter="web">Web</button><button data-filter="win">Windows</button><button data-filter="and">Android</button></div>
+  </div>
+
+  <div class="layout">
+    <aside class="rail" aria-label="日付ナビゲーション"><a class="stop first" href="#day-2026-12-17" data-day="2026-12-17" title="2026-12-17"><i class="dot"></i><b>12.17</b><span>2026</span></a><a class="stop" href="#day-2026-12-16" data-day="2026-12-16" title="2026-12-16"><i class="dot"></i><b>12.16</b><span>2026</span></a><a class="stop" href="#day-2026-12-15" data-day="2026-12-15" title="2026-12-15"><i class="dot"></i><b>12.15</b><span>2026</span></a><a class="stop" href="#day-2026-12-14" data-day="2026-12-14" title="2026-12-14"><i class="dot"></i><b>12.14</b><span>2026</span></a><a class="stop" href="#day-2026-12-13" data-day="2026-12-13" title="2026-12-13"><i class="dot"></i><b>12.13</b><span>2026</span></a><a class="stop" href="#day-2026-12-08" data-day="2026-12-08" title="2026-12-08"><i class="dot"></i><b>12.08</b><span>2026</span></a><a class="stop" href="#day-2026-12-04" data-day="2026-12-04" title="2026-12-04"><i class="dot"></i><b>12.04</b><span>2026</span></a><a class="stop" href="#day-2026-12-03" data-day="2026-12-03" title="2026-12-03"><i class="dot"></i><b>12.03</b><span>2026</span></a><a class="stop" href="#day-2026-12-02" data-day="2026-12-02" title="2026-12-02"><i class="dot"></i><b>12.02</b><span>2026</span></a><a class="stop" href="#day-2026-12-01" data-day="2026-12-01" title="2026-12-01"><i class="dot"></i><b>12.01</b><span>2026</span></a><a class="stop" href="#day-2026-11-30" data-day="2026-11-30" title="2026-11-30"><i class="dot"></i><b>11.30</b><span>2026</span></a><a class="stop" href="#day-2026-11-29" data-day="2026-11-29" title="2026-11-29"><i class="dot"></i><b>11.29</b><span>2026</span></a><a class="stop" href="#day-2026-11-28" data-day="2026-11-28" title="2026-11-28"><i class="dot"></i><b>11.28</b><span>2026</span></a><a class="stop" href="#day-2026-11-24" data-day="2026-11-24" title="2026-11-24"><i class="dot"></i><b>11.24</b><span>2026</span></a><a class="stop" href="#day-2026-11-08" data-day="2026-11-08" title="2026-11-08"><i class="dot"></i><b>11.08</b><span>2026</span></a><a class="stop" href="#day-2026-11-07" data-day="2026-11-07" title="2026-11-07"><i class="dot"></i><b>11.07</b><span>2026</span></a><a class="stop" href="#day-2026-11-06" data-day="2026-11-06" title="2026-11-06"><i class="dot"></i><b>11.06</b><span>2026</span></a><a class="stop" href="#day-2026-10-25" data-day="2026-10-25" title="2026-10-25"><i class="dot"></i><b>10.25</b><span>2026</span></a></aside>
+    <main class="stream">
+      <section class="day" id="day-2026-12-17" data-day="2026-12-17">
+  <div class="day-head"><i class="dot"></i><h2>12月17日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">日本語版サイト開設</span><span class="latest">最新</span></div>
+  <ul>
+    <li><span class="tagx t-new">新規</span>サイト全体を日本語化：ホーム、GASW 製品ページ、更新ログ、各派生ページ。</li>
+    <li><span class="tagx t-new">新規</span>Android の履歴範囲を PC と統一：既定は 30 分、ほかに 1 時間 / 6 時間 / 24 時間 / 起動以来。uptime で切り詰め、5 秒刻み。</li>
+    <li><span class="tagx t-new">新規</span>WinUI 3 インストーラーの UI を刷新し、アイコンを修正。接続方法を整備：LAN ペアリング / リレー ログイン / ペアリングコード / リモート デバイスコード + PIN。</li>
+    <li><span class="tagx t-new">新規</span>バックグラウンド自動起動：Agent / リレーはウィンドウなしで稼働。WinUI 3 アプリのバックグラウンド常駐 / トレイ自動起動は 1.0 で対応予定。</li>
+    <li><span class="tagx t-new">新規</span>143 MB の完全オフライン パッケージ。GitHub をメインのダウンロード先に。</li>
+    <li><span class="tagx t-new">新規</span>Store 向け完全 MSIX に Agent を同梱。審査中。</li>
+    <li><span class="tagx t-new">新規</span>リアルタイム統計を PV 基準に変更：人気ページ / 国別は HTML 200 ≈ PV で集計。</li>
+  </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-16" data-day="2026-12-16">
+  <div class="day-head"><i class="dot"></i><h2>12月16日</h2><span class="year">2026</span><span class="count">2 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">Ga1ahad and Scientific Witchery 0.5 · 機能がひととおり揃ったリリース</span></div>
+  <ul>
+    <li><span class="tagx t-new">新規</span>履歴ページが完成：既定は「直近 30 分」、ほかに 1 時間 / 6 時間 / 24 時間 / 起動以来。X 軸は選択範囲の相対目盛（-30m / -20m / -10m / 現在）を使い、実時刻や起動時間の目盛りは表示しない。</li>
+    <li><span class="tagx t-fix">修正</span>時間窓を起動時間に合わせて切り詰め：24 時間が起動時間を超える場合は「起動以来」を表示。履歴はディスクに保存され、Agent の再起動でも消えない。起動直後のメモリ 0% の偽サンプルを修正。5 秒間隔のサンプリングで、1 時間で 721 点。</li>
+    <li><span class="tagx t-chg">変更</span>履歴カーブを 0.3/0.4 の元の滑らかな描画に戻した（Catmull-Rom + 面積グラデーション + 0–100 固定の Y 軸）。新規に CPU / GPU の個別温度、メモリ使用率の負荷グラフへの統合、独立したネットワーク スループット、外部デバイス監視（現在接続中のみ）。</li>
+    <li><span class="tagx t-chg">変更</span>0.5 からソフトウェア名はすべて正式名 Ga1ahad and Scientific Witchery に統一（アプリ、インストーラー、トレイ、サービス表示名、Web、Android、WinUI、公式サイト）。技術的な識別子はそのまま。</li>
+    <li><span class="tagx t-new">新規</span>3 クライアントすべてで 5 言語に完全ローカライズ：Android 317 キー × 5、Web 433 メッセージ + 71 ルール、WinUI 270 項目 + 63 Agent 文言。EN/JA に中国語のアプリ文言なし、繁体字中国語に簡体字の残存なし。</li>
+    <li><span class="tagx t-new">新規</span>WinUI 3 ネイティブ版は実際の Store プロダクト ID と .NET 自己完結型 MSIX を使用し、このマシンでインストール・起動を確認。Microsoft Store の審査に提出済みで、リリースまではダウンロードで「近日公開」と表示。</li>
+    <li><span class="tagx t-new">新規</span>ダウンロードは Windows の 2 択に：Windows 11 → WinUI 3 ネイティブ版（近日公開）、Windows 10 → WebView2 標準版。Windows 7 互換版は 0.5 に含めず、1.0 で予定（WebView2、互換性は後日 VM で検証）。</li>
+    <li><span class="tagx t-new">新規</span>WinUI 3 ネイティブ版のメインダウンロードは GitHub の完全オフライン パッケージ（143.1 MB）：Agent 同梱でオフラインでもインストール可能。Gitee は 88.2 MB の軽量版 + 55 MB の Agent オンデマンド取得を中国本土向けの予備として残す。</li>
+    <li><span class="tagx t-new">新規</span>Windows の 2 つのインストーラー（WebView2 / WinUI 3）はどちらも既定で管理者として実行（UAC）。WinUI 3 ネイティブ版の単体インストーラーは GASW-WinUI3-Setup-0.5.exe（約 88 MB）で、独自の WinUI 3 Fluent インストーラー UI、別ディレクトリ、専用アンインストーラーを備える。WebView2 版はインストールせず、Agent ランタイム（約 55 MB）がなければダウンロードする。アンインストールすると WinUI3 だけが削除され、Agent / データ / WebView2 版は残る。両エディションは Agent とデータを共有。Microsoft Store / MSIX は審査中。</li>
+    <li><span class="tagx t-fix">修正</span>機能レジストリの信頼性：リレー接続が生きているとき Agent がレジストリを送信し、リレーはキャッシュして即座に応答。リレーの間隔は 1 秒に抑え、Android は最後のレジストリを保持したまま再試行する。</li>
+    <li><span class="tagx t-new">新規</span>Android 0.5 正式名 APK（5 言語、322 キー）が WinUI 3 UI モードとともにリリース。</li>
+      <li><span class="tagx t-new">新規</span>Android の外観 UI モード：旧「XP」枠を「WinUI 3」に変更し、Android のみで実際の第 2 UI モードとして有効化。WinUI 3 を選ぶと、色テーマではなく完全な WinUI 3 風 UI（Fluent の面、WinUI アクセント、NavigationView ナビ、刷新されたカード/コントロール）に即座に切り替わる。標準 UI は従来の見た目を維持。</li>
+  </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.5 開発開始 · PC の 2 系統 UI と透明テーマ</span></div>
+  <ul>
+                        <li><span class="tagx t-chg">変更</span>0.5 の最終パッケージ：WinUI Store 候補は .NET ランタイムを同梱（59.63 MB、coreclr/hostfxr 含む、インストール・起動を確認）。PC インストーラー 83.04 MB、Android 29.73 MB。Identity/Publisher は提出前に Partner Center の値へ置き換えが必要。</li>
+<li><span class="tagx t-new">新規</span>WinUI 3 MSIX の起動を修正し Store 候補をビルド：EntryPoint を $targetentrypoint$ に設定、DeploymentManager の自動初期化を無効化、MSIX はフレームワーク依存でビルド。このマシンでインストール・起動を確認（27.44 MB、Publisher は提出前に Partner Center の値へ置き換えが必要）。</li>
+<li><span class="tagx t-new">新規</span>履歴を Web と WinUI で完全同期して再構築：1h / 6h / 24h。ハードウェア使用率（CPU / GPU 負荷 + メモリ使用率、色と文字の凡例 + 注記）、CPU と GPU の温度を独立した重ね描きカーブに、独立したネットワーク スループット、外部デバイス監視（現在接続中の外付けストレージ / USB / Bluetooth / ゲームパッドのみ）。5 秒更新、Y 軸目盛り、時間軸、面積グラデーション、温度/ネットワークの自動レンジ。</li>
+      <li><span class="tagx t-new">新規</span>Agent / Relay の履歴とデバイスデータを拡張：tempCpu / tempGpu を分離、memPct、externalDevices（接続中のみ）。Relay の履歴リングを同期し、Relay テストは 95/95 合格。</li>
+      <li><span class="tagx t-new">新規</span>3 クライアントのローカライズ：Web コンソール 433 メッセージ + 71 動的ルールで EN にデータ以外の中国語ゼロ。Android 317 キー × 5 ロケール、ハードコード中国語 493→0、TW/HK に簡体字の残りゼロ。WinUI 270 項目 × 5 ロケール + 63 Agent 文言、EN/JA に中国語のアプリ文言なし。WinUI の言語切替は即時反映。</li>
+      <li><span class="tagx t-chg">修正</span>WinUI の外観：アクセントカラーの 16 進指定、パネルの不透明度は背景画像があるときだけ有効で即時反映。テーマ/アクセント変更時はページを再構築してコントラストとネイティブ コントロールの色を正しく保つ。メディア カードの再生中/一時停止をローカライズし、Pause / Play アイコンで切替。</li>
+<li><span class="tagx t-new">新規</span>0.5 開発開始：PC は 2 つの UI を提供 — UI A 公式サイト標準版（WebView2 コンソール、メイン ダウンロード）と UI B Microsoft Store 版（WinUI 3 ネイティブ UI）。Agent / 機能 / リレーを共有し、置き換えずに共存。</li>
+      <li><span class="tagx t-new">新規</span>PC コンソールに透明テーマを追加。半透明パネルがカスタム背景画像に馴染む。壁紙レイヤーが 70vh の高さを継承して途中で切れていた問題を修正し、画像はビューポートに固定してウィンドウ全体を覆うように。デバイス名のトップバーは塗りなしでスクロールして消え、コンテンツを覆わない。壁紙は固定したままコンテンツだけがスクロールする。</li>
+      <li><span class="tagx t-chg">変更</span>ローカライズ監査の仕組みを導入：Android の 5 ロケールで 234 キーが揃い、ユーザーに見えるハードコード中国語が 493 件残り、これから整理する。</li>
+      <li><span class="tagx t-new">新規</span>ネイティブ WinUI 3 クライアントがコンパイル・実行できるように：Fluent / Mica / NavigationView を使い、Overview、Capabilities、Quick Launch、Settings を Agent に接続。WebView2 コンソールとは明らかに異なる UI。</li>
+      <li><span class="tagx t-new">新規</span>WinUI の Overview/Settings を Web に合わせる：CPU/GPU のミニ推移、電力、メモリ、ネットワーク、ディスク活動、ストレージ、ファン。8 点ファン カーブ、手動/自動/プリセット、正確なサンプリング、しきい値、アップデート確認、About。</li>
+      <li><span class="tagx t-new">新規</span>WinUI 3 独自の外観：カスタム背景画像（保存される）、Mica/Acrylic ガラス、アクセント カラー、パネルの不透明度。上位 20 プロセス、滑らかな履歴カーブ、データソース/LAN ペアリングは固定。</li>
+      <li><span class="tagx t-new">新規</span>WinUI 3 コンソールが機能をひととおり網羅：センサー検索、プロセス ランキング、履歴推移グラフ、データソース / ペアリング / リレー、パラメーター付き機能呼び出し、Quick Launch の追加/削除、設定（デバイス名 / サンプリング / ソース / おやすみ時間 / 自動起動）。</li>
+      <li><span class="tagx t-new">新規</span>WinUI MSIX のパイプラインが動作：ストア アイコンと Package.appxmanifest を含む未署名の 0.5.0.0 x64 テスト パッケージ（57.5 MB）を生成。Publisher は Partner Center の ID と署名待ちのプレースホルダー。</li>
+      <li><span class="tagx t-chg">変更</span>Android 0.5 / versionCode 9、PC Agent 0.5 開発版へバージョンを更新。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-15" data-day="2026-12-15">
+  <div class="day-head"><i class="dot"></i><h2>12月15日</h2><span class="year">2026</span><span class="count">2 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">MC UP グラフのデータ更新 · 共同投稿 204 件</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>12 月 5–15 日の共同投稿 17 件を追加：クリエイター ノード 21、リンク 32。</li>
+      <li><span class="tagx t-chg">変更</span>共同投稿 187 → 204、リンク 1100 → 1132、ノード 38,808 → 38,829。</li>
+      <li><span class="tagx t-chg">変更</span>データ範囲を 2020-01-01 → 2026-12-15 に更新。カウンター、年のフィルター、キャッシュのバージョンも更新。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-14" data-day="2026-12-14">
+  <div class="day-head"><i class="dot"></i><h2>12月14日</h2><span class="year">2026</span><span class="count">5 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.4 · コンソールのフォント上限を撤廃</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>コンソールのフォント 12 MB 上限をフロントエンド、バックエンド、HTTP リクエスト読み取りから撤廃。13 MB のフォントをアップロードできるように。</li>
+      <li><span class="tagx t-fix">修正</span>0.3.2 の Quick Launch 永続化修正を含む。ショートカットは Agent の再起動後も残る。</li>
+      <li><span class="tagx t-chg">変更</span>PC インストーラー / Agent を 0.4 に更新。設定と Quick Launch は保持。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.4 · スマホとの同期</span></div>
+  <ul>
+      <li><span class="tagx t-chg">変更</span>Android 0.4 / versionCode 8：機能画面、Quick Launch、メディア、全パラメーター。</li>
+      <li><span class="tagx t-new">新規</span>Quick Launch の項目は更新後にスマホへ動的に同期。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.4 の公式サイトと 60 秒プロモ</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>ダウンロード ページが 0.4 を表示。バージョンなしの安定リンクは引き続き最新版を指す。</li>
+      <li><span class="tagx t-new">新規</span>60 秒のアニメーション プロモ：7 シーン、キネティック字幕、パーティクル、光のスイープ、トランジション。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.5 近日公開 · スマホの機能タブを設置</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>下部ナビを Devices / Capabilities / Settings に変更し、Capabilities を Devices と Settings の間に固定。</li>
+      <li><span class="tagx t-chg">変更</span>ロードマップの 0.1–0.4 をすべて緑で完了に。0.5 は近日公開に。</li>
+      <li><span class="tagx t-new">新規</span>0.5 の計画：Windows の 2 エディション（公式サイト標準版 + Microsoft Store / WinUI 3 版、置き換えなし）、背景画像付きの透明テーマ、ローカライズの刷新。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">更新ログと改訂履歴を完全に統合</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>旧 Revisions ページの Wiki 改訂 8 件が、絞り込み可能な「Wiki 改訂履歴」セクションとして更新ログに移動。</li>
+      <li><span class="tagx t-chg">変更</span>/revisions/ と /en/revisions/ は更新ログへ 301。サイトのナビと WIKI のリンクは /changelog/#revisions を指す。</li>
+      <li><span class="tagx t-chg">変更</span>旧リビジョン URL をサイトマップから削除。改訂データは /alice/revisions/index.json に残る。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-13" data-day="2026-12-13">
+  <div class="day-head"><i class="dot"></i><h2>12月13日</h2><span class="year">2026</span><span class="count">2 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.3.2 · Quick Launch 永続化の修正</span></div>
+  <ul>
+      <li><span class="tagx t-fix">修正</span>Quick Launch の設定は Agent を再起動しても消えなくなりました。 <code>quickLaunch</code> は <code>config.json</code></li>
+      <li><span class="tagx t-fix">修正</span><code>Config.Save()</code> が、おやすみ時間・カスタムフォント・背景の項目も保存するようになりました。</li>
+      <li><span class="tagx t-fix">修正</span>PC のリレー ログイン カードが再び即座に表示されるように。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.3.2 · スマホの Quick Launch 同期</span></div>
+  <ul>
+      <li><span class="tagx t-chg">変更</span>Android は 0.3.2 / versionCode 7 に。ショートカットを動的に同期。</li>
+      <li><span class="tagx t-fix">修正</span>カスタム PC ショートカットが、更新後にスマホの機能画面に表示されるように。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-08" data-day="2026-12-08">
+  <div class="day-head"><i class="dot"></i><h2>12月8日</h2><span class="year">2026</span><span class="count">3 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.3 正式版</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>Quick Launch、バックグラウンド起動、Windows SMTC メディア操作。リレーは Cloudflare の名前付きトンネルに統一。</li>
+      <li><span class="tagx t-new">新規</span>ホーム画面右上に機能の入口。デバイスの全パラメーター。</li>
+      <li><span class="tagx t-new">新規</span>ローカル コンソールのフォント選択と、ユーザー定義の Quick Launch ショートカット。</li>
+      <li><span class="tagx t-fix">修正</span>Windows 版のアップグレードで設定、デバイス紐付け、ログを保持。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.3 正式版</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>機能画面を主要な入口に。CPU / GPU / メモリ / ディスク / ネットワークの全パラメーター。</li>
+      <li><span class="tagx t-new">新規</span>XP カスタム テーマ。メディア操作を機能画面へ統合。ウィジェットの更新を修正。</li>
+      <li><span class="tagx t-chg">変更</span>Android 0.3 / versionCode 5</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.3 の公式サイトとダウンロード</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>GASW 0.3 の更新ログ、バージョンなしの安定ダウンロード リンク、チェックサム。</li>
+      <li><span class="tagx t-chg">変更</span>ロードマップで 0.3 を完了に。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-04" data-day="2026-12-04">
+  <div class="day-head"><i class="dot"></i><h2>12月4日</h2><span class="year">2026</span><span class="count">5 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト全体 · シームレスなページ遷移</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>全ページがネイティブの cross-document View Transition API を使用。旧ページと新ページが直接クロスフェードし、遷移時の全画面の暗い幕はなくなった。</li>
+      <li><span class="tagx t-chg">変更</span>同一オリジンの遷移はブラウザがネイティブに処理。クリックの横取りは不要になった。</li>
+      <li><span class="tagx t-new">新規</span>MC UP は草ブロックの入口演出を維持。直接アクセス時は即座に表示し、サイト内からの遷移では 2 秒のトランジションを待ってから草のマークを見せ、ページを表示する。</li>
+      <li><span class="tagx t-chg">変更</span>非対応ブラウザは暗いフラッシュではなく即時の遷移にフォールバック。</li>
+      <li><span class="tagx t-fix">修正</span>対応： <code>prefers-reduced-motion</code>。サイト全体のクロスフェードは 1 秒、MC UP への遷移は 2 秒。</li>
+    </ul>
+</article>
+<article class="entry goodnews" data-platform="web">
+  <div class="entry-top"><span class="plat web">朗報</span><span class="entry-title">liuzifeng.top を 2028-10-25 まで更新</span></div>
+  <ul>
+      <li><span class="tagx t-new">朗報</span>メインドメイン <code>liuzifeng.top</code> は <b>2028-10-25</b>まで更新済み。サイトとすべてのサブページは引き続き公開。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">MC UP · モバイル レイアウトとタイムラインのフィルター</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>モバイル UI：HUD / クレジット パネルをコンパクトに、年と共同投稿のフィルターを再配置、BGM を右上へ移動して重なりを回避。</li>
+      <li><span class="tagx t-fix">修正</span>モバイルの半透明カードで背景アートがタイトル/本文に透けていた問題を修正。カードは暗いベースに、MC カードのタイトル部分はさらに暗く。</li>
+      <li><span class="tagx t-chg">変更</span>グラフが <b>2020–2026</b>の年のフィルターに対応。共同投稿リストは年ごとにまとめて件数を表示。</li>
+      <li><span class="tagx t-new">新規</span>中国語 / 英語の MC UP ページを同期。出典パネルに運営者の Bilibili クレジットを追加。</li>
+      <li><span class="tagx t-fix">修正</span>12 月の欠落していた共同投稿と <code>BV1zTkCz1EfZ</code>を回復。187 投稿 / 1,100 リンクに。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · 更新ログの項目を復元</span></div>
+  <ul>
+      <li><span class="tagx t-fix">修正</span>更新ログ ページとメインサイトのナビ/フッターの入口を復元。12 月 2–4 日の更新を含む。</li>
+      <li><span class="tagx t-fix">修正</span>APK は Gitee の直リンクで、 <code>.apk</code> のファイル名を強制。 <code>.apk.zip</code> は使わなくなりました。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · スマホの機能リレーの修正</span></div>
+  <ul>
+      <li><span class="tagx t-fix">修正</span><code>agent did not reply</code> （スマホの機能ページ）が出ていた問題。リレー ハブが <code>capabilities</code> / <code>invoke</code> を転送するようになり、Agent が正しく応答。</li>
+      <li><span class="tagx t-chg">変更</span>機能リレーのルーティングがビューアーの要求と Agent の応答の両方に対応し、タイムアウトを解消。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-03" data-day="2026-12-03">
+  <div class="day-head"><i class="dot"></i><h2>12月3日</h2><span class="year">2026</span><span class="count">3 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 正式版</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>スマホの「Capabilities」画面を独立した画面にし、デバイス ヘッダーから開くように。</li>
+      <li><span class="tagx t-new">新規</span>マスター音量 <code>volume.set</code> を Windows Core Audio で制御し、デスクトップとスマホの両方から調整可能に。</li>
+      <li><span class="tagx t-new">新規</span>ネットワーク アダプター、ストレージ ボリューム、USB PnP デバイスの汎用ホットプラグ イベント。</li>
+      <li><span class="tagx t-chg">変更</span>GPU アラートはコア温度を使い、90 °C を超えたときだけ発火。</li>
+      <li><span class="tagx t-chg">変更</span>Android 0.2 / versionCode 4。インストーラーのブランド刷新とロケール リソースの完成。</li>
+      <li><span class="tagx t-fix">修正</span>公開リレーの 530：本番リレーを名前付き cloudflared トンネルの背後の 8790 で稼働させ、自動起動を復旧。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · マスター音量と 90 °C の GPU アラート</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span><code>volume.set</code> が Windows Core Audio を使用し、Windows と Android の機能ページからマスター音量を調整可能。</li>
+      <li><span class="tagx t-chg">変更</span>GPU アラートはホットスポットではなくコア温度を使用し、 <b>90 °C</b></li>
+      <li><span class="tagx t-chg">変更</span>簡体字/繁体字中国語（TW/HK）、英語、日本語のロケール キーを完成。新しい機能・テーマ・ホットプラグの文言もローカライズ。</li>
+      <li><span class="tagx t-fix">修正</span>公開リレーの 530：本番リレーは名前付き cloudflared トンネルの背後の 8790 で稼働し、自動起動を復旧。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · インストーラーの作り直し</span></div>
+  <ul>
+      <li><span class="tagx t-chg">変更</span>インストーラーが GASW のブランドに：深緑 / アンティークゴールド / アイボリー、統一された六角形のマーク、HarmonyOS Sans の G。</li>
+      <li><span class="tagx t-chg">変更</span>金色のインストール ボタン、金からエメラルドのプログレス バー、ブランド カラーのリンク/罫線、「機能 · シーン · 自動化」のサブタイトル。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-02" data-day="2026-12-02">
+  <div class="day-head"><i class="dot"></i><h2>12月2日</h2><span class="year">2026</span><span class="count">7 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>機能レジストリ： <code>media.transport</code>, <code>fan.manual</code>, <code>fan.auto</code> and <code>device.rename</code> が利用可能。音量、DND、プロセス起動は 1.0 の目標として記載。</li>
+      <li><span class="tagx t-new">新規</span>オンラインのアップデート確認は <b>Gitee リリースフィード</b>を使用。新しいビルドがあればダウンロードしてインストーラーを起動できる。</li>
+      <li><span class="tagx t-new">新規</span>検出と呼び出しの API <code>GET /api/capabilities</code> / <code>POST /api/capabilities/invoke</code>、さらに <code>--capabilities</code>  CLI と直近の呼び出し監査。</li>
+      <li><span class="tagx t-chg">変更</span>リレーを <code>relay.liuzifeng.top</code>に戻した。同じ設定を共有する 2 つの Agent がローカル アドレスを書き戻す可能性があったため、TLS 1.2 も追加。</li>
+      <li><span class="tagx t-chg">変更</span>ネットワーク スループットがアダプターを自動選択：新しく挿入され接続されたアダプターを優先し、待機時は通信量 / デフォルト ゲートウェイ / 最速リンクにフォールバック。複数 NIC のマシンでも誤ったアダプターや 0 B/s を表示しなくなった。</li>
+      <li><span class="tagx t-fix">修正</span>リモートアクセスの認証情報生成が 401 / リクエスト エラーで失敗していた問題を修正。単一インスタンス、設定移行、クリーンなサインイン。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>デバイス ページに Capabilities タブを追加し、WebSocket の <code>capabilities</code> / <code>invoke</code> フレームで PC のレジストリと同期。</li>
+      <li><span class="tagx t-new">新規</span>設定の「アップデートを確認」は <b>Gitee リリースフィード</b> を使用し、Gitee の APK ダウンロードを開く。</li>
+      <li><span class="tagx t-chg">変更</span>元の Now Playing カードを Capabilities タブへ移動し、SMTC の再生 / 一時停止 / 前へ / 次へはそのまま。</li>
+      <li><span class="tagx t-chg">変更</span>接続後にレジストリを自動取得。4 秒のタイムアウトで、永遠に読み込み続けずエラーと再試行を表示。</li>
+      <li><span class="tagx t-chg">変更</span>ネットワーク カードは自動選択されたアダプターを表示。新しく接続されたアダプターには「New adapter · 名前」と表示。</li>
+      <li><span class="tagx t-fix">修正</span>公開リレーが <code>capabilities</code> フレームを落としてタブが空になっていた問題を修正。リレーが機能の検出と呼び出しを転送するように。</li>
+      <li><span class="tagx t-fix">修正</span>古いビルドは機能要求を通常のコマンドとして送り、リストが空になっていた。Agent はコマンドの互換性を維持しつつ、新しい APK は機能フレームを送信。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · 統一マークと HarmonyOS Sans</span></div>
+  <ul>
+      <li><span class="tagx t-chg">変更</span>GASW の六角形 α マークを統一：サイト、Windows コンソール、インストーラー/トレイのアイコン、Android のアダプティブ アイコン、Gitee のバナー。</li>
+      <li><span class="tagx t-chg">変更</span>マークの G は HarmonyOS Sans のアウトラインに。サイト本来のタイポグラフィは変わらない。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · GASW / OLED テーマ</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span><b>GASW ブランド テーマ</b> を追加し既定に：深緑 / アンティークゴールド / アイボリー。</li>
+      <li><span class="tagx t-new">新規</span><b>OLED ブラック</b> テーマ：Windows コンソールと Android レシーバーで真の #000 背景、カードはほぼ黒。</li>
+      <li><span class="tagx t-chg">変更</span>Windows の選択肢は GASW / OLED / ライト / システム、Android も同じ。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.2 · 機能呼び出しの監査を保存</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>機能の呼び出しは <code>%LOCALAPPDATA%\GASW\capability-audit.json</code>に書き込まれ、直近 200 件は再起動後も残る。</li>
+      <li><span class="tagx t-new">新規</span><code>GET /api/capabilities/audit</code> は直近 50 件と、シーン・自動化の合計を出力。</li>
+      <li><span class="tagx t-new">新規</span>失敗した呼び出し（不明な機能、不正なパラメーター、未実装）も監査する。</li>
+      <li><span class="tagx t-new">新規</span>汎用デバイス ホットプラグ：ネットワーク アダプター、ストレージ ボリューム、USB PnP デバイスが追加/削除イベントを発行し、直近のイベントをスマホの概要に表示。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW 0.1 正式版 · 0.2 の開発開始</span></div>
+  <ul>
+      <li><span class="tagx t-chg">変更</span> <code>dev</code> サフィックスを廃止： <b>0.1 が最初の正式版（ベースライン）</b>。インストーラーと APK のファイル名は 0.1 に。</li>
+      <li><span class="tagx t-chg">変更</span>ソースのバージョンは <b>0.2</b> に。機能レジストリの作業用で、0.5 が機能をひととおり備えたリリース。</li>
+      <li><span class="tagx t-chg">変更</span><b>1.0 が真のメジャー バージョン</b>：スマホ ↔ PC の双方向データで、PC からスマホへ問い合わせできる。</li>
+      <li><span class="tagx t-new">新規</span>オンラインのアップデート確認は <b>Gitee リリースフィード</b></li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GASW の公式サイトと作品一覧の項目</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>作品セクションに大きな <b>APPS · GASW</b> カードを追加。Ga1ahad and Scientific Witchery の公式サイトと 0.1 リリースへリンク。</li>
+      <li><span class="tagx t-new">新規</span>GASW のサイト プレビューを <code>/Ga1ahad-and-Scientific-Witchery/</code> に中国語・英語で公開。ダウンロードは Gitee のリリースを使い、ページには開発段階であることを記載。</li>
+      <li><span class="tagx t-chg">変更</span><b>Excαlibur 1.x をロードマップから削除</b>：もう今後の計画ではなく、残るのは GASW、命名方針、長期の項目のみ。過去のリリースと更新ログの項目は保持。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-12-01" data-day="2026-12-01">
+  <div class="day-head"><i class="dot"></i><h2>12月1日</h2><span class="year">2026</span><span class="count">3 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>GASW 初の独立した作り直し：独自のブランド / パッケージ ID / インストール先ディレクトリ / アンインストール項目。インストーラーと APK はどちらもソースからビルド。</li>
+      <li><span class="tagx t-new">新規</span>Windows コンソール、トレイ、独立した見た目とオンボーディング。オンボーディングとインストーラーのペイロードに音楽なし。</li>
+      <li><span class="tagx t-chg">変更</span>作り直しのベースとして、Excαlibur 1.2 のセンサー、リレー、ペアリング、ファン カーブ、メディア操作を継承。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">GASW 0.1</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>Android パッケージ <code>top.liuzifeng.gasw</code>、GASW の表示名、アイコン、テーマ。</li>
+      <li><span class="tagx t-chg">変更</span>ホーム画面ウィジェット、カスタム背景、リレー、QR ペアリングを継承。デバッグ署名で、更新チャネルなし。</li>
+    </ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">GTA VI モードの自動終了</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>カウントダウン カード： <b>『魔法少女ノ因習村』</b>。Steam 版の発売日は <b>2027-04-27</b>。公式キーアートをカード背景に使用（<code>/images/insai-hero.jpg</code>）</li>
+      <li><span class="tagx t-chg">変更</span><b>Excαlibur 1.3 は中止</b>：1.x は凍結メンテナンス（セキュリティと重大な修正のみ）に入り、開発リソースはすべて GASW へ移る。</li>
+      <li><span class="tagx t-chg">変更</span><b>一時的な GTA VI モード</b> は 12-01 00:00（UTC+8）に自動終了。ホームページの背景は既定の Hue テーマに戻り、GTA6 のカバーは読み込まれなくなった。</li>
+      <li><span class="tagx t-chg">変更</span>カウントダウン カードは彩度を落とし、ページ下部の <b>「Retro」セクション</b> へ移動。GTA6 のカバーは保持し、キャプションは <b>「2026-11-18 解禁 · ニュージーランド先行配信」</b></li>
+      <li><span class="tagx t-chg">変更</span>BGM を「Love Is A Long Road」から <b>Mili「Excαlibur」</b>に戻した。BGM のピルは再び「再生中」と表示され、クリックで切り替え可能。</li>
+      <li><span class="tagx t-fix">修正</span>終了処理が BGM のピルを隠していた問題を修正。既定の曲を明示的に復元し、終了の瞬間にリロードしたページでもピルを表示・クリック可能に保つ。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-30" data-day="2026-11-30">
+  <div class="day-head"><i class="dot"></i><h2>11月30日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">公式アクセス解析にもとづく統計</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span>『配信少女ノ裏垢迷宮』のカウントダウン カードに <b>専用の背景画像</b> を追加（12-01 00:00 からカードとともにフェードイン。 <code>?hano=1</code> でプレビュー）。</li>
+      <li><span class="tagx t-new">新規</span> <b>「Retro」レイヤー</b> を公開：期限切れのカウントダウン カードは削除せず、彩度を落としてページ下部の「Retro」セクションへ移動。カバーは保持し、背景と BGM を復元（第 1 批：GTA VI を 2026-12-01 00:00 にアーカイブ）。</li>
+      <li><span class="tagx t-chg">変更</span>統計ページのデータソースを <b>Cloudflare 公式のアクセス解析</b> （GraphQL）に変更し、 <b>メイン/予備のトークン ペア</b> を採用（予備への自動フェイルオーバー、使用トークンをレスポンスで返す）。自前のビーコンは停止し、KV の読み書きはゼロに。</li>
+      <li><span class="tagx t-chg">変更</span>KPI を 2 つ追加： <b>合計リクエスト（14 日）</b> と <b>今日のリクエスト</b>。PV と並べて表示し、日付軸は今日で終わり、毎日自動で積み上がる。</li>
+      <li><span class="tagx t-chg">変更</span>「人気ページ」と「国 / 地域」の表は公式のライブデータを使用（履歴はライブデータがないときのフォールバックのみ）し、5 分ごとに API で更新。</li>
+      <li><span class="tagx t-chg">変更</span>統計ページの BGM プレーヤーの一時停止トランジションを 2 秒から <b>1.5 秒</b> に短縮（音量のフェードと状態遷移は同期）。</li>
+      <li><span class="tagx t-del">削除</span>デッドロック・アーカイブから <b>「Children in the Ashes」</b> の注記項目を削除（このゲームの曲ではなく、内容はバンド アーカイブへ移動）。</li>
+      <li><span class="tagx t-fix">修正</span>統計ページの「シェア」列の青いバーがグラデーション テキストの規則で消えていた問題を修正し、両方の表でシェア バーが再び見えるように。</li>
+      <li><span class="tagx t-fix">修正</span>統計 API のハードコードされたキャッシュで <b>今日のデータが表示されなかった</b>問題を修正。5 分単位のバケット キャッシュを使用し、 <code>?fresh=1</code> でキャッシュを強制バイパス。</li>
+      <li><span class="tagx t-fix">修正</span>14 日の軸が最後の履歴日で終わり、今日の行が落ちていた問題を修正。今日で終わるようにし、欠けた日は 0 で埋める。</li>
+      <li><span class="tagx t-fix">修正</span>旧統計は毎日 <code>list</code> を KV に対して呼び、KV の日次 list 上限超過アラートを出していた。list は一切呼ばなくなり、統計は KV に依存しない。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-29" data-day="2026-11-29">
+  <div class="day-head"><i class="dot"></i><h2>11月29日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">アクセス統計とカバレッジ マップ</span></div>
+  <ul>
+      <li><span class="tagx t-new">新規</span><b>ライブのアクセス統計ページ</b> （<a href="/ja/stats/">/stats/</a>）：今日、14 日、1 日平均、国の 4 つの KPI に加え、14 日の棒グラフ、人気ページ、国の分布。 <b>10 分ごとに自動更新</b></li>
+      <li><span class="tagx t-new">新規</span>自前のビーコン スクリプト <code>/pv.js</code>：ブラウザあたりページあたり 1 時間に最大 1 回、 <code>sendBeacon</code> で送信し、失敗時は何も表示しない。すでにサイトの全 14 ページに組み込み済み。</li>
+      <li><span class="tagx t-new">新規</span><b>世界のカバレッジ マップ</b>： <b>中国標準地図 GS(2016)2948</b> の上にライブの訪問バブル（中華人民共和国自然資源部の監督下、審査番号と凡例を保持）。座標は地図の基準点から逆写像で補正（東経 120° の中央経線、0.19%/° と 0.482%/°）。</li>
+      <li><span class="tagx t-new">新規</span>11 月の Cloudflare 履歴を統計ページに取り込み（<code>/stats/history.json</code>）：89,553 リクエスト / 11,330 PV / 6,137 UV / 56 の国と地域。空の日は自動で補完。</li>
+      <li><span class="tagx t-new">新規</span>座標補正ツール（<a href="/ja/stats/cal/">/stats/cal/</a>）：地図上の国をクリックすると百分率座標の JSON を出力し、後で微調整できる。</li>
+      <li><span class="tagx t-new">新規</span><b>統計ページに BGM プレーヤー</b> （ <a href="/ja/stats/">/stats/</a>のみ）：下部のピルに曲名と歌詞を表示 — みとせのりこ「RADICAL DREAMERS ～盗めない宝石～」（Chrono Cross ED）。再生/一時停止と音量付き。</li>
+      <li><span class="tagx t-new">新規</span>統計ページの背景は Chrono Cross のカバーアートに暗くするレイヤーを重ね、可読性を確保。下部のピルと展開パネルは半透明のすりガラス。</li>
+      <li><span class="tagx t-chg">変更</span>カバレッジ マップは <b>テキスト ラベルをすべて廃止</b> （名前はホバーで表示）して小さい地図でも窮屈にならないようにし、 <b>中国、香港、マカオ、台湾を 1 つの統計単位に統合</b> し、 <code>China (incl. Hong Kong, Macao &amp; Taiwan)</code></li>
+      <li><span class="tagx t-chg">変更</span>国と地域は <b>公式の英語名</b> （United States / Türkiye / Viet Nam / Republic of Korea / Czechia など）を地図と表で統一して使用。</li>
+      <li><span class="tagx t-chg">変更</span>アメリカ合衆国は <b>本土 + アラスカの 2 点</b>で表示。他のバブルは各国の重心に配置。</li>
+      <li><span class="tagx t-chg">変更</span>統計ページの更新間隔を 60 秒から <b>10 分</b>に延長し、API キャッシュも合わせて延長して KV 使用量を削減。</li>
+      <li><span class="tagx t-chg">変更</span>ナビに「リアルタイム統計」の項目を追加（サイトの全 14 ページ）。</li>
+      <li><span class="tagx t-chg">変更</span>統計ページの配色を <code>#0049a7</code> / <code>#7adefc</code> / <code>#b6e8f5</code>に統一し、文字も同じ 3 色グラデーション（このページのみ）。</li>
+      <li><span class="tagx t-chg">変更</span>統計ページのフォントを <b>ZTE ZhengYuan</b> （ウェイト 400 / 500 / 700）に変更し、見出しを 42px に拡大。</li>
+      <li><span class="tagx t-chg">変更</span>プレーヤーはプログレスバーと音符アイコンをなくし、再生/一時停止と音量（文字ラベル付き）のみに。一時停止時は音量と状態を 2 秒かけてフェードさせ、唐突さをなくした。</li>
+      <li><span class="tagx t-chg">変更</span>14 日表示と人気ページは Cloudflare の履歴を主軸に、ライブのビーコンで補完するようになり、KV の割り当てが尽きても 0 に落ちなくなった。</li>
+      <li><span class="tagx t-chg">変更</span>人気ページを履歴データで補完（パスで集計し、静的アセットとスキャナーのノイズを除外）。</li>
+      <li><span class="tagx t-fix">修正</span>Worker の統計を <b>単一キー集計</b> （<code>STATS</code>）に変更。ビーコンは 2 読み込み + 2 書き込みから 1 読み込み + 1 書き込みに、 <code>/stats</code> は何十回もの読み込み（「日次 list + 各 get」）から 1 回の読み込み + 10 分キャッシュになり、無料枠の急速な枯渇を解消。</li>
+      <li><span class="tagx t-fix">修正</span>プレーヤーのボタン文字がグラデーション スタイルで切り抜かれて見えなくなっていた問題を修正。ボタンと入力欄の単色を復元。</li>
+      <li><span class="tagx t-fix">修正</span>地図のオーバーレイ位置が誤っていたため、経験的な推測を地図の基準点からの逆写像に置き換え。PowerShell の誤編集によるページの文字化けも修正。</li>
+    </ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-28" data-day="2026-11-28">
+  <div class="day-head"><i class="dot"></i><h2>11月28日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト更新</span></div>
+  <ul>      <li><span class="tagx t-new">新規</span> <b>総合 WIKI のホームページ</b> （<a href="/ja/WIKI/">/WIKI/</a>）：デッドロック・アーカイブ、Bilibili 考古学、バンド Wiki の各セクションを集約。セクションのカード、最近の改訂、公開編集の入口を備え、/wiki/ は /WIKI/ へ 301。</li>
+      <li><span class="tagx t-new">新規</span>アーカイブを WIKI モデルへ：萌娘百科の「アリスシャッハと魔法の楽団」の項目に、楽曲 5 件（Maze No.9 / A Little Servant / Apocalypse / ピュグマリオンの呪文 / ワンダーシャッフェンの法則）を追加。3 カラムのレイアウト、JS テンプレートのインフォボックス、並べ替え可能な難易度表、出典付き。</li>
+      <li><span class="tagx t-new">新規</span>公開編集を開始：ビジュアル ブロック エディター（<a href="/ja/edit/">/edit/</a>）— ページを読み込み、その場でテキストを編集し、ブロックの追加・削除・並べ替えが可能。 <b>記名 / 連絡先 / 出典 / CC BY-NC-SA ライセンスが必須</b>。いずれかが欠けた投稿は拒否される。</li>
+      <li><span class="tagx t-new">新規</span>Cloudflare Worker の提案 API（<code>edit-api.liuzifeng.top</code>  + KV）：提案を保存し、IP ごとのレート制限、記名と出典の検証、承認された編集を改訂ログへ書き込む。</li>
+      <li><span class="tagx t-new">新規</span><a href="/ja/changelog/#revisions">改訂履歴ページ</a>：項目で絞り込み。改訂番号、日付、記名、連絡先、出典、変更メモを表示。</li>
+      <li><span class="tagx t-new">新規</span>サイトの SEO： <code>/sitemap.xml</code> （14 URL）、 <code>/robots.txt</code> （エディターと提案 API をブロック）、総合 WIKI ページに JSON-LD 構造化データ。さらに投稿ガイドを <code>docs/SEO-CHECKLIST.md</code></li>
+      <li><span class="tagx t-new">新規</span>ホームページの作品セクションに「総合 WIKI」カードを追加（紫/シアンのグラデーション、3 セクション · 8 記事 · 記名ベースの編集）。</li>
+<li><span class="tagx t-new">新規</span>ホームページに『配信少女ノ裏垢迷宮』のカウントダウン カード：2027-01-29（JST）発売。このカードは <strong>恒久的に保持</strong> し、位置も固定。</li>
+<li><span class="tagx t-new">新規</span>デッドロック・アーカイブに発売日発表（2026-11-27、「Acacia放送局 第14回」）を追加し、「確認済み」に。</li>
+<li><span class="tagx t-new">新規</span>Retro レイヤー：期限切れのカウントダウン カードは削除せず、彩度を落として下部の「Retro」セクションへ移動。背景 / BGM の設定はこれまで通り復元。</li>
+<li><span class="tagx t-new">新規</span>Bilibili 考古学のフッターに著作権表示を追加：© bilibili、商標とロゴは Shanghai Kuanyu Digital Technology Co., Ltd. に帰属。非営利利用と削除対応の注記付き。</li>
+<li><span class="tagx t-chg">変更</span>カウントダウンは 3 枚から 4 枚に（GTA VI / 誕生日 / 裏垢迷宮 / BILI）。</li>
+<li><span class="tagx t-chg">変更</span>カウントダウンの数字をすべて ZTE ZhengYuan に。</li>
+<li><span class="tagx t-chg">変更</span>このページはプラットフォーム別の 3 ブロックから、日付の新しい順の 1 本のタイムラインに。</li>
+<li><span class="tagx t-chg">変更</span>デッドロック・アーカイブのフッターに © Acacia / Re,AER / CircleLineGames / G-MODE / GOOD SMILE COMPANY のクレジットと、3 作品の開発元・販売元を表示。</li>
+<li><span class="tagx t-chg">変更</span>デッドロック・アーカイブから「Pending」セクションを削除し、項目を「Confirmed」へ統合（一部確認済みのタグは保持）。ナビからもリンクを外した。</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-24" data-day="2026-11-24">
+  <div class="day-head"><i class="dot"></i><h2>11月24日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト更新</span></div>
+  <ul><li><span class="tagx t-new">新規</span>ホームページに GTA VI のカウントダウン：ニュージーランド先行配信（11-18 19:00 UTC+8）に合わせる。</li>
+<li><span class="tagx t-new">新規</span>解禁時の自動トランジション：背景のクロスフェード 1.4 秒、カードのカバーのフェードイン 1.2 秒、文言のフェードアウト/イン。</li>
+<li><span class="tagx t-new">新規</span>解禁期間中は BGM が「Love Is A Long Road」を再生し、LRC の歌詞を同期表示。12-01 00:00 に自動終了。</li>
+<li><span class="tagx t-new">新規</span>ダウンロードは Gitee のリリース（1.2 / 1.1 / 1.0）へ直接リンクし、藍奏雲を予備として残す。</li>
+<li><span class="tagx t-new">新規</span>萌百科プラグインが安定版 v1.0.0 に到達し、ホームページに項目を追加。</li>
+<li><span class="tagx t-chg">変更</span>デッドロック・アーカイブ：「因習村」と「裏垢迷宮」の延期を「確認済み」に格上げ（Acacia 公式発表、2026-11-23）。</li>
+<li><span class="tagx t-fix">修正</span>萌百科カードのリンクの入れ子によるレイアウト崩れを修正。デプロイ スクリプトは Node 20 互換のため wrangler 4.86 に。</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-08" data-day="2026-11-08">
+  <div class="day-head"><i class="dot"></i><h2>11月8日</h2><span class="year">2026</span><span class="count">3 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.2</span></div>
+  <ul><li><span class="tagx t-new">新規</span>Android のホーム画面ウィジェット（2×1 / 4×2 アダプティブ。切断時は「タップして再接続」と表示）。</li>
+<li><span class="tagx t-new">新規</span>カスタム背景：PC コンソールとスマホの両方から変更可能。半透明のオーバーレイ付き。</li>
+<li><span class="tagx t-new">新規</span>起動時に 15 秒のヘルスチェック：リレーが待ち受けていなければ自動で再起動し、失敗時のみ通知。</li>
+<li><span class="tagx t-chg">変更</span>インストール前に空きディスク容量を確認（200 MB 未満で中止）。バージョン番号は 1.2 に統一。</li>
+<li><span class="tagx t-fix">修正</span>インストーラーのボタンが切れる（高 DPI で悪化）、上書きインストールでクラッシュ、単一インスタンス モードでサイレント終了、自動起動スクリプトの切り詰めを修正。</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.2</span></div>
+  <ul><li><span class="tagx t-new">新規</span>ホーム画面ウィジェット、カスタム背景、About ページにバージョン 1.2 を表示。</li></ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト更新</span></div>
+  <ul><li><span class="tagx t-new">新規</span>「Bilibili 技術考古学」ページ：エラーページ考古学（障害トリアージを含む）、API の変化、プレーヤーと配信、弾幕プロトコル。</li>
+<li><span class="tagx t-new">新規</span>av ↔ BV 変換ツール（フロントエンドの JS のみ、av170001 ↔ BV17x411w7KC で検証）。</li>
+<li><span class="tagx t-new">新規</span>サイト内アーカイブ ギャラリー：2015 / 2016 / 2020 / 2021 のログイン ページと 2022 / 2026 のホームページ、それぞれ出典付き。</li>
+<li><span class="tagx t-chg">変更</span>2020–2026 の技術年表 + レイアウト図（スクリーンショットではないと明記）。 <code>/hackios</code> は 404 に。</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-07" data-day="2026-11-07">
+  <div class="day-head"><i class="dot"></i><h2>11月7日</h2><span class="year">2026</span><span class="count">4 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.1</span></div>
+  <ul><li><span class="tagx t-new">新規</span>ファン カーブと NVML への直接書き込み、メディア操作、5 言語 UI、QR コード ペアリング。</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.2.0</span></div>
+  <ul><li><span class="tagx t-new">新規</span>ウィジェットと背景に対応した最初のビルド。</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 1.1.0</span></div>
+  <ul><li><span class="tagx t-new">新規</span>全機能を備えたリリース ビルド。</li></ul>
+</article>
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト更新</span></div>
+  <ul><li><span class="tagx t-new">新規</span>デッドロック・アーカイブを 5 段階の証拠状態（確認済み / 一部確認済み / 未確認 / 疑問あり / 否定済み）で全面的に書き直し。</li>
+<li><span class="tagx t-new">新規</span>アーカイブ内容をローカライズ：13 人の囚人の表、公式の声優、作品をまたぐ声優の対応表、大魔女・月代ユキ、魔女因子。</li>
+<li><span class="tagx t-new">新規</span>ネタバレ マスク、2027 新春フェスのカウントダウン、BGM「gDie Divil JIO」。</li>
+<li><span class="tagx t-chg">変更</span>公式サイトの背景を Mili「Hue」のカバーに変更。BGM は「Excαlibur」。</li>
+<li><span class="tagx t-chg">変更</span>個人ホームページを「作品 / カウントダウン」に分割：GTA VI、誕生日（100 日以内）、Bilibili チャンネル開設日。</li>
+<li><span class="tagx t-chg">変更</span>サイトのアイコンをアプリのアイコンに統一。Cloudflare Pages へ移行し、カスタム 404 を用意。</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-11-06" data-day="2026-11-06">
+  <div class="day-head"><i class="dot"></i><h2>11月6日</h2><span class="year">2026</span><span class="count">1 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="web">
+  <div class="entry-top"><span class="plat web">Web</span><span class="entry-title">サイト開設</span></div>
+  <ul><li><span class="tagx t-new">新規</span>公式サイト、個人ホームページ、デッドロック・アーカイブの最初のバージョン。5 言語のコンテンツ、購読、アップデート確認。</li></ul>
+</article>
+  </div>
+</section>
+<section class="day" id="day-2026-10-25" data-day="2026-10-25">
+  <div class="day-head"><i class="dot"></i><h2>10月25日</h2><span class="year">2026</span><span class="count">2 件の更新</span></div>
+  <div class="entries">
+<article class="entry" data-platform="win">
+  <div class="entry-top"><span class="plat win">Windows</span><span class="entry-title">Excαlibur 1.0</span></div>
+  <ul><li><span class="tagx t-new">新規</span>最初の実用リリース：WMI / PDH / NVML のデータソースを統合し、LAN 直結と Web コンソール。</li></ul>
+</article>
+<article class="entry" data-platform="and">
+  <div class="entry-top"><span class="plat and">Android</span><span class="entry-title">Excαlibur 0.x 開発版</span></div>
+  <ul><li><span class="tagx t-new">新規</span>初期の開発ビルド（17.7 MB、ウィジェット / 背景なし）。</li></ul>
+</article>
+  </div>
+</section>
+
+      <div class="empty" id="empty">—</div>
+    </main>
+  </div>
+
+  <section class="merged-revisions" id="revisions">
+  <style>
+    .merged-revisions{margin:54px 0 20px;padding-top:34px;border-top:1px solid var(--line)}
+    .merged-revisions .rev-head{max-width:820px}
+    .merged-revisions .kicker{font-size:11px;letter-spacing:.32em;color:var(--gold);margin:0 0 10px}
+    .merged-revisions h2{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 12px}
+    .merged-revisions .rev-intro{color:var(--dim);font-size:14px;line-height:1.7;margin:0}
+    .rev-filters{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 14px}
+    .rev-filters button{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;padding:6px 11px;font:inherit;font-size:11.5px;cursor:pointer}
+    .rev-filters button:hover{color:var(--text)}
+    .rev-filters button.on{background:rgba(94,234,212,.14);border-color:rgba(94,234,212,.5);color:var(--text)}
+    .rev-row{display:grid;grid-template-columns:92px 150px 1fr;gap:16px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:rgba(15,23,36,.55)}
+    .rev-row:hover{border-color:rgba(94,234,212,.35)}
+    .rev-meta{display:flex;flex-direction:column;gap:3px}
+    .rev-r{font-family:ui-monospace,Consolas,monospace;color:var(--emerald);font-size:12.5px}
+    .rev-d{color:var(--faint);font-size:11.5px;font-variant-numeric:tabular-nums}
+    .rev-author{display:flex;flex-direction:column;gap:3px;font-size:13px}
+    .rev-author b{color:var(--text);font-weight:600}
+    .rev-author span{color:var(--faint);font-size:11.5px}
+    .rev-body h3{font-size:14px;margin:0 0 4px;font-weight:600}
+    .rev-body p{margin:0;color:var(--dim);font-size:12.5px;line-height:1.65}
+    .rev-body .rev-src{color:var(--faint);font-size:11.5px;word-break:break-all;margin-top:3px}
+    .rev-body a{color:var(--emerald)}
+    .rev-foot{color:var(--faint);font-size:12px;line-height:1.7;margin-top:14px}
+    .rev-foot a{color:var(--green,#6ee7b7)}
+    @media (max-width:760px){.rev-row{grid-template-columns:1fr;gap:8px}.rev-meta{flex-direction:row;gap:10px}}
+  </style>
+  <div class="rev-head">
+    <p class="kicker">WIKI 改訂</p>
+    <h2>Wiki 改訂履歴</h2>
+    <p class="rev-intro">承認された Wiki の編集はすべてここに記録されます。誰が、いつ、どの出典にもとづいて、何を変更したか。記名と出典は保持され、匿名の投稿は受け付けません。これは以前に独立した Revisions ページに置いていた改訂記録と同じもので、更新ログに統合しました。</p>
+  </div>
+  <div class="rev-filters" id="revPick"><button data-p="all" class="on">すべて</button><button data-p="/alice/">アリスシャッハと魔法の楽団</button><button data-p="/alice/maze-no-9/">Maze No.9</button><button data-p="/alice/a-little-servant/">A Little Servant</button><button data-p="/alice/apocalypse/">Apocalypse</button><button data-p="/alice/pygmalion/">ピュグマリオン</button><button data-p="/alice/wonder-shaffen/">ワンダーシャッフェンの法則</button><button data-p="/manosaba/">魔法少女ノ魔女裁判 · デッドロック・アーカイブ</button><button data-p="/bili/">Bilibili · 考古学アーカイブ</button></div>
+  <div id="revList">
+<article class="rev-row" data-page="/alice/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>アリスシャッハと魔法の楽団</h3><p>萌娘百科から移行し、WIKI の構成に再整理（初版）。</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/爱丽丝夏赫与魔法乐团" target="_blank" rel="noopener">https://zh.moegirl.org.cn/爱丽丝夏赫与魔法乐团</a></p></div>
+</article>
+<article class="rev-row" data-page="/alice/maze-no-9/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>Maze No.9</h3><p>初回移行</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/Maze_No.9" target="_blank" rel="noopener">https://zh.moegirl.org.cn/Maze_No.9</a></p></div>
+</article>
+<article class="rev-row" data-page="/alice/a-little-servant/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>A Little Servant</h3><p>初回移行</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/A_Little_Servant" target="_blank" rel="noopener">https://zh.moegirl.org.cn/A_Little_Servant</a></p></div>
+</article>
+<article class="rev-row" data-page="/alice/apocalypse/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>Apocalypse</h3><p>初回移行</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/Apocalypse(爱丽丝夏赫与魔法乐团)" target="_blank" rel="noopener">https://zh.moegirl.org.cn/Apocalypse(爱丽丝夏赫与魔法乐团)</a></p></div>
+</article>
+<article class="rev-row" data-page="/alice/pygmalion/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>ピュグマリオン</h3><p>初回移行</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/皮格马利翁的咒文" target="_blank" rel="noopener">https://zh.moegirl.org.cn/皮格马利翁的咒文</a></p></div>
+</article>
+<article class="rev-row" data-page="/alice/wonder-shaffen/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>ワンダーシャッフェンの法則</h3><p>初回移行</p><p class="rev-src">出典： <a href="https://zh.moegirl.org.cn/创造奇迹的法则" target="_blank" rel="noopener">https://zh.moegirl.org.cn/创造奇迹的法则</a></p></div>
+</article>
+<article class="rev-row" data-page="/manosaba/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>魔法少女ノ魔女裁判 · デッドロック・アーカイブ</h3><p>公開編集を開始（記名必須）</p><p class="rev-src">出典：公式公告 / ファミ通 / 電撃オンライン</p></div>
+</article>
+<article class="rev-row" data-page="/bili/">
+  <div class="rev-meta"><span class="rev-r">r1</span><span class="rev-d">2026-11-28</span></div>
+  <div class="rev-author"><b>我宣布个事叫我mc玩家</b><span>Gitee: liuzifeng114514</span></div>
+  <div class="rev-body"><h3>Bilibili · 考古学アーカイブ</h3><p>公開編集を開始（記名必須）</p><p class="rev-src">出典：サイト内スクリーンショット / bilibili opus 271116434720770584</p></div>
+</article>
+  </div>
+  <p class="rev-foot">改訂を追加するには、 <a href="/ja/edit/">ビジュアル エディター</a>  から提案を送信（記名 + 出典必須）→ 運営者が確認 → ここに追記。データファイル： <code>/alice/revisions/index.json</code>。</p>
+  <script>
+  (() => {
+    const pick = document.getElementById('revPick');
+    const rows = [...document.querySelectorAll('#revList .rev-row')];
+    pick.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      [...pick.children].forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      const p = b.dataset.p;
+      rows.forEach(r => { r.style.display = (p === 'all' || r.dataset.page === p) ? '' : 'none'; });
+    });
+  })();
+  </script>
+</section>
+
+  <section class="known">
+    <h2>既知の問題</h2>
+    <ul>
+      <li><span class="tagx t-iss">既知</span>内蔵コンソールには WebView2 が必要です。ない場合はブラウザで開いてください。</li>
+      <li><span class="tagx t-iss">既知</span>Netlify のコールド バックアップは 2026-12-06 の割り当てリセット後に同期します。</li>
+      <li><span class="tagx t-iss">既知</span>2023–2025 のアーカイブ スクリーンショットがまだありません。</li>
+    </ul>
+  </section>
+
+  <footer class="site-foot">
+    <span>Excαlibur · 更新ログ · すべて作者の作品</span>
+    <nav><a href="/ja/">メインサイト</a><a href="/ja/changelog/">更新ログ</a><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/issues" target="_blank" rel="noopener">Issue</a></nav>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('.filters button')];
+  const entries = [...document.querySelectorAll('.entry')];
+  const days = [...document.querySelectorAll('.day')];
+  const empty = document.getElementById('empty');
+  const apply = (filter) => {
+    let visible = 0;
+    entries.forEach((el) => {
+      const ok = filter === 'all' || el.dataset.platform === filter;
+      el.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    days.forEach((day) => {
+      const any = [...day.querySelectorAll('.entry')].some((el) => el.style.display !== 'none');
+      day.style.display = any ? '' : 'none';
+    });
+    if (empty) empty.style.display = visible ? 'none' : 'block';
+    buttons.forEach((b) => b.classList.toggle('on', b.dataset.filter === filter));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter)));
+})();
+</script>
+
+<script>
+(() => {
+  const rail = document.querySelector('.rail');
+  if (!rail) return;
+  const links = [...rail.querySelectorAll('a.stop')];
+  const activate = (id) => links.forEach((a) => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current'); });
+  links.forEach((a) => a.addEventListener('click', (ev) => {
+    const id = (a.getAttribute('href') || '').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    ev.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + id);
+    activate(id);
+  }));
+  const sections = links.map((a) => document.getElementById((a.getAttribute('href') || '').slice(1))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) activate(visible[0].target.id);
+    }, { rootMargin: '-18% 0px -66% 0px', threshold: 0 });
+    sections.forEach((s) => io.observe(s));
+  }
+})();
+</script>
+  <script src="/site-transition.js?v=2" defer></script>
+</body>
+</html>

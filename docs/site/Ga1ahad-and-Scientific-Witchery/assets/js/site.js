@@ -34,7 +34,9 @@
     const sub = $('#bgmSub');
     const use = bgm.querySelector('.bgm-icon use');
     const lang = (document.documentElement.lang || 'zh-CN').toLowerCase();
-    const copy = lang.startsWith('en')
+    const copy = lang.startsWith('ja')
+      ? { idle: 'Mili · クリックで再生', play: 'Mili · 再生中', title: 'BGM' }
+      : lang.startsWith('en')
       ? { idle: 'Mili · click to play', play: 'Mili · now playing', title: 'Background music' }
       : { idle: 'Mili · 点击播放', play: 'Mili · 正在播放', title: '背景音乐' };
 

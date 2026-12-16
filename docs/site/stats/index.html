@@ -321,7 +321,7 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     document.getElementById('countries').innerHTML = table(cc, '国家/地区', ccMismatch ? '请求次数' : '访问次数');
     var pn = document.getElementById('pagesNote'), cn = document.getElementById('countriesNote');
     if (pn) {
-      if (pgMismatch) { pn.style.display = ''; pn.textContent = '口径说明：当前热门页面按 Cloudflare 请求次数统计（该路径下全部请求，含重定向/非 HTML 响应）；上方的「页面浏览 PV」只统计 HTML 页面加载，两者不同。PV 口径的页面排行需部署新版 Worker（查询已加 HTML 过滤）后生效。'; }
+      if (pgMismatch) { pn.style.display = ''; pn.textContent = '口径说明：当前热门页面按 Cloudflare 请求次数统计（该路径下全部请求，含重定向/非 HTML 响应）；上方的「页面浏览 PV」只统计 HTML 页面加载，两者不同。PV 口径的页面排行在 Worker 新版（HTML 200 过滤）生效后自动切换。'; }
       else { pn.style.display = 'none'; pn.textContent = ''; }
     }
     if (cn) {

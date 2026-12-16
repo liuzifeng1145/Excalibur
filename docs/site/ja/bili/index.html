@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bilibili · 考古学アーカイブ</title>
+<style>
+:root{--bg:#0b0d12;--card:#131720;--st:#232a36;--t1:#e9ecf2;--t2:#a4adbd;--t3:#6b7386;--pink:#fb7299;--blue:#00a1d6}
+body{margin:0;background:var(--bg);color:var(--t1);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.78}
+a{color:var(--pink);text-decoration:none;border-bottom:1px dotted #fb729955}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+header{padding:20px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1b212c}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#3a1020,#0f2b36);display:grid;place-items:center;font-size:16px;color:#fca5a5}
+nav{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--t2);flex-wrap:wrap}
+h1{font-size:32px;margin:32px 0 8px;background:linear-gradient(90deg,#e9ecf2,#8b93a5 55%,#fb7299);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--t2);font-size:14.5px;margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{font-size:12px;border:1px solid var(--st);border-radius:999px;padding:3px 11px;color:var(--t2)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+.ok{background:#052e16;color:#4ade80;border:1px solid #166534}
+.pend{background:#3b2f05;color:#fde047;border:1px solid #854d0e}
+section{padding:26px 0;border-top:1px solid #1b212c}
+h2{font-size:20px;margin:0 0 6px}
+.item{background:var(--card);border:1px solid var(--st);border-radius:14px;padding:15px 17px;margin-bottom:12px}
+.item h3{margin:0 0 8px;font-size:15.5px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.item p{color:var(--t2);font-size:13.5px;margin:0 0 6px}
+.src{display:block;margin-top:8px;font-size:12px;color:var(--t3)}
+code{font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;background:#0e1218;border:1px solid var(--st);padding:1px 6px;border-radius:5px;font-size:12.5px;color:#7dd3fc}
+pre{background:#0e1218;border:1px solid var(--st);border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;color:#9fb3c8}
+.quote{border-left:3px solid var(--pink);padding:8px 0 8px 14px;color:#c9c4bf;font-size:13.5px;margin:14px 0 0}
+footer{border-top:1px solid #1b212c;padding:22px 0 40px;color:var(--t3);font-size:12.5px;text-align:center}
+@media(max-width:760px){h1{font-size:25px}.wrap{padding:0 16px}nav{width:100%;margin-left:0;overflow-x:auto;white-space:nowrap}}
+  .diag{margin:10px 0;border:1px solid #232a36;border-radius:10px;overflow:hidden;max-width:560px;font-size:11px;color:#8b93a5}
+  .diag .hd{background:#1a1f2a;padding:5px 8px;color:#c3c9d6;font-size:11.5px}
+  .diag .row{display:flex}
+  .diag .b{flex:1;border:1px dashed #2f3a4a;margin:3px;border-radius:5px;padding:7px 4px;text-align:center;background:#12161f}
+  .diag .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px}
+  .diag .f{background:#1f2735;border-radius:4px;height:34px;display:grid;place-items:center;font-size:10px;color:#7b8496}
+  .diag .sid{width:64px;border-right:1px solid #232a36;padding:6px 4px;color:#7b8496}
+</style><style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="bili-bg">
+  body::before{content:"";position:fixed;inset:-40px;z-index:-2;
+    background:url('/images/bili-building.jpg') center 30%/cover no-repeat;
+    filter:blur(6px) saturate(.85) brightness(.85);opacity:.62}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(8,9,13,.62),rgba(8,9,13,.78) 55%,rgba(8,9,13,.88))}
+</style>
+
+<style id="sys">
+  :root{--acc:#FB7299;--acc2:#C9A227}
+  a{color:var(--acc)}
+  h1{background:linear-gradient(90deg,#e9ecf2,#8b93a5 60%,#FB7299);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub b, .k, .ev .v{color:#FB7299}
+  .tl20 .tl-year{color:#FB7299}
+  .tl20 .tl-item:hover::before{background:#FB7299;border-color:#FB7299;box-shadow:0 0 10px #FB729988}
+  .chip, .tag{border-color:#FB729944}
+  ::selection{background:#FB729944}
+</style>
+<style id="page-bg">html.lg{--g-bg-img:url('/images/bili-building.jpg')}</style>
+<style id="lg-toc-css">
+  aside#lg-toc{
+    position:fixed !important; right:24px !important; top:108px !important; left:auto !important;
+    z-index:9000 !important; display:block !important;
+    width:212px !important; max-height:calc(100vh - 176px) !important; overflow-y:auto !important;
+    margin:0 !important; padding:12px 10px 12px 14px !important;
+    border-radius:18px !important;
+    background:linear-gradient(180deg,rgba(18,20,28,.74),rgba(12,14,20,.64)) !important;
+    border:1px solid rgba(255,255,255,.16) !important;
+    -webkit-backdrop-filter:blur(26px) saturate(160%) !important;
+    backdrop-filter:blur(26px) saturate(160%) !important;
+    box-shadow:0 24px 54px -24px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.22) !important;
+    font-size:12.5px !important;
+  }
+  aside#lg-toc .t{font-size:10.5px !important;letter-spacing:2.4px !important;color:#98a1b3 !important;
+    font-weight:700 !important;margin:0 0 8px 4px !important;display:block !important}
+  aside#lg-toc .rail{display:none !important}
+  aside#lg-toc a{
+    display:block !important;box-sizing:border-box !important;width:100% !important;
+    padding:6px 9px !important;margin:1px 0 !important;border-radius:9px !important;
+    color:#b9c1d1 !important;text-decoration:none !important;border:0 !important;
+    background:transparent !important;font-size:12.5px !important;font-weight:400 !important;
+    line-height:1.45 !important;white-space:nowrap !important;overflow:hidden !important;
+    text-overflow:ellipsis !important;text-align:left !important;
+    transition:background .16s ease,color .16s ease !important;
+  }
+  aside#lg-toc a:hover{background:rgba(255,255,255,.10) !important;color:#fff !important}
+  aside#lg-toc a.on{background:linear-gradient(90deg,rgba(139,92,246,.55),rgba(139,92,246,.12)) !important;
+    color:#fff !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28) !important}
+  @media (max-width:1280px){ aside#lg-toc{display:none !important} aside#lg-toc.show{display:block !important} }
+  @media (max-width:820px){ aside#lg-toc{right:12px !important;left:12px !important;width:auto !important;
+    top:auto !important;bottom:150px !important;max-height:44vh !important} }
+</style>
+<style id="page-transition">
+  @view-transition{ navigation:auto }
+  ::view-transition-old(root){ animation:pt-out 1s cubic-bezier(.4,0,.2,1) both }
+  ::view-transition-new(root){ animation:pt-in  1s cubic-bezier(.22,.61,.36,1) both }
+  @keyframes pt-out{ to{ opacity:0; transform:scale(.992); filter:blur(2px) } }
+  @keyframes pt-in { from{ opacity:0; transform:scale(1.006); filter:blur(2px) } }
+  @media (prefers-reduced-motion: reduce){
+    ::view-transition-old(root), ::view-transition-new(root){ animation:none !important }
+  }
+</style>
+<link rel="stylesheet" href="/cards.css?v=1">
+
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="bilibili · 考古学アーカイブ">
+<meta property="og:description" content="インディー開発者 / テクノロジー好き / Bilibili クリエイター · Excαlibur と各種アーカイブ。">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<meta property="og:url" content="https://www.liuzifeng.top/ja/bili/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/ja/bili/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/bili/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/bili/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/ja/bili/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/bili/">
+  <link rel="stylesheet" href="/site-transition.css?v=3">
+</head><body >
+  <aside id="lg-toc" aria-label="ページ目次">
+    <div class="rail"></div><div class="t">目次</div>
+    <a href="#sec-1">1. エラーページ考古学</a>
+    <a href="#sec-2">2. API の進化</a>
+    <a href="#sec-3">3. プレーヤーと配信</a>
+    <a href="#sec-4">4. 弾幕プロトコル</a>
+    <a href="#sec-5">5. ほかに掘る場所</a>
+    <a href="#sec-6">6. ツール：av ↔ BV 変換</a>
+    <a href="#sec-7">7. ページ・アーカイブ（Wayback Machine）</a>
+    <a href="#sec-8">8. サイト内アーカイブ・プレビュー</a>
+    <a href="#sec-9">9. 2020–2025 技術年表</a>
+    <a href="#sec-10">10. 2009–2020 ウェブ UI の時代断面</a>
+  </aside>
+
+<div class="wrap"><header>
+<img class="logo" src="/images/bili-logo.png" alt="bilibili" style="object-fit:contain;background:none;border:1px solid #2a3040">
+<div><b>bilibili · 考古学アーカイブ</b><div style="font-size:11px;letter-spacing:2px;color:#6b7386">BILIBILI 技術考古学</div></div>
+<nav><a href="/ja/">メインサイト</a><a href="/ja/excalibur/">Excαlibur</a><a href="/ja/WIKI/">Pan-WIKI</a><a href="/ja/manosaba/">デッドロック・アーカイブ</a><a href="/ja/alice/">バンドアーカイブ</a><a href="/ja/stats/">リアルタイム統計</a><a href="/ja/changelog/">更新ログ</a></nav>
+</header>
+
+<h1>bilibili：技術考古学</h1><div style="margin:6px 0 0"><a href="/ja/edit/?page=/bili/" style="display:inline-block;font-size:12px;padding:4px 10px;border-radius:8px;border:1px solid #2a3140;background:rgba(255,255,255,.04);color:#b9c1d1;text-decoration:none">✎ 編集を提案（記名必須）</a></div>
+<p class="sub">運営の歴史ではなく、<b>API、プロトコル、エラーページ、クライアント</b>の考古学。障害のときに一度だけ見て、二度と見つけられなかったものたち。</p>
+<div class="chips"><span class="chip">エラーページ考古学</span><span class="chip">API の進化</span><span class="chip">プレーヤー構成</span><span class="chip">弾幕プロトコル</span><span class="chip">リスク制御と署名</span></div>
+
+<section>
+<h2 id="sec-1">1. エラーページ考古学</h2>
+
+<div class="item">
+<h3>全画面の「Very sorry」エラーページ</h3>
+<p>Bilibili の最も有名な「障害画面」のひとつ。薄いグレーか白の全画面に、中央に "<b>Very sorry</b>" と一行だけ、その下に小さく（おおむね「ページの読み込みに失敗しました」「サーバーが少し不調です」といった意味の）一文。Bilibili らしい配色もロゴも戻るボタンもない。</p>
+<p>掘る価値があるのは、これが<b>Bilibili らしく見えない</b>からだ。ピンクも小さなテレビもなく、まるでどこにでもある汎用エラーテンプレートからそのまま貼り付けたよう。その後のリニューアルでエラーページは次第にイラスト付きの様式化されたページに置き換わり、「very sorry」という言葉は古参ユーザーの共有の記憶になった。</p>
+<p>似たページには、動画が削除されたときの「<b>え？動画が消えた？</b>」、審査中の動画の告知ページ、412 / リスク制御の遮断ページなどがある。</p>
+<p><b>しかも、通知音まであった。</b>WeChat アカウント「ARC」には「『Very sorry』が静かになったとき：Bilibili の障害音の考古学」という専用の記事があり、その音がどこから来てどう消えたかを追っている。中国語圏の文章で「エラーページ」そのものを本格的な考古学研究の対象にしたのは珍しい。</p><span class="src">References: <a href="http://mp.weixin.qq.com/s?__biz=MzA3MjU1MTczOQ==&mid=2652379127&idx=1&sn=ab17a54ee034006149a16efb0115a87b" target="_blank" rel="noopener">ARC「『Very sorry』が静かになったとき：Bilibili の障害音の考古学」</a> · <a href="https://m.bilibili.com/opus/271116434720770584" target="_blank" rel="noopener">コラム「Bilibili UI：変化の十年、2009-2019」</a> · <a href="https://news.qq.com/rain/a/20210714A014CH00" target="_blank" rel="noopener">2021-07-14 のデータセンター障害についての報道</a></span>
+</div>
+
+<div class="item">
+<h3>まだ生きている：このページは実は障害のトリアージ表</h3>
+<p>「Very sorry」は引退していない。今も現役で、その見た目自体が診断情報になっている：</p>
+<pre>「Very sorry」が出る
+ ├─ 強制リロード（Ctrl+F5）→ 元に戻る
+ │    ⇒ CDN ノードの問題：エッジキャッシュの陳腐化 / オリジン取得失敗 / ノード切断
+ │       典型：特定の地域・特定の ISP でのみ再現
+ │
+ └─ 何度リフレッシュしても直らず、回線を変えても（4G / テザリング）改善しない
+      ⇒ オリジンの問題：サーバー停止 / ゲートウェイ 5xx / 上流データベース障害
+         典型：各地から同時に報告が上がる（例：2021-07-14 のデータセンター障害）</pre>
+<p>つまりこのページは、<b>ユーザー側の無料トリアージ表</b>だ。1 点で再現すれば CDN、各地で再現すればオリジン。運用チームもこれを「劣化時のフォールバックページ」として使い、できるだけ軽い静的ページで障害トラフィックを受け止め、バックエンドが叩き潰されないようにしている。</p>
+<span class="src">注：この推論は公式文書ではなく、観測された障害挙動（1 点と全体）から導いたもの。ただし「軽量な静的フォールバックページ」は業界の標準的な手法。</span>
+</div>
+
+<div class="item">
+<h3>412 と「リクエスト遮断」</h3>
+<p>リスク制御が作動すると、サーバーは <code>412 Precondition Failed</code> を返し、ページには最小限の遮断通知が出る。初期の UA、Referer、Cookie のチェックは今よりずっと緩く、多くのサードパーティクライアントはそのヘッダーを偽装するだけで動いていた。</p><span class="src">Reference: <a href="https://www.bilibili.com/opus/1179472146349424645" target="_blank" rel="noopener">コラム「Bilibili PC ページの 412 エラー、および DNS 未設定によるその他のネットワーク問題」</a></span>
+</div>
+</section>
+
+<section>
+<h2 id="sec-2">2. API の進化</h2>
+
+<div class="item">
+<h3>av ID → BV ID（2020-03）</h3>
+<p>2020 年 3 月、Bilibili は動画 ID を数字だけの <code>av</code> から <code>BV</code> へ移した。両者には<b>決定的な変換</b>があり（av↔BV アルゴリズムは公開で流通した）、だから古いリンクは今もリダイレクトされる。</p>
+<pre>// 発想：av ID をビット演算で難読化 → 固定の文字表で対応付け → "BV1" を先頭に付ける
+// コミュニティ実装の多く：定数と XOR + 表の入れ替え + セグメントの差し込み</pre>
+<span class="src">出典：移行の告知と、公開されている変換実装。</span>
+</div>
+
+<div class="item">
+<h3>ドメインと入口</h3>
+<p><code>bilibili.us</code> 時代の AVFUN の系譜から <code>bilibili.com</code> 本サイトへ。初期には招待コード登録や、正式メンバーになるための 100 問試験もあった。API のドメインは長く <code>api.bilibili.com</code> が中心で、アプリ側は <code>app.bilibili.com</code>。近年はエンドポイントの相当部分が gRPC へ移行している。</p>
+</div>
+
+<div class="item">
+<h3>署名とリスク制御のパラメーター</h3>
+<p>長らくウェブのエンドポイントは <code>appkey</code> + <code>sign</code> の組み合わせを携えていた（パラメーターを並べ替え、ソルトを加えて md5）。アプリ向け API ではさらに <code>access_key</code>、<code>ts</code>、後に <code>w_rid</code>/<code>wts</code>（フロントエンドの JS が計算する署名）が加わる。これはサードパーティクライアントの永遠の痛みであり、あらゆる「API が壊れた」の根本原因だ。</p>
+</div>
+</section>
+
+<section>
+<h2 id="sec-3">3. プレーヤーと配信</h2>
+
+<div class="item">
+<h3>Flash → HTML5 → DASH</h3>
+<p>初期のプレーヤーは Flash だった。2016 年ごろに一斉に HTML5 へ移行し、やがて DASH のセグメント分割が登場（<code>dash/</code> ディレクトリと <code>baseUrl</code> のリスト）、1080P+ や HDR は別の画質 ID を使う。その後 PCDN（P2P + CDN のハイブリッド）が来て、「アップロードが帯域を食う」という長年の論争も一緒にやってきた。</p>
+</div>
+
+<div class="item">
+<h3>画質 ID をざっくり言うと</h3>
+<p>API の <code>qn</code> / <code>quality</code> は数値コード（例：80 = 1080P、112 = 1080P+、120 = 4K）。上限はログイン状態やプレミアム会員かどうかで変わる。その対応表は昔のサードパーティクライアントには必須だった。</p>
+</div>
+</section>
+
+<section>
+<h2 id="sec-4">4. 弾幕プロトコル</h2>
+
+<div class="item">
+<h3>XML → protobuf セグメント</h3>
+<p>初期の弾幕は動画ごとに 1 つの XML（<code>comment.bilibili.com/&lt;cid&gt;.xml</code>）で来た。後に 6 分ごとの protobuf セグメント（<code>I0</code>…<code>In</code>）になり、サーバーがセグメント単位で返し、クライアントがつなぎ合わせる。これが「長い動画では弾幕の読み込みが遅い」理由でもある。</p>
+<pre>セグメント名：{cid}/I{segment}.bin     セグメント長：360 秒
+フィールド：progress(ms) / mode / fontsize / color / midHash / content</pre>
+</div>
+</section>
+
+<section>
+<h2 id="sec-5">5. ほかに掘る場所</h2>
+<ul style="color:#a4adbd;font-size:14px">
+<li>Wayback Machine に残る過去ページ：2013–2016 年のエラーページとログインページ</li>
+<li>古い APK の逆コンパイル：当時の API 定数と難読化テーブル</li>
+<li>オープンプラットフォーム文書の過去スナップショット：項目が追加・削除された痕跡</li>
+<li>コミュニティのアーカイブスレッド（Tieba / NGA）：障害画面のスクリーンショット集</li>
+</ul>
+<div class="quote">「very sorry」という言葉は記録する価値がある。これは<b>Bilibili で唯一、デザインがまったくないページ</b>であり、だからこそ最も正直なページなのだから。</div>
+</section>
+<div style="font-size:12px;color:#6b7386;text-align:center;padding:6px 0 0">注：第 9 節のボックスは<b>レイアウト図</b>（実際のスクリーンショットではない）で、ページ構成の変化を示すためのもの。</div>
+
+<footer>
+<b style="color:#a8a29c">bilibili · 考古学アーカイブ · 個人によるまとめであり、公式サイトではありません</b><br>
+<span style="color:#6b7386">このページの API の詳細は技術考古学の記録としてのみ掲載しています。プラットフォームの規約を尊重してください。不確かな事項には「要検証」と記しています。</span><br><br>
+<span style="color:#6b7386;font-size:11.5px;line-height:1.8">
+© Bilibili / bilibili および関連する商標・ロゴは Shanghai KuanYu Digital Technology Co., Ltd. に帰属します。<br>
+このページで引用している過去のスクリーンショット・インターフェース要素・ブランド画像の著作権は、それぞれの権利者に残ります。当サイトは非営利の技術考古学のまとめであり、研究とアーカイブの目的でのみ公開しています。権利侵害があればご連絡ください。速やかに削除します。
+</span><br>
+<a href="/ja/">メインサイトへ戻る</a></footer>
+
+<section>
+<h2 id="sec-6">6. ツール：av ↔ BV 変換</h2>
+<p>BV ID はランダムな文字列ではない。av ID にオフセットと XOR を適用し、58 文字のアルファベットで再エンコードしてから、<code>BV1??4?1?7??</code> というテンプレートの決まった位置に文字を置く。</p>
+<div class="item" id="bv-tool">
+  <h3>変換ツール</h3>
+  <p style="margin-bottom:10px">
+    <input id="bv-in" placeholder="av123456 または BV1xxxxxxxxx を入力" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #232a36;background:#0e1218;color:#e9ecf2;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:13.5px">
+  </p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap">
+    <button onclick="bvRun()" style="padding:9px 16px;border-radius:9px;border:0;background:linear-gradient(135deg,#fb7299,#00a1d6);color:#fff;font-weight:600;cursor:pointer">変換</button>
+    <span id="bv-out" style="font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:14px;color:#7dd3fc;align-self:center"></span>
+  </p>
+  <pre style="margin-top:12px">アルゴリズムの要点（公開されているコミュニティ実装）：
+  table  = "fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF"  （58 文字）
+  positions = [11, 10, 3, 8, 4, 6]  // 12 文字の BV 文字列のうち、意味を持つ 6 文字の位置
+  av→BV  : x = (av ^ 177451812) + 8728348608 → 58 進数で positions に埋める
+  BV→av  : positions を読む → 58 進数を復号 → (x - 8728348608) ^ 177451812</pre>
+</div>
+<script>
+var TB=[...'fZodR9XQDSUm21yCkr6zBqiveYah8bt4xsWpHnJE7jL5VG3guMTKNPAwcF'];
+var TR={};TB.forEach((c,i)=>TR[c]=i);
+var PS=[11,10,3,8,4,6], XOR=177451812, ADD=8728348608;
+function av2bv(av){var x=(av^XOR)+ADD,r=['B','V','1',' ',' ','4',' ','1',' ','7',' ',' '];
+ for(var i=0;i<6;i++){r[PS[i]]=TB[Math.floor(x/Math.pow(58,i))%58];}return r.join('');}
+function bv2av(bv){var x=0;for(var i=0;i<6;i++){x+=TR[bv[PS[i]]]*Math.pow(58,i);}return (x-ADD)^XOR;}
+function bvRun(){
+ var v=document.getElementById('bv-in').value.trim(), o=document.getElementById('bv-out');
+ if(!v){o.textContent='av または BV の ID を入力してください';return;}
+ var m=v.match(/(\d+)/);
+ if(/^bv/i.test(v)){var n=bv2av(v.replace(/\s/g,''));o.textContent='av'+n;}
+ else if(m){o.textContent=av2bv(parseInt(m[1],10));}
+ else{o.textContent='形式が正しくありません';}
+}
+</script>
+</section>
+
+<section>
+<h2 id="sec-7">7. ページ・アーカイブ（Wayback Machine）</h2>
+<p>考古学で最も信頼できる一次資料は、アーカイブされたスナップショットだ。以下のリンクは Internet Archive のキャプチャ一覧へ直接飛ぶ：</p>
+<div class="item">
+<ul style="color:#a4adbd;font-size:13.5px;margin:0;padding-left:18px">
+<li>本サイトのトップページ：<a href="https://web.archive.org/web/20130101000000*/bilibili.tv" target="_blank" rel="noopener">初期の bilibili.tv スナップショット</a> · <a href="https://web.archive.org/web/20150101000000*/bilibili.com" target="_blank" rel="noopener">2015 年ごろの bilibili.com</a></li>
+<li>モバイル：<a href="https://web.archive.org/web/20160101000000*/m.bilibili.com" target="_blank" rel="noopener">m.bilibili.com のモバイルサイト</a></li>
+<li>動画ページ：<a href="https://web.archive.org/web/20140101000000*/bilibili.tv/video/av" target="_blank" rel="noopener">av ID 時代の動画ページ（旧版）</a></li>
+<li>404 / エラーページ：<a href="https://web.archive.org/web/20170101000000*/bilibili.com/404" target="_blank" rel="noopener">/404 の過去キャプチャ</a></li>
+</ul>
+<span class="src">使い方：一覧を年で絞る。各スナップショットは CSS/JS も保存しているので、当時のスタイル実装を直接確認できる。</span>
+</div>
+</section>
+
+<section>
+<h2 id="sec-8">8. サイト内アーカイブ・プレビュー</h2>
+<p class="sub">以下のスクリーンショットは 2015–2016 年ごろのページを、当時のユーザーが保存した第三者アーカイブから引いたもの。<b>公式のアーカイブではなく</b>、技術考古学のためにのみ掲載している。</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-3.jpg" target="_blank"><img src="/images/archive/arc-3.jpg" alt="2015 年のトップページ" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>2015 · トップページ</b><br>「BiliBili MMD コンクール 2015」のバナー、虹色のナビゲーション、右側のオンライン一覧がまだ見える。<br><span class="src">出典：第三者アーカイブ（Doutula）</span></p>
+  </div>
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-1.jpg" target="_blank"><img src="/images/archive/arc-1.jpg" alt="2016 年のトップページ" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>2016 · トップページ</b><br>上部は「bilibili 春」のヒーロー画像に切り替わり、ナビに「記事 / 広場 / ライブ / 小黒屋」が加わった。右側には固定のサイドナビがある。<br><span class="src">出典：第三者アーカイブ（知乎コラム）</span></p>
+  </div>
+  <div class="item" style="margin:0;padding:10px">
+    <a href="/images/archive/arc-2.jpg" target="_blank"><img src="/images/archive/arc-2.jpg" alt="アーカイブ B" style="width:100%;border-radius:10px;display:block"></a>
+    <p style="margin:8px 0 0;font-size:13px"><b>同時期 · 縦長アーカイブ</b><br>モバイル / プロモーション画像の形で残されたアーカイブ。当時のモバイルレイアウトの情報密度を比べるために置いている。<br><span class="src">出典：第三者アーカイブ（360 Images）</span></p>
+  </div>
+</div>
+<div class="quote" style="margin-top:16px">著作権：上記のスクリーンショットの著作権は Bilibili および原作者に残ります。技術の変遷を比較するためだけに掲載しており、権利者からの申し出があれば直ちに削除します。</div>
+</section>
+
+<section>
+<h2 id="sec-9">9. 2020–2025 技術年表</h2>
+<p class="sub">この 5 年間の変化は、もはや「色とセクション」ではなく<b>配信、プロトコル、形態</b>だった。以下、年ごとに記録する。出典のない項目はコミュニティの合意または観測される挙動にもとづく。</p>
+
+<div class="item">
+<h3>2020 · BV ID の登場</h3>
+<p>3 月から動画 ID が <code>av</code> から <code>BV</code> へ移り、旧リンクは変換を挟んで動き続けた（第 6 節のツール参照）。同じころ、WebP のカバー画像とアダプティブビットレートが広く使われるようになった。</p>
+<a href="/images/archive/era-2020.jpg" target="_blank"><img src="/images/archive/era-2020.jpg" alt="2020 年ごろのトップページ（第三者アーカイブ、出典 csdnimg.cn）" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">画像：2020 年ごろのトップページ（第三者アーカイブ、出典 csdnimg.cn）</span>
+</div>
+
+<div class="item">
+<h3>2021 · プレーヤーと弾幕</h3>
+<p>DASH が既定の配信形式になり（音声と映像を分離し、セグメント化）、1080P+ / HDR は独自の画質 ID へ。弾幕は単一の XML から protobuf セグメント（各 6 分）へ移り、密度制御とキーワードブロックが加わった。</p>
+<a href="/images/archive/era-login.jpg" target="_blank"><img src="/images/archive/era-login.jpg" alt="2021 年のログインページ" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">画像：2021 年ごろのログインページ — パスワード / SMS 入力 + QR コード + WeChat ログイン（第三者アーカイブ、出典 bunian.cn）</span>
+<p>PCDN（P2P + CDN のハイブリッド）が繁忙時間帯に大量に使われ始めたのもこの年で、「アップロードが帯域を食う」論争はここから始まる。</p>
+</div>
+
+<div class="item">
+<h3>2022 · トップページが 3 カラムのフィードに</h3>
+<p>PC のトップページは「カテゴリ入口 + ランキング」から<b>レコメンドフィード優先</b>へ。左に固定ナビ、中央に無限フィード、右にトレンド / 動態。最初の画面はもはや「ナビゲーション」としてはほとんど機能せず、アルゴリズムの入口になる。</p>
+<a href="/images/archive/era-2022.jpg" target="_blank"><img src="/images/archive/era-2022.jpg" alt="2022 年ごろのトップページ。ナビに「ドキュメンタリー / 知識 / ニュース / ファッション」が既にある（出典 xpwin7.com）" style="width:100%;max-width:720px;border-radius:10px;display:block;margin:8px 0"></a>
+<span class="src">画像：2022 年ごろのトップページ。ナビに「ドキュメンタリー / 知識 / ニュース / ファッション」が既にある（出典 xpwin7.com）</span>
+    <div class="diag"><div class="hd">2022 · 3 カラムのレコメンドフィード</div><div class="row"><div class="sid">左ナビ</div><div class="b" style="flex:3">無限レコメンドフィード</div><div class="b" style="flex:1">トレンド</div></div></div>
+</div>
+
+<div class="item">
+<h3>2023 · 縦画面モードとストーリー</h3>
+<p>モバイルに全画面の縦長再生（上スワイプで切り替え）が加わり、API 層にも縦長向けレコメンドのパラメーター群が増えた。PC サイトにも同時に「縦長」フィルターが付いた。Bilibili が「横長のコンテンツライブラリ」から「ショートビデオの形」へ初めて譲歩した瞬間だった。</p>
+</div>
+
+<div class="item">
+<h3>2024 · リスク制御と署名の強化</h3>
+<p>ウェブ API は <code>appkey+sign</code> から <code>w_rid + wts</code>（フロントエンドの JS で計算：パラメーターの並べ替え + ソルト + md5）へ次第に移り、<code>buvid3</code> などの端末フィンガープリントが重ねられるようになった。サードパーティクライアントが壊れる周期は「数か月」から「数週間」に縮んだ。</p>
+</div>
+
+<div class="item">
+<h3>2025 · AI とクロスプラットフォームの一貫化</h3>
+<p>検索結果とレコメンドに占める AI 要約の割合が増え、クライアントは単一の gRPC ゲートウェイを共有するようになった。PC / モバイル / 車載が同じ API を使い、違うのは描画層だけになる。</p>
+<p>考古学にとっての意味はこうだ：<b>観察できる「ページの違い」は縮み、違いは API とリスク制御へ降りていった</b>。つまり「スクリーンショット考古学」の時代はほぼ終わったということでもある。</p>
+</div>
+<div class="item"><h3>2026 · 現在（最新）</h3>
+<a href="/images/archive/era-2026-top.jpg" target="_blank"><img src="/images/archive/era-2026-top.jpg" alt="2026 年のトップページ" style="width:100%;max-width:760px;border-radius:10px;display:block;margin:8px 0"></a>
+<p>ページのレベルでは高度に均質化した。同じコンポーネント、同じレコメンド枠で、<b>目に見える違いはほぼ消えた</b>。リスク制御と署名は完全にフロントエンドの JS と端末フィンガープリントの中にあり、AI 要約は検索とレコメンドにまで入り込んでいる。</p>
+    <div class="diag"><div class="hd">2026 · 均質化 + オーバーレイ</div><div class="row"><div class="b" style="flex:3">レコメンドフィード（コンポーネント化）</div><div class="b" style="flex:1">トレンド</div></div><div style="padding:4px 8px 6px;color:#fb7299">＋ ログインのオーバーレイ / 縦長への入口 / AI 要約</div></div>
+    <span class="src">画像：当サイトが 2026-11 にリアルタイムで取得したトップページ（未ログイン状態、上部にログインのオーバーレイ）。注：2026 年部分は現在の観察であり、裏付ける公式文書はない。</span></div>
+
+
+<div class="quote">2015 年は配色を見ていた。2025 年は署名パラメーターを見ている。同じサイトだが、考古学の対象は一つ下の層へ降りた。</div>
+</section>
+
+<section>
+<h2 id="sec-10">10. 2009–2020 ウェブ UI の時代断面</h2>
+<p class="sub">ユーザーが保存した Bilibili のウェブ画面 15 枚。年はインターフェースの要素から推定した。全画面・無加工で掲載しており、クリックで原寸表示できる。</p>
+<div class="tl20">
+  <div class="tl-item">
+    <div class="tl-year">2009</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>mikufans.cn 時代（Bilibili の前身）</b><span>アーカイブ 01</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-01.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-01.jpg" alt="2009 年 mikufans.cn 時代（Bilibili の前身）" width="690" height="497" decoding="sync">
+      </a>
+      <p class="tl-note">ブラウザのタイトルバーには mikufans — アニメ / MAD / 音楽 とある</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2010 年秋</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>bilibili Douga</b><span>アーカイブ 02</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-02.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-02.jpg" alt="2010 年秋の bilibili Douga" width="1029" height="842" decoding="sync">
+      </a>
+      <p class="tl-note">「秋」のヒーロー画像。サイト名はまだ bilibili Douga で、オンライン 2,600 人超。</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2010-12</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>登録開放のお知らせ</b><span>アーカイブ 03</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-03.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-03.jpg" alt="2010-12 登録開放のお知らせ" width="1010" height="835" decoding="sync">
+      </a>
+      <p class="tl-note">告知バー [12-22] 登録受付中。トップページはまだショップ wiki の広告に占拠されている</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2011-05</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>BETA5 · bilibili.us</b><span>アーカイブ 04</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-04.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-04.jpg" alt="2011-05 BETA5 · bilibili.us" width="1009" height="1793" decoding="sync">
+      </a>
+      <p class="tl-note">告知 [05-02] BETA5 大型アップデート。ドメインはまだ bilibili.us</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2011</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>招待登録</b><span>アーカイブ 05</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-05.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-05.jpg" alt="2011 年の招待登録" width="993" height="710" decoding="sync">
+      </a>
+      <p class="tl-note">告知 [06-07] は登録招待について。「冬」テーマ</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2013 年ごろ</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>カテゴリが形になる</b><span>アーカイブ 06</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-06.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-06.jpg" alt="2013 年ごろ、カテゴリが形になる" width="998" height="935" decoding="sync">
+      </a>
+      <p class="tl-note">ナビに「科学技術」が現れ、オンライン 85,000 人</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2014 年夏</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>Million Arthur</b><span>アーカイブ 07</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-07.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-07.jpg" alt="2014 年夏 Million Arthur" width="978" height="783" decoding="sync">
+      </a>
+      <p class="tl-note">「夏」のヒーロー画像とモバイルゲームのタイアップ広告。オンライン 198,000 人</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2015 年秋</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>映画・テレビ / アニメ</b><span>アーカイブ 08</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-08.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-08.jpg" alt="2015 年秋の映画・テレビ / アニメ" width="1192" height="755" decoding="sync">
+      </a>
+      <p class="tl-note">オレンジの「秋」テーマ。映画・テレビ、アニメシリーズ、ラジオが追加</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2016</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>アートコミュニティが公開</b><span>アーカイブ 09</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-09.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-09.jpg" alt="2016 年、アートコミュニティが公開" width="1192" height="753" decoding="sync">
+      </a>
+      <p class="tl-note">ナビに「アートコミュニティ NEW」が追加</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2017 年ごろ</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>アニメ / 映画 / テレビシリーズ</b><span>アーカイブ 10</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-10.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-10.jpg" alt="2017 年ごろのアニメ / 映画 / テレビシリーズ" width="1192" height="773" decoding="sync">
+      </a>
+      <p class="tl-note">カテゴリはアニメ、映画、テレビシリーズに。検索ボックスは右へ移動</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2018 年ごろ</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>日本語ゲーム NEW</b><span>アーカイブ 11</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-11.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-11.jpg" alt="2018 年ごろの日本語ゲーム NEW" width="1192" height="786" decoding="sync">
+      </a>
+      <p class="tl-note">ナビに「日本語ゲーム NEW」、上部にアップロードボタンが追加</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2018</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>BML STAR PHASE</b><span>アーカイブ 12</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-12.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-12.jpg" alt="2018 BML STAR PHASE" width="1192" height="746" decoding="sync">
+      </a>
+      <p class="tl-note">BML 応援のヒーロー画像。ナビに「グッズ / BML」が追加</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2020 年初頭</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>10 周年 · 新年会</b><span>アーカイブ 13</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-13.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-13.jpg" alt="2020 年初頭、10 周年 · 新年会" width="994" height="868" decoding="sync">
+      </a>
+      <p class="tl-note">「bilibili 10 年」のヒーロー画像 + 新年会 NEW</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2019 年ごろ</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>会員ショップ / BW / ダンスバトル</b><span>アーカイブ 14</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-14.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-14.jpg" alt="2019 年ごろの会員ショップ / BW / ダンスバトル" width="1192" height="506" decoding="sync">
+      </a>
+      <p class="tl-note">ナビに会員ショップ、BW、ダンスバトル、ワールドカップ。全面的な商業化</p>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">2019</div>
+    <div class="tl-body">
+      <div class="tl-head"><b>シネマ / 記事 / 小黒屋</b><span>アーカイブ 15</span></div>
+      <a class="tl-shot" href="/images/archive/bili-era/era-15.jpg" target="_blank" rel="noopener">
+        <img src="/images/archive/bili-era/era-15.jpg" alt="2019 年のシネマ / 記事 / 小黒屋" width="1192" height="744" decoding="sync">
+      </a>
+      <p class="tl-note">ナビにシネマ、記事、広場、ライブ、小黒屋、さらに「アプリをダウンロード」の入口</p>
+    </div>
+  </div>
+</div>
+
+  <div class="credit">
+    <b>画像と出典</b>
+    <p>この節の過去ページのスクリーンショット 15 枚は、Bilibili の opus 記事
+    <a href="https://www.bilibili.com/opus/271116434720770584" target="_blank" rel="noopener">「Bilibili UI：変化の十年、2009-2019」</a> から引用したもの。
+    <b>画像を提供してくれた投稿者 unpaid に感謝します</b>。</p>
+    <p>ページの背景は Bilibili 上海本社ビルの写真で、出典は紅星新聞（著作権は原作者にあり、ここでは雰囲気を出す背景としてのみ使用）。</p>
+    <p>上記の内容の著作権はすべて Bilibili および原作者に残ります。当サイトは技術の変遷を比較するためだけに掲載しており、権利者からの申し出があれば直ちに削除します。</p>
+  </div>
+  <style>
+  .credit{margin-top:16px;border:1px solid #232a36;border-radius:12px;padding:14px 16px;background:rgba(16,18,24,.72)}
+  .credit b{color:#c3c9d6;font-size:13px}
+  .credit p{margin:6px 0 0;font-size:12.5px;color:#8b93a5;line-height:1.7}
+  .credit a{color:#22d3ee}
+  </style>
+
+</section>
+
+<style>
+.tl20{position:relative;margin-top:18px;padding-left:26px;border-left:1px solid #232a36}
+.tl20 .tl-item{position:relative;padding:0 0 34px}
+.tl20 .tl-item::before{content:"";position:absolute;left:-31px;top:6px;width:9px;height:9px;border-radius:50%;background:#2a3342;border:2px solid #3a4658}
+.tl20 .tl-item:hover::before{background:#22d3ee;border-color:#67e8f9;box-shadow:0 0 10px #22d3ee88}
+.tl20 .tl-year{font-family:Consolas,monospace;font-size:15px;color:#5eead4;letter-spacing:.5px;margin-bottom:6px}
+.tl20 .tl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tl20 .tl-head b{font-size:16px;color:#e9ecf2}
+.tl20 .tl-head span{font-size:11.5px;color:#6b7386;font-family:Consolas,monospace}
+.tl20 .tl-shot{display:block;border:1px solid #232a36;border-radius:12px;overflow:hidden;background:#0e1218;max-width:880px}
+.tl20 .tl-shot img{width:100%;height:auto;display:block}
+.tl20 .tl-note{margin:8px 0 0;font-size:13px;color:#8b93a5}
+@media(max-width:760px){.tl20{padding-left:18px}.tl20 .tl-item::before{left:-25px}.tl20 .tl-year{font-size:14px}}
+</style>
+
+</div>
+<style id="bili-lightbox">
+  figure.shot, .shot-wrap{position:relative}
+  img.shot, .gallery img{cursor:zoom-in;transition:transform .2s ease, box-shadow .2s ease;border-radius:12px}
+  img.shot:hover, .gallery img:hover{transform:translateY(-2px);box-shadow:0 18px 40px -18px rgba(0,0,0,.85)}
+  #lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+    background:rgba(6,7,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:92vw;max-height:88vh;border-radius:14px;
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.5)}
+  #lb .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;color:#c9d1e0}
+  #lb .close{position:absolute;top:18px;right:22px;width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;font-size:20px;color:#fff;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(16px)}
+</style>
+  <div id="lb" role="dialog" aria-label="画像を拡大表示">
+  <div class="close">×</div>
+  <img alt="">
+  <div class="cap"></div>
+</div>
+<script>
+(function(){
+  var lb = document.getElementById('lb'), big = lb.querySelector('img'), cap = lb.querySelector('.cap');
+  function open(src, text){
+    big.src = src; cap.textContent = text || ''; lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  document.querySelectorAll('img').forEach(function(img){
+    if (img.closest('#lb')) return;
+    if (!/\/images\/archive\//.test(img.getAttribute('src') || '')) return;
+    img.style.cursor = 'zoom-in';
+    var fig = img.closest('figure') || img.parentElement;
+    var capText = fig ? (fig.querySelector('figcaption') || {}).textContent : '';
+    img.addEventListener('click', function(e){ e.preventDefault(); open(img.src, (capText||'').trim()); });
+  });
+})();
+</script>
+<script id="lg-nav">
+(function(){
+  if (!('startViewTransition' in document)) {
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
+      if (a.dataset.nofade) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity 1s ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function(){ location.href = href; }, 1000);
+    });
+  }
+  // 悬停预取，跳转更快
+  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
+    a.addEventListener('mouseenter', function(){
+      if (a.dataset.prefetched) return;
+      a.dataset.prefetched = '1';
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    }, {once:true});
+  });
+})();
+</script>
+
+<script id="lg-spy">
+(function(){
+  var toc = document.getElementById('lg-toc'), btn = document.getElementById('lg-toc-btn');
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll('a'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  links.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var h = document.getElementById(a.getAttribute('href').slice(1));
+      if (!h) return;
+      window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 20, behavior:'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+      toc.classList.remove('show');
+    });
+  });
+  if (btn) btn.addEventListener('click', function(){ toc.classList.toggle('show'); });
+  var t = false;
+  function spy(){
+    t = false;
+    var y = window.scrollY + 130, cur = 0;
+    heads.forEach(function(h, i){ if (h && h.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+  }
+  window.addEventListener('scroll', function(){ if(!t){ t = true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+})();
+</script>
+  <script src="/site-transition.js?v=2" defer></script>
+</body></html>

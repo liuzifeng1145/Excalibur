@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>編集提案 · アリスシャッハと魔法の楽団 Wiki</title>
+<link rel="stylesheet" href="/alice/wiki.css?v=4">
+<link rel="stylesheet" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<style>
+.editor{display:grid;gap:14px;margin:16px 0 8px}
+.field{display:grid;gap:6px}
+.field label{font-size:12.5px;color:#9aa3b6}
+.field .req{color:#f472b6;margin-left:4px}
+.field input,.field select,.field textarea{
+  padding:10px 13px;border-radius:11px;border:1px solid #2a3140;
+  background:rgba(255,255,255,.05);color:#eef1f7;font-size:14px;font-family:inherit;line-height:1.7}
+.field textarea{min-height:220px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.field .hint{font-size:11.5px;color:#6b7386}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.row2{grid-template-columns:1fr}}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:#c3cad9;
+  border:1px solid #2a3140;border-radius:11px;padding:11px 13px;background:rgba(255,255,255,.03)}
+.agree input{margin-top:3px}
+.err{color:#f87171;font-size:12.5px;min-height:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.primary{padding:10px 20px;border-radius:12px;border:1px solid rgba(192,132,252,.6);
+  background:linear-gradient(180deg,rgba(192,132,252,.85),rgba(139,92,246,.55));color:#fff;
+  font-size:14px;font-family:inherit;cursor:pointer}
+button.ghost{padding:10px 16px;border-radius:12px;border:1px solid #2a3140;background:rgba(255,255,255,.04);
+  color:#c3cad9;font-size:13.5px;font-family:inherit;cursor:pointer}
+.policy{font-size:13px;color:#b9c1d1}
+.policy li{margin:6px 0}
+</style>
+
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/site-icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="我宣布个事叫我mc玩家">
+<meta property="og:title" content="編集提案 · アリスシャッハと魔法の楽団 Wiki">
+<meta property="og:description" content="インディー開発者 / テクノロジー好き / Bilibili クリエイター · Excαlibur と各種アーカイブ。">
+<meta property="og:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<meta property="og:url" content="https://www.liuzifeng.top/ja/alice/edit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.liuzifeng.top/images/site-og.jpg?v=2">
+<link rel="stylesheet" href="/lang.css">
+<script src="/lang.js" defer></script>
+<link rel="canonical" href="https://www.liuzifeng.top/ja/alice/edit/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/alice/edit/">
+<link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/en/alice/edit/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/ja/alice/edit/">
+<link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/alice/edit/">
+  <link rel="stylesheet" href="/site-transition.css?v=3">
+</head>
+<body>
+<div class="topbar">
+  <img class="wikilogo" src="/images/app-icon.png" alt="">
+  <div><b>アリスシャッハと魔法の楽団 Wiki</b> <span class="sb-tag">編集</span></div>
+  <nav><a href="/ja/alice/">ホーム</a><a href="/ja/alice/maze-no-9/">曲目</a><a href="/ja/">メインサイト</a></nav>
+</div>
+
+<div class="wiki-layout">
+  <aside class="sidebar">
+    <div class="sb-h">編集</div>
+    <a href="#policy">投稿ルール</a>
+    <a href="#form">提案フォーム</a>
+    <div class="sb-h sb-grp">項目</div>
+    <a href="/ja/alice/">楽団ホーム</a>
+    <a href="/ja/alice/maze-no-9/">Maze No.9</a>
+    <a href="/ja/alice/a-little-servant/">A Little Servant</a>
+    <a href="/ja/alice/apocalypse/">Apocalypse</a>
+    <a href="/ja/alice/pygmalion/">ピュグマリオンの呪文</a>
+    <a href="/ja/alice/wonder-shaffen/">ワンダーシャッフェンの法則</a>
+    <div class="sb-h sb-grp">その他</div>
+    
+    <a href="/ja/">メインサイト</a>
+  </aside>
+
+  <main id="content">
+    <div class="crumb"><a href="/ja/alice/">Wiki ホーム</a> › <span>編集提案</span></div>
+    <h1>編集提案</h1>
+    <div class="jp">公開投稿 · 署名必須</div>
+    <p class="lead">当サイトは静的サイトで、書き込み可能なサーバーはありません。「提案」は構造化されたテキストとして Gitee の Issue に送信され、メンテナーが審査のうえ取り込みます。<b>すべての提案に署名が必要</b>です。署名のない投稿は審査のキューに入らずクローズされます。</p>
+
+    <h2 id="policy">投稿ルール</h2>
+    <ol class="policy">
+      <li><b>署名必須</b>：実在し特定可能な署名（ハンドル名で可）と、連絡手段を1つ（Gitee／X／bilibili／メールのいずれか）記載してください。これは推奨ではなく必須です。</li>
+      <li><b>ライセンス必須</b>：内容を投稿すると、あなたの署名を保持したまま <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> で公開することに同意したものとみなされます。</li>
+      <li><b>出典必須</b>：新しい事実には検証可能な出典（公式発表、ゲーム内スクリーンショット、公式チャンネル、Discogs など）が必要です。出典のない推測は「要検証」と明記した節にのみ記載できます。</li>
+      <li><b>権利侵害物の投稿禁止</b>：公式アートワーク、音声、オリジナルのアルバムジャケットは、許可がない限り受け付けません。代わりに公式リンクを投稿してください。</li>
+      <li><b>文体</b>：三人称・事実ベースで、日付を明記してください。主観的なコメントは不可（必要な場合は「コメント」と題した別の節に）。</li>
+      <li><b>審査期間</b>：通常3〜7日。却下の際は理由を添えます。</li>
+    </ol>
+
+    <h2 id="form">提案フォーム</h2>
+    <div class="editor">
+      <div class="row2">
+        <div class="field">
+          <label>署名 <span class="req">*必須</span></label>
+          <input id="f-name" placeholder="例：山田太郎 / @handle" autocomplete="nickname">
+          <span class="hint">項目ページの「協力者」に表示されます</span>
+        </div>
+        <div class="field">
+          <label>連絡先 <span class="req">*必須</span></label>
+          <input id="f-contact" placeholder="Gitee／X／bilibili／メールのいずれか">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>対象項目 <span class="req">*必須</span></label>
+          <select id="f-page">
+            <option value="/alice/">楽団ホーム</option>
+            <option value="/alice/maze-no-9/">Maze No.9</option>
+            <option value="/alice/a-little-servant/">A Little Servant</option>
+            <option value="/alice/apocalypse/">Apocalypse</option>
+            <option value="/alice/pygmalion/">ピュグマリオンの呪文</option>
+            <option value="/alice/wonder-shaffen/">ワンダーシャッフェンの法則</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>変更の種類</label>
+          <select id="f-kind">
+            <option>誤りを修正</option>
+            <option>情報を追加</option>
+            <option>新しい節を追加</option>
+            <option>新しい項目を作成</option>
+            <option>出典を差し替え</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>出典リンク <span class="req">*新しい事実には必須</span></label>
+        <input id="f-src" placeholder="https://…（公式発表／ゲーム内スクリーンショット／公式チャンネル）">
+      </div>
+
+      <div class="field">
+        <label>変更内容 <span class="req">*必須</span></label>
+        <textarea id="f-body" placeholder="Markdown で記述してください：どの段落の、元の文と新しい文を書きます。&#10;&#10;例：&#10;## 収録&#10;- 元の文：2023-06-28 に Cytus II へ収録&#10;- 変更後：2023-06-28 に Cytus II へ収録（Tairitsu パック）"></textarea>
+      </div>
+
+      <label class="agree"><input type="checkbox" id="f-agree">
+        <span>この内容を自分で書いた、またはまとめたことを確認し、私の署名を保持したまま <b>CC BY-NC-SA 4.0</b> で公開することに同意します。利用する権利のない画像や音声はアップロードしておらず、提案は手動で審査されること、署名や出典のない提案はクローズされることを理解しています。</span>
+      </label>
+
+      <div class="err" id="f-err"></div>
+      <div class="actions">
+        <button class="primary" id="btn-go">提案を生成して送信</button>
+        <button class="ghost" id="btn-copy">提案テキストのみをコピー</button>
+        <span class="hint" id="f-status"></span>
+      </div>
+    </div>
+
+    <div class="note">送信先：Gitee の Issue（リポジトリ <a href="https://gitee.com/liuzifeng114514/Excalibur/issues" target="_blank" rel="noopener">liuzifeng114514/Excalibur</a>）。Gitee アカウントをお持ちでない場合は、提案テキストをコピーして、任意の連絡手段でメンテナーに送ってください。</div>
+
+    <footer>
+      当サイトは個人のアーカイブであり、公式サイトではありません。内容は CC BY-NC-SA 4.0 で提供されます。投稿者の署名は提案の記録とともに保持されます。
+    </footer>
+  </main>
+  <div class="aside-toc"><aside id="lg-toc"><div class="t">目次</div>
+    <a href="#policy">投稿ルール</a>
+    <a href="#form">提案フォーム</a>
+  </aside></div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var name = $('f-name'), contact = $('f-contact'), page = $('f-page'),
+      kind = $('f-kind'), src = $('f-src'), body = $('f-body'),
+      agree = $('f-agree'), err = $('f-err'), status = $('f-status');
+
+  // 预填目标条目
+  var q = new URLSearchParams(location.search).get('page');
+  if (q) { [].slice.call(page.options).forEach(function(o){ if (o.value === q) page.value = q; }); }
+
+  function validate() {
+    if (!name.value.trim()) return '署名を入力してください。署名のない提案は受け付けられません。';
+    if (!contact.value.trim()) return '審査側から連絡できるよう、連絡先を1つ記入してください。';
+    if (!body.value.trim() || body.value.trim().length < 10) return '変更内容が短すぎます。「元の文 → 変更後」を明確に書いてください。';
+    if (!src.value.trim()) return '新規・変更の事実には出典リンクが必要です。';
+    if (!agree.checked) return 'ライセンスと署名の確認にチェックを入れてください。';
+    return '';
+  }
+
+  function compose() {
+    var lines = [
+      '**提案の種類**：' + kind.value,
+      '**対象項目**：' + page.value,
+      '**署名**：' + name.value.trim(),
+      '**連絡先**：' + contact.value.trim(),
+      '**出典**：' + src.value.trim(),
+      '',
+      '---',
+      '',
+      body.value.trim(),
+      '',
+      '---',
+      'この提案は CC BY-NC-SA 4.0 で公開され、上記の署名が保持されます。'
+    ];
+    return lines.join('\n');
+  }
+
+  $('btn-go').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) { (name.value.trim() ? null : name.focus()); return; }
+    var title = '[提案] ' + page.options[page.selectedIndex].text + ' · ' + kind.value + ' · ' + name.value.trim();
+    var url = 'https://gitee.com/liuzifeng114514/Excalibur/issues/new'
+      + '?issue[title]=' + encodeURIComponent(title)
+      + '&issue[description]=' + encodeURIComponent(compose());
+    window.open(url, '_blank', 'noopener');
+    status.textContent = 'Gitee の提案ページを新しいタブで開きました。ブロックされた場合は「提案テキストのみをコピー」で手動送信してください。';
+  });
+
+  $('btn-copy').addEventListener('click', function(){
+    var e = validate();
+    err.textContent = e;
+    if (e) return;
+    var text = compose();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function(){ status.textContent = '提案テキストをコピーしました。'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+      status.textContent = '提案テキストをコピーしました。';
+    }
+  });
+})();
+</script>
+<script src="/alice/wiki.js?v=4" defer></script>
+  <script src="/site-transition.js?v=2" defer></script>
+</body></html>

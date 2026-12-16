@@ -10,6 +10,7 @@
 <link rel="canonical" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/en/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
 <link rel="alternate" hreflang="en" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/en/">
+<link rel="alternate" hreflang="ja" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/ja/">
 <link rel="alternate" hreflang="x-default" href="https://www.liuzifeng.top/Ga1ahad-and-Scientific-Witchery/">
 <link rel="icon" href="../assets/img/mark.svg?v=3" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -21,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/css/site.css?v=4">
   <link rel="stylesheet" href="/site-transition.css?v=3">
+  <link rel="stylesheet" href="/lang.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,7 +56,7 @@
       <a href="#lyrics" class="nav-extra">Lyrics</a>
       <a href="#roadmap" class="nav-extra">Roadmap</a>
       <a href="#download">Download</a>
-      <a class="lang-switch" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <div class="lang-switch-group" aria-label="Language"><a class="lang-switch" href="../" lang="zh-CN">中文</a><a class="lang-switch is-active" href="./" lang="en">EN</a><a class="lang-switch" href="../ja/" lang="ja">日本語</a></div>
     </nav>
   </div>
 </header>
@@ -386,7 +388,7 @@
       <div class="section-head reveal">
         <p class="section-label">06 / ROADMAP</p>
         <h2>From a rework<br><em>to an orchestrator</em></h2>
-        <p class="section-lede">0.4 is the current release: console font limits removed, Quick Launch persistence, Android 0.4 and a 60-second promo. <b>0.5 is the feature-complete release and 1.0 is the phone ↔ PC two-way data major version</b> — no Excαlibur 1.x cadence.</p>
+        <p class="section-lede">0.5 is out: the feature-complete release—finalised history (30-minute default, relative axis, disk persistence), five languages across three clients, the WinUI 3 native edition (Microsoft Store in review) and the Android WinUI 3 UI mode. <b>1.0 is the phone ↔ PC two-way data major version</b> — no Excαlibur 1.x cadence.</p>
       </div>
       <div class="roadmap">
         <div class="road-step reveal">
@@ -416,7 +418,7 @@
         </div>
         <div class="road-step reveal">
           <span class="ver">1.0</span>
-          <div><h3>Phone ↔ PC two-way data</h3><p>The PC can query phone data (battery, notifications, media) and the phone can query the PC; a two-way capability/event bus with revocable permissions.</p></div>
+          <div><h3>Phone ↔ PC two-way data</h3><p>The PC can query phone data (battery, notifications, media) and the phone can query the PC; a two-way capability/event bus with revocable permissions. WinUI 3 app background residency / auto-start (tray).</p></div>
           <span class="road-state">MAJOR</span>
         </div>
       </div>
@@ -442,17 +444,18 @@
           <div class="dl-head"><svg><use href="#i-windows"/></svg><h3>Windows · WinUI 3 native</h3></div>
           <p class="dl-file">GASW-WinUI3-Setup-0.5-Offline.exe</p>
           <div class="dl-meta"><span>143.1 MB</span><span>Recommended for Windows 11</span><span>Full offline</span><span>Admin</span></div>
-          <p class="dl-hash">SHA-256<br>88C3BC97 9F3C0786 2E670C3F 1857A153 42BD0A9C 63F09AC7 21D4F851 F3808C20</p>
+          <p class="dl-hash">SHA-256<br>8BE8C600 78DAC922 87C75D9B 60201E16 CEB7DF15 86FAB78F A0BFD77F 61DC65EE</p>
           <a class="btn btn-primary" href="https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5-Offline.exe"><svg><use href="#i-download"/></svg>Download EXE (GitHub)</a>
           <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · Coming soon</span>
           <p style="margin-top:10px;color:var(--dim);font-size:12px">Hosted on GitHub (primary WinUI 3 native download): Agent runtime included, installs offline; own Fluent installer, own directory and uninstaller; does not install the WebView2 edition; shares the Agent and %LOCALAPPDATA%\GASW data; uninstalling removes only WinUI3 and keeps the Agent, data and WebView2 edition.</p>
-          <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee lite package 88.2 MB (mainland fallback; downloads the 55 MB runtime when no Agent is present)</a></p>
+          <p style="margin-top:8px;font-size:12px">Microsoft Store / MSIX candidate: 114.59 MB, SHA-256 <span style="word-break:break-all">BA601C42 9FEF876B 3386DD36 AE83532D B503BF41 16CE1F0F B09DE4CB 781C6018</span>, bundles the Agent and extracts it automatically on first run; in review (coming soon).</p>
+          <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee lite package 88.2 MB (mainland fallback; downloads the 55 MB runtime when no Agent is present)</a> · SHA-256 <span style="word-break:break-all">847FA436 61A99759 EB98E25B E8FC7792 0681046B BD17C635 28473CDF D976EE46</span></p>
         </article>
         <article class="dl-card reveal">
           <div class="dl-head"><svg><use href="#i-android"/></svg><h3>Android APK</h3></div>
           <p class="dl-file">GASW-android-0.5.apk</p>
           <div class="dl-meta"><span>29.73 MB</span><span>Android 8.0+</span><span>Debug signed</span></div>
-          <p class="dl-hash">SHA-256<br>62DAB7A0 EC590DC0 4570BB2B AB8ED2C5 36A48959 253E76D5 BB2B5184 EC311154</p>
+          <p class="dl-hash">SHA-256<br>1B7BCE0D A1CA8041 74FB3DDD 5FD37677 DAE8A235 7935FD91 8739B2B8 7290447F</p>
           <a class="btn btn-primary" href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-android-0.5.apk" download="GASW-android-0.5.apk" type="application/vnd.android.package-archive" data-direct-download><svg><use href="#i-download"/></svg>Download APK</a>
         </article>
       </div>
@@ -480,6 +483,11 @@
           <li>Capability registry reliability fix: the Agent pushes the registry as soon as the relay link is live, the relay caches and answers phone requests immediately, relay ticks are throttled to 1 s, and Android retries while keeping the last known registry — no more “no response” on the phone.</li>
           <li>The Windows 7 compatibility edition is not part of 0.5; it is planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</li>
                   <li>Android appearance UI mode: the old “XP” slot is now “WinUI 3”, enabled as a real second UI mode on Android only; selecting WinUI 3 immediately switches to a complete WinUI 3-style UI (Fluent surfaces, WinUI accent, NavigationView navigation, reworked cards/controls) instead of being a colour theme; Standard UI keeps the current look.</li>
+          <li>WinUI 3 installer UI and icons refreshed, and the connection scheme unified: LAN pairing by PIN or link, relay login by pair code, and remote access by code + PIN.</li>
+          <li>Background auto-start: the Agent and relay start hidden with no window (tray); WinUI 3 app background residency / auto-start (tray) is planned for 1.0.</li>
+          <li>The Japanese site launched on 2026-12-17, alongside the Chinese and English sites.</li>
+          <li>Android history is unified with PC / Web history: relative X axis, 1h / 6h / 24h / since boot ranges and disk persistence.</li>
+          <li>Microsoft Store / MSIX candidate: bundles the Agent and extracts it automatically on first run (in review, coming soon).</li>
         </ul>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
@@ -532,6 +540,8 @@
         <a href="https://projectmili.com/" target="_blank" rel="noopener">Mili official ↗</a>
         <a href="https://www.bilibili.com/video/BV15s41197V3/" target="_blank" rel="noopener">Official PV (Bilibili) ↗</a>
         <a href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a href="./" hreflang="en" lang="en" aria-current="page" style="color:var(--gold-soft);font-weight:600">EN</a>
+        <a href="../ja/" hreflang="ja" lang="ja">日本語</a>
       </div>
     </div>
     <div class="foot-legal">

@@ -118,6 +118,7 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
   <span id="ts">Loading…</span>
   <span>· Auto-refreshes every 10 minutes</span>
   <span>· Source: Cloudflare official traffic analytics (falls back to site beacons on failure)</span>
+  <span>· Scope: total requests = all asset/API requests; PV = HTML page views</span>
 </div>
 
 <div class="kpi">
@@ -134,9 +135,11 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
 
 <h2>Top pages (14-day total)</h2>
 <div class="card"><div id="pages" class="empty">Loading…</div></div>
+<p class="note" id="pagesNote" style="display:none"></p>
 
 <h2>Countries / regions (last 7 days)</h2>
 <div class="card"><div id="countries" class="empty">Loading…</div></div>
+<p class="note" id="countriesNote" style="display:none"></p>
 
 
 <h2 id="hist">Cumulative stats · since 2026-11-01 <span style="font-size:12px;color:#6b7386">Official Cloudflare data, including today, updated daily</span></h2>
@@ -218,14 +221,14 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     return out;
   }
 
-  function table(obj, label){
+  function table(obj, label, unit){
     obj = mergeCNTable(obj);
     var rows = Object.keys(obj).map(function(k){ return [NAME_EN[k] || k, obj[k]]; })
       .sort(function(a, b){ return b[1] - a[1]; });
     if (!rows.length) return '<div class="empty">No data yet (beacons started accumulating in this release)</div>';
     var total = rows.reduce(function(s, r){ return s + r[1]; }, 0);
     var max = rows[0][1];
-    return '<table><tr><th>' + label + '</th><th style="text-align:right">Hits</th><th>Share</th><th style="text-align:right">Percent</th></tr>' +
+    return '<table><tr><th>' + label + '</th><th style="text-align:right">' + (unit || 'Hits') + '</th><th>Share</th><th style="text-align:right">Percent</th></tr>' +
       rows.slice(0, 12).map(function(r){
         return '<tr><td>' + r[0] + '</td><td class="num">' + fmt(r[1]) + '</td>' +
           '<td><div class="bar"><i style="width:' + (r[1] / max * 100).toFixed(1) + '%"></i></div></td>' +
@@ -307,8 +310,23 @@ body,button,input,h1,h2,th,td,.sub,.note,.kpi b,.kpi span,footer{
     } else {
       Object.keys(HIST.pages || {}).forEach(function (k) { pg[k] = HIST.pages[k]; });
     }
-    document.getElementById('pages').innerHTML = table(pg, 'Page');
-    document.getElementById('countries').innerHTML = table(cc, 'Country / region');
+    // Breakdowns must match PV (HTML 200). Until the Worker HTML filter is live, page/country
+    // counts are request counts; label them honestly and explain the difference.
+    var pgSum = Object.keys(pg).reduce(function(s, k){ return s + pg[k]; }, 0);
+    var ccSum = Object.keys(cc).reduce(function(s, k){ return s + cc[k]; }, 0);
+    var pgMismatch = total > 0 && pgSum > total * 1.15;
+    var ccMismatch = total > 0 && ccSum > total * 1.15;
+    document.getElementById('pages').innerHTML = table(pg, 'Page', pgMismatch ? 'Requests' : 'Page views');
+    document.getElementById('countries').innerHTML = table(cc, 'Country / region', ccMismatch ? 'Requests' : 'Visits');
+    var pn = document.getElementById('pagesNote'), cn = document.getElementById('countriesNote');
+    if (pn) {
+      if (pgMismatch) { pn.style.display = ''; pn.textContent = 'Scope: top pages currently count all requests to the path (including redirects / non-HTML responses), while Page views (PV) only count HTML page loads. PV-based rankings take effect once the updated Worker (HTML 200 filter) is deployed.'; }
+      else { pn.style.display = 'none'; pn.textContent = ''; }
+    }
+    if (cn) {
+      if (ccMismatch) { cn.style.display = ''; cn.textContent = 'Scope: country/region counts currently count requests; PV-based counts take effect once the updated Worker is deployed.'; }
+      else { cn.style.display = 'none'; cn.textContent = ''; }
+    }
     window.__wmGeo = cc;
     if (window.__wmRender) window.__wmRender(cc);
 
