@@ -48,9 +48,7 @@
 ## 📦 下载
 
 > [!IMPORTANT]
-> **GitHub 暂时不可用**（账号申诉中）——下载与更新以 **蓝奏云** 为主。
-> 项目官网：<https://www.liuzifeng.top>（Netlify 托管，独立主机）
-> 源码镜像：<https://gitee.com/liuzifeng114514/Excalibur>
+> 这是旧版 Excαlibur 1.1 的历史 README（保留作记录）。当前下载与更新请看官网 <https://www.liuzifeng.top> 与 [README.md](README.md)。
 
 <div align="center">
 
