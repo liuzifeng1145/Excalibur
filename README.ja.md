@@ -79,6 +79,16 @@ Mili「Excαlibur」に敬意を表して。センサーエコシステム：AID
 - 新しいメインソフト（Windows / Android）：[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)
 - Issues / Discussions / Releases はリポジトリページを参照
 
+## 作者
+
+**GitHub アカウント：liuzifeng1145** · **Gitee アカウント：liuzifeng114514**
+
+個人開発者。DeepSeek Harness で **Excαlibur** と **Ga1ahad and Scientific Witchery** を制作。この GitHub アカウントのもう一つの主要プロジェクトは **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)**（[Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)）—— Windows / Android のデスクトップ・オーケストレーションとリモート監視です。Gitee メインリポジトリと GitHub ミラーは同期しています。
+
+- GitHub：<https://github.com/liuzifeng1145>
+- Gitee：<https://gitee.com/liuzifeng114514>
+- Ga1ahad and Scientific Witchery：<https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+
 ## ライセンス
 
 MIT License — [LICENSE](LICENSE) を参照。

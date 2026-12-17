@@ -79,6 +79,16 @@ Tribute to Mili's “Excαlibur”. Sensor ecosystem: AIDA64 (FinalWire) · HWiN
 - New main product (Windows / Android): [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)
 - See the repository pages for Issues / Discussions / Releases
 
+## Author
+
+**GitHub account: liuzifeng1145** · **Gitee account: liuzifeng114514**
+
+Independent developer; built **Excαlibur** and **Ga1ahad and Scientific Witchery** with DeepSeek Harness. Another main project on this GitHub account is **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)** ([Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)) — Windows / Android desktop orchestration and remote monitoring. Gitee primary repository and GitHub mirror are kept in sync.
+
+- GitHub: <https://github.com/liuzifeng1145>
+- Gitee: <https://gitee.com/liuzifeng114514>
+- Ga1ahad and Scientific Witchery: <https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+
 ## Licence
 
 MIT License — see [LICENSE](LICENSE).

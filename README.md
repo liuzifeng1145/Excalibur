@@ -88,6 +88,16 @@ Windows 10/11 与 Android 8.0+。Windows 安装包自带运行时，无需安装
 - 新主软件（Windows / Android）：[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Gitee 主仓库](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)
 - Discussions / Issues / Releases 见仓库页面
 
+## 作者
+
+**GitHub 账号：liuzifeng1145** · **Gitee 账号：liuzifeng114514**
+
+独立开发者，使用 DeepSeek Harness 制作了 **Excαlibur** 与 **Ga1ahad and Scientific Witchery**。这个 GitHub 账号上的另一个主要项目是 **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)**（[Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)）—— Windows / Android 桌面编排与远程监控。Gitee 主仓库与 GitHub 镜像保持同步。
+
+- GitHub：<https://github.com/liuzifeng1145>
+- Gitee：<https://gitee.com/liuzifeng114514>
+- Ga1ahad and Scientific Witchery：<https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+
 ## 许可
 
 MIT License，见 [LICENSE](LICENSE)。
