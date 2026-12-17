@@ -165,11 +165,11 @@ Android (Compose)  ←ws/https→  Windows Agent (net48)
 
 **哔哩哔哩**
 
-<img src="docs/images/authors/bilibili-app.png" width="860" alt="哔哩哔哩个人主页">
+<img src="docs/images/authors/bilibili-app.zh.png" width="860" alt="哔哩哔哩个人主页">
 
 **小黑盒**
 
-<img src="docs/images/authors/heihe-app.png" width="860" alt="小黑盒个人主页">
+<img src="docs/images/authors/heihe-app.zh.png" width="860" alt="小黑盒个人主页">
 
 </details>
 
