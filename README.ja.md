@@ -81,13 +81,24 @@ Mili「Excαlibur」に敬意を表して。センサーエコシステム：AID
 
 ## 作者
 
-**GitHub アカウント：liuzifeng1145** · **Gitee アカウント：liuzifeng114514**
+Bilibili / 小黒盒 同名アカウント：**我宣布个事叫我mc玩家**
 
-個人開発者。DeepSeek Harness で **Excαlibur** と **Ga1ahad and Scientific Witchery** を制作。この GitHub アカウントのもう一つの主要プロジェクトは **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)**（[Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)）—— Windows / Android のデスクトップ・オーケストレーションとリモート監視です。Gitee メインリポジトリと GitHub ミラーは同期しています。
+| プラットフォーム | ホームページ |
+| --- | --- |
+| Bilibili | [space.bilibili.com/ja/1039201913](https://space.bilibili.com/ja/1039201913) |
+| 小黒盒 | [xiaoheihe.cn/app/user/profile/61224411](https://www.xiaoheihe.cn/app/user/profile/61224411) |
+| GitHub | [liuzifeng1145](https://github.com/liuzifeng1145) |
+| Gitee | [liuzifeng114514](https://gitee.com/liuzifeng114514) |
+| 主なプロジェクト | [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Excalibur](https://github.com/liuzifeng1145/Excalibur) |
+| フィードバック | [GitHub Issues](https://github.com/liuzifeng1145/Excalibur/issues) · [Gitee Issues](https://gitee.com/liuzifeng114514/Excalibur/issues) |
 
-- GitHub：<https://github.com/liuzifeng1145>
-- Gitee：<https://gitee.com/liuzifeng114514>
-- Ga1ahad and Scientific Witchery：<https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+### Bilibili
+
+![Bilibili プロフィール：Web 版とモバイル版](docs/images/authors/bilibili-app.intl.png)
+
+### 小黒盒
+
+![小黒盒プロフィール：Web 版とモバイル版](docs/images/authors/heihe-app.png)
 
 ## ライセンス
 

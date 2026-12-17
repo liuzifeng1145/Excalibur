@@ -81,13 +81,24 @@ Tribute to Mili's “Excαlibur”. Sensor ecosystem: AIDA64 (FinalWire) · HWiN
 
 ## Author
 
-**GitHub account: liuzifeng1145** · **Gitee account: liuzifeng114514**
+Same handle on Bilibili / Xiaoheihe: **我宣布个事叫我mc玩家**
 
-Independent developer; built **Excαlibur** and **Ga1ahad and Scientific Witchery** with DeepSeek Harness. Another main project on this GitHub account is **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)** ([Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)) — Windows / Android desktop orchestration and remote monitoring. Gitee primary repository and GitHub mirror are kept in sync.
+| Platform | Homepage |
+| --- | --- |
+| Bilibili | [space.bilibili.com/en/1039201913](https://space.bilibili.com/en/1039201913) |
+| Xiaoheihe | [xiaoheihe.cn/app/user/profile/61224411](https://www.xiaoheihe.cn/app/user/profile/61224411) |
+| GitHub | [liuzifeng1145](https://github.com/liuzifeng1145) |
+| Gitee | [liuzifeng114514](https://gitee.com/liuzifeng114514) |
+| Main projects | [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Excalibur](https://github.com/liuzifeng1145/Excalibur) |
+| Feedback | [GitHub Issues](https://github.com/liuzifeng1145/Excalibur/issues) · [Gitee Issues](https://gitee.com/liuzifeng114514/Excalibur/issues) |
 
-- GitHub: <https://github.com/liuzifeng1145>
-- Gitee: <https://gitee.com/liuzifeng114514>
-- Ga1ahad and Scientific Witchery: <https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+### Bilibili
+
+![Bilibili profile: web and mobile](docs/images/authors/bilibili-app.intl.png)
+
+### Xiaoheihe
+
+![Xiaoheihe profile: web and mobile](docs/images/authors/heihe-app.png)
 
 ## Licence
 

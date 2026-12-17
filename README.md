@@ -90,13 +90,24 @@ Windows 10/11 与 Android 8.0+。Windows 安装包自带运行时，无需安装
 
 ## 作者
 
-**GitHub 账号：liuzifeng1145** · **Gitee 账号：liuzifeng114514**
+B 站 / 小黑盒 同名账号：**我宣布个事叫我mc玩家**
 
-独立开发者，使用 DeepSeek Harness 制作了 **Excαlibur** 与 **Ga1ahad and Scientific Witchery**。这个 GitHub 账号上的另一个主要项目是 **[Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery)**（[Gitee](https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery)）—— Windows / Android 桌面编排与远程监控。Gitee 主仓库与 GitHub 镜像保持同步。
+| 平台 | 主页地址 |
+| --- | --- |
+| 哔哩哔哩 | [space.bilibili.com/1039201913](https://space.bilibili.com/1039201913) |
+| 小黑盒 | [xiaoheihe.cn/app/user/profile/61224411](https://www.xiaoheihe.cn/app/user/profile/61224411) |
+| GitHub | [liuzifeng1145](https://github.com/liuzifeng1145) |
+| Gitee | [liuzifeng114514](https://gitee.com/liuzifeng114514) |
+| 主要项目 | [Ga1ahad and Scientific Witchery](https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery) · [Excalibur](https://github.com/liuzifeng1145/Excalibur) |
+| 问题反馈 | [GitHub Issues](https://github.com/liuzifeng1145/Excalibur/issues) · [Gitee Issues](https://gitee.com/liuzifeng114514/Excalibur/issues) |
 
-- GitHub：<https://github.com/liuzifeng1145>
-- Gitee：<https://gitee.com/liuzifeng114514>
-- Ga1ahad and Scientific Witchery：<https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery> · <https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery>
+### 哔哩哔哩
+
+![哔哩哔哩个人主页：网页版与手机版](docs/images/authors/bilibili-app.zh.png)
+
+### 小黑盒
+
+![小黑盒个人主页：网页版与手机版](docs/images/authors/heihe-app.png)
 
 ## 许可
 
