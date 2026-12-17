@@ -94,11 +94,11 @@ Bilibili / 小黒盒 同名アカウント：**我宣布个事叫我mc玩家**
 
 ### Bilibili
 
-![Bilibili プロフィール：Web 版とモバイル版](docs/images/authors/bilibili-app.intl.png)
+![Bilibili プロフィール：Web 版とモバイル版](docs/images/authors/bilibili-app.ja.png)
 
 ### 小黒盒
 
-![小黒盒プロフィール：Web 版とモバイル版](docs/images/authors/heihe-app.png)
+![小黒盒プロフィール：Web 版とモバイル版](docs/images/authors/heihe-app.ja.png)
 
 ## ライセンス
 

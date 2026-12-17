@@ -94,11 +94,11 @@ Same handle on Bilibili / Xiaoheihe: **我宣布个事叫我mc玩家**
 
 ### Bilibili
 
-![Bilibili profile: web and mobile](docs/images/authors/bilibili-app.intl.png)
+![Bilibili profile: web and mobile](docs/images/authors/bilibili-app.en.png)
 
 ### Xiaoheihe
 
-![Xiaoheihe profile: web and mobile](docs/images/authors/heihe-app.png)
+![Xiaoheihe profile: web and mobile](docs/images/authors/heihe-app.en.png)
 
 ## Licence
 

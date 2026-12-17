@@ -107,7 +107,7 @@ B 站 / 小黑盒 同名账号：**我宣布个事叫我mc玩家**
 
 ### 小黑盒
 
-![小黑盒个人主页：网页版与手机版](docs/images/authors/heihe-app.png)
+![小黑盒个人主页：网页版与手机版](docs/images/authors/heihe-app.zh.png)
 
 ## 许可
 
