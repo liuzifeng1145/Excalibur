@@ -388,7 +388,7 @@
       <div class="section-head reveal">
         <p class="section-label">06 / ロードマップ</p>
         <h2>作り直しから<br><em>オーケストレーターへ</em></h2>
-        <p class="section-lede">0.5 は公開済みです。機能完成版として、履歴ページの確定（既定 30 分 / 相対時間軸 / ディスク保存）、3 クライアント × 5 言語、WinUI 3 ネイティブ版（Microsoft Store 審査中）、Android の WinUI 3 UI モードを備えています。<b>1.0 はスマートフォン ↔ PC の双方向データ大規模版</b>で、Excαlibur の 1.x のペースは踏襲しません。</p>
+        <p class="section-lede">0.5 は公開済みです。機能完成版として、履歴ページの確定（既定 30 分 / 相対時間軸 / ディスク保存）、3 クライアント × 5 言語、WinUI 3 ネイティブ版（Microsoft Store で公開中）、Android の WinUI 3 UI モードを備えています。<b>1.0 はスマートフォン ↔ PC の双方向データ大規模版</b>で、Excαlibur の 1.x のペースは踏襲しません。</p>
       </div>
       <div class="roadmap">
         <div class="road-step reveal">
@@ -430,7 +430,7 @@
       <div class="section-head reveal">
         <p class="section-label">07 / ダウンロード</p>
         <h2>0.5<br><em>機能完成版</em></h2>
-        <p class="section-lede">0.5 は機能完成版です。Windows には三つのダウンロード入口があります：WebView2 標準版 EXE（Windows 10 推奨、互換性優先）、WinUI 3 ネイティブ完全オフラインパッケージ（Windows 11 推奨、GitHub ホスト、Microsoft Store 審査中・近日公開）、Android 0.5 APK。0.5 からソフトウェア名はフルネーム Ga1ahad and Scientific Witchery です。</p>
+        <p class="section-lede">0.5 は機能完成版です。Windows には三つのダウンロード入口があります：WebView2 標準版 EXE（Windows 10 推奨、互換性優先）、WinUI 3 ネイティブ完全オフラインパッケージ（Windows 11 推奨、GitHub ホスト、Microsoft Store で公開中）、Android 0.5 APK。0.5 からソフトウェア名はフルネーム Ga1ahad and Scientific Witchery です。</p>
       </div>
       <div class="download-grid">
         <article class="dl-card reveal">
@@ -446,9 +446,9 @@
           <div class="dl-meta"><span>143.1 MB</span><span>Windows 11 推奨</span><span>完全オフライン</span><span>管理者実行</span></div>
           <p class="dl-hash">SHA-256<br>8BE8C600 78DAC922 87C75D9B 60201E16 CEB7DF15 86FAB78F A0BFD77F 61DC65EE</p>
           <a class="btn btn-primary" href="https://github.com/liuzifeng1145/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5-Offline.exe"><svg><use href="#i-download"/></svg>EXE をダウンロード（GitHub）</a>
-          <span class="btn" aria-disabled="true" style="margin-left:8px;opacity:.55;cursor:not-allowed;pointer-events:none">Microsoft Store · 近日公開</span>
+          <a class="btn" href="https://apps.microsoft.com/detail/9P1T2NSWT59S" target="_blank" rel="noopener" style="margin-left:8px">Microsoft Store · ダウンロード</a>
           <p style="margin-top:10px;color:var(--dim);font-size:12px">GitHub ホスト（WinUI 3 ネイティブ版のメインのダウンロード）：Agent ランタイム同梱、オフラインでインストール可能。独自の Fluent インストーラー UI、独自のディレクトリとアンインストーラー。WebView2 エディションはインストールしない。Agent と %LOCALAPPDATA%\GASW のデータを共有。アンインストール時は WinUI3 のみを削除し、Agent・データ・WebView2 エディションを残す。</p>
-          <p style="margin-top:8px;font-size:12px">Microsoft Store / MSIX 候補：114.59 MB、SHA-256 <span style="word-break:break-all">BA601C42 9FEF876B 3386DD36 AE83532D B503BF41 16CE1F0F B09DE4CB 781C6018</span>、Agent 同梱、初回実行時に自動展開、審査中（未公開）。</p>
+          <p style="margin-top:8px;font-size:12px">Microsoft Store / MSIX 候補：114.59 MB、SHA-256 <span style="word-break:break-all">BA601C42 9FEF876B 3386DD36 AE83532D B503BF41 16CE1F0F B09DE4CB 781C6018</span>、Agent 同梱、初回実行時に自動展開、Microsoft Store で公開中。</p>
           <p style="margin-top:8px;font-size:12px"><a href="https://gitee.com/liuzifeng114514/Ga1ahad-and-Scientific-Witchery/releases/download/v0.5/GASW-WinUI3-Setup-0.5.exe">Gitee 軽量パッケージ 88.2 MB（本体は本土向けのバックアップ。Agent 未導入時は 55 MB のランタイムを自動ダウンロード）</a> · SHA-256 <span style="word-break:break-all">847FA436 61A99759 EB98E25B E8FC7792 0681046B BD17C635 28473CDF D976EE46</span></p>
         </article>
         <article class="dl-card reveal">
@@ -463,11 +463,11 @@
         <p class="section-label">システムサポート</p>
         <h3 style="font-size:22px;margin:6px 0 10px">Windows バージョンガイド</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
-          <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 ネイティブ版を推奨（直接 EXE は公開済み、Microsoft Store は審査中）。WebView2 標準版も利用可能。</div>
+          <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 ネイティブ版を推奨（直接 EXE は公開済み、Microsoft Store で公開中）。WebView2 標準版も利用可能。</div>
           <div><b style="color:var(--fg)">Windows 10</b><br>WebView2 標準版を推奨（公開済み）。</div>
           <div><b style="color:var(--fg)">Windows 7 互換版</b><br>0.5 には含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</div>
         </div>
-        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 は新しいシステム向けで、Windows 11 が最適です。直接 EXE は公開済み、Microsoft Store 版は審査中で「近日公開」と表示されています。</p>
+        <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 は新しいシステム向けで、Windows 11 が最適です。直接 EXE は公開済み、Microsoft Store 版も公開中です。</p>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
         <p class="section-label">更新履歴</p>
@@ -479,7 +479,7 @@
           <li>フルネームのブランド化：アプリ、インストーラー、トレイ、サービスの表示名、Web コンソール、Android、WinUI、サイトが Ga1ahad and Scientific Witchery に統一。技術的な識別子は変更なし。</li>
           <li>3 クライアント × 5 言語：Android 317 キー × 5、Web 433 メッセージ + 71 ルール、WinUI 270 エントリ + 63 Agent 文字列。EN/JA に中国語のアプリ文言はなく、繁体字中国語に簡体字の残留もゼロ。</li>
           <li>WinUI 3 ネイティブ版のメインのダウンロードを GitHub の完全オフラインパッケージ（GASW-WinUI3-Setup-0.5-Offline.exe、143.1 MB）に変更：Agent 同梱、オフラインで動作。Gitee は 88.2 MB の軽量パッケージ + 55 MB の Agent をオンデマンドでダウンロードする本土向けバックアップを維持。</li>
-          <li>WinUI 3 ネイティブ版の独立インストーラー：GASW-WinUI3-Setup-0.5.exe（約 88 MB）に独自の WinUI 3 Fluent インストーラー UI を搭載。WebView2 エディションはインストールせず、Agent ランタイム（約 55 MB）が存在しない場合のみダウンロード。独自のディレクトリとアンインストーラーで、WinUI3 のみを削除し Agent / データ / WebView2 エディションを残す。両エディションは Agent とデータを共有。Microsoft Store / MSIX は審査中で「近日公開」。</li>
+          <li>WinUI 3 ネイティブ版の独立インストーラー：GASW-WinUI3-Setup-0.5.exe（約 88 MB）に独自の WinUI 3 Fluent インストーラー UI を搭載。WebView2 エディションはインストールせず、Agent ランタイム（約 55 MB）が存在しない場合のみダウンロード。独自のディレクトリとアンインストーラーで、WinUI3 のみを削除し Agent / データ / WebView2 エディションを残す。両エディションは Agent とデータを共有。Microsoft Store / MSIX は公開中です。</li>
           <li>ケイパビリティ・レジストリの信頼性修正：Agent はリレー接続が確立するとケイパビリティ表を即時プッシュし、リレーはキャッシュしてスマートフォンの要求に即座に応答。リレーの tick を 1 秒に制限し、Android は最後の既知のレジストリを保持して再試行するため、スマートフォンで「応答なし」が起きなくなります。</li>
           <li>Windows 7 互換版は 0.5 に含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</li>
           <li>Android の外観 UI モード：従来の「XP」枠が「WinUI 3」になり、Android 専用の正式な第 2 UI モードとして有効化。WinUI 3 を選ぶと、色テーマではなく完全な WinUI 3 スタイル UI（Fluent サーフェス、WinUI アクセント、NavigationView ナビゲーション、作り直されたカード / コントロール）に即時切替。標準 UI は現行の見た目を維持。</li>
@@ -487,7 +487,7 @@
           <li>バックグラウンド自動起動：Agent とリレーはウィンドウを開かず非表示で起動します（トレイ）。WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）は 1.0 で予定。</li>
           <li>日本語サイトを 2026-12-17 に公開。中国語・英語のサイトと合わせて三言語で提供。</li>
           <li>Android の履歴を PC / Web と統一：相対 X 軸、1 時間 / 6 時間 / 24 時間 / 起動以来の範囲、ディスク保存に対応。</li>
-          <li>Microsoft Store / MSIX 候補：Agent を同梱し、初回実行時に自動展開（審査中、未公開）。</li>
+          <li>Microsoft Store / MSIX 候補：Agent を同梱し、初回実行時に自動展開（Microsoft Store で公開中）。</li>
         </ul>
       </div>
       <div class="changelog reveal" style="margin-top:26px">
@@ -523,7 +523,7 @@
           <li>Windows のアップグレードで設定、デバイスバインディング、ログを保持。</li>
         </ul>
       </div>
-            <p class="dl-note reveal"><b>0.5 が現行バージョン（機能完成版）です。1.0 はスマートフォン ↔ PC 双方向のメジャーリリース。</b> Windows 11 は WinUI 3 ネイティブを推奨（直接 EXE は公開済み、Microsoft Store は審査中）、Windows 10 は WebView2 標準版を推奨、Windows 7 互換版は 1.0 で計画。Windows の両インストーラーは既定で管理者として実行され（UAC）、署名がないため SmartScreen が警告する場合があります。Android はデバッグ署名のまま、上書きアップグレード可能。</p>
+            <p class="dl-note reveal"><b>0.5 が現行バージョン（機能完成版）です。1.0 はスマートフォン ↔ PC 双方向のメジャーリリース。</b> Windows 11 は WinUI 3 ネイティブを推奨（直接 EXE は公開済み、Microsoft Store で公開中）、Windows 10 は WebView2 標準版を推奨、Windows 7 互換版は 1.0 で計画。Windows の両インストーラーは既定で管理者として実行され（UAC）、署名がないため SmartScreen が警告する場合があります。Android はデバッグ署名のまま、上書きアップグレード可能。</p>
     </div>
   </section>
 </main>
