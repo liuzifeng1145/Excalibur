@@ -902,7 +902,7 @@ function spoilerConfirm(e) {
   var target=new Date('2027-01-01T00:00:00+08:00').getTime();
   function tick(){
     var d=target-Date.now();
-    if(d<=0){ el.textContent='2027 年 明けましておめでとうございます 🎉'; return; }
+    if(d<=0){ el.textContent='明けましておめでとう'; return; }
     var day=Math.floor(d/86400000), h=Math.floor(d%86400000/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
     el.textContent=day+' 日 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
     setTimeout(tick,1000);
