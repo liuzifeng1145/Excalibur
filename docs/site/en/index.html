@@ -412,6 +412,12 @@
 
   <h2>Countdowns</h2>
   <div class="works">
+    <div class="work" id="card-newyear" style="cursor:default;border-color:#3a3350">
+      <div class="k" style="color:#fbbf24">COUNTDOWN · 2027</div>
+      <h3 style="color:#fde68a">New Year 2027 countdown</h3>
+      <p>Time left until 2027: <b>2027-01-01 00:00</b> (UTC+8)<br>Calculated in UTC+8 (Asia/Hong_Kong)</p>
+      <div id="newyear" style="margin-top:12px;font-family:'Consolas',monospace,'Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#fbbf24">Calculating…</div>
+    </div>
     <div class="work gta" id="card-gta" style="cursor:default">
       <span class="bar gta-bar"></span>
       <div class="k" style="color:#ff8ac4;font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans',system-ui,sans-serif">COUNTDOWN · VIDEO GAMES</div>
@@ -889,6 +895,20 @@ function spoilerConfirm(e) {
 </script>
   <script src="/site-transition.js?v=2" defer></script>
 <nav class="lang-switch-group" aria-label="Language"><a class="lang-switch" href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang-switch is-active" href="/en/" hreflang="en" lang="en">English</a><a class="lang-switch" href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+<script>
+(function(){
+  var el=document.getElementById('newyear'); if(!el) return;
+  var target=new Date('2027-01-01T00:00:00+08:00').getTime();
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){ el.textContent='Happy New Year 2027 🎉'; return; }
+    var day=Math.floor(d/86400000), h=Math.floor(d%86400000/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
+    el.textContent=day+' days '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+</script>
 </body>
 </html>
 
