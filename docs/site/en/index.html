@@ -771,41 +771,38 @@ function spoilerConfirm(e) {
   var box=document.getElementById('bgm'), a=document.getElementById('bgm-audio'), txt=document.getElementById('bgm-txt');
   var RELEASE = new Date('2026-11-18T19:00:00+08:00').getTime();
   var END = new Date('2026-12-01T00:00:00+08:00').getTime();
-  function isForced(){ return Date.now() >= RELEASE && Date.now() < END; }   // 解禁起至 12-01 强制
+  function isForced(){ return Date.now() >= RELEASE && Date.now() < END; }
   var GASW_AT = new Date('2027-01-01T00:00:00+08:00').getTime();
   var GASW_TRACK = 'Mili《Ga1ahad and Scientific Witchery》';
   var GASW_SRC = '/Ga1ahad-and-Scientific-Witchery/assets/audio/ga1ahad.mp3';
-  var PREVIEW2027 = /[?&]gasw2027=1/.test(location.search);
   var CHRONO_START = GASW_AT - 2*60*1000;
   var CHRONO_SRC = '/audio/chrono-trigger.mp3';
   var CHRONO_TRACK = '光田康典《クロノ・トリガー》';
-  var TRACK = isForced() ? '《Love Is A Long Road》' : ((Date.now() >= GASW_AT || /[?&]gasw2027=1/.test(location.search)) ? GASW_TRACK : 'Mili《Excαlibur》');
-  if (Date.now() >= GASW_AT || /[?&]gasw2027=1/.test(location.search)) { var _g = document.getElementById('bgm-audio'); if (_g) _g.src = GASW_SRC; }
-  if (!PREVIEW2027 && Date.now() >= CHRONO_START && Date.now() < GASW_AT) { a.src = CHRONO_SRC; TRACK = CHRONO_TRACK; a.loop = true; }
-  if (isForced()) { var _a = document.getElementById('bgm-audio'); if (_a) _a.src = '/audio/gta6-theme.mp3'; }
+  var TRACK = isForced() ? '《Love Is A Long Road》' : (Date.now() >= GASW_AT ? GASW_TRACK : (Date.now() >= CHRONO_START ? CHRONO_TRACK : 'Mili《Excαlibur》'));
+  if (Date.now() >= GASW_AT) { a.src = GASW_SRC; a.loop = true; }
+  else if (Date.now() >= CHRONO_START) { a.src = CHRONO_SRC; a.loop = true; }
+  if (isForced()) { a.src = '/audio/gta6-theme.mp3'; }
   var on=true; // 2026-12-18: 主官网 BGM 强制播放，不可暂停
-  if (isForced()) on = true;
   a.volume=0;
   function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
     a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
   function play(){
     if(!on) return;
-    a.volume = 0.45;                 // 直接给音量，避免淡入失败导致无声
+    a.volume = 0.45;
     var pr = a.play();
     if (pr && pr.then) pr.then(function(){ }).catch(function(){
-      // 自动播放被拦：等下一次用户手势
       document.addEventListener('click', function once2(){ a.volume=0.45; a.play().catch(function(){}); document.removeEventListener('click', once2); }, {once:true});
     });
   }
   function apply(){
     if (isForced()) {
       box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
-      txt.textContent='《Love Is A Long Road》 · Enjoy Leonida — Florida doesn\'t keep slackers!!!';
+      txt.textContent='《Love Is A Long Road》 · 享受不养闲人的里奥尼达州！！！';
       if (on) play();
       return;
     }
     box.classList.toggle('off',!on);
-    txt.textContent=TRACK+' · '+(on?'playing':'off');
+    txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
     if(on) play();
     else { fade(0,600); setTimeout(function(){a.pause();},650); }
   }
@@ -821,7 +818,7 @@ function spoilerConfirm(e) {
   function chronoPos(){ var now=Date.now(); if(!isFinite(a.duration)||a.duration<=0) return; var pos=((now-CHRONO_START)/1000)%a.duration; if(Math.abs(a.currentTime-pos)>2.5){ try{ a.currentTime=pos; }catch(e){} } }
   function enforceTrack(){
     var now=Date.now();
-    if(PREVIEW2027 || now>=GASW_AT){
+    if(now>=GASW_AT){
       if((a.getAttribute('src')||'').indexOf('ga1ahad')<0){ if(window.__bgmSwitch) window.__bgmSwitch(GASW_SRC,GASW_TRACK); if((a.getAttribute('src')||'').indexOf('ga1ahad')<0){ a.src=GASW_SRC; TRACK=GASW_TRACK; a.loop=true; apply(); } }
       return;
     }
@@ -978,8 +975,6 @@ function spoilerConfirm(e) {
 (function(){
   var TARGET=new Date('2027-01-01T00:00:00+08:00').getTime();
   var PRE=TARGET-5*60000;
-  var FORCE=/[?&]gasw2027=1/.test(location.search);
-  var FORCE_PRE=/[?&]gaswprelude=1/.test(location.search);
   var applied=false, prelude=null, preTimer=null;
   function hex(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
   function mix(a,b,k){var A=hex(a),B=hex(b);return '#'+A.map(function(v,i){return Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0');}).join('');}
@@ -1021,8 +1016,7 @@ function spoilerConfirm(e) {
       if(t) t.textContent=GN+' · 播放中';
     })();
   }
-  if(FORCE||Date.now()>=TARGET){ theme(); }
-  else if(FORCE_PRE){ var el=ensurePrelude(); el.style.opacity='0.65'; setColors(0.65); }
+  if(Date.now()>=TARGET){ theme(); }
   else {
     var now=Date.now();
     if(now>=PRE) startPrelude(); else { var p=PRE-now; if(p>0&&p<2147483647) setTimeout(startPrelude,p); }

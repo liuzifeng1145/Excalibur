@@ -877,7 +877,6 @@ footer.site-foot nav a:hover{color:var(--gold)}
 /* 2027-01-01 00:00 UTC+8 预留启动：解锁 2027 大更新日志并更新日期/计数/导航 */
 (function(){
   var T=new Date('2027-01-01T00:00:00+08:00').getTime();
-  var FORCE=/[?&]gasw2027=1/.test(location.search);
   function activate(){
     var d=document.getElementById('day-2027-01-01'); if(!d) return;
     d.hidden=false; d.style.display='';
@@ -895,7 +894,7 @@ footer.site-foot nav a:hover{color:var(--gold)}
       var stops=rail.querySelectorAll('.stop'); if(stops[1]) stops[1].classList.remove('first');
     }
   }
-  if(FORCE||Date.now()>=T) activate();
+  if(Date.now()>=T) activate();
   else { var ms=T-Date.now(); if(ms<2147483647) setTimeout(activate,ms); }
 })();
 </script>
