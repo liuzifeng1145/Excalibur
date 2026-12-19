@@ -338,7 +338,7 @@ html.gasw-2027 .avatar{background:#070910!important;border-color:rgba(231,194,12
 html.gasw-2027 .who small{color:#e7c27a}
 html.gasw-2027 ::selection{background:rgba(231,194,122,.28)}
 html.gasw-2027 #bgm{background:rgba(7,9,16,.86);border-color:rgba(231,194,122,.35);color:#f8f1e3}
-html.gasw-2027 #bgm-lyric{color:#e7c27a!important;display:inline-block!important;max-width:min(56vw,620px)!important}
+html.gasw-2027 #bgm-lyric{color:#e7c27a!important;display:inline-block!important;max-width:min(62vw,760px)!important}
 html.gasw-2027 #bgm-txt{display:inline!important}
 @media (max-width:820px){html.gasw-2027 #bgm{width:auto!important;height:auto!important;max-width:calc(100vw - 32px)!important;border-radius:999px!important;padding:7px 12px!important;justify-content:flex-start!important}html.gasw-2027 #bgm-lyric{max-width:52vw!important}}
 </style>
@@ -763,17 +763,28 @@ function spoilerConfirm(e) {
 <audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
 <style>
   #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
-    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:14px;padding:8px 12px;
-    color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none;font-family:'ZTE ZhengYuan','HarmonyOS Sans SC','Microsoft YaHei',sans-serif}
+    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
+    font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
   #bgm:hover{border-color:#3a4152}
-  #bgm .bgm-stack{display:flex;flex-direction:column;gap:1px;min-width:0;align-items:flex-start}
-  #bgm #bgm-txt,#bgm #bgm-lyric,#bgm #bgm-countdown{font-family:'ZTE ZhengYuan','HarmonyOS Sans SC','Microsoft YaHei',sans-serif}
-  #bgm #bgm-txt{font-size:12.5px;line-height:1.25;color:#c9ccc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px)}
-  #bgm #bgm-lyric{font-size:11.5px;line-height:1.25;color:#ff8ac4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px);display:inline-block}
   #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;flex:none}
   #bgm.off .dot{background:#6b645e;box-shadow:none}
-  #bgm #bgm-countdown{display:none;align-self:flex-end;font-size:10.5px;line-height:1.2;color:#e7c27a;letter-spacing:.03em;pointer-events:none;white-space:nowrap}
-  @media (max-width:820px){#bgm.cd-on{width:auto!important;height:auto!important;border-radius:14px!important;padding:7px 10px!important;justify-content:flex-start!important;max-width:calc(100vw - 20px)!important;gap:6px!important}#bgm.cd-on #bgm-txt{display:block!important}#bgm.cd-on #bgm-lyric{display:block!important}#bgm.cd-on #bgm-countdown{display:block!important}}
+  #bgm .bgm-stack{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  #bgm #bgm-txt{font-size:12.5px;line-height:1.25;color:#c9ccc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,420px)}
+  #bgm #bgm-lyric{font-size:12px;line-height:1.35;color:#ff8ac4;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word;max-width:min(62vw,760px);display:inline-block}
+  #bgm #bgm-countdown{display:none;font-size:10.5px;line-height:1.2;color:#e7c27a;letter-spacing:.03em;pointer-events:none;white-space:nowrap}
+  /* 倒计时专属：中兴正圆 + 三行（曲名 / 歌词 / 主题切换倒计时）；换新后移除 countdown-mode，恢复原播放器配置 */
+  #bgm.countdown-mode{border-radius:14px;padding:8px 12px;font-family:'ZTE ZhengYuan','HarmonyOS Sans SC','Microsoft YaHei',sans-serif}
+  #bgm.countdown-mode .bgm-stack{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+  #bgm.countdown-mode #bgm-txt,#bgm.countdown-mode #bgm-lyric,#bgm.countdown-mode #bgm-countdown{font-family:'ZTE ZhengYuan','HarmonyOS Sans SC','Microsoft YaHei',sans-serif}
+  #bgm.countdown-mode #bgm-txt{font-size:12.5px;line-height:1.25;color:#c9ccc6}
+  #bgm.countdown-mode #bgm-lyric{font-size:11.5px;line-height:1.35;color:#ff8ac4}
+  #bgm.countdown-mode #bgm-countdown{display:block;align-self:flex-end;white-space:nowrap}
+  @media (max-width:820px){
+    #bgm.countdown-mode{width:auto!important;height:auto!important;border-radius:14px!important;padding:7px 10px!important;justify-content:flex-start!important;max-width:calc(100vw - 20px)!important;gap:6px!important}
+    #bgm.countdown-mode #bgm-txt{display:block!important}
+    #bgm.countdown-mode #bgm-lyric{display:block!important}
+    #bgm.countdown-mode #bgm-countdown{display:block!important}
+  }
 </style>
 <script>
 (function(){
@@ -813,7 +824,7 @@ function spoilerConfirm(e) {
       return;
     }
     box.classList.toggle('off',!on);
-    txt.textContent=TRACK;
+    txt.textContent=(Date.now()>=GASW_AT) ? (TRACK+' · '+(on?'播放中':'已关闭')) : TRACK;
     if(ly){
       if((a.getAttribute('src')||'').indexOf('chrono-trigger')>=0){ ly.textContent=SWITCH_LYRIC; ly.style.display='inline-block'; }
     }
@@ -847,7 +858,7 @@ function spoilerConfirm(e) {
   function updateCountdown(){
     var cd=document.getElementById('bgm-countdown'); if(!cd) return;
     var now=Date.now();
-    if(now>=GASW_AT){ cd.textContent=''; cd.style.display='none'; box.classList.remove('cd-on'); return; }
+    if(now>=GASW_AT){ cd.textContent=''; cd.style.display='none'; box.classList.remove('countdown-mode'); return; }
     var left=GASW_AT-now;
     if(left>5*60000){
       var d=Math.floor(left/86400000), h=Math.floor(left%86400000/3600000), m=Math.floor(left%3600000/60000), s=Math.floor(left%60000/1000);
@@ -856,7 +867,7 @@ function spoilerConfirm(e) {
       var m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
       cd.textContent=CD_NAME+' '+pad(m)+':'+pad(s);
     }
-    cd.title='距 2027-01-01 00:00（UTC+8）'; cd.style.display='block'; box.classList.add('cd-on');
+    cd.title='距 2027-01-01 00:00（UTC+8）'; cd.style.display='block'; box.classList.add('countdown-mode');
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
