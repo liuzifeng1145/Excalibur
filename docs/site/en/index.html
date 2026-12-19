@@ -756,7 +756,7 @@ function spoilerConfirm(e) {
   <span class="dot"></span>
   <div class="bgm-stack">
     <span id="bgm-txt">Mili《Excαlibur》</span>
-    <span id="bgm-lyric" data-status="Playing">Playing</span>
+    <span id="bgm-lyric" data-status="播放中">I will be the best astronaut — 我要当最棒的宇航员</span>
     <span id="bgm-countdown" aria-hidden="true"></span>
   </div>
 </div>
@@ -816,7 +816,6 @@ function spoilerConfirm(e) {
     txt.textContent=TRACK;
     if(ly){
       if((a.getAttribute('src')||'').indexOf('chrono-trigger')>=0){ ly.textContent=SWITCH_LYRIC; ly.style.display='inline-block'; }
-      else { ly.textContent=STATUS_TEXT; ly.style.display='inline-block'; }
     }
     if(on) play();
     else { fade(0,600); setTimeout(function(){a.pause();},650); }
@@ -878,11 +877,19 @@ function spoilerConfirm(e) {
     });
     return out.filter(function(x){return x.s;});
   }
+  function merge(enTxt, zhTxt){
+    var en=parse(enTxt), zh=parse(zhTxt), map={};
+    zh.forEach(function(x){ map[Math.round(x.t*100)]=x.s; });
+    return en.map(function(x){ var tr=map[Math.round(x.t*100)]; return {t:x.t, s:tr ? x.s+' — '+tr : x.s}; });
+  }
+  function showFirst(){ if(lines && lines[0]){ el.textContent=lines[0].s; el.style.display='inline-block'; } }
   function tick(){
+    if((a.getAttribute('src')||'').indexOf('chrono-trigger')>=0){ return; }
     if(!lines || !a.duration || a.paused){ raf=requestAnimationFrame(tick); return; }
     var t=a.currentTime, cur=null;
     for(var k=0;k<lines.length;k++){ if(lines[k].t<=t) cur=lines[k]; else break; }
-    if(cur){ el.style.display='inline-block'; el.textContent=cur.s; } else { el.style.display='none'; }
+    if(cur){ el.style.display='inline-block'; el.textContent=cur.s; }
+    else { showFirst(); el.style.display='inline-block'; }
     raf=requestAnimationFrame(tick);
   }
   function loadGta(){
@@ -892,20 +899,23 @@ function spoilerConfirm(e) {
     Promise.all([
       fetch('/Ga1ahad-and-Scientific-Witchery/assets/lyrics/ga1ahad.lrc').then(function(r){return r.text();}),
       fetch('/Ga1ahad-and-Scientific-Witchery/assets/lyrics/ga1ahad.zh.lrc').then(function(r){return r.text();})
-    ]).then(function(arr){
-      var en=parse(arr[0]), zh=parse(arr[1]), map={};
-      zh.forEach(function(x){ map[Math.round(x.t*100)]=x.s; });
-      lines=en.map(function(x){ var tr=map[Math.round(x.t*100)]; return {t:x.t, s:tr ? x.s+' — '+tr : x.s}; });
-      tick();
-    }).catch(function(){ lines=null; el.style.display='none'; });
+    ]).then(function(arr){ lines=merge(arr[0],arr[1]); showFirst(); tick(); }).catch(function(){ lines=null; });
+  }
+  function loadExcalibur(){
+    Promise.all([
+      fetch('/audio/excalibur.lrc').then(function(r){return r.text();}),
+      fetch('/audio/excalibur.zh.lrc').then(function(r){return r.text();})
+    ]).then(function(arr){ lines=merge(arr[0],arr[1]); showFirst(); tick(); }).catch(function(){ lines=null; });
   }
   var origSwitch=window.__bgmSwitch;
   window.__bgmSwitch=function(src,name){
     if(origSwitch) origSwitch(src,name);
     if(src.indexOf('gta6-theme')>=0){ lines=null; loadGta(); }
-    else if(src.indexOf('ga1ahad')>=0){ lines=null; el.textContent=el.getAttribute('data-status')||'播放中'; el.style.display='inline-block'; loadGasw(); }
+    else if(src.indexOf('ga1ahad')>=0){ lines=null; loadGasw(); }
+    else if(src.indexOf('Excalibur-Mili')>=0){ lines=null; loadExcalibur(); }
     else { lines=null; el.textContent=el.getAttribute('data-status')||'播放中'; el.style.display='inline-block'; }
   };
+  if((a.getAttribute('src')||'').indexOf('Excalibur-Mili')>=0){ loadExcalibur(); }
 })();
 </script>
 
