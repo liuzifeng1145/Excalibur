@@ -30,6 +30,12 @@
   /* Background music: autoplay when allowed, first-gesture fallback. */
   const bgm = $('#bgm');
   const audio = $('#bgmAudio');
+  const bgVideo = $('.gasw-bg-video');
+  if (audio && bgVideo) {
+    /* sync background video with BGM play/pause */
+    audio.addEventListener('play', () => { bgVideo.play().catch(() => {}); });
+    audio.addEventListener('pause', () => { bgVideo.pause(); });
+  }
   if (bgm && audio) {
     const sub = $('#bgmSub');
     const use = bgm.querySelector('.bgm-icon use');

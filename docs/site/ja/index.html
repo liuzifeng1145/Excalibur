@@ -808,6 +808,9 @@ function spoilerConfirm(e) {
   else if (Date.now() >= CHRONO_START) { a.src = CHRONO_SRC; a.loop = true; }
   if (isForced()) { a.src = '/audio/gta6-theme.mp3'; }
   var on=true; // 2026-12-18: 主官网 BGM 强制播放，不可暂停
+  // sync background video with BGM play/pause
+  a.addEventListener('pause', function(){ var v=document.getElementById('gasw-bg-video'); if(v) v.pause(); });
+  a.addEventListener('play', function(){ var v=document.getElementById('gasw-bg-video'); if(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } });
   a.volume=0;
   function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
     a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
