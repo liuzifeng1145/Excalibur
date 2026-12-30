@@ -420,7 +420,12 @@
         <div class="road-step reveal">
           <span class="ver">1.0</span>
           <div><h3>Phone ↔ PC two-way data</h3><p>The PC can query phone data (battery, notifications, media) and the phone can query the PC; a two-way capability/event bus with revocable permissions. WinUI 3 app background residency / auto-start (tray).</p></div>
-          <span class="road-state">MAJOR</span>
+          <span class="road-state" id="onezero-road-state" data-underway="UNDERWAY">MAJOR</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">1.1</span>
+          <div><h3>Band edition</h3><p>Develop a band edition, adding Xiaomi Smart Band as a new interoperability variable; planned for release on the Mi Band community (米坛社区).</p></div>
+          <span class="road-state">PLANNED</span>
         </div>
       </div>
     </div>
@@ -466,7 +471,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
           <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 native edition recommended (direct EXE available; Microsoft Store now available); the WebView2 standard edition also works.</div>
           <div><b style="color:var(--fg)">Windows 10</b><br>WebView2 standard edition recommended (available now).</div>
-          <div><b style="color:var(--fg)">Windows 7 compatibility edition</b><br>Not part of 0.5; planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</div>
+          <div><b style="color:var(--fg)">Windows 7 compatibility edition</b><br>Not part of 0.5; planned with 1.0 using the WebView2 approach, verified using Windows 7 compatibility mode on Windows 11 (no VM).</div>
         </div>
         <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 targets newer systems and is best on Windows 11; the direct EXE is available, and the Microsoft Store build is now available.</p>
       </div>
@@ -482,7 +487,7 @@
           <li>WinUI 3 native primary download is now the GitHub full offline package (GASW-WinUI3-Setup-0.5-Offline.exe, 143.1 MB): Agent included, works offline; Gitee keeps the 88.2 MB lite package + 55 MB on-demand Agent as the mainland fallback.</li>
           <li>WinUI 3 native standalone installer: GASW-WinUI3-Setup-0.5.exe (about 88 MB) with its own WinUI 3 Fluent installer UI; does not install the WebView2 edition; downloads the Agent runtime (about 55 MB) only when none is present; separate directory and uninstaller that removes only WinUI3 while keeping Agent / data / WebView2 edition; both editions share the Agent and data. Microsoft Store / MSIX is now available.</li>
           <li>Capability registry reliability fix: the Agent pushes the registry as soon as the relay link is live, the relay caches and answers phone requests immediately, relay ticks are throttled to 1 s, and Android retries while keeping the last known registry — no more “no response” on the phone.</li>
-          <li>The Windows 7 compatibility edition is not part of 0.5; it is planned with 1.0 using the WebView2 approach, with compatibility verified in a VM later.</li>
+          <li>The Windows 7 compatibility edition is not part of 0.5; it is planned with 1.0 using the WebView2 approach, verified using Windows 7 compatibility mode on Windows 11 (no VM).</li>
                   <li>Android appearance UI mode: the old “XP” slot is now “WinUI 3”, enabled as a real second UI mode on Android only; selecting WinUI 3 immediately switches to a complete WinUI 3-style UI (Fluent surfaces, WinUI accent, NavigationView navigation, reworked cards/controls) instead of being a colour theme; Standard UI keeps the current look.</li>
           <li>WinUI 3 installer UI and icons refreshed, and the connection scheme unified: LAN pairing by PIN or link, relay login by pair code, and remote access by code + PIN.</li>
           <li>Background auto-start: the Agent and relay start hidden with no window (tray); WinUI 3 app background residency / auto-start (tray) is planned for 1.0.</li>

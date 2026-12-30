@@ -420,7 +420,12 @@
         <div class="road-step reveal">
           <span class="ver">1.0</span>
           <div><h3>スマートフォン ↔ PC 双方向データ</h3><p>PC はスマートフォンのデータ（バッテリー、通知、メディア）を照会でき、スマートフォンは PC を照会できます。権限を取消可能な双方向のケイパビリティ / イベントバス。WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）。</p></div>
-          <span class="road-state">メジャー</span>
+          <span class="road-state" id="onezero-road-state" data-underway="開発始動">メジャー</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">1.1</span>
+          <div><h3>バンド版</h3><p>リストバンド版を正式に開発し、Xiaomi Smart Band を双方向連携の新しい変数として追加します。米壇コミュニティで公開予定です。</p></div>
+          <span class="road-state">計画中</span>
         </div>
       </div>
     </div>
@@ -466,7 +471,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
           <div><b style="color:var(--fg)">Windows 11</b><br>WinUI 3 ネイティブ版を推奨（直接 EXE は公開済み、Microsoft Store で公開中）。WebView2 標準版も利用可能。</div>
           <div><b style="color:var(--fg)">Windows 10</b><br>WebView2 標準版を推奨（公開済み）。</div>
-          <div><b style="color:var(--fg)">Windows 7 互換版</b><br>0.5 には含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</div>
+          <div><b style="color:var(--fg)">Windows 7 互換版</b><br>0.5 には含まれません。1.0 で WebView2 方式として予定し、Windows 11 の Windows 7 互換モードで検証します（VM は使いません）。</div>
         </div>
         <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 は新しいシステム向けで、Windows 11 が最適です。直接 EXE は公開済み、Microsoft Store 版も公開中です。</p>
       </div>
@@ -482,7 +487,7 @@
           <li>WinUI 3 ネイティブ版のメインのダウンロードを GitHub の完全オフラインパッケージ（GASW-WinUI3-Setup-0.5-Offline.exe、143.1 MB）に変更：Agent 同梱、オフラインで動作。Gitee は 88.2 MB の軽量パッケージ + 55 MB の Agent をオンデマンドでダウンロードする本土向けバックアップを維持。</li>
           <li>WinUI 3 ネイティブ版の独立インストーラー：GASW-WinUI3-Setup-0.5.exe（約 88 MB）に独自の WinUI 3 Fluent インストーラー UI を搭載。WebView2 エディションはインストールせず、Agent ランタイム（約 55 MB）が存在しない場合のみダウンロード。独自のディレクトリとアンインストーラーで、WinUI3 のみを削除し Agent / データ / WebView2 エディションを残す。両エディションは Agent とデータを共有。Microsoft Store / MSIX は公開中です。</li>
           <li>ケイパビリティ・レジストリの信頼性修正：Agent はリレー接続が確立するとケイパビリティ表を即時プッシュし、リレーはキャッシュしてスマートフォンの要求に即座に応答。リレーの tick を 1 秒に制限し、Android は最後の既知のレジストリを保持して再試行するため、スマートフォンで「応答なし」が起きなくなります。</li>
-          <li>Windows 7 互換版は 0.5 に含まれません。1.0 で WebView2 方式として予定し、後日 VM で互換性を検証します。</li>
+          <li>Windows 7 互換版は 0.5 に含まれません。1.0 で WebView2 方式として予定し、Windows 11 の Windows 7 互換モードで検証します（VM は使いません）。</li>
           <li>Android の外観 UI モード：従来の「XP」枠が「WinUI 3」になり、Android 専用の正式な第 2 UI モードとして有効化。WinUI 3 を選ぶと、色テーマではなく完全な WinUI 3 スタイル UI（Fluent サーフェス、WinUI アクセント、NavigationView ナビゲーション、作り直されたカード / コントロール）に即時切替。標準 UI は現行の見た目を維持。</li>
           <li>WinUI 3 インストーラーの UI とアイコンを刷新し、接続方式を統一：LAN ペアリングは PIN またはリンク、リレーログインはペアコード、リモートはコード + PIN。</li>
           <li>バックグラウンド自動起動：Agent とリレーはウィンドウを開かず非表示で起動します（トレイ）。WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）は 1.0 で予定。</li>

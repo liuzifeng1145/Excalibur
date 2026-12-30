@@ -420,7 +420,12 @@
         <div class="road-step reveal">
           <span class="ver">1.0</span>
           <div><h3>手机 ↔ 电脑双向互通</h3><p>电脑可以查询手机的数据（电量、通知、媒体等），手机也能查询电脑；双向能力与事件总线，权限可撤销。WinUI 3 应用后台常驻／自动启动（托盘）。</p></div>
-          <span class="road-state">大版本</span>
+          <span class="road-state" id="onezero-road-state" data-underway="正式开干">大版本</span>
+        </div>
+        <div class="road-step reveal">
+          <span class="ver">1.1</span>
+          <div><h3>手环版本</h3><p>正式开发手环版本，加入小米手环作为互通新变量；计划在米坛社区发布。</p></div>
+          <span class="road-state">规划中</span>
         </div>
       </div>
     </div>
@@ -466,7 +471,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;line-height:1.8;color:var(--dim);font-size:14px">
           <div><b style="color:var(--fg)">Windows 11</b><br>推荐 WinUI 3 原生版（直装 EXE 已开放；Microsoft Store 已上架）；WebView2 标准版同样可用。</div>
           <div><b style="color:var(--fg)">Windows 10</b><br>推荐 WebView2 标准版（本次开放下载）。</div>
-          <div><b style="color:var(--fg)">Windows 7 兼容版</b><br>不纳入 0.5 更新计划；计划随 1.0 推出，采用 WebView2 方案，后续在虚拟机验证兼容性。</div>
+          <div><b style="color:var(--fg)">Windows 7 兼容版</b><br>不纳入 0.5 更新计划；计划随 1.0 推出，采用 WebView2 方案，使用 Windows 11 的 Windows 7 兼容模式验证（不建虚拟机）。</div>
         </div>
         <p style="margin-top:10px;color:var(--dim);font-size:13px">WinUI 3 面向新系统，Windows 11 体验最佳；直装 EXE 已开放；Microsoft Store 版本已上架。</p>
       </div>
@@ -482,7 +487,7 @@
           <li>WinUI 3 原生版主下载入口改为 GitHub 完整离线包（GASW-WinUI3-Setup-0.5-Offline.exe，143.1 MB）：自带 Agent，断网可装；Gitee 保留 88.2 MB 轻量包 + 55 MB Agent 按需下载作为大陆备用。</li>
           <li>WinUI 3 原生版独立安装包上线：GASW-WinUI3-Setup-0.5.exe（约 88 MB），带自己的 WinUI 3 Fluent 安装界面；不安装 WebView2 标准版；未检测到 Agent 时自动下载运行组件（约 55 MB）；独立目录与独立卸载器，卸载只删 WinUI3、保留 Agent/数据/WebView2 版；两边共用 Agent 与数据。Microsoft Store / MSIX 已上架。</li>
           <li>能力注册表常态化修复：Agent 连接中继后主动推送能力表，中继缓存并立即响应手机请求；中继 tick 限流到 1 秒降低延迟；Android 自动重试并保留上次能力表，手机能力页不再出现「无响应」。</li>
-          <li>Windows 7 兼容版不纳入 0.5 更新计划，计划随 1.0 推出（采用 WebView2 方案，后续在虚拟机验证兼容性）。</li>
+          <li>Windows 7 兼容版不纳入 0.5 更新计划，计划随 1.0 推出（采用 WebView2 方案，使用 Windows 11 的 Windows 7 兼容模式验证（不建虚拟机））。</li>
           <li>Android 外观 UI 模式：旧的“XP”槽位改为“WinUI 3”，仅作为 Android 端真正的第二套 UI 模式启用；选择 WinUI 3 会立即切换到完整的 WinUI 3 风格界面（Fluent 表面、WinUI 强调色、NavigationView 导航、重做的卡片 / 控件），而不是颜色主题；标准 UI 保持现有外观。</li>
           <li>WinUI 3 安装器界面与图标刷新，连接方案统一：局域网配对使用 PIN 或链接，中继登录使用配对码，远程访问使用远程码 + PIN。</li>
           <li>后台自动启动：Agent 与中继以隐藏方式启动，不弹出窗口（托盘）；WinUI 3 应用后台常驻／自动启动（托盘）计划随 1.0。</li>

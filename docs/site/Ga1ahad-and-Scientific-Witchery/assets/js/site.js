@@ -27,6 +27,15 @@
     reveals.forEach((el) => el.classList.add('in'));
   }
 
+  /* Official 1.0 start marker from 2027-01-01 00:00 UTC+8 */
+  const onezeroState = $('#onezero-road-state');
+  if (onezeroState) {
+    const setOnezeroUnderway = () => { if (onezeroState.dataset.underway) onezeroState.textContent = onezeroState.dataset.underway; };
+    const onezeroAt = new Date('2027-01-01T00:00:00+08:00').getTime();
+    if (Date.now() >= onezeroAt) setOnezeroUnderway();
+    else { const ms = onezeroAt - Date.now(); if (ms < 2147483647) setTimeout(setOnezeroUnderway, ms); }
+  }
+
   /* Background music: autoplay when allowed, first-gesture fallback. */
   const bgm = $('#bgm');
   const audio = $('#bgmAudio');
