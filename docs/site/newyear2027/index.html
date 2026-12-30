@@ -854,6 +854,8 @@ function spoilerConfirm(e) {
   var CHRONO_START = GASW_AT - 2*60*1000;
   var CHRONO_SRC = '/audio/chrono-trigger.mp3';
   var CHRONO_TRACK = '光田康典《クロノ・トリガー》';
+  var PCT_LABEL='主题切换';
+  var PRE_AT = new Date('2026-12-31T00:00:00+08:00').getTime();
   var CD_NAME='主题切换倒计时', DAY_UNIT='天', SWITCH_LYRIC='主题正式开始切换', STATUS_TEXT='播放中';
   var TRACK = isForced() ? '《Love Is A Long Road》' : (Date.now() >= GASW_AT ? GASW_TRACK : (Date.now() >= CHRONO_START ? CHRONO_TRACK : 'Mili《Excαlibur》'));
   if (Date.now() >= GASW_AT) { a.src = GASW_SRC; a.loop = true; }
@@ -926,10 +928,11 @@ function spoilerConfirm(e) {
       var m=Math.floor(left/60000), s=Math.floor(left%60000/1000);
       cd.textContent=CD_NAME+' '+pad(m)+':'+pad(s);
     }
+    if(now>=PRE_AT){ var p=Math.min(1,Math.max(0,(now-PRE_AT)/(GASW_AT-PRE_AT))); cd.textContent += ' · '+PCT_LABEL+' '+(p*100).toFixed(4)+'%'; }
     cd.title='距 2027-01-01 00:00（UTC+8）'; cd.style.display='block'; box.classList.add('countdown-mode');
   }
   updateCountdown();
-  setInterval(updateCountdown, 1000);
+  setInterval(updateCountdown, 250);
   apply();
 })();
 </script>
