@@ -346,6 +346,20 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
 </style>
 <style id="hidden-guard">[hidden]{display:none!important}</style>
 <style id="gta-retro-link-style">.gta-retro-link{display:none!important}.work.gta.done .gta-retro-link{display:block!important}</style>
+<style id="fadian-card-style">
+html .work.fadian{position:relative;overflow:hidden;border:1px solid rgba(231,194,122,.48)!important;background:radial-gradient(420px 220px at 90% 0%,rgba(231,194,122,.2),transparent 62%),radial-gradient(380px 260px at 0% 100%,rgba(226,85,95,.18),transparent 62%),linear-gradient(150deg,rgba(30,16,24,.97),rgba(9,10,17,.98))!important;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+html .work.fadian::before{content:"癫";position:absolute;right:8px;bottom:-34px;font-family:"ZTE ZhengYuan","STSong",serif;font-size:174px;line-height:1;color:rgba(255,255,255,.045);pointer-events:none}
+html .work.fadian > *{position:relative;z-index:1}
+html .work.fadian > .bar.fadian-bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;background:linear-gradient(180deg,#e7c27a,#e2555f 55%,#9eccbe)}
+html .work.fadian .k{color:#e7c27a!important;letter-spacing:.14em}
+html .work.fadian h3{font-family:"ZTE ZhengYuan","STSong",serif!important;font-size:42px!important;line-height:1.05!important;color:#fff4e6!important;letter-spacing:.12em;margin:2px 0!important;text-shadow:0 0 24px rgba(231,194,122,.25)}
+html .work.fadian .fadian-sub{font-family:"STKaiti","KaiTi",serif;font-size:15px;line-height:1.5;color:#e7c27a;margin:0 0 8px;font-weight:600}
+html .work.fadian p{color:#e1d4d4!important}
+html .work.fadian .tag{border-color:rgba(231,194,122,.35)!important;color:#f2ddb1!important;background:rgba(231,194,122,.08)!important}
+html .work.fadian .fadian-more{display:inline-block;margin-top:auto;padding-top:10px;color:#9eccbe;font-size:13px;font-weight:700}
+html .work.fadian:hover{border-color:rgba(231,194,122,.78)!important;transform:translateY(-2px);box-shadow:0 18px 46px rgba(0,0,0,.32),0 0 0 1px rgba(231,194,122,.15)}
+@media(max-width:800px){html .work.fadian h3{font-size:36px!important}}
+</style>
 </head>
 <body >
 <div id="gta-veil"></div>
@@ -437,6 +451,16 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
         <span class="tag" style="border-color:#1f5a5a;color:#4fd1c5">av↔BV 工具</span>
       </div>
     </a>
+
+      <a class="work fadian" id="card-fadian" href="/fadian/" hidden>
+      <span class="bar fadian-bar"></span>
+      <div class="k">MADNESS · 镇站之宝</div>
+      <h3>发癫</h3>
+      <p class="fadian-sub">本站野史：死局大乱炖</p>
+      <p>十三名魔女、一台空气净化器和一百条互相打脸的档案；纯发癫，零逻辑，猫已阅。</p>
+      <div class="tags"><span class="tag">十万汉字</span><span class="tag">纯野史</span><span class="tag">猫已阅</span></div>
+      <span class="fadian-more">进入发癫 ↗</span>
+      </a>
 
 </div>
 
@@ -1120,6 +1144,16 @@ function spoilerConfirm(e) {
 <script>
 (function(){var t=new Date('2027-01-03T00:00:00+08:00').getTime();function go(){var c=document.getElementById('card-newyear'),grid=document.getElementById('retro-grid'),sec=document.getElementById('retro'),sim=document.getElementById('retro-sim');if(c&&grid&&c.parentNode!==grid)grid.appendChild(c);if(sim)sim.hidden=false;if(sec)sec.classList.add('on');}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
 </script>
+
+<script id="fadian-open">
+(function(){
+  var T = new Date('2027-01-01T00:00:00+08:00').getTime();
+  function go(){ var c = document.getElementById('card-fadian'); if (c) c.hidden = false; }
+  function schedule(){ var ms = T - new Date().getTime(); if (ms <= 0) { go(); return; } setTimeout(ms > 2147483647 ? schedule : go, Math.min(ms, 2147483647)); }
+  schedule();
+})();
+</script>
+
 </body>
 </html>
 
