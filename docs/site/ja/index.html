@@ -492,10 +492,8 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
   <div class="work" id="roadmap-card" style="cursor:default">
     <div class="k">これから · ロードマップ</div>
     <div class="road-list">
-      <div class="road-row"><b>1.0</b><span>The WinUI 3 app's background residency / launch at startup (tray) will be officially supported in 1.0</span></div>
-      <div class="road-row"><b>1.0</b><span>WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）は 1.0 で正式対応</span></div>
-<div class="road-row" id="onezero-started" hidden><b>1.0</b><span>正式始動：2027-01-01 12:00（UTC+8）から自動開発を進行中</span></div>
-      <div class="road-row"><b>1.1</b><span>バンド版：Xiaomi Smart Band 9 Pro を基準に UI を作り直し、スマートフォンの Bluetooth と Mi Fitness などの同様の接続チャネルを使用。WinUI 3 なども同時に対応。米壇コミュニティで公開予定</span></div>
+      <div class="road-row"><b>1.0</b><span>WinUI 3 アプリのバックグラウンド常駐／自動起動（トレイ）は 1.0 で正式対応<span id="onezero-started" hidden> · 正式始動：2027-01-01 12:00（UTC+8）から自動開発を進行中</span></span></div>
+<div class="road-row"><b>1.1</b><span>バンド版：Xiaomi Smart Band 9 Pro を基準に UI を作り直し、スマートフォンの Bluetooth と Mi Fitness などの同様の接続チャネルを使用。WinUI 3 なども同時に対応。米壇コミュニティで公開予定</span></div>
             <div class="road-row"><b>長期</b><span>折りたたみ画面への対応と HarmonyOS 版：ハードウェアの入手が前提のため、時期は未定</span></div>
     </div>
   </div>
@@ -519,8 +517,14 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
     
   </div>
 
-<section id="retro"><div class="wrap"><h2>振り返り</h2>
-  <div class="retro-grid" id="retro-grid"></div>
+<section id="retro"><div class="wrap"><h2>歴史の振り返り</h2>
+  <div class="retro-grid" id="retro-grid">
+    <div class="work" id="retro-sim" hidden style="cursor:default">
+      <div class="k">ARCHIVE · INTERACTIVE</div>
+      <h3>2027 年越しカウントダウン · 5 分間の振り返りシミュレーション</h3>
+      <p>架空の時刻 2026-12-31 23:55 → 2027-01-01 00:00（UTC+8）<br>静止カバーと配色のゆっくりした移行 → 2027 テーマと動画背景。繰り返し視聴できるインタラクティブコンテンツ。<br><a href="/ja/newyear2027/">5 分間シミュレーションを開く ↗</a></p>
+    </div>
+  </div>
 </div></section>
 
 <section id="author"><div class="wrap"><h2>作者</h2><div class="work" style="cursor:default">
@@ -1107,6 +1111,9 @@ function spoilerConfirm(e) {
 
 <script>
 (function(){var t=new Date('2027-01-01T12:00:00+08:00').getTime();function go(){var e=document.getElementById('onezero-started');if(e)e.hidden=false;}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
+</script>
+<script>
+(function(){var t=new Date('2027-01-03T00:00:00+08:00').getTime();function go(){var c=document.getElementById('card-newyear'),grid=document.getElementById('retro-grid'),sec=document.getElementById('retro'),sim=document.getElementById('retro-sim');if(c&&grid&&c.parentNode!==grid)grid.appendChild(c);if(sim)sim.hidden=false;if(sec)sec.classList.add('on');}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
 </script>
 </body>
 </html>

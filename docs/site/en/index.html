@@ -492,9 +492,8 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
   <div class="work" id="roadmap-card" style="cursor:default">
     <div class="k">FUTURE · ROADMAP</div>
     <div class="road-list">
-      <div class="road-row"><b>1.0</b><span>The WinUI 3 app's background residency / launch at startup (tray) will be officially supported in 1.0</span></div>
-<div class="road-row" id="onezero-started" hidden><b>1.0</b><span>Official start: automated development underway since 2027-01-01 12:00 (UTC+8)</span></div>
-      <div class="road-row"><b>1.1</b><span>Band edition: a new UI based on Xiaomi Smart Band 9 Pro, paired over phone Bluetooth via Mi Fitness-style channels; WinUI 3 and the other editions adapted together; planned for release on the Mi Band community (米坛社区)</span></div>
+      <div class="road-row"><b>1.0</b><span>The WinUI 3 app's background residency / launch at startup (tray) will be officially supported in 1.0<span id="onezero-started" hidden> · Official start: automated development underway since 2027-01-01 12:00 (UTC+8)</span></span></div>
+<div class="road-row"><b>1.1</b><span>Band edition: a new UI based on Xiaomi Smart Band 9 Pro, paired over phone Bluetooth via Mi Fitness-style channels; WinUI 3 and the other editions adapted together; planned for release on the Mi Band community (米坛社区)</span></div>
             <div class="road-row"><b>Long term</b><span>Foldable-screen support and the HarmonyOS version: both depend on hardware arriving; not scheduled</span></div>
     </div>
   </div>
@@ -518,8 +517,14 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
     
   </div>
 
-<section id="retro"><div class="wrap"><h2>Retrospective</h2>
-  <div class="retro-grid" id="retro-grid"></div>
+<section id="retro"><div class="wrap"><h2>History Retrospective</h2>
+  <div class="retro-grid" id="retro-grid">
+    <div class="work" id="retro-sim" hidden style="cursor:default">
+      <div class="k">ARCHIVE · INTERACTIVE</div>
+      <h3>2027 New Year Countdown · 5-minute retrospective simulation</h3>
+      <p>Simulated time 2026-12-31 23:55 → 2027-01-01 00:00 (UTC+8)<br>Static cover and palette slow transition → 2027 theme and dynamic video; replayable interactive content.<br><a href="/en/newyear2027/">Open 5-minute simulation ↗</a></p>
+    </div>
+  </div>
 </div></section>
 
 <section id="author"><div class="wrap"><h2>Author</h2><div class="work" style="cursor:default">
@@ -1106,6 +1111,9 @@ function spoilerConfirm(e) {
 
 <script>
 (function(){var t=new Date('2027-01-01T12:00:00+08:00').getTime();function go(){var e=document.getElementById('onezero-started');if(e)e.hidden=false;}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
+</script>
+<script>
+(function(){var t=new Date('2027-01-03T00:00:00+08:00').getTime();function go(){var c=document.getElementById('card-newyear'),grid=document.getElementById('retro-grid'),sec=document.getElementById('retro'),sim=document.getElementById('retro-sim');if(c&&grid&&c.parentNode!==grid)grid.appendChild(c);if(sim)sim.hidden=false;if(sec)sec.classList.add('on');}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
 </script>
 </body>
 </html>

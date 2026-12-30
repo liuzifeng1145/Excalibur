@@ -492,9 +492,8 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
   <div class="work" id="roadmap-card" style="cursor:default">
     <div class="k">FUTURE · ROADMAP</div>
     <div class="road-list">
-      <div class="road-row"><b>1.0</b><span>WinUI 3 应用的后台常驻／开机自启（托盘）将在 1.0 正式支持</span></div>
-<div class="road-row" id="onezero-started" hidden><b>1.0</b><span>正式开干：2027-01-01 12:00（UTC+8）起自动化开发进行中</span></div>
-      <div class="road-row"><b>1.1</b><span>手环版本：以小米手环 9 Pro 为基础重做一套 UI，经手机蓝牙走小米运动健康等类似连接通道；WinUI 3 等同步适配；计划在米坛社区发布</span></div>
+      <div class="road-row"><b>1.0</b><span>WinUI 3 应用的后台常驻／开机自启（托盘）将在 1.0 正式支持<span id="onezero-started" hidden> · 正式开干：2027-01-01 12:00（UTC+8）起自动化开发进行中</span></span></div>
+<div class="road-row"><b>1.1</b><span>手环版本：以小米手环 9 Pro 为基础重做一套 UI，经手机蓝牙走小米运动健康等类似连接通道；WinUI 3 等同步适配；计划在米坛社区发布</span></div>
             <div class="road-row"><b>远期</b><span>折叠屏适配、鸿蒙版：依赖设备到位，不排期</span></div>
     </div>
   </div>
@@ -518,8 +517,14 @@ html.gasw-2027 #bgm-txt{display:inline!important;color:#ffffff!important}
     
   </div>
 
-<section id="retro"><div class="wrap"><h2>回顾</h2>
-  <div class="retro-grid" id="retro-grid"></div>
+<section id="retro"><div class="wrap"><h2>历史回顾</h2>
+  <div class="retro-grid" id="retro-grid">
+    <div class="work" id="retro-sim" hidden style="cursor:default">
+      <div class="k">ARCHIVE · INTERACTIVE</div>
+      <h3>2027 跨年倒计时 · 5 分钟回顾模拟</h3>
+      <p>虚构时间 2026-12-31 23:55 → 2027-01-01 00:00（UTC+8）<br>静态封面与配色慢速过渡 → 2027 主题与动态视频；可交互重看。<br><a href="/newyear2027/">进入 5 分钟模拟 ↗</a></p>
+    </div>
+  </div>
 </div></section>
 
 <section id="author"><div class="wrap"><h2>作者</h2><div class="work" style="cursor:default">
@@ -1106,6 +1111,9 @@ function spoilerConfirm(e) {
 
 <script>
 (function(){var t=new Date('2027-01-01T12:00:00+08:00').getTime();function go(){var e=document.getElementById('onezero-started');if(e)e.hidden=false;}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
+</script>
+<script>
+(function(){var t=new Date('2027-01-03T00:00:00+08:00').getTime();function go(){var c=document.getElementById('card-newyear'),grid=document.getElementById('retro-grid'),sec=document.getElementById('retro'),sim=document.getElementById('retro-sim');if(c&&grid&&c.parentNode!==grid)grid.appendChild(c);if(sim)sim.hidden=false;if(sec)sec.classList.add('on');}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
 </script>
 </body>
 </html>
