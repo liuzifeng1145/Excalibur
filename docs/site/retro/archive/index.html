@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<script id="retro-archive-bridge">
+(function(){
+  var p=new URLSearchParams(location.search);
+  var pos=Math.min(300,Math.max(0,parseFloat(p.get('t')||'0')||0));
+  var playing=p.get('autoplay')==='1';
+  var TARGET=new Date('2026-11-18T19:00:00+08:00').getTime(), START=TARGET-5*60*1000;
+  Date.now=function(){return START+pos*1000;};
+  function post(){try{parent.postMessage({type:'retro-time',pos:pos,playing:playing,released:pos>=300},'*');}catch(e){}}
+  function audio(){return document.getElementById('bgm-audio');}
+  function pauseAudio(){try{var a=audio();if(a)a.pause();}catch(e){}}
+  function playAudio(){try{var a=audio();if(a&&a.paused)a.play().catch(function(){});}catch(e){}}
+  window.addEventListener('message',function(e){var d=e.data||{};if(d.type==='retro-play'){playing=true;playAudio();}else if(d.type==='retro-pause'){playing=false;pauseAudio();}});
+  document.addEventListener('DOMContentLoaded',function(){if(!playing)pauseAudio();post();});
+  setInterval(function(){if(playing){pos=Math.min(300,pos+0.05);}else pauseAudio();if(playing)playAudio();post();},50);
+  setInterval(function(){if(!playing)pauseAudio();},100);
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我宣布个事叫我mc玩家 · 作品集</title>
+<style>
+  :root{
+    --bg:#0b0d12; --card:#14181f; --stroke:#232937;
+    --text:#eef0f6; --text2:#a8b0c0; --text3:#6f7789;
+    --a:#8b5cf6; --b:#22d3ee; --ash:#f59e0b;
+    --font:"HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1000px 520px at 50% -10%,#1a1330,var(--bg) 62%);
+       color:var(--text);font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header{padding:26px 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;
+          background:linear-gradient(135deg,#2a1e4d,#0f3b46);border:1px solid var(--stroke)}
+  .who b{font-size:17px}
+  .who small{display:block;color:var(--text3);font-size:12.5px}
+  .links{margin-left:auto;display:flex;gap:14px;font-size:13.5px;color:var(--text2);flex-wrap:wrap}
+  .links a:hover{color:var(--b)}
+
+  .hero{padding:40px 0 10px}
+  .hero h1{font-size:40px;margin:0 0 10px;letter-spacing:.5px}
+  .hero p{color:var(--text2);margin:0;max-width:640px;font-size:15.5px}
+
+  h2{font-size:15px;letter-spacing:3px;color:var(--text3);font-weight:600;
+     margin:44px 0 16px;text-transform:uppercase}
+
+  .works{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+  @media(max-width:800px){.works{grid-template-columns:1fr}}
+
+  .work{display:block;background:var(--card);border:1px solid var(--stroke);border-radius:16px;
+        padding:18px 20px;transition:.18s;position:relative;overflow:hidden}
+  .work:hover{border-color:#3a4152;transform:translateY(-2px)}
+  .work .k{font-size:11.5px;letter-spacing:2px;color:var(--text3);margin-bottom:6px}
+  .work h3{margin:0 0 6px;font-size:18px}
+  .work p{margin:0;color:var(--text2);font-size:13.5px}
+  .work .tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:11px;border:1px solid var(--stroke);border-radius:999px;padding:2px 9px;color:var(--text3)}
+  .work.accent{border-color:#3b2a6a}
+  .work.ash{border-color:#4a3a18}
+  .bar{position:absolute;left:0;top:0;bottom:0;width:3px}
+  .bar.v{background:linear-gradient(180deg,var(--a),var(--b))}
+  .bar.o{background:linear-gradient(180deg,#f59e0b,#7f1d1d)}
+
+  .soon{opacity:.72;border-style:dashed}
+  footer{padding:44px 0 60px;color:var(--text3);font-size:12.5px;text-align:center}
+
+  @media(max-width:760px){
+    .wrap{padding:0 16px}
+    .hero{padding:26px 0 6px}
+    .hero h1{font-size:30px}
+    .hero p{font-size:14.5px}
+    .links{width:100%;margin-left:0;gap:12px;font-size:12.5px}
+    .work{padding:15px 16px}
+    .work h3{font-size:16px}
+  }
+</style>
+<link rel="canonical" href="https://www.liuzifeng.top/">
+<style id="harmony-font">
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+</style>
+<link rel="preload" href="/fonts/HarmonyOS-Sans-SC-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style id="home-bg">
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:url('/images/hue-bg.jpg') center center/cover no-repeat;
+    opacity:.55;filter:saturate(1.15)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,10,14,.62) 0%,rgba(9,10,14,.82) 50%,rgba(9,10,14,.92) 100%)}
+</style>
+
+<style id="dig-style">
+  .work.dig{
+    border:1px solid #6b3a4f;
+    background:linear-gradient(135deg, rgba(251,114,153,.10), rgba(201,162,39,.07) 45%, rgba(15,163,163,.08));
+    box-shadow:inset 0 0 0 1px rgba(251,114,153,.06);
+  }
+  .work.dig:hover{border-color:#8d4a63;box-shadow:0 0 0 1px rgba(251,114,153,.18), 0 10px 30px rgba(0,0,0,.35)}
+  .work.dig{position:relative;overflow:hidden}
+  .work.dig .bar.dig-bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;
+    background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig p{color:#b9b3ad}
+</style>
+
+<style id="persona">
+  /* 四个作品：同一结构，各自色系（渐变底 + 渐变色条 + 同色标签） */
+  .work{position:relative;overflow:hidden;border-radius:16px;padding:18px 20px 20px 24px}
+  .work > .bar{position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;display:block}
+
+  .work.accent{border:1px solid #3a2f5c;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(34,211,238,.07))}
+  .work.accent > .bar{background:linear-gradient(180deg,#8B5CF6,#22D3EE)}
+  .work.accent:hover{border-color:#4d3f7a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.accent .tag{border-color:#4b3a73;color:#a78bfa}
+
+  .work.ash{border:1px solid #5c3a1f;background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(180,83,9,.07))}
+  .work.ash > .bar{background:linear-gradient(180deg,#F59E0B,#B45309)}
+  .work.ash:hover{border-color:#7a4a24;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.ash .tag{border-color:#7a4a24;color:#fbbf24}
+
+  .work.moe{border:1px solid #24503f;background:linear-gradient(135deg,rgba(52,211,153,.09),rgba(16,185,129,.05))}
+  .work.moe > .bar{background:linear-gradient(180deg,#34D399,#10B981)}
+  .work.moe:hover{border-color:#2f6b53;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.moe .tag{border-color:#2f6b53;color:#6ee7b7}
+
+  .work.dig{border:1px solid #6b3a4f;background:linear-gradient(135deg,rgba(251,114,153,.10),rgba(201,162,39,.07) 45%,rgba(15,163,163,.08))}
+  .work.dig > .bar{background:linear-gradient(180deg,#FB7299,#C9A227 55%,#0FA3A3)}
+  .work.dig:hover{border-color:#8d4a63;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .work.dig .tag{border-color:#7a3450;color:#fb7299}
+
+  /* 统一字体（.work 内部也强制继承） */
+  .work, .work *, .countdown, .k, .tag{font-family:'HarmonyOS Sans SC','HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+</style>
+
+<style id="countdown-font">
+  @font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+  @font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  #gta6, #cd-bday, #cd-bili{
+    font-family:"ZTE ZhengYuan","HarmonyOS Sans SC",system-ui,sans-serif !important;
+    font-weight:700; letter-spacing:1px;
+  }
+</style>
+
+<style id="gta-theme">
+  /* GTA VI：封面图作底 + 霓虹粉/青，字体统一中兴正圆 */
+  .work.gta{
+    border:1px solid #7a2450;
+    background:linear-gradient(135deg,rgba(255,46,136,.12),rgba(0,217,255,.07) 60%,rgba(26,11,30,.55));
+    position:relative;overflow:hidden;
+  }
+  .work.gta > .gta-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FF2E88,#B026FF 50%,#00D9FF)}
+  .work.gta:hover{border-color:#a02f68;box-shadow:0 12px 34px rgba(255,46,136,.18)}
+  .work.gta .k{color:#ff8ac4;font-family:"ZTE ZhengYuan",Consolas,monospace;letter-spacing:1.8px}
+  .work.gta h3{color:#ffe3f1;font-family:"ZTE ZhengYuan","HarmonyOS Sans SC",sans-serif;letter-spacing:.5px}
+  .work.gta p{color:#e6d6df}
+  .work.gta a{color:#00D9FF}
+  .work.gta #gta6{font-family:"ZTE ZhengYuan",Consolas,monospace;font-weight:700;color:#FF2E88;text-shadow:0 0 14px rgba(255,46,136,.45)}
+</style>
+
+<style id="gta-mode">
+  /* 解禁后临时把全站背景换成 GTA6 封面 */
+  html.gta-mode body::before{background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat !important;opacity:.55 !important;filter:saturate(1.05)}
+  html.gta-mode body::after{background:linear-gradient(180deg,rgba(10,4,12,.72),rgba(10,4,12,.86) 55%,rgba(10,4,12,.94)) !important}
+</style>
+
+<style id="gta-fade">
+  /* 解禁过渡：全屏封面淡入（Hue → GTA6 交叉淡化） */
+  #gta-veil{position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat;
+    opacity:0;transition:opacity 1.4s ease;filter:saturate(1.05)}
+  html.gta-mode #gta-veil{opacity:.55}
+  html.gta-mode body::before{opacity:.25;transition:opacity 1.4s ease}   /* Hue 同时变淡 */
+
+  /* 卡片图片层：淡入而不是直接换 background */
+  .card-gta-art{position:absolute;inset:0;border-radius:16px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat;
+    opacity:0;transition:opacity 1.2s ease}
+  .card-gta-art.on{opacity:1}
+  .card-gta-art{z-index:0}
+  .work.gta > *:not(.card-gta-art){position:relative;z-index:1}
+
+  /* 文字切换时的淡出淡入 */
+  #gta6{transition:opacity .45s ease}
+</style>
+</head>
+<body>
+<div id="gta-veil"></div>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="/images/app-icon.png" alt="icon" style="object-fit:cover;padding:0">
+    <div class="who">
+      <b>我宣布个事叫我mc玩家</b>
+      <small>独立开发者 / 萌百编辑者 / B 站 UP 主</small>
+    </div>
+    <div class="links">
+      <a href="/excalibur/">Excαlibur</a>
+      <a href="/bili/">考古档案</a>
+      <a href="/manosaba/">死局档案</a>
+      <a href="/changelog/">更新记录</a>
+      <a href="https://space.bilibili.com/1039201913" target="_blank" rel="noopener">B 站</a>
+      <a href="https://www.xiaoheihe.cn/app/user/profile/61224411" target="_blank" rel="noopener">小黑盒</a>
+      <a href="https://gitee.com/liuzifeng114514" target="_blank" rel="noopener">Gitee</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>做点能用、也值得存档的东西</h1>
+    <p>硬件监控、社区工具、游戏考据。一个人从想法到发布，AI 参与实现，审美与判断自己来。</p>
+  </div>
+
+  <h2>作品</h2>
+  <div class="works">
+    <div class="work accent" style="position:relative">
+      <span class="bar v"></span>
+      <div class="k">WINDOWS · ANDROID</div>
+      <h3>Excαlibur</h3>
+      <p>跨平台硬件监控。三源合一、风扇曲线、媒体控制、扫码配对，数据留在自己机器上。</p>
+      <div class="tags"><span class="tag">1.1.0</span><span class="tag">MIT</span><span class="tag">五语言</span></div>
+      <a href="https://gitee.com/liuzifeng114514/Excalibur/releases/download/v1.2/Excalibur-Setup-1.2.exe" style="display:inline-block;margin-top:10px;margin-right:14px;color:#22d3ee;border-bottom:1px solid #22d3ee88;font-size:13px">下载 Windows 版 ↓</a><a class="more" href="/excalibur/" style="display:inline-block;margin-top:10px;color:#22d3ee;border-bottom:1px solid #22d3ee88;font-size:13px">查看详情 →</a>
+    </div>
+    <a class="work ash" href="/manosaba/" onclick="return spoilerConfirm(event)">
+      <span class="bar o"></span>
+      <div class="k">ARCHIVE · 考据</div>
+      <h3>魔法少女的魔女审判 · 死局档案</h3>
+      <p>十三名囚人、十三条原罪、一场没有赢家的审判。含全文剧透，区分「已证实 / 待定 / 存疑」。</p>
+      <div class="tags"><span class="tag">CV 表</span><span class="tag">跨作重合</span><span class="tag" style="border-color:#7f1d1d;color:#fca5a5">⚠ 含全文剧透</span></div>
+    </a>
+
+    <div class="work moe">
+      <span class="bar moe-bar"></span>
+      <div class="k">EDGE EXTENSION</div>
+      <h3><a href="https://gitee.com/liuzifeng114514/moegirl-adblock/releases" target="_blank" rel="noopener" style="color:inherit;border:0">萌娘百科去广告插件</a></h3>
+      <p>给萌百编辑者用的净化器。网络层拦截 + DOM 清理 + 反拦截弹窗兜底，正文零误伤。</p>
+      <div class="tags"><span class="tag">Manifest V3</span><span class="tag">MIT</span></div>
+      <a href="https://gitee.com/liuzifeng114514/moegirl-adblock/releases/download/v1.0.0/moegirl-adblock-v1.0.0.zip" style="display:inline-block;margin-top:10px;color:#34d399;border-bottom:1px solid #34d39988;font-size:13px">下载正式版 v1.0.0 ↓</a>
+    </div>
+
+      <a class="work dig" href="/bili/">
+      <span class="bar dig-bar"></span>
+      <div class="k" style="color:#e8a0b4">ARCHIVE · 考古</div>
+      <h3 style="color:#f4c7d6">哔哩哔哩 · 考古档案</h3>
+      <p>从 mikufans.cn 到十周年：错误页考古、接口变迁、弹幕协议、播放器架构，15 张网页存档逐年核对。</p>
+      <div class="tags">
+        <span class="tag" style="border-color:#7a3450;color:#fb7299">技术考古</span>
+        <span class="tag" style="border-color:#6b5420;color:#d9b25a">15 张存档</span>
+        <span class="tag" style="border-color:#1f5a5a;color:#4fd1c5">av↔BV 工具</span>
+      </div>
+    </a>
+
+</div>
+
+  <h2>倒计时</h2>
+  <div class="works">
+    <div class="work gta" id="card-gta" style="cursor:default">
+      <span class="bar gta-bar"></span>
+      <div class="k" style="color:#ff8ac4">COUNTDOWN · GTA VI</div>
+      <h3 style="color:#ffd1e8">侠盗猎车手 VI</h3>
+      <p>2026-11-18 19:00（UTC+8）· 新西兰首发<br><a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">Rockstar 官网 ↗</a> · <a href="https://www.bilibili.com/video/BV1boJ168En2" target="_blank" rel="noopener" style="color:#22D3EE;font-weight:600;border-bottom:1px solid #22d3ee88;text-decoration:none">官方宣传片（B 站）↗</a> · 按 UTC+8 倒计时<br>罪城见！！！佛罗里达不养闲人！！！</p>
+      <div id="gta6" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;letter-spacing:1px;color:#ff2e88">-- 天 --:--:--</div>
+    </div>
+    <div class="work" id="card-bday" style="cursor:default;display:none;border-color:#7f1d1d">
+      <div class="k">COUNTDOWN · BIRTHDAY</div>
+      <h3>生日</h3>
+      <p>还有 100 天以内才会出现。</p>
+      <div id="cd-bday" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#fca5a5">--</div>
+    </div>
+    <div class="work" style="cursor:default;border-color:#4c1d95">
+      <div class="k">SINCE · BILIBILI</div>
+      <h3>本人哔哩哔哩频道创立时间</h3>
+      <p>注册时间为 2021-09-19</p>
+      <div id="cd-bili" style="margin-top:12px;font-family:\'Consolas\',monospace,'HarmonyOS Sans','MiSans','PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-size:22px;color:#c4b5fd">--</div>
+      <p style="margin-top:6px;font-size:12px;color:#6f7789">按 UTC+8（Asia/Hong_Kong）计算</p>
+    </div>
+  </div>
+
+  <h2>正在做</h2>
+  <div class="work" style="cursor:default">
+    <div class="k">ROADMAP</div>
+    <p style="margin-top:4px">
+      Excαlibur 1.2：安卓桌面小组件 · OTA 升级收尾 · 安装器健壮性<br>
+      死局档案馆：补齐「待定」项，等官方公告再动
+    </p>
+  </div>
+
+  
+  <div class="footer-links" style="margin-top:26px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px">
+    <a href="/excalibur/" style="color:#22d3ee">Excαlibur 产品页</a>
+    <a href="/bili/" style="color:#22d3ee">哔哩哔哩考古档案</a>
+    <a href="/manosaba/" style="color:#22d3ee">死局档案</a>
+    <a href="/changelog/" style="color:#22d3ee">更新日志</a>
+  </div>
+<footer>
+    所有作品均由本人独立完成 · 代码开源（MIT） · 文档与考据持续更新<br>
+    <span style="color:#4b5563">made with DeepSeek Harness</span>
+  </footer>
+</div>
+
+<script>
+function spoilerConfirm(e) {
+  if (sessionStorage.getItem('mano_spoiler_ok') === '1') return true;
+  if (confirm('《魔法少女的魔女审判 · 死局档案》包含真结局与角色死亡等全文剧透。\n\n确定要进去吗？')) {
+    sessionStorage.setItem('mano_spoiler_ok', '1');
+    return true;
+  }
+  e.preventDefault();
+  return false;
+}
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('countdown');
+  if (!el) return;
+  var target = new Date('2027-01-11T18:00:00+09:00').getTime();
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '活动已开始 / 已结束'; return; }
+    var day = Math.floor(d / 86400000);
+    var h = Math.floor(d % 86400000 / 3600000);
+    var m = Math.floor(d % 3600000 / 60000);
+    var s = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+
+<script>
+(function(){
+  var el = document.getElementById('gta6');
+  if (!el) return;
+  var target = new Date('2026-11-18T19:00:00+08:00').getTime();
+  var DELETE_AT = new Date('2026-12-01T00:00:00+08:00').getTime();
+  var FORCE = /[?&]gta=1/.test(location.search);
+  function enterMode(){
+    document.documentElement.classList.add('gta-mode');   // 全屏封面 1.4s 淡入
+    var c0 = document.getElementById('card-gta');
+    if (c0 && !c0.querySelector('.card-gta-art')) {
+      var art = document.createElement('div');
+      art.className = 'card-gta-art';
+      c0.insertBefore(art, c0.firstChild);
+      setTimeout(function(){ art.classList.add('on'); }, 60);
+    }
+    if (c0) c0.style.background = 'transparent';
+    if (c0 && !document.getElementById('gta-celebrate')) {
+      var d0 = document.createElement('div');
+      d0.id = 'gta-celebrate';
+      d0.textContent = '🎉 全球首发 · 庆祝《侠盗猎车手 VI》正式上市';
+      d0.style.cssText = 'margin-top:12px;padding:8px 12px;border-radius:10px;font-size:13px;letter-spacing:.3px;' +
+        'color:#ffe3f1;background:linear-gradient(90deg,rgba(255,46,136,.22),rgba(0,217,255,.18));' +
+        'border:1px solid rgba(255,46,136,.45);text-shadow:0 0 10px rgba(255,46,136,.35)';
+      c0.appendChild(d0);
+    }
+    var c = document.getElementById('card-gta');
+    if (c && !c.dataset.released) {
+      c.style.background = "linear-gradient(180deg,rgba(18,5,16,.72),rgba(18,5,16,.88)),url('/images/gta6-cover.jpg') center 28%/cover no-repeat";
+      c.dataset.released = '1';
+    }
+    var tries = 0;
+    (function sw(){
+      if (window.__bgmSwitch) { window.__bgmSwitch('/audio/gta6-theme.mp3','《Love Is A Long Road》'); return; }
+      if (++tries < 30) setTimeout(sw, 100);
+    })();
+  }
+  function tick(){
+    var card = document.getElementById('card-gta');
+    if (Date.now() > DELETE_AT && !FORCE) {
+      if (card) card.remove();
+      document.documentElement.classList.remove('gta-mode');
+      var bgm = document.getElementById('bgm'), au = document.getElementById('bgm-audio');
+      if (au) { try { au.pause(); } catch(e){} }
+      if (bgm) bgm.style.display = 'none';
+      return;
+    }
+    if (FORCE) {
+      enterMode();
+      el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
+      el.style.fontSize = '17px'; el.style.letterSpacing = '0.5px';
+      return;
+    }
+    var d = target - Date.now();
+    if (Date.now() >= target && Date.now() < DELETE_AT) document.documentElement.classList.add('gta-mode');
+    else document.documentElement.classList.remove('gta-mode');
+    if (d <= 0) {
+      enterMode();
+      if (el.textContent.indexOf('欢迎来到') < 0) {
+        el.style.opacity = '0';
+        setTimeout(function(){
+          el.textContent = '欢迎来到里奥尼达 · 罪城见 🌴';
+          el.style.fontSize = '17px'; el.style.letterSpacing = '0.5px';
+          el.style.opacity = '1';
+        }, 450);
+      }
+      return;
+    }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 天 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script>
+(function(){
+  var BDAY="2000-01-16", BTIME="00:00:00", BILI="2021-09-19";
+  function isLeap(y){return (y%4===0 && y%100!==0) || y%400===0;}
+  function doy(d){var st=new Date(d.getFullYear(),0,0);return Math.floor((d-st)/864e5);}
+
+  // 生日：精确到时分秒
+  var el=document.getElementById('cd-bday'), card=document.getElementById('card-bday');
+  if(el){
+    var now=new Date(), y=now.getFullYear();
+    var mk=function(yy){return new Date(yy+'-'+BDAY.slice(5)+'T'+BTIME);};
+    var target=mk(y); if(target-now<0) target=mk(y+1);
+    var left=target-now;
+    var days=Math.ceil(left/864e5);
+    if(days<100){
+      card.style.display='';
+      (function tick(){
+        var d=target-Date.now();
+        if(d<=0){el.textContent='生日快乐！';return;}
+        var D=Math.floor(d/864e5), hh=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
+            mm=String(Math.floor(d%36e5/6e4)).padStart(2,'0'), ss=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+        el.textContent=D+' 天 '+hh+':'+mm+':'+ss;
+        setTimeout(tick,1000);
+      })();
+    }
+  }
+
+  // B 站周年：按真实日历年计算（含闰年）
+  var eb=document.getElementById('cd-bili');
+  if(eb){
+    var a=new Date(BILI), b=new Date();
+    var yrs=b.getFullYear()-a.getFullYear();
+    var annivThisYear=new Date(b.getFullYear(), a.getMonth(), a.getDate());
+    if(b<annivThisYear) yrs-=1;
+    var lastAnniv=new Date(a.getFullYear()+yrs, a.getMonth(), a.getDate());
+    var nextAnniv=new Date(a.getFullYear()+yrs+1, a.getMonth(), a.getDate());
+    var span=nextAnniv-lastAnniv;
+    var frac=(b-lastAnniv)/span;
+    eb.textContent=(yrs+frac).toFixed(1)+' 年';
+  }
+})();
+</script>
+
+<div id="bgm" title="点击切换背景音乐">
+  <span class="dot"></span><span id="bgm-txt">Mili《Excαlibur》 · 播放中</span>
+  <span id="bgm-lyric"></span>
+</div>
+<audio id="bgm-audio" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
+<style>
+  #bgm{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;
+    background:rgba(16,18,24,.86);border:1px solid #2a2a2a;border-radius:999px;padding:8px 14px;
+    font-size:12.5px;color:#c9ccc6;backdrop-filter:blur(8px);cursor:pointer;user-select:none}
+  #bgm:hover{border-color:#3a4152}
+  #bgm #bgm-lyric{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ff8ac4;font-size:12px;display:none}
+  #bgm .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+  #bgm.off .dot{background:#6b645e;box-shadow:none}
+</style>
+<script>
+(function(){
+  var box=document.getElementById('bgm'), a=document.getElementById('bgm-audio'), txt=document.getElementById('bgm-txt');
+  var RELEASE = new Date('2026-11-18T19:00:00+08:00').getTime();
+  var END = new Date('2026-12-01T00:00:00+08:00').getTime();
+  var FORCED = Date.now() >= RELEASE && Date.now() < END;   // 解禁起至 12-01 强制
+  var TRACK = FORCED ? '《Love Is A Long Road》' : 'Mili《Excαlibur》';
+  if (FORCED) { var _a = document.getElementById('bgm-audio'); if (_a) _a.src = '/audio/gta6-theme.mp3'; }
+  var on=localStorage.getItem('bgm_off')!=='1';
+  if (typeof FORCED !== 'undefined' && FORCED) on = true;
+  a.volume=0;
+  function fade(to,ms){var from=a.volume,t0=Date.now();(function step(){var k=Math.min(1,(Date.now()-t0)/ms);
+    a.volume=from+(to-from)*k; if(k<1)requestAnimationFrame(step);})();}
+  function play(){
+    if(!on) return;
+    a.volume = 0.45;                 // 直接给音量，避免淡入失败导致无声
+    var pr = a.play();
+    if (pr && pr.then) pr.then(function(){ }).catch(function(){
+      // 自动播放被拦：等下一次用户手势
+      document.addEventListener('click', function once2(){ a.volume=0.45; a.play().catch(function(){}); document.removeEventListener('click', once2); }, {once:true});
+    });
+  }
+  function apply(){
+    if (FORCED) {
+      box.style.display='flex'; box.style.cursor='default'; box.classList.remove('off');
+      txt.textContent='《Love Is A Long Road》 · 享受不养闲人的里奥尼达州！！！';
+      if (on) play();
+      return;
+    }
+    box.classList.toggle('off',!on);
+    txt.textContent=TRACK+' · '+(on?'播放中':'已关闭');
+    if(on) play();
+    else { fade(0,600); setTimeout(function(){a.pause();},650); }
+  }
+  box.addEventListener('click',function(){ if(FORCED) return; on=!on; localStorage.setItem('bgm_off',on?'0':'1'); apply(); });
+  document.addEventListener('click',function once(){
+    if (FORCED) { a.volume=0; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); }
+    else play();
+    document.removeEventListener('click',once);
+  },{once:true});
+  window.__bgmSwitch=function(src,name){ if(a.getAttribute('src')===src) return; var wasPlaying=on&&!a.paused;
+    a.src=src; TRACK=name; if(wasPlaying){ a.volume=0; a.play().then(function(){fade(0.45,1200);}).catch(function(){}); } apply(); };
+  apply();
+})();
+</script>
+
+<script>
+(function(){
+  var a=document.getElementById('bgm-audio'), el=document.getElementById('bgm-lyric');
+  if(!a||!el) return;
+  var lines=null, i=0;
+  function parse(txt){
+    var out=[];
+    txt.split('\n').forEach(function(l){
+      var m=l.match(/\[(\d+):(\d+)(?:[.:](\d+))?\](.*)/);
+      if(m) out.push({t:(+m[1])*60+(+m[2])+((+m[3]||0)/100), s:m[4].trim()});
+    });
+    return out.filter(function(x){return x.s;});
+  }
+  function tick(){
+    if(!lines || !a.duration || a.paused){ requestAnimationFrame(tick); return; }
+    var t=a.currentTime, cur=null;
+    for(var k=0;k<lines.length;k++){ if(lines[k].t<=t) cur=lines[k]; else break; }
+    if(cur){ el.style.display='inline-block'; el.textContent=cur.s; } else { el.style.display='none'; }
+    requestAnimationFrame(tick);
+  }
+  var origSwitch=window.__bgmSwitch;
+  window.__bgmSwitch=function(src,name){
+    if(origSwitch) origSwitch(src,name);
+    if(src.indexOf('gta6-theme')>=0){
+      fetch('/audio/gta6-theme.lrc').then(function(r){return r.text();}).then(function(t){ lines=parse(t); tick(); }).catch(function(){});
+    } else { lines=null; el.style.display='none'; }
+  };
+})();
+</script>
+</body>
+</html>
