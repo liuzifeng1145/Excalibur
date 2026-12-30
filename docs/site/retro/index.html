@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA VI · 最后 5 分钟倒计时回顾</title>
+<style>
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:"ZTE ZhengYuan";src:url('/fonts/ZTE-ZhengYuan-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:"HarmonyOS Sans SC";src:url('/fonts/HarmonyOS-Sans-SC-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--pink:#ff2e88;--cyan:#00d9ff;--gold:#f0d98b;--bg:#07060c;--text:#fff;--muted:#cfc9d8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+body{overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-2;background:url('/images/gta6-cover.jpg') center 20%/cover no-repeat;opacity:.22;filter:saturate(1.05);transition:opacity 1.6s ease,filter 1.6s ease}
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,12,.35),rgba(8,4,12,.78) 55%,rgba(8,4,12,.96))}
+body.released #bg{opacity:.92;filter:saturate(1.05)}
+#gta6-app{min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1100px;width:100%;margin:0 auto;padding:20px 22px 0;font-size:13px}
+header a{color:var(--gold);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;color:#ffe3f1;font-family:"ZTE ZhengYuan",monospace;letter-spacing:.06em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+main{flex:1;display:grid;place-items:center;padding:34px 22px 110px;position:relative;width:100%}
+#gta6-card,#gta6-release{grid-area:1/1;width:min(860px,100%);text-align:center}
+#gta6-card{border:1px solid rgba(255,46,136,.48);border-radius:20px;padding:36px 26px 32px;background:linear-gradient(135deg,rgba(255,46,136,.10),rgba(0,217,255,.06) 55%,rgba(24,10,30,.72));box-shadow:0 0 0 1px rgba(255,46,136,.06) inset,0 20px 60px rgba(0,0,0,.35);transition:opacity .8s ease,transform .8s ease}
+body.released #gta6-card{opacity:0;transform:translateY(-12px) scale(.985);pointer-events:none}
+.kicker{font-family:"ZTE ZhengYuan",Consolas,monospace;letter-spacing:2px;font-size:12px;color:#ff9bc8;margin:0 0 12px}
+#gta6-card h1{font-size:clamp(34px,6vw,68px);line-height:1.15;margin:0 0 12px;font-family:"ZTE ZhengYuan",Georgia,serif;color:#ffe3f1;text-shadow:0 0 18px rgba(255,46,136,.25)}
+#gta6-card p{margin:8px auto;color:#e6d6df;font-size:14px;line-height:1.85}
+#gta6-time{font-family:"ZTE ZhengYuan",Consolas,monospace;font-size:clamp(54px,11vw,108px);font-weight:700;letter-spacing:2px;color:#ff8ac4;text-shadow:0 0 28px rgba(255,46,136,.45);margin:14px 0 4px;line-height:1.05}
+.hint{color:#a99db5 !important;font-size:12px !important}
+#gta6-start{appearance:none;border:1px solid rgba(255,46,136,.65);background:linear-gradient(135deg,rgba(255,46,136,.35),rgba(0,217,255,.18));color:#fff;border-radius:999px;padding:11px 22px;font:700 15px/1 "ZTE ZhengYuan","HarmonyOS Sans SC",sans-serif;letter-spacing:.06em;cursor:pointer;margin-top:18px;box-shadow:0 0 24px rgba(255,46,136,.18)}
+#gta6-start:hover{filter:brightness(1.14)}
+#gta6-release{opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 1.4s ease 2s,transform 1.4s ease 2s,visibility 0s linear 2s}
+body.released #gta6-release{opacity:1;visibility:visible;transform:none}
+#gta6-release .kicker{color:var(--gold)}
+#gta6-release h2{font-size:clamp(32px,6vw,64px);line-height:1.25;margin:0 0 14px;font-family:"ZTE ZhengYuan",Georgia,serif;color:#fff;text-shadow:0 0 26px rgba(255,46,136,.4)}
+#gta6-release p{font-size:15px;line-height:1.9;color:#ffe3f1;margin:8px 0}
+#gta6-release .rel-note{color:#cfc9d8;font-size:13px}
+#player{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:8000;width:min(920px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(10,8,14,.88);border:1px solid rgba(255,46,136,.35);backdrop-filter:blur(10px);box-shadow:0 12px 36px rgba(0,0,0,.35);font-size:12px;color:#e6d6df}
+#player button{appearance:none;border:1px solid rgba(255,46,136,.45);background:rgba(255,46,136,.15);color:#ffe3f1;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+#player button:hover{border-color:rgba(0,217,255,.7)}
+#gta-seek{flex:1;min-width:80px;accent-color:var(--pink);cursor:pointer}
+#gta-clock{font-family:"ZTE ZhengYuan",Consolas,monospace;color:#ffd1e8;white-space:nowrap;font-size:11px}
+#gta-status{color:#b8aec4;white-space:nowrap;font-size:11px}
+@media (max-width:640px){#gta-status{display:none}header{font-size:11px;padding-top:14px}#player{gap:7px;padding:8px 10px;bottom:10px}#gta-clock{font-size:10px}}
+/* Dedicated retrospective loading animation */
+#retro-loader{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:radial-gradient(700px 460px at 50% 40%,rgba(255,46,136,.13),transparent 65%),radial-gradient(600px 420px at 20% 80%,rgba(0,217,255,.10),transparent 65%),#07060c;color:#fff;transition:opacity .8s ease,visibility .8s ease}
+#retro-loader::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.retro-loader-done #retro-loader{opacity:0;visibility:hidden;pointer-events:none}
+.rl-inner{text-align:center;padding:24px;position:relative;z-index:1}
+.rl-logo{width:70px;height:70px;object-fit:contain;margin:0 auto 16px;display:block;filter:drop-shadow(0 0 18px rgba(255,46,136,.45));animation:rl-float 2.8s ease-in-out infinite}
+.rl-kicker{font-family:"ZTE ZhengYuan",Consolas,monospace;letter-spacing:.26em;font-size:11px;color:#ff9bc8;margin:0 0 14px}
+.rl-title{font-family:"ZTE ZhengYuan",Georgia,serif;font-size:clamp(24px,5vw,44px);letter-spacing:.04em;color:#fff;margin:0 0 12px}
+.rl-sub{color:#cfc9d8;font-size:13px;letter-spacing:.04em;margin:0 0 24px}
+.rl-bar{width:min(380px,72vw);height:3px;margin:0 auto 14px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.rl-bar i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--pink),var(--cyan));transform-origin:left;animation:rl-progress 3.2s cubic-bezier(.22,.61,.36,1) forwards}
+.rl-note{color:#8f849d;font-size:11px;letter-spacing:.08em;margin:0}
+@keyframes rl-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rl-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+</style>
+</head>
+<body>
+<div id="retro-loader" role="status" aria-live="polite">
+  <div class="rl-inner">
+    <img class="rl-logo" src="/Ga1ahad-and-Scientific-Witchery/assets/img/mark.svg" alt="">
+    <p class="rl-kicker">ARCHIVE REPLAY · GTA VI</p>
+    <h1 class="rl-title">正在载入最后 5 分钟</h1>
+    <p class="rl-sub">2026.11.18 18:55 → 19:00（UTC+8）</p>
+    <div class="rl-bar"><i></i></div>
+    <p class="rl-note">GTA VI 倒计时回顾 · 互动播放器</p>
+  </div>
+</div>
+<div id="bg" aria-hidden="true"></div>
+<div id="gta6-app">
+  <header>
+    <a href="/#retro">← 返回历史回顾</a>
+    <span class="brand"><i class="dot"></i>GTA VI · LAST 5 MINUTES</span>
+  </header>
+  <main>
+    <section id="gta6-card" aria-label="GTA6 最后 5 分钟倒计时">
+      <p class="kicker">COUNTDOWN · VIDEO GAMES · 最后 5 分钟</p>
+      <h1>侠盗猎车手 VI</h1>
+      <p>2026-11-18 19:00（UTC+8）· 新西兰首发</p>
+      <div id="gta6-time">05:00</div>
+      <p class="hint">最后 5 分钟回顾 · 到达 0:00 重看当时的页面切换</p>
+      <button id="gta6-start" type="button">▶ 播放回顾</button>
+    </section>
+    <section id="gta6-release" aria-hidden="true" aria-label="GTA6 正式上市回顾">
+      <p class="kicker">RELEASED · 2026-11-18</p>
+      <h2>欢迎来到里奥尼达 · 罪城见 🌴</h2>
+      <p>🎉 全球首发 · 庆祝《侠盗猎车手 VI》正式上市</p>
+      <p class="rel-note">2026-11-18 19:00（UTC+8）· 新西兰首发</p>
+    </section>
+  </main>
+</div>
+<div id="player" aria-label="GTA VI 回顾播放器">
+  <button id="gta-toggle" type="button" aria-label="播放或暂停">▶</button>
+  <input id="gta-seek" type="range" min="0" max="300" step="0.05" value="0" aria-label="回顾进度">
+  <span id="gta-clock">00:00 / 05:00</span>
+  <button id="gta-restart" type="button" aria-label="重播">↺</button>
+  <span id="gta-status">最后 5 分钟 · 互动回顾</span>
+</div>
+<audio id="gta-audio-pre" src="/audio/Excalibur-Mili.ogg" loop preload="auto"></audio>
+<audio id="gta-audio-post" src="/audio/gta6-theme.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  var TOTAL=300, pos=0, playing=false, lastTs=0, currentPost=false;
+  var timeEl=document.getElementById('gta6-time'), seek=document.getElementById('gta-seek'), clock=document.getElementById('gta-clock');
+  var toggle=document.getElementById('gta-toggle'), startBtn=document.getElementById('gta6-start'), restart=document.getElementById('gta-restart');
+  var release=document.getElementById('gta6-release');
+  var pre=document.getElementById('gta-audio-pre'), post=document.getElementById('gta-audio-post');
+  function fmt(sec){ sec=Math.max(0,Math.ceil(sec)); var m=Math.floor(sec/60), s=sec%60; return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
+  function isPost(){ return pos>=TOTAL; }
+  function setAudioTime(a, sec){ try{ if(isFinite(a.duration)&&a.duration>0){ a.currentTime=((sec%a.duration)+a.duration)%a.duration; } else { a.currentTime=0; } }catch(e){} }
+  function syncAudio(start){
+    var wantPost=isPost();
+    var active=wantPost?post:pre, other=wantPost?pre:post;
+    if(currentPost!==wantPost){ try{ other.pause(); }catch(e){} currentPost=wantPost; }
+    if(!wantPost) setAudioTime(active,pos); else if(active.currentTime<0.05 && start) setAudioTime(active,0);
+    try{ other.pause(); }catch(e){}
+    if(start){ var p=active.play(); if(p&&p.catch) p.catch(function(){}); } else { try{ active.pause(); }catch(e){} }
+  }
+  function render(){
+    var remain=TOTAL-pos;
+    timeEl.textContent=fmt(remain);
+    seek.value=String(pos);
+    clock.textContent=fmt(pos)+' / '+fmt(TOTAL);
+    var rel=isPost();
+    document.body.classList.toggle('released',rel);
+    release.setAttribute('aria-hidden',rel?'false':'true');
+    toggle.textContent=playing?'⏸':'▶';
+    startBtn.style.display=(pos>0||playing||rel)?'none':'';
+  }
+  function play(){
+    if(pos>=TOTAL){ playing=true; syncAudio(true); render(); return; }
+    if(!playing){ playing=true; syncAudio(true); }
+    render();
+  }
+  function pause(){
+    playing=false;
+    try{ pre.pause(); post.pause(); }catch(e){}
+    render();
+  }
+  toggle.addEventListener('click',function(){ if(playing) pause(); else play(); });
+  startBtn.addEventListener('click',function(){ if(pos>=TOTAL) pos=0; playing=true; currentPost=!isPost(); syncAudio(true); render(); });
+  restart.addEventListener('click',function(){ pos=0; playing=false; currentPost=false; try{ pre.pause(); post.pause(); pre.currentTime=0; post.currentTime=0; }catch(e){} render(); playing=true; currentPost=false; syncAudio(true); render(); });
+  seek.addEventListener('input',function(){
+    var wasPlaying=playing;
+    pos=Math.min(TOTAL,Math.max(0,parseFloat(seek.value)||0));
+    var nowPost=isPost();
+    try{ pre.pause(); post.pause(); }catch(e){}
+    currentPost=!nowPost; // force track switch below
+    if(wasPlaying){ syncAudio(true); } else { // keep paused but position the active track
+      var wantPost=nowPost; var active=wantPost?post:pre; var other=wantPost?pre:post;
+      try{ other.pause(); }catch(e){}
+      if(!wantPost) setAudioTime(active,pos); else setAudioTime(active,pos-TOTAL);
+      if(!wantPost) { try{ post.pause(); }catch(e){} }
+      else { try{ pre.pause(); }catch(e){} }
+      currentPost=wantPost;
+    }
+    render();
+  });
+  function frame(ts){
+    if(!lastTs) lastTs=ts;
+    var dt=Math.min(.25,(ts-lastTs)/1000); lastTs=ts;
+    if(playing){
+      var before=pos;
+      pos=Math.min(TOTAL,pos+dt);
+      if(before<TOTAL && pos>=TOTAL){
+        // reached release: keep the player state, start the GTA VI theme
+        try{ pre.pause(); }catch(e){}
+        currentPost=false; // trigger switch to post
+        syncAudio(true);
+      }
+      render();
+    }
+    requestAnimationFrame(frame);
+  }
+  render();
+  requestAnimationFrame(frame);
+  setTimeout(function(){ document.documentElement.classList.add('retro-loader-done'); setTimeout(function(){ var l=document.getElementById('retro-loader'); if(l) l.remove(); }, 900); }, 3200);
+})();
+</script>
+</body>
+</html>
