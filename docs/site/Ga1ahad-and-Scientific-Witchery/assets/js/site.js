@@ -31,7 +31,7 @@
   const onezeroState = $('#onezero-road-state');
   if (onezeroState) {
     const setOnezeroUnderway = () => { if (onezeroState.dataset.underway) onezeroState.textContent = onezeroState.dataset.underway; };
-    const onezeroAt = new Date('2027-01-01T00:00:00+08:00').getTime();
+    const onezeroAt = new Date('2027-01-01T12:00:00+08:00').getTime();
     if (Date.now() >= onezeroAt) setOnezeroUnderway();
     else { const ms = onezeroAt - Date.now(); if (ms < 2147483647) setTimeout(setOnezeroUnderway, ms); }
   }
