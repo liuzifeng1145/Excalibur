@@ -36,178 +36,166 @@
     else { const ms = onezeroAt - Date.now(); if (ms < 2147483647) setTimeout(setOnezeroUnderway, ms); }
   }
 
-  /* Background music: autoplay when allowed, first-gesture fallback. */
+  /* Background MV: one self-contained video carries both picture and audio. */
   const bgm = $('#bgm');
-  const audio = $('#bgmAudio');
   const bgVideo = $('.gasw-bg-video');
-  if (audio && bgVideo) {
-    /* sync background video with BGM play/pause */
-    audio.addEventListener('play', () => { bgVideo.play().catch(() => {}); });
-    audio.addEventListener('pause', () => { bgVideo.pause(); });
-  }
-  if (bgm && audio) {
-    const sub = $('#bgmSub');
-    const use = bgm.querySelector('.bgm-icon use');
-    const lang = (document.documentElement.lang || 'zh-CN').toLowerCase();
-    const copy = lang.startsWith('ja')
-      ? { idle: 'Mili · クリックで再生', play: 'Mili · 再生中', title: 'BGM' }
-      : lang.startsWith('en')
-      ? { idle: 'Mili · click to play', play: 'Mili · now playing', title: 'Background music' }
-      : { idle: 'Mili · 点击播放', play: 'Mili · 正在播放', title: '背景音乐' };
+  const lang = (document.documentElement.lang || 'zh-CN').toLowerCase();
+  const lyricEls = $$('.lyric-line');
+  const lyricTimes = lyricEls.map((el) => Number(el.dataset.t) || 0);
+  const lyricBox = $('#lyricsScroll');
+  const lyricNow = $('#lyricsNow');
+  const idleNow = lyricNow ? lyricNow.textContent : '';
+  let lyricIdx = -1;
+  let playing = false;
+  const sub = bgm ? $('#bgmSub') : null;
+  const use = bgm ? bgm.querySelector('.bgm-icon use') : null;
+  const copy = lang.startsWith('ja')
+    ? { idle: 'Mili · クリックで再生', play: 'Mili · 再生中', title: 'BGM' }
+    : lang.startsWith('en')
+    ? { idle: 'Mili · click to play', play: 'Mili · now playing', title: 'Background music' }
+    : { idle: 'Mili · 点击播放', play: 'Mili · 正在播放', title: '背景音乐' };
 
-    let playing = false;
-    let playPending = false;
-    let autoAttempted = false;
-    let fadeTimer = null;
+  const findLyric = (t) => {
+    let lo = 0, hi = lyricTimes.length - 1, ans = -1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (lyricTimes[mid] <= t) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return ans;
+  };
 
-    const setIcon = (isPlaying) => {
-      if (use) use.setAttribute('href', isPlaying ? '#i-pause' : '#i-play');
-    };
+  const setLyric = (t, scroll = true) => {
+    if (!lyricEls.length) return;
+    const i = findLyric(t);
+    if (i === lyricIdx) return;
+    if (lyricIdx >= 0) lyricEls[lyricIdx].classList.remove('is-active');
+    lyricIdx = i;
+    if (i >= 0) lyricEls[i].classList.add('is-active');
+    const textEl = i >= 0 ? lyricEls[i].querySelector('.lyric-text') : null;
+    const trEl = i >= 0 ? lyricEls[i].querySelector('.lyric-tr') : null;
+    const text = i >= 0 ? ((textEl ? textEl.textContent : lyricEls[i].textContent).trim() || '♪') : '';
+    const tr = trEl ? trEl.textContent.trim() : '';
+    const isZh = lang.startsWith('zh');
+    if (lyricNow) {
+      if (i >= 0 && text) {
+        lyricNow.textContent = '';
+        const en = document.createElement('span');
+        en.className = 'now-en';
+        en.textContent = text;
+        lyricNow.appendChild(en);
+        if (isZh && tr) {
+          const cn = document.createElement('span');
+          cn.className = 'now-tr';
+          cn.textContent = tr;
+          lyricNow.appendChild(cn);
+        }
+      } else {
+        lyricNow.textContent = idleNow;
+      }
+    }
+    if (sub) {
+      if (playing && text) {
+        sub.textContent = isZh && tr ? tr : text;
+        bgm.classList.add('has-lyric');
+      } else if (!playing) {
+        sub.textContent = copy.idle;
+        bgm.classList.remove('has-lyric');
+      }
+    }
+    if (scroll && i >= 0 && lyricBox) {
+      const line = lyricEls[i];
+      lyricBox.scrollTo({
+        top: Math.max(0, line.offsetTop - lyricBox.clientHeight / 2 + line.offsetHeight / 2),
+        behavior: 'smooth',
+      });
+    }
+  };
 
-    const fadeTo = (target, ms) => {
-      clearInterval(fadeTimer);
-      const from = audio.volume;
-      const start = performance.now();
-      fadeTimer = setInterval(() => {
-        const t = Math.min(1, (performance.now() - start) / ms);
-        audio.volume = Math.max(0, Math.min(1, from + (target - from) * t));
-        if (t >= 1) clearInterval(fadeTimer);
-      }, 30);
-    };
-
-    const paint = () => {
+  const paint = () => {
+    playing = !!(bgVideo && !bgVideo.paused && !bgVideo.muted);
+    if (bgm) {
       bgm.classList.toggle('is-playing', playing);
       bgm.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      bgm.setAttribute('aria-label', `${copy.title}：${copy.play}`);
-      if (sub) sub.textContent = playing ? copy.play : copy.idle;
-      if (!playing) bgm.classList.remove('has-lyric');
-      setIcon(playing);
-    };
+      bgm.setAttribute('aria-label', `${copy.title}：${playing ? copy.play : copy.idle}`);
+    }
+    if (sub) sub.textContent = playing ? copy.play : copy.idle;
+    if (use) use.setAttribute('href', playing ? '#i-pause' : '#i-play');
+    if (!playing && bgm) bgm.classList.remove('has-lyric');
+    if (playing && bgVideo) setLyric(bgVideo.currentTime, true);
+  };
 
-    const play = async () => {
-      if (playing || playPending) return;
-      playPending = true;
-      audio.volume = 0;
-      try {
-        await audio.play();
-        playing = true;
-        paint();
-        fadeTo(0.42, 900);
-      } catch {
-        playing = false;
-        paint();
-      } finally {
-        playPending = false;
-      }
-    };
-
-    const pause = () => {
-      playing = false;
-      paint();
-      fadeTo(0, 450);
-      setTimeout(() => { if (!playing) audio.pause(); }, 470);
-    };
-
-    /* LRC-synced lyrics: active line, auto-scroll, click-to-seek. */
-    const lyricEls = $$('.lyric-line');
-    const lyricTimes = lyricEls.map((el) => Number(el.dataset.t) || 0);
-    const lyricBox = $('#lyricsScroll');
-    const lyricNow = $('#lyricsNow');
-    const idleNow = lyricNow ? lyricNow.textContent : '';
-    let lyricIdx = -1;
-
-    const findLyric = (t) => {
-      let lo = 0, hi = lyricTimes.length - 1, ans = -1;
-      while (lo <= hi) {
-        const mid = (lo + hi) >> 1;
-        if (lyricTimes[mid] <= t) { ans = mid; lo = mid + 1; } else { hi = mid - 1; }
-      }
-      return ans;
-    };
-
-    const setLyric = (t, scroll = true) => {
-      if (!lyricEls.length) return;
-      const i = findLyric(t);
-      if (i === lyricIdx) return;
-      if (lyricIdx >= 0) lyricEls[lyricIdx].classList.remove('is-active');
-      lyricIdx = i;
-      if (i >= 0) lyricEls[i].classList.add('is-active');
-      const textEl = i >= 0 ? lyricEls[i].querySelector('.lyric-text') : null;
-      const trEl = i >= 0 ? lyricEls[i].querySelector('.lyric-tr') : null;
-      const text = i >= 0 ? ((textEl ? textEl.textContent : lyricEls[i].textContent).trim() || '♪') : '';
-      const tr = trEl ? trEl.textContent.trim() : '';
-      const isZh = lang.startsWith('zh');
-      if (lyricNow) {
-        if (i >= 0 && text) {
-          lyricNow.textContent = '';
-          const en = document.createElement('span');
-          en.className = 'now-en';
-          en.textContent = text;
-          lyricNow.appendChild(en);
-          if (isZh && tr) {
-            const cn = document.createElement('span');
-            cn.className = 'now-tr';
-            cn.textContent = tr;
-            lyricNow.appendChild(cn);
-          }
-        } else {
-          lyricNow.textContent = idleNow;
-        }
-      }
-      if (sub) {
-        if (playing && text) {
-          sub.textContent = isZh && tr ? tr : text;
-          bgm.classList.add('has-lyric');
-        } else if (!playing) {
-          sub.textContent = copy.idle;
-          bgm.classList.remove('has-lyric');
-        }
-      }
-      if (scroll && i >= 0 && lyricBox) {
-        const line = lyricEls[i];
-        lyricBox.scrollTo({
-          top: Math.max(0, line.offsetTop - lyricBox.clientHeight / 2 + line.offsetHeight / 2),
-          behavior: 'smooth',
-        });
-      }
-    };
-
-    audio.addEventListener('timeupdate', () => { if (playing) setLyric(audio.currentTime); });
-    audio.addEventListener('seeked', () => setLyric(audio.currentTime, false));
-    lyricEls.forEach((el) => {
-      if (el.classList.contains('is-gap')) return;
-      el.tabIndex = 0;
-      el.setAttribute('role', 'button');
-      const seek = () => {
-        const t = Number(el.dataset.t) || 0;
-        try { audio.currentTime = t; } catch { }
-        setLyric(t, true);
-        if (!playing) play().then(() => setLyric(audio.currentTime, false));
-      };
-      el.addEventListener('click', seek);
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seek(); }
-      });
-    });
-
-    bgm.addEventListener('click', () => (playing ? pause() : play()));
-    audio.addEventListener('ended', () => { playing = false; paint(); });
+  const playMedia = () => {
+    if (!bgVideo) return;
+    bgVideo.muted = false;
+    bgVideo.volume = 0.42;
+    const p = bgVideo.play();
+    if (p && p.catch) p.catch(() => paint());
     paint();
+  };
 
-    /* Try to start on load. Browsers may reject audible autoplay; in that
-       case the first pointer/key gesture starts the track. */
-    const autoTry = () => {
-      if (autoAttempted) return;
-      autoAttempted = true;
-      if (!playing) play();
-    };
-    if (audio.readyState >= 2) autoTry();
-    else audio.addEventListener('canplay', autoTry, { once: true });
-    setTimeout(autoTry, 800);
-    const unlockAudio = () => { if (!playing) play(); };
-    document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-    document.addEventListener('keydown', unlockAudio, { once: true });
+  if (bgVideo) {
+    bgVideo.loop = true;
+    bgVideo.playsInline = true;
+    bgVideo.setAttribute('playsinline', '');
+    bgVideo.setAttribute('webkit-playsinline', '');
+    bgVideo.volume = 0.42;
+    bgVideo.muted = false;
+    bgVideo.addEventListener('play', paint);
+    bgVideo.addEventListener('pause', paint);
+    bgVideo.addEventListener('volumechange', paint);
+    bgVideo.addEventListener('timeupdate', () => setLyric(bgVideo.currentTime));
+    bgVideo.addEventListener('seeked', () => setLyric(bgVideo.currentTime, false));
+    const initial = bgVideo.play();
+    if (initial && initial.catch) {
+      initial.catch(() => {
+        bgVideo.muted = true;
+        const fallback = bgVideo.play();
+        if (fallback && fallback.catch) fallback.catch(() => {});
+        paint();
+      });
+    }
   }
+
+  lyricEls.forEach((el) => {
+    if (el.classList.contains('is-gap')) return;
+    el.tabIndex = 0;
+    el.setAttribute('role', 'button');
+    const seek = () => {
+      const t = Number(el.dataset.t) || 0;
+      if (bgVideo) {
+        try { bgVideo.currentTime = t; } catch { }
+      }
+      setLyric(t, true);
+      playMedia();
+    };
+    el.addEventListener('click', seek);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); seek(); }
+    });
+  });
+
+  if (bgm) {
+    bgm.addEventListener('click', () => {
+      stopGestureWatch();
+      if (!bgVideo) return;
+      if (!bgVideo.paused && !bgVideo.muted) bgVideo.pause();
+      else playMedia();
+    });
+  }
+
+  function onGesture(e) {
+    const t = e.target;
+    if (t && t.closest && t.closest('#bgm')) return;
+    stopGestureWatch();
+    if (bgVideo && (bgVideo.muted || bgVideo.paused)) playMedia();
+  }
+  function stopGestureWatch() {
+    document.removeEventListener('pointerdown', onGesture, true);
+    document.removeEventListener('keydown', onGesture, true);
+  }
+  document.addEventListener('pointerdown', onGesture, true);
+  document.addEventListener('keydown', onGesture, true);
+  paint();
 
   /* Page transition: View Transitions when available, opacity fallback otherwise.
      This is the same navigation animation language as the main site. */
