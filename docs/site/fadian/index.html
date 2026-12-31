@@ -81,6 +81,12 @@ a{color:inherit;text-decoration:none}
 .gate .gate-date{color:var(--mint);font-size:12px;letter-spacing:.08em}
 .gate .gate-back{display:inline-block;margin-top:20px;color:var(--gold);border:1px solid rgba(231,194,122,.38);border-radius:999px;padding:8px 16px;font-size:12px}
 .totop{position:fixed;right:16px;bottom:16px;z-index:900;width:42px;height:42px;border-radius:50%;border:1px solid rgba(231,194,122,.4);background:rgba(7,9,16,.82);color:var(--gold);display:grid;place-items:center;font-size:18px;backdrop-filter:blur(10px)}
+#fadian-bgm-btn{position:fixed;left:16px;bottom:16px;z-index:950;display:flex;align-items:center;gap:10px;max-width:min(390px,calc(100vw - 84px));padding:8px 14px 8px 9px;border-radius:18px;border:1px solid rgba(231,194,122,.38);background:rgba(7,9,16,.86);backdrop-filter:blur(14px);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.35);transition:border-color .18s,background .18s}
+#fadian-bgm-btn:hover,#fadian-bgm-btn:focus-visible{border-color:rgba(231,194,122,.72);outline:none}
+#fadian-bgm-btn .fbgm-icon{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(231,194,122,.16);border:1px solid rgba(231,194,122,.45);color:var(--gold);font-size:12px;letter-spacing:-1px}
+#fadian-bgm-btn .fbgm-text{min-width:0;display:flex;flex-direction:column;gap:1px}
+#fadian-bgm-btn .fbgm-title{font-size:11px;line-height:1.35;color:var(--gold);font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fadian-bgm-btn .fbgm-lyric{font-size:11.5px;line-height:1.4;color:#f4eee4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:800px){
   .topbar nav{display:none}
   .hero{padding-top:40px}
@@ -837,7 +843,67 @@ a{color:inherit;text-decoration:none}
   <div class="end">（发癫 001 · 完）</div>
   <div class="foot"><a href="/">回主官网</a> · <a href="#fadian-page">回到顶部</a> · 发癫板块 · 2027</div>
   <a class="totop" href="#fadian-page" aria-label="回到顶部">↑</a>
+  <button id="fadian-bgm-btn" type="button" aria-label="背景音乐：Niko B《Why's this dealer》，点击播放或暂停" aria-pressed="false" title="点击播放">
+    <span class="fbgm-icon" id="fadian-bgm-icon" aria-hidden="true">▶</span>
+    <span class="fbgm-text">
+      <span class="fbgm-title">Niko B《Why's this dealer》</span>
+      <span class="fbgm-lyric" id="fadian-bgm-lyric">点击播放</span>
+    </span>
+  </button>
+  <audio id="fadian-bgm-audio" src="/fadian/audio/why-this-dealer.mp3" loop preload="metadata"></audio>
 </main>
+<script>
+(function(){
+  var a=document.getElementById('fadian-bgm-audio');
+  var btn=document.getElementById('fadian-bgm-btn');
+  var icon=document.getElementById('fadian-bgm-icon');
+  var lyric=document.getElementById('fadian-bgm-lyric');
+  if(!a||!btn||!icon||!lyric) return;
+  var lines=[], curIdx=-1;
+  function parse(txt){
+    var out=[];
+    txt.split(/\r?\n/).forEach(function(l){
+      var m=l.match(/^\[(\d+):(\d+)(?:[.:](\d+))?\](.*)$/);
+      if(!m) return;
+      var frac=m[3]?Number(m[3])/Math.pow(10,m[3].length):0;
+      var text=m[4].trim();
+      if(text) out.push({ t:(+m[1])*60+(+m[2])+frac, s:text });
+    });
+    return out;
+  }
+  function setLyric(t){
+    if(!lines.length){ lyric.textContent=(a.paused?'点击播放':'播放中'); return; }
+    var idx=-1;
+    for(var i=0;i<lines.length;i++){ if(lines[i].t<=t) idx=i; else break; }
+    if(idx<0) idx=0;
+    if(idx!==curIdx){ curIdx=idx; lyric.textContent=lines[idx].s; lyric.title=lines[idx].s; }
+  }
+  function paint(){
+    var playing=!a.paused;
+    btn.classList.toggle('is-playing',playing);
+    btn.setAttribute('aria-pressed',playing?'true':'false');
+    btn.title=playing?'点击暂停':'点击播放';
+    icon.textContent=playing?'❚❚':'▶';
+    if(!lines.length) lyric.textContent=playing?'播放中':'点击播放';
+  }
+  fetch('/fadian/audio/why-this-dealer.lrc').then(function(r){ return r.text(); }).then(function(txt){
+    lines=parse(txt); setLyric(a.currentTime);
+  }).catch(function(){ lines=[]; });
+  a.addEventListener('play', paint);
+  a.addEventListener('pause', paint);
+  a.addEventListener('timeupdate', function(){ setLyric(a.currentTime); });
+  a.addEventListener('loadedmetadata', function(){ setLyric(a.currentTime); });
+  btn.addEventListener('click', function(){
+    if(a.paused){
+      var p=a.play();
+      if(p&&p.catch) p.catch(function(){ lyric.textContent='无法播放，请重试'; });
+    } else { a.pause(); }
+  });
+  var pr=a.play();
+  if(pr&&pr.catch) pr.catch(function(){ paint(); if(lines.length) setLyric(a.currentTime); });
+  paint();
+})();
+</script>
 <script>
 (function(){
   var OPEN=new Date('2027-01-01T00:00:00+08:00').getTime();
