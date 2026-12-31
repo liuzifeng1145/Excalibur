@@ -51,6 +51,20 @@ a{color:inherit;text-decoration:none}
 .toc-item:hover .toc-title{color:#fff}
 .toc-num{flex:none;width:44px;font:600 12px/1.2 "ZTE ZhengYuan",monospace;color:var(--gold)}
 .toc-title{font:500 16px/1.4 "STKaiti","KaiTi",serif;color:#e9e0d2}
+.toc-full{margin-top:18px;padding-top:14px;border-top:1px solid rgba(231,194,122,.18)}
+.toc-full summary{cursor:pointer;color:var(--gold);font:600 14px/1.5 "STKaiti","KaiTi",serif;letter-spacing:.08em;list-style:none}
+.toc-full summary::-webkit-details-marker{display:none}
+.toc-full summary::before{content:"▸ ";display:inline-block;width:1em}
+.toc-full[open] summary::before{content:"▾ "}
+.toc-vols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:14px}
+.toc-vol h3{margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);font:600 13px/1.5 "STKaiti","KaiTi",serif;letter-spacing:.04em}
+.toc-vol h3 a{color:var(--mint)}
+.toc-vol h3 a:hover{color:#fff}
+.toc-vol ol{list-style:none;margin:0;padding:0}
+.toc-vol li{margin:0}
+.toc-vol li a{display:flex;gap:9px;align-items:baseline;padding:3px 0;font-size:12px;line-height:1.55;color:#d8d1c4}
+.toc-vol li a:hover{color:#fff}
+.toc-eid{flex:none;width:26px;color:var(--gold);font:600 10px/1.5 Consolas,"Cascadia Mono",monospace;opacity:.8}
 .toc-count{margin-left:auto;font-size:10px;color:var(--dim);white-space:nowrap}
 .volumes{max-width:980px;margin:0 auto;padding:10px 20px 60px}
 .volume{padding:60px 0 10px}
@@ -81,13 +95,16 @@ a{color:inherit;text-decoration:none}
 .gate .gate-date{color:var(--mint);font-size:12px;letter-spacing:.08em}
 .gate .gate-back{display:inline-block;margin-top:20px;color:var(--gold);border:1px solid rgba(231,194,122,.38);border-radius:999px;padding:8px 16px;font-size:12px}
 .totop{position:fixed;right:16px;bottom:16px;z-index:900;width:42px;height:42px;border-radius:50%;border:1px solid rgba(231,194,122,.4);background:rgba(7,9,16,.82);color:var(--gold);display:grid;place-items:center;font-size:18px;backdrop-filter:blur(10px)}
-#fadian-bgm-btn{position:fixed;left:16px;bottom:16px;z-index:950;display:flex;align-items:center;gap:10px;max-width:min(390px,calc(100vw - 84px));padding:8px 14px 8px 9px;border-radius:18px;border:1px solid rgba(231,194,122,.38);background:rgba(7,9,16,.86);backdrop-filter:blur(14px);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.35);transition:border-color .18s,background .18s}
+#fadian-bgm-btn{position:fixed;left:16px;bottom:16px;z-index:950;display:flex;align-items:center;gap:10px;max-width:min(460px,calc(100vw - 84px));padding:8px 14px 8px 9px;border-radius:18px;border:1px solid rgba(231,194,122,.38);background:rgba(7,9,16,.86);backdrop-filter:blur(14px);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.35);transition:border-color .18s,background .18s}
 #fadian-bgm-btn:hover,#fadian-bgm-btn:focus-visible{border-color:rgba(231,194,122,.72);outline:none}
 #fadian-bgm-btn .fbgm-icon{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(231,194,122,.16);border:1px solid rgba(231,194,122,.45);color:var(--gold);font-size:12px;letter-spacing:-1px}
 #fadian-bgm-btn .fbgm-text{min-width:0;display:flex;flex-direction:column;gap:1px}
 #fadian-bgm-btn .fbgm-title{font-size:11px;line-height:1.35;color:var(--gold);font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#fadian-bgm-btn .fbgm-lyric{font-size:11.5px;line-height:1.4;color:#f4eee4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fadian-bgm-btn .fbgm-lyric{display:flex;flex-direction:column;gap:1px;min-width:0}
+#fadian-bgm-btn .fbgm-lyric-en{font-size:11.5px;line-height:1.35;color:#f4eee4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fadian-bgm-btn .fbgm-lyric-zh{font-size:11px;line-height:1.35;color:var(--mint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:800px){
+  .toc-vols{grid-template-columns:1fr}
   .topbar nav{display:none}
   .hero{padding-top:40px}
   .hero-inner{grid-template-columns:1fr}
@@ -147,6 +164,151 @@ a{color:inherit;text-decoration:none}
 <a class="toc-item" href="#vol6"><span class="toc-num">卷六</span><span class="toc-title">第14名囚人与猫董事会</span><span class="toc-count">13 条</span></a>
 <a class="toc-item" href="#vol7"><span class="toc-num">卷七</span><span class="toc-title">地下机房与里奥尼达的猫碗</span><span class="toc-count">12 条</span></a>
 <a class="toc-item" href="#vol8"><span class="toc-num">卷八</span><span class="toc-title">本野史的野史</span><span class="toc-count">13 条</span></a></div>
+    <details class="toc-full" open>
+      <summary>全部 100 条目录</summary>
+      <div class="toc-vols">
+        <section class="toc-vol">
+          <h3><a href="#vol1">卷一 · 牢屋敷与空气净化器</a></h3>
+          <ol>
+            <li><a href="#entry-001"><span class="toc-eid">001</span><span>机房创世记：净化器吞下了一座孤岛</span></a></li>
+            <li><a href="#entry-002"><span class="toc-eid">002</span><span>404总门从不落锁，它只是认不出你</span></a></li>
+            <li><a href="#entry-003"><span class="toc-eid">003</span><span>十三间牢房分配令，房号互不相邻</span></a></li>
+            <li><a href="#entry-004"><span class="toc-eid">004</span><span>狱长合规意见：杀人不是漏洞，是尚未写进需求</span></a></li>
+            <li><a href="#entry-005"><span class="toc-eid">005</span><span>猫陪审团名单上多出一只，但椅子说没有</span></a></li>
+            <li><a href="#entry-006"><span class="toc-eid">006</span><span>入站记录：弹窗、首屏与直播间各开了一扇门</span></a></li>
+            <li><a href="#entry-007"><span class="toc-eid">007</span><span>滤芯里的管理员：梅露露把重启说成治愈</span></a></li>
+            <li><a href="#entry-008"><span class="toc-eid">008</span><span>更新因子简史：大魔女的补丁从不署名</span></a></li>
+            <li><a href="#entry-009"><span class="toc-eid">009</span><span>颜色牢房：主题配色一旦流动就不再只是墙</span></a></li>
+            <li><a href="#entry-010"><span class="toc-eid">010</span><span>三语切换事故：一句判决在三种语言里吵了起来</span></a></li>
+            <li><a href="#entry-011"><span class="toc-eid">011</span><span>风扇转到最高档时，牢房开始按温度算刑期</span></a></li>
+            <li><a href="#entry-012"><span class="toc-eid">012</span><span>走廊上的第十四把椅子：作者不入牢，只负责签收</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol2">卷二 · 十三名囚人的网站再就业</a></h3>
+          <ol>
+            <li><a href="#entry-013"><span class="toc-eid">013</span><span>被所有链接讨厌的人，负责给死路发工牌</span></a></li>
+            <li><a href="#entry-014"><span class="toc-eid">014</span><span>永远正确的审查员，最爱按下的键叫撤销</span></a></li>
+            <li><a href="#entry-015"><span class="toc-eid">015</span><span>弹窗的守门人，和一条等不到回音的客服热线</span></a></li>
+            <li><a href="#entry-016"><span class="toc-eid">016</span><span>把散热硅脂当颜料的人，坚持配色不必被理解</span></a></li>
+            <li><a href="#entry-017"><span class="toc-eid">017</span><span>首屏即舞台，她连报错都要排队鞠躬</span></a></li>
+            <li><a href="#entry-018"><span class="toc-eid">018</span><span>每天和另一端的自己换班，两端都嫌她偏心</span></a></li>
+            <li><a href="#entry-019"><span class="toc-eid">019</span><span>十四种声线的翻译，每句译文都带着免责声明</span></a></li>
+            <li><a href="#entry-020"><span class="toc-eid">020</span><span>在角落瞄准像素，报告里只有坐标没有主语</span></a></li>
+            <li><a href="#entry-021"><span class="toc-eid">021</span><span>越骂越热的风扇管理员，把自己排在出风口</span></a></li>
+            <li><a href="#entry-022"><span class="toc-eid">022</span><span>笑眯眯拆机房的破坏侦探，报告全是已复现</span></a></li>
+            <li><a href="#entry-023"><span class="toc-eid">023</span><span>租六个区域装点门面的空想千金，账单推给临时工</span></a></li>
+            <li><a href="#entry-024"><span class="toc-eid">024</span><span>直播时最阳光的主播，更新日志写成了日记</span></a></li>
+            <li><a href="#entry-025"><span class="toc-eid">025</span><span>躲在机柜后面的真正管理员，只会一种魔法叫重启</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol3">卷三 · 更新因子、魔法与版本号</a></h3>
+          <ol>
+            <li><a href="#entry-026"><span class="toc-eid">026</span><span>更新因子：一种会把压力翻译成需求的病原体</span></a></li>
+            <li><a href="#entry-027"><span class="toc-eid">027</span><span>更新日志：凌晨三点，修复了修复本身</span></a></li>
+            <li><a href="#entry-028"><span class="toc-eid">028</span><span>版本号玄学：0.5 是永恒，1.0 是劫</span></a></li>
+            <li><a href="#entry-029"><span class="toc-eid">029</span><span>GASW 1.0 路线图：一座悬浮在半空的玄关</span></a></li>
+            <li><a href="#entry-030"><span class="toc-eid">030</span><span>自动化开发：机器人写，机器人审，猫负责合并</span></a></li>
+            <li><a href="#entry-031"><span class="toc-eid">031</span><span>Windows 7 兼容：给一台上古电脑铺一层羊毛地毯</span></a></li>
+            <li><a href="#entry-032"><span class="toc-eid">032</span><span>Android 端：手机与净化器互相扫码，谁先扫谁当主机</span></a></li>
+            <li><a href="#entry-033"><span class="toc-eid">033</span><span>DeepSeek Harness：别改需求，别动版本号，别碰猫</span></a></li>
+            <li><a href="#entry-034"><span class="toc-eid">034</span><span>代码审查：希罗的 lint 永远正确，除了正确本身</span></a></li>
+            <li><a href="#entry-035"><span class="toc-eid">035</span><span>散热事故：诺亚的硅脂与亚里沙的体温</span></a></li>
+            <li><a href="#entry-036"><span class="toc-eid">036</span><span>配信事故：可可把更新日志念成了一段咒语</span></a></li>
+            <li><a href="#entry-037"><span class="toc-eid">037</span><span>1.1 之后：版本号的尽头是下一条更新日志</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol4">卷四 · 魔女审判与代码审查</a></h3>
+          <ol>
+            <li><a href="#entry-038"><span class="toc-eid">038</span><span>第一滴像素：首页错位一像素案</span></a></li>
+            <li><a href="#entry-039"><span class="toc-eid">039</span><span>Git 里的凶器：git reset --hard 的七种用途</span></a></li>
+            <li><a href="#entry-040"><span class="toc-eid">040</span><span>被告 404：一页永远找不到的犯罪现场</span></a></li>
+            <li><a href="#entry-041"><span class="toc-eid">041</span><span>陪审团全是猫：十二只猫与一票否决的猫粮碗</span></a></li>
+            <li><a href="#entry-042"><span class="toc-eid">042</span><span>证据从 A 到 F：被猫吃掉的 A 级与作者记住的 F 级</span></a></li>
+            <li><a href="#entry-043"><span class="toc-eid">043</span><span>处刑方式一览：上线、回滚、封号与永久试运行</span></a></li>
+            <li><a href="#entry-044"><span class="toc-eid">044</span><span>客服对话：请为本次魔女审判评分</span></a></li>
+            <li><a href="#entry-045"><span class="toc-eid">045</span><span>一字之差：把“审判”译成“审饭”的那一夜</span></a></li>
+            <li><a href="#entry-046"><span class="toc-eid">046</span><span>弹幕先行：直播镜头比判决书更早定罪</span></a></li>
+            <li><a href="#entry-047"><span class="toc-eid">047</span><span>掉线案的两份不在场证明</span></a></li>
+            <li><a href="#entry-048"><span class="toc-eid">048</span><span>CPU 九十八度：庭审因“发火”被迫中止</span></a></li>
+            <li><a href="#entry-049"><span class="toc-eid">049</span><span>一案两判：Windows 的罪由 Android 来服</span></a></li>
+            <li><a href="#entry-050"><span class="toc-eid">050</span><span>大魔女的自首：更新日志才是第一份判决书</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol5">卷五 · 死局档案馆与B站旁听席</a></h3>
+          <ol>
+            <li><a href="#entry-051"><span class="toc-eid">051</span><span>互相抄写：两部死局档案的第一次会面</span></a></li>
+            <li><a href="#entry-052"><span class="toc-eid">052</span><span>可信度残值鉴定：标签、猫与三位破坏者</span></a></li>
+            <li><a href="#entry-053"><span class="toc-eid">053</span><span>第九次退回：审核员是一只不握笔的猫头鹰</span></a></li>
+            <li><a href="#entry-054"><span class="toc-eid">054</span><span>弹幕先于视频出现的那一天</span></a></li>
+            <li><a href="#entry-055"><span class="toc-eid">055</span><span>十四楼的证词：评论区楼中楼就是牢房</span></a></li>
+            <li><a href="#entry-056"><span class="toc-eid">056</span><span>催更私信：压力计与那位躲起来的真管理员</span></a></li>
+            <li><a href="#entry-057"><span class="toc-eid">057</span><span>催更是起诉书：正义执行者的更新排期法</span></a></li>
+            <li><a href="#entry-058"><span class="toc-eid">058</span><span>云玩家的章节：没玩过的人写出了最全的攻略</span></a></li>
+            <li><a href="#entry-059"><span class="toc-eid">059</span><span>读者条款：您已自动入席，并承担连带责任</span></a></li>
+            <li><a href="#entry-060"><span class="toc-eid">060</span><span>旁听席座位图：云端没有云，只有一排空椅</span></a></li>
+            <li><a href="#entry-061"><span class="toc-eid">061</span><span>搬运四百零四次：那个叫“本站档案”的号就是本站</span></a></li>
+            <li><a href="#entry-062"><span class="toc-eid">062</span><span>热榜的赌局：把“已推翻”推上首页的人</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol6">卷六 · 第14名囚人与猫董事会</a></h3>
+          <ol>
+            <li><a href="#entry-063"><span class="toc-eid">063</span><span>第十四个工位没有椅子</span></a></li>
+            <li><a href="#entry-064"><span class="toc-eid">064</span><span>给猫开门，是一门尚未发布的技术</span></a></li>
+            <li><a href="#entry-065"><span class="toc-eid">065</span><span>Excαlibur 1.1.0：风扇听谁的</span></a></li>
+            <li><a href="#entry-066"><span class="toc-eid">066</span><span>GASW 1.1 手环版：先把双手交出来</span></a></li>
+            <li><a href="#entry-067"><span class="toc-eid">067</span><span>Windows 7 兼容性报告（猫窝版）</span></a></li>
+            <li><a href="#entry-068"><span class="toc-eid">068</span><span>猫董事会第零次全体会议纪要（节选）</span></a></li>
+            <li><a href="#entry-069"><span class="toc-eid">069</span><span>猫员工绩效管理办法（试行，针对人类）</span></a></li>
+            <li><a href="#entry-070"><span class="toc-eid">070</span><span>猫粮预算超支与空气付费风波</span></a></li>
+            <li><a href="#entry-071"><span class="toc-eid">071</span><span>空气滤芯的沉默证词</span></a></li>
+            <li><a href="#entry-072"><span class="toc-eid">072</span><span>猫替作者写代码：一份提交记录的解剖</span></a></li>
+            <li><a href="#entry-073"><span class="toc-eid">073</span><span>自动化开发：在没人要求时把需求自己改掉</span></a></li>
+            <li><a href="#entry-074"><span class="toc-eid">074</span><span>路线图考古：每一层都写着再等一下</span></a></li>
+            <li><a href="#entry-075"><span class="toc-eid">075</span><span>临时工转正申请及驳回理由全集</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol7">卷七 · 地下机房与里奥尼达的猫碗</a></h3>
+          <ol>
+            <li><a href="#entry-076"><span class="toc-eid">076</span><span>地下机房的入口藏在保修卡第七道折痕里</span></a></li>
+            <li><a href="#entry-077"><span class="toc-eid">077</span><span>罪城机房：最灿烂的散热器与最阴暗的出风口</span></a></li>
+            <li><a href="#entry-078"><span class="toc-eid">078</span><span>里奥尼达群岛机房：漂浮的猫碗与倒影里的第七只碗</span></a></li>
+            <li><a href="#entry-079"><span class="toc-eid">079</span><span>草河机房：把丢包钉在墙上的狙击手</span></a></li>
+            <li><a href="#entry-080"><span class="toc-eid">080</span><span>盖尔霍恩港机房：跑道尽头的风向袋是一只碗</span></a></li>
+            <li><a href="#entry-081"><span class="toc-eid">081</span><span>安布罗西亚机房：甜蜜补丁与说不出拒绝的碗</span></a></li>
+            <li><a href="#entry-082"><span class="toc-eid">082</span><span>卡拉加山顶机房：碗是空的，日志却写满了</span></a></li>
+            <li><a href="#entry-083"><span class="toc-eid">083</span><span>杰森与露西娅：两只猫、三个工号、四次交接</span></a></li>
+            <li><a href="#entry-084"><span class="toc-eid">084</span><span>三首机房 BGM：副歌不结束，猫就不下班</span></a></li>
+            <li><a href="#entry-085"><span class="toc-eid">085</span><span>2026-11-18 19:00：维护窗口与先醒来的新西兰猫</span></a></li>
+            <li><a href="#entry-086"><span class="toc-eid">086</span><span>六只猫碗盘点报告：账面七只，碗底还有一只</span></a></li>
+            <li><a href="#entry-087"><span class="toc-eid">087</span><span>终审：地下机房归猫，网站归地下</span></a></li>
+          </ol>
+        </section>
+        <section class="toc-vol">
+          <h3><a href="#vol8">卷八 · 本野史的野史</a></h3>
+          <ol>
+            <li><a href="#entry-088"><span class="toc-eid">088</span><span>署名栏里的第七只爪印</span></a></li>
+            <li><a href="#entry-089"><span class="toc-eid">089</span><span>编委会第零次会议纪要</span></a></li>
+            <li><a href="#entry-090"><span class="toc-eid">090</span><span>脚注转了一圈又回到本页</span></a></li>
+            <li><a href="#entry-091"><span class="toc-eid">091</span><span>前七卷均为试读角色</span></a></li>
+            <li><a href="#entry-092"><span class="toc-eid">092</span><span>董事会成员的金属胃</span></a></li>
+            <li><a href="#entry-093"><span class="toc-eid">093</span><span>第七百二十位读者没有到场</span></a></li>
+            <li><a href="#entry-094"><span class="toc-eid">094</span><span>PDF 文件的作者字段</span></a></li>
+            <li><a href="#entry-095"><span class="toc-eid">095</span><span>被下一版删掉的上一版</span></a></li>
+            <li><a href="#entry-096"><span class="toc-eid">096</span><span>十七种大结局共用同一页</span></a></li>
+            <li><a href="#entry-097"><span class="toc-eid">097</span><span>零号临时工的入职登记</span></a></li>
+            <li><a href="#entry-098"><span class="toc-eid">098</span><span>所有读者共用一块滤芯</span></a></li>
+            <li><a href="#entry-099"><span class="toc-eid">099</span><span>读者是最后一个 PDF</span></a></li>
+            <li><a href="#entry-100"><span class="toc-eid">100</span><span>第一百条写在第一百零一条之后</span></a></li>
+          </ol>
+        </section>
+      </div>
+    </details>
   </div></section>
   <div class="volumes">
 <section class="volume" id="vol1">
@@ -837,7 +999,7 @@ a{color:inherit;text-decoration:none}
     <span class="fbgm-icon" id="fadian-bgm-icon" aria-hidden="true">▶</span>
     <span class="fbgm-text">
       <span class="fbgm-title">Niko B《Why's this dealer》</span>
-      <span class="fbgm-lyric" id="fadian-bgm-lyric">点击播放</span>
+      <span class="fbgm-lyric"><span class="fbgm-lyric-en" id="fadian-bgm-lyric-en">点击播放</span><span class="fbgm-lyric-zh" id="fadian-bgm-lyric-zh"></span></span>
     </span>
   </button>
   <audio id="fadian-bgm-audio" src="/fadian/audio/why-this-dealer.mp3" loop preload="metadata"></audio>
@@ -847,8 +1009,9 @@ a{color:inherit;text-decoration:none}
   var a=document.getElementById('fadian-bgm-audio');
   var btn=document.getElementById('fadian-bgm-btn');
   var icon=document.getElementById('fadian-bgm-icon');
-  var lyric=document.getElementById('fadian-bgm-lyric');
-  if(!a||!btn||!icon||!lyric) return;
+  var enEl=document.getElementById('fadian-bgm-lyric-en');
+  var zhEl=document.getElementById('fadian-bgm-lyric-zh');
+  if(!a||!btn||!icon||!enEl||!zhEl) return;
   var lines=[], curIdx=-1;
   function parse(txt){
     var out=[];
@@ -862,11 +1025,17 @@ a{color:inherit;text-decoration:none}
     return out;
   }
   function setLyric(t){
-    if(!lines.length){ lyric.textContent=(a.paused?'点击播放':'播放中'); return; }
+    if(!lines.length){ enEl.textContent=(a.paused?'点击播放':'播放中'); enEl.title=''; zhEl.textContent=''; zhEl.title=''; return; }
     var idx=-1;
     for(var i=0;i<lines.length;i++){ if(lines[i].t<=t) idx=i; else break; }
     if(idx<0) idx=0;
-    if(idx!==curIdx){ curIdx=idx; lyric.textContent=lines[idx].s; lyric.title=lines[idx].s; }
+    if(idx!==curIdx){
+      curIdx=idx;
+      enEl.textContent=lines[idx].en||'';
+      zhEl.textContent=lines[idx].zh||'';
+      enEl.title=lines[idx].en||'';
+      zhEl.title=lines[idx].zh||'';
+    }
   }
   function paint(){
     var playing=!a.paused;
@@ -874,10 +1043,16 @@ a{color:inherit;text-decoration:none}
     btn.setAttribute('aria-pressed',playing?'true':'false');
     btn.title=playing?'点击暂停':'点击播放';
     icon.textContent=playing?'❚❚':'▶';
-    if(!lines.length) lyric.textContent=playing?'播放中':'点击播放';
+    if(!lines.length){ enEl.textContent=playing?'播放中':'点击播放'; zhEl.textContent=''; }
   }
-  fetch('/fadian/audio/why-this-dealer.lrc').then(function(r){ return r.text(); }).then(function(txt){
-    lines=parse(txt); setLyric(a.currentTime);
+  Promise.all([
+    fetch('/fadian/audio/why-this-dealer.lrc').then(function(r){ return r.text(); }),
+    fetch('/fadian/audio/why-this-dealer.zh.lrc').then(function(r){ return r.text(); })
+  ]).then(function(arr){
+    var en=parse(arr[0]), zh=parse(arr[1]), map={};
+    zh.forEach(function(x){ map[x.t.toFixed(3)]=x.s; });
+    lines=en.map(function(x){ return { t:x.t, en:x.s, zh:map[x.t.toFixed(3)]||'' }; });
+    setLyric(a.currentTime);
   }).catch(function(){ lines=[]; });
   a.addEventListener('play', paint);
   a.addEventListener('pause', paint);
@@ -886,7 +1061,7 @@ a{color:inherit;text-decoration:none}
   btn.addEventListener('click', function(){
     if(a.paused){
       var p=a.play();
-      if(p&&p.catch) p.catch(function(){ lyric.textContent='无法播放，请重试'; });
+      if(p&&p.catch) p.catch(function(){ enEl.textContent='无法播放，请重试'; zhEl.textContent=''; });
     } else { a.pause(); }
   });
   var pr=a.play();
