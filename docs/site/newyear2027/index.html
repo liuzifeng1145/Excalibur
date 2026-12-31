@@ -495,7 +495,7 @@ html .work.fadian:hover{border-color:rgba(231,194,122,.78)!important;transform:t
       </div>
     </a>
 
-      <a class="work fadian" id="card-fadian" href="/fadian/" hidden>
+      <a class="work fadian" id="card-fadian" href="/fadian/">
       <span class="bar fadian-bar"></span>
       <div class="k">MADNESS · 镇站之宝</div>
       <h3>发癫</h3>
@@ -1189,15 +1189,6 @@ function spoilerConfirm(e) {
 </script>
 <script>
 (function(){var l=document.getElementById('retro-loader');if(!l)return;setTimeout(function(){document.documentElement.classList.add('retro-loader-done');setTimeout(function(){if(l.parentNode)l.remove();},900);},3200);})();
-</script>
-
-<script id="fadian-open">
-(function(){
-  var T = new Date('2027-01-01T00:00:00+08:00').getTime();
-  function go(){ var c = document.getElementById('card-fadian'); if (c) c.hidden = false; }
-  function schedule(){ var ms = T - new Date().getTime(); if (ms <= 0) { go(); return; } setTimeout(ms > 2147483647 ? schedule : go, Math.min(ms, 2147483647)); }
-  schedule();
-})();
 </script>
 
 <script src="/site-media-sync.js?v=1"></script>

@@ -101,17 +101,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="gate" id="fadian-gate" role="status" aria-live="polite">
-  <div class="gate-inner">
-    <img src="/Ga1ahad-and-Scientific-Witchery/assets/img/mark.svg" alt="">
-    <p class="gate-k">MADNESS · 001</p>
-    <h1>发癫</h1>
-    <p>「发癫」001 号条目将于 2027-01-01 00:00（UTC+8）正式启用。</p>
-    <p class="gate-date">作品栏最右下角的那一格，已经为它留好了。</p>
-    <a class="gate-back" href="/">回主官网</a>
-  </div>
-</div>
-<main id="fadian-page" hidden>
+<main id="fadian-page">
   <header class="topbar"><div class="topbar-inner">
     <a class="brand" href="/"><img src="/Ga1ahad-and-Scientific-Witchery/assets/img/mark.svg" alt=""><span><b>发癫</b><small>本站野史 · 镇站之宝</small></span></a>
     <nav><a href="/">主官网</a><a href="/manosaba/">死局档案</a><a href="/changelog/">更新日志</a><a href="#toc">卷目</a></nav>
@@ -902,15 +892,6 @@ a{color:inherit;text-decoration:none}
   var pr=a.play();
   if(pr&&pr.catch) pr.catch(function(){ paint(); if(lines.length) setLyric(a.currentTime); });
   paint();
-})();
-</script>
-<script>
-(function(){
-  var OPEN=new Date('2027-01-01T00:00:00+08:00').getTime();
-  var gate=document.getElementById('fadian-gate'), page=document.getElementById('fadian-page');
-  function go(){ if(gate&&gate.parentNode)gate.parentNode.removeChild(gate); if(page)page.hidden=false; }
-  function schedule(){ var ms=OPEN-Date.now(); if(ms<=0){go();return;} setTimeout(ms>2147483647?schedule:go,Math.min(ms,2147483647)); }
-  schedule();
 })();
 </script>
 </body>
