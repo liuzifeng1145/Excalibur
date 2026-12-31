@@ -686,6 +686,123 @@ function spoilerConfirm(e) {
 <script>
 (function(){var t=new Date('2027-01-03T00:00:00+08:00').getTime();function go(){var c=document.getElementById('card-newyear'),grid=document.getElementById('retro-grid'),sec=document.getElementById('retro'),sim=document.getElementById('retro-sim');if(c&&grid&&c.parentNode!==grid)grid.appendChild(c);if(sim)sim.hidden=false;if(sec)sec.classList.add('on');}if(Date.now()>=t)go();else{var ms=t-Date.now();if(ms<2147483647)setTimeout(go,ms);}})();
 </script>
+<script>
+(function(){
+  var BDAY="2000-01-16", BTIME="00:00:00", BILI="2021-09-19";
+  function isLeap(y){return (y%4===0 && y%100!==0) || y%400===0;}
+  function doy(d){var st=new Date(d.getFullYear(),0,0);return Math.floor((d-st)/864e5);}
+
+  // 生日：精确到时分秒
+  var el=document.getElementById('cd-bday'), card=document.getElementById('card-bday');
+  if(el){
+    var now=new Date(), y=now.getFullYear();
+    var mk=function(yy){return new Date(yy+'-'+BDAY.slice(5)+'T'+BTIME);};
+    var target=mk(y); if(target-now<0) target=mk(y+1);
+    var left=target-now;
+    var days=Math.ceil(left/864e5);
+    if(days<100){
+      card.style.display='';
+      (function tick(){
+        var d=target-Date.now();
+        if(d<=0){el.textContent='お誕生日おめでとう！';return;}
+        var D=Math.floor(d/864e5), hh=String(Math.floor(d%864e5/36e5)).padStart(2,'0'),
+            mm=String(Math.floor(d%36e5/6e4)).padStart(2,'0'), ss=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+        el.textContent=D+' 日 '+hh+':'+mm+':'+ss;
+        setTimeout(tick,1000);
+      })();
+    }
+  }
+
+  // B 站周年：按真实日历年计算（含闰年）
+  var eb=document.getElementById('cd-bili');
+  if(eb){
+    var a=new Date(BILI), b=new Date();
+    var yrs=b.getFullYear()-a.getFullYear();
+    var annivThisYear=new Date(b.getFullYear(), a.getMonth(), a.getDate());
+    if(b<annivThisYear) yrs-=1;
+    var lastAnniv=new Date(a.getFullYear()+yrs, a.getMonth(), a.getDate());
+    var nextAnniv=new Date(a.getFullYear()+yrs+1, a.getMonth(), a.getDate());
+    var span=nextAnniv-lastAnniv;
+    var frac=(b-lastAnniv)/span;
+    eb.textContent=(yrs+frac).toFixed(1)+' 年';
+  }
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('hano');
+  if (!el) return;
+  var target = new Date('2027-01-29T00:00:00+08:00').getTime();   // 统一按 UTC+8
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '発売 · 裏アカを見にいこう'; el.style.fontSize='16px'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 日 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script>
+(function(){
+  var el = document.getElementById('insai');
+  if (!el) return;
+  var target = new Date('2027-04-27T00:00:00+08:00').getTime();   // Steam date; displayed in UTC+8
+  function tick(){
+    var d = target - Date.now();
+    if (d <= 0) { el.textContent = '発売 · 因習村で会おう'; el.style.fontSize='16px'; return; }
+    var day = Math.floor(d / 86400000);
+    var hh = Math.floor(d % 86400000 / 3600000);
+    var mm = Math.floor(d % 3600000 / 60000);
+    var ss = Math.floor(d % 60000 / 1000);
+    el.textContent = day + ' 日 ' + String(hh).padStart(2,'0') + ':' + String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script id="lg-nav">
+(function(){
+  if (!('startViewTransition' in document)) {
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || a.target === '_blank' || /^(https?:)?\/\//.test(href)) return;
+      if (a.dataset.nofade) return;
+      e.preventDefault();
+      document.documentElement.style.transition = 'opacity 1s ease';
+      document.documentElement.style.opacity = '0';
+      setTimeout(function(){ location.href = href; }, 1000);
+    });
+  }
+  // 悬停预取，跳转更快
+  document.querySelectorAll('a[href^="/"], a[href$=".html"]').forEach(function(a){
+    a.addEventListener('mouseenter', function(){
+      if (a.dataset.prefetched) return;
+      a.dataset.prefetched = '1';
+      var l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.appendChild(l);
+    }, {once:true});
+  });
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('newyear'); if(!el) return;
+  var target=new Date('2027-01-01T00:00:00+08:00').getTime();
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){ el.textContent='明けましておめでとう'; return; }
+    var day=Math.floor(d/86400000), h=Math.floor(d%86400000/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
+    el.textContent=day+' 日 '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
+</script>
 <script src="/site-2027-media.js?v=1"></script>
 <nav class="lang-switch-group" aria-label="Language"><a class="lang-switch" href="/" hreflang="zh-CN" lang="zh-CN">中文</a><a class="lang-switch" href="/en/" hreflang="en" lang="en">English</a><a class="lang-switch is-active" href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
 </body>
